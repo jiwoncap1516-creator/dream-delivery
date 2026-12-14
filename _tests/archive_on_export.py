@@ -20,7 +20,8 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8796
-URL = 'http://127.0.0.1:%d/' % PORT
+URL = os.environ.get('E2E_URL') or ('http://127.0.0.1:%d/' % PORT)
+SERVE = not os.environ.get('E2E_URL')
 TODAY = datetime.date.today().isoformat()
 YEST = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 
@@ -105,7 +106,7 @@ def snap(page):
 
 
 def main():
-    if not os.environ.get('E2E_URL'):
+    if SERVE:
         serve()
     errs = []
     with sync_playwright() as p:
