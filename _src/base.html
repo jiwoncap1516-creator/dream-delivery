@@ -1293,7 +1293,8 @@
       btn_delete: "🗑️ 삭제",
       msg_reset: "전부 비웠어요 · 복구할 수 있어요",
       msg_restored: "복구했어요",
-      msg_deleted: "삭제했어요 · 복구할 수 있어요"
+      msg_deleted: "삭제했어요 · 복구할 수 있어요",
+      nr_badge: "🖐 도로명없음 · 따로 접수"
     },
     th: {
       app_title: "บอร์ด CS Facebook · พัสดุ",
@@ -1579,7 +1580,8 @@
       btn_delete: "🗑️ ลบ",
       msg_reset: "ล้างทั้งหมดแล้ว · กู้คืนได้",
       msg_restored: "กู้คืนแล้ว",
-      msg_deleted: "ลบแล้ว · กู้คืนได้"
+      msg_deleted: "ลบแล้ว · กู้คืนได้",
+      nr_badge: "🖐 ไม่มีชื่อถนน · ยื่นแยก"
     },
     en: {
       app_title: "FB CS · Delivery board",
@@ -1865,7 +1867,8 @@
       btn_delete: "🗑️ Delete",
       msg_reset: "Cleared everything · you can restore it",
       msg_restored: "Restored",
-      msg_deleted: "Deleted · you can restore it"
+      msg_deleted: "Deleted · you can restore it",
+      nr_badge: "🖐 No street name · accept separately"
     }
   };
 
@@ -4724,6 +4727,10 @@
     d.appendChild(ln);
     /* 주소는 말줄임 없이 도로명 + 상세주소까지 전부 보이게 */
     d.appendChild(E("div", "ad", c.address || t("no_addr")));
+    /* 지번만 있는 주소(농막·컨테이너) — CJ 자동접수가 안 되니 따로 접수한다고 표시 */
+    if (typeof isNoRoad === "function" && isNoRoad(c.address)) {
+      d.appendChild(E("div", "msg", t("nr_badge")));
+    }
     if (c.msg) d.appendChild(E("div", "msg", "🚚 " + c.msg));
     d.appendChild(E("div", "ln", "FB " + (c.fb || "-") + (c.tt ? " · " + t("lbl_tt") + c.tt : "")));
 

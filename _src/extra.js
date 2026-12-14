@@ -252,6 +252,26 @@
     return n;
   }
 
+  /* ── 도로명없음(지번만 있는 주소) 판별 ─────────────────────────
+     CJ 로이스는 도로명주소만 자동 매칭한다. 지번만 있는 주소(농막·컨테이너 등)는
+     자동접수가 안 되므로 '도로명없음'으로 따로 모아 별도 엑셀로 접수한다.
+     · 도로명 = '~로 / ~길 / ~대로' 뒤에 건물번호 (예: 중앙로 1568 · 매정길 328-1)
+     · 지번만 = '~동 272-24 401호' 처럼 로/길 없이 번지로만 된 주소 */
+  var ROAD_RE = /[가-힣0-9]+(?:대로|로|길)\s*\d/;
+  var NO_ROAD_MSG = '농막 지번으로 꼭 부탁드려요';
+  function isNoRoad(addr) {
+    var a = String(addr || '').replace(/\s+/g, ' ').trim();
+    if (!a) return false;                 /* 주소가 비었으면 '주소 빈 칸'으로 따로 알린다 */
+    return !ROAD_RE.test(a);
+  }
+  function cjMsgOf(it) {
+    var msg = String(it.msg || '').trim();
+    if (isNoRoad(it.address) && msg.indexOf(NO_ROAD_MSG) === -1) {
+      msg = (msg ? msg + ' ' : '') + NO_ROAD_MSG;
+    }
+    return msg;
+  }
+
   function cjRowsFrom(list) {
     var rows = [CJ_HEAD.slice()];
     (list || []).forEach(function (it, i) {
@@ -263,7 +283,7 @@
       r[22] = String(it.phone || '010-2269-6064');
       r[23] = String(it.zip || '');
       r[24] = String(it.address || '');
-      r[25] = String(it.msg || '');
+      r[25] = cjMsgOf(it);
       rows.push(r);
     });
     return rows;
@@ -309,9 +329,29 @@
       return;
     }
     var missing = list.filter(function (c) { return !c.zip || !c.address; }).length;
-    var file = 'THAICJ' + stampYmd() + '_' + stampHm() + '.xlsx';
-    if (!saveXlsx(file, [{ name: 'Sheet1', rows: cjRowsFrom(list), widths: CJ_WIDTHS }])) return;
-    var msg = '📄 ' + list.length + '건 · ' + file + (missing ? ' · 주소 빈 칸 ' + missing + '건' : '');
+    /* 도로명 확인된 일반 건 / 도로명없음(지번만) 건을 나눠서 엑셀을 따로 낸다 */
+    var noRoad = list.filter(function (c) { return isNoRoad(c.address); });
+    var normal = list.filter(function (c) { return !isNoRoad(c.address); });
+    var ymd = stampYmd(), hm = stampHm();
+    var made = [];
+    var file = '';
+    if (normal.length) {
+      file = 'THAICJ' + ymd + '_' + hm + '.xlsx';
+      if (!saveXlsx(file, [{ name: 'Sheet1', rows: cjRowsFrom(normal), widths: CJ_WIDTHS }])) return;
+      made.push(file);
+    }
+    var fileNr = '';
+    if (noRoad.length) {
+      fileNr = 'THAICJ_도로명없음_' + ymd + '_' + hm + '.xlsx';
+      /* 두 번째 파일은 살짝 늦게 내려보낸다 (크롬이 연달아 내려받기를 막을 때가 있어서) */
+      var rowsNr = cjRowsFrom(noRoad);
+      setTimeout(function () {
+        saveXlsx(fileNr, [{ name: 'Sheet1', rows: rowsNr, widths: CJ_WIDTHS }]);
+      }, 700);
+      made.push(fileNr);
+    }
+    var msg = '📄 ' + list.length + '건 · ' + made.join(' + ') + (missing ? ' · 주소 빈 칸 ' + missing + '건' : '');
+    if (noRoad.length) msg += ' · 도로명없음 ' + noRoad.length + '건 별도 분리';
     if (!rec) {
       var n = archiveShipped(list);
       if (n) {
