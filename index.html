@@ -933,7 +933,7 @@ button.btn:active { transform: translateY(1px); }
 <div id="pinGate" class="pin-gate" role="dialog" aria-modal="true" aria-label="매장 비밀번호" hidden>
   <div class="pin-card">
     <div class="pin-brand">📬 Dream Delivery</div>
-    <div class="pin-sub" id="pinSub">매장 비밀번호 4자리를 눌러 주세요</div>
+    <div class="pin-sub" id="pinSub" data-i18n="pin_sub">매장 비밀번호 4자리를 눌러 주세요</div>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
     <div class="pin-pad" id="pinPad">
       <button type="button" data-k="1">1</button>
@@ -951,47 +951,44 @@ button.btn:active { transform: translateY(1px); }
     </div>
     <div class="pin-msg" id="pinMsg"></div>
     <div class="pin-off" id="pinOffline" hidden>인터넷이 없어 이 기기에 저장된 내용만 보여요</div>
-    <div class="pin-foot">기기마다 한 번만 넣으면 기억해요 · 처음 값은 1214</div>
+    <div class="pin-foot" data-i18n="pin_foot">기기마다 한 번만 넣으면 기억해요 · 처음 값은 1214</div>
   </div>
 </div>
 
 <!-- ⚙️ 설정 -->
 <div class="ddset" id="ddSettings" hidden>
   <div class="ddset-card">
-    <div class="ddset-h"><b>⚙️ 설정</b><button type="button" id="ddSetClose" aria-label="닫기">✕</button></div>
-    <div class="ddset-row"><span>☁️ 연결 상태</span><b id="ddCloudSetText">-</b></div>
-    <div class="ddset-row"><span>📲 지금 여는 방식</span><b id="ddStandalone">-</b></div>
-    <button type="button" class="btn primary wide" id="ddInstallBtn2">📲 이 기기에 앱으로 설치</button>
+    <div class="ddset-h"><b data-i18n="set_title">⚙️ 설정</b><button type="button" id="ddSetClose" aria-label="닫기">✕</button></div>
+    <div class="ddset-row"><span data-i18n="set_cloud">☁️ 연결 상태</span><b id="ddCloudSetText">-</b></div>
+    <div class="ddset-row"><span data-i18n="set_how">📲 지금 여는 방식</span><b id="ddStandalone">-</b></div>
+    <button type="button" class="btn primary wide" id="ddInstallBtn2" data-i18n="set_install">📲 이 기기에 앱으로 설치</button>
     <div class="ddinstall-how" id="ddInstallHow" hidden>
-      <b>PC 크롬·엣지</b> — 주소창 오른쪽의 <b>⊕ 설치</b> 아이콘(또는 ⋯ 메뉴 → 앱 → 이 사이트를 앱으로 설치)을 누르면
-      바탕화면·작업표시줄에서 한 번에 열립니다.<br />
-      <b>아이폰(사파리)</b> — 아래 공유 버튼 → <b>홈 화면에 추가</b><br />
-      <b>안드로이드(크롬)</b> — ⋯ 메뉴 → <b>앱 설치 / 홈 화면에 추가</b>
+      <span data-i18n="set_install_how">PC 크롬·엣지 — 주소창 오른쪽의 ⊕ 설치 아이콘(또는 ⋯ 메뉴 → 앱 → 이 사이트를 앱으로 설치)을 누르면 바탕화면·작업표시줄에서 한 번에 열립니다. 아이폰(사파리) — 아래 공유 버튼 → 홈 화면에 추가. 안드로이드(크롬) — ⋯ 메뉴 → 앱 설치 / 홈 화면에 추가</span>
     </div>
-    <div class="ddset-sec">🔒 매장 비밀번호 변경</div>
+    <div class="ddset-sec" data-i18n="set_pinsec">🔒 매장 비밀번호 변경</div>
     <div class="ddset-pinrow">
-      <input type="password" id="ddPin1" inputmode="numeric" maxlength="4" placeholder="새 4자리" aria-label="새 비밀번호" />
-      <input type="password" id="ddPin2" inputmode="numeric" maxlength="4" placeholder="한 번 더" aria-label="새 비밀번호 확인" />
+      <input type="password" id="ddPin1" inputmode="numeric" maxlength="4" placeholder="새 4자리" data-i18n-ph="pin_new_ph" aria-label="새 비밀번호" />
+      <input type="password" id="ddPin2" inputmode="numeric" maxlength="4" placeholder="한 번 더" data-i18n-ph="pin_new2_ph" aria-label="새 비밀번호 확인" />
     </div>
-    <button type="button" class="btn wide" id="ddPinSave">비밀번호 저장</button>
+    <button type="button" class="btn wide" id="ddPinSave" data-i18n="set_pinsave">비밀번호 저장</button>
     <div class="ddmsg" id="ddPinMsg"></div>
 
-    <div class="ddset-sec">🤖 OpenAI API 키 <span class="ddopt">보조 기능 · 선택</span></div>
-    <div class="ddset-row"><span>저장 위치</span><b>이 브라우저에만 (localStorage)</b></div>
+    <div class="ddset-sec"><span data-i18n="set_oasec">🤖 OpenAI API 키</span> <span class="ddopt" data-i18n="set_oaopt">보조 기능 · 선택</span></div>
+    <div class="ddset-row"><span data-i18n="set_oawhere">저장 위치</span><b data-i18n="set_oalocal">이 브라우저에만 (localStorage)</b></div>
     <div class="ddmsg" id="ddOaState"></div>
     <input type="password" id="ddOaKey" placeholder="sk-…" aria-label="OpenAI API 키" autocomplete="off" spellcheck="false" />
     <div class="ddset-row2">
-      <button type="button" class="btn primary" id="ddOaSave">저장</button>
-      <button type="button" class="btn" id="ddOaCheck">키 확인</button>
-      <button type="button" class="btn ghost" id="ddOaDel">삭제</button>
+      <button type="button" class="btn primary" id="ddOaSave" data-i18n="set_oasave">저장</button>
+      <button type="button" class="btn" id="ddOaCheck" data-i18n="set_oacheck">키 확인</button>
+      <button type="button" class="btn ghost" id="ddOaDel" data-i18n="set_oadel">삭제</button>
     </div>
     <div class="ddmsg" id="ddOaMsg"></div>
-    <div class="ddnote">키는 <b>서버·Firebase·GitHub로 보내지 않습니다.</b> ‘🤖 AI 주소 읽기’는 사진을 OpenAI로 보내 이름·전화·주소를 1차로 채우는 <b>보조 기능</b>입니다. 송장에 쓰기 전 꼭 확인하세요.</div>
+    <div class="ddnote" data-i18n="set_oanote">키는 서버·Firebase·GitHub로 보내지 않습니다. AI 주소 읽기는 사진을 OpenAI로 보내 이름·전화·주소를 1차로 채우는 보조 기능입니다. 송장에 쓰기 전 꼭 확인하세요.</div>
 
     <div class="ddset-foot">
-      주소: <b>jiwoncap1516-creator.github.io/dream-delivery</b><br />
-      폰 · PC · 직원 아이폰이 같은 주소를 열면 같은 보드를 실시간으로 봅니다.<br />
-      데이터는 기기에 먼저 저장되고 Firebase(무료)로 공유됩니다.
+      <span data-i18n="set_foot">주소</span>: <b>jiwoncap1516-creator.github.io/dream-delivery</b><br />
+      <span data-i18n="set_foot2">폰 · PC · 직원 아이폰이 같은 주소를 열면 같은 보드를 실시간으로 봅니다.</span><br />
+      <span data-i18n="set_foot3">데이터는 기기에 먼저 저장되고 Firebase(무료)로 공유됩니다.</span>
     </div>
   </div>
 </div>
@@ -1012,15 +1009,16 @@ button.btn:active { transform: translateY(1px); }
       </div>
       <div class="sign-side">
         <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
-          <button type="button" class="lang-btn active" data-setlang="ko">🇰🇷 한국어</button>
-          <button type="button" class="lang-btn" data-setlang="th">🇹🇭 ไทย</button>
+          <button type="button" class="lang-btn active" data-setlang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-setlang="th">ไทย</button>
+          <button type="button" class="lang-btn" data-setlang="en">EN</button>
         </div>
         <div class="sign-date" id="signDate">-</div>
       </div>
     </div>
     <div class="dd-actions">
       <button type="button" class="iconbtn" id="ddInstall" hidden>&#8853; 설치</button>
-      <button type="button" class="iconbtn" id="ddGear" aria-label="설정">&#9881;&#65039; 설정</button>
+      <button type="button" class="iconbtn" id="ddGear" data-i18n="gear" aria-label="설정">&#9881;&#65039; 설정</button>
     </div>
   </header>
 
@@ -1333,12 +1331,13 @@ button.btn:active { transform: translateY(1px); }
   /* ── 상태 줄 ───────────────────────────────────────────── */
   var TXT = {
     ko: { boot: '☁️ 연결 중…', live: '☁️ 실시간 공유 중', save: '☁️ 저장 중…', err: '⚠️ 연결이 끊겼어요', local: '📴 이 기기만 저장', locked: '🔒 잠김 — 비밀번호를 넣어 주세요' },
-    th: { boot: '☁️ กำลังเชื่อมต่อ…', live: '☁️ กำลังแชร์แบบเรียลไทม์', save: '☁️ กำลังบันทึก…', err: '⚠️ การเชื่อมต่อขาด', local: '📴 บันทึกในเครื่องนี้เท่านั้น', locked: '🔒 ล็อก — ใส่รหัสผ่าน' }
+    th: { boot: '☁️ กำลังเชื่อมต่อ…', live: '☁️ กำลังแชร์แบบเรียลไทม์', save: '☁️ กำลังบันทึก…', err: '⚠️ การเชื่อมต่อขาด', local: '📴 บันทึกในเครื่องนี้เท่านั้น', locked: '🔒 ล็อก — ใส่รหัสผ่าน' },
+    en: { boot: '☁️ Connecting…', live: '☁️ Live sharing on', save: '☁️ Saving…', err: '⚠️ Connection lost', local: '📴 This device only', locked: '🔒 Locked — enter the passcode' }
   };
   function lang() {
     var l = '';
     try { l = document.documentElement.getAttribute('data-lang') || ''; } catch (e) {}
-    return l === 'th' ? 'th' : 'ko';
+    return (l === 'th' || l === 'en') ? l : 'ko';
   }
   function tt(k) { return (TXT[lang()] || TXT.ko)[k] || ''; }
   function hhmm(ms) {
@@ -1684,7 +1683,7 @@ button.btn:active { transform: translateY(1px); }
             paintPin();
             if (pad) pad.classList.remove('wait');
             var m = document.getElementById('pinMsg');
-            if (m) m.textContent = lang() === 'th' ? 'รหัสไม่ถูกต้อง' : '비밀번호가 달라요';
+            if (m) m.textContent = lang() === 'th' ? 'รหัสไม่ถูกต้อง' : (lang() === 'en' ? 'Wrong passcode' : '비밀번호가 달라요');
             shake();
             return;
           }
@@ -1701,7 +1700,7 @@ button.btn:active { transform: translateY(1px); }
         pinBusy = false;
         if (pad) pad.classList.remove('wait');
         var m = document.getElementById('pinMsg');
-        if (m) m.textContent = lang() === 'th' ? 'ลองอีกครั้ง' : '다시 눌러 주세요';
+        if (m) m.textContent = lang() === 'th' ? 'ลองอีกครั้ง' : (lang() === 'en' ? 'Tap again' : '다시 눌러 주세요');
       });
     };
     if (CL.bootP && !CL.booted) CL.bootP.then(go); else go();
@@ -2433,25 +2432,354 @@ button.btn:active { transform: translateY(1px); }
       msg_reset: "ล้างทั้งหมดแล้ว · กู้คืนได้",
       msg_restored: "กู้คืนแล้ว",
       msg_deleted: "ลบแล้ว · กู้คืนได้"
+    },
+    en: {
+      app_title: "FB CS · Delivery board",
+      app_title_th: "Messages · payments · address · labels",
+      app_sub: "22 FB-sheet addresses · payment, delivery and CS are checked separately",
+      tab_owner: "👀 Owner check",
+      tab_add: "➕ Staff entry",
+      tab_ship: "📄 CJ labels · dispatch",
+      tab_pay: "💰 Payment · orders",
+      tab_cs: "💬 CS · check",
+      prev: "◀ Prev",
+      next: "Next ▶",
+      step1: "① Upload address · photo",
+      step2: "② Check one by one",
+      step3: "③ Approve → CJ label",
+      add_summary: "➕ Upload address · photo",
+      add_summary_sub: "Paste the address photo (Ctrl+V) · payment capture optional",
+      add_tab_hint: "Staff, please upload only the address and photos here. Checking and approval happen in the Owner check tab.",
+      f_fb: "Facebook ID",
+      f_raw: "Address text · raw message",
+      ph_fb: "e.g. Natthanan Buranayanon",
+      ph_raw: "Paste name, phone and address together. (No phone → 010-2269-6064, note '외국인사진필수' added automatically)",
+      btn_attach_slip: "(optional) payment capture",
+      btn_attach_addr: "Choose address photo file",
+      slip_optional: "A payment capture is optional",
+      photo_max: "Up to 6 photos",
+      paste_addr: "✅ {n} address photos in — tap 'Add to board'",
+      paste_slip: "🧾 {n} payment captures in",
+      paste_text: "The address text went into the 'Address text' box below",
+      btn_clear_photos: "Clear photos",
+      btn_add_customer: "Add to board",
+      add_hint: "Added customers collect in the CJ label tab once they are approved in the one-by-one check below.",
+      pay_hint: "Payment is separate from delivery and CS. Just enter the amount and set 'Paid/Unpaid'; it does not affect who gets a label.",
+      payf_all: "All",
+      payf_unpaid: "💸 Unpaid",
+      payf_check: "• Checking",
+      payf_paid: "✅ Paid",
+      pay_empty: "No payment or order matches this filter.",
+      lbl_order: "Order · payment message",
+      csf_todo: "🔴 Needs check",
+      csf_doing: "🟡 In progress",
+      csf_done: "🟢 Resolved",
+      csf_all: "All",
+      cs_hint: "CS is looked after separately from delivery and payment. Staff register a new CS above; the owner taps a card to move it 🟡 In progress → ✅ Resolved.",
+      cs_in_title: "➕ New CS (staff)",
+      cs_in_sub: "Pick the customer, write the problem, and it appears in the list below",
+      cs_in_open: "Open",
+      cs_in_close: "Close",
+      cs_pick: "Pick customer",
+      cs_pick_ph: "— pick from the address book —",
+      cs_pick_new: "✏️ Enter a new customer",
+      cs_new_name: "Customer name / Facebook ID",
+      cs_new_ph: "e.g. Natthanan Buranayanon",
+      cs_issue: "CS problem",
+      cs_issue_ph: "e.g. not received, return request, damaged, payment/address wrong…",
+      csq_nodeliver: "Not received",
+      csq_return: "Return",
+      csq_broken: "Damaged",
+      csq_exchange: "Exchange",
+      csq_pay: "Payment issue",
+      csq_addr: "Address issue",
+      cs_photo: "Paste / attach photo (optional)",
+      cs_photo_pick: "Choose photo",
+      cs_photo_n: "{n} photos",
+      cs_register: "➕ Register CS",
+      cs_need_pick: "Please pick a customer or type a name",
+      cs_registered: "✅ CS registered — added to the list below",
+      cs_registered_at: "Registered CS for {name}",
+      cs_no_issue: "(no problem text)",
+      cs_staff_tag: "By staff",
+      cs_tap_next: "Tap for the next step",
+      cs_done_tap: "Tap to open the CS tab",
+      cs_open_tab: "💬 CS note · progress",
+      btn_cs_doing: "🟡 In progress",
+      btn_cs_done: "✅ Resolved",
+      btn_cs_reopen: "↩️ Reopen",
+      btn_cs_delete: "🗑️ Delete this case",
+      cs_del_arm: "Tap once more to delete",
+      cs_at: "Filed {at}",
+      cs_done_at: "✅ Resolved {at}",
+      cs_note: "Progress note",
+      cap_cs: "CS photo",
+      tag_cs: "CS photo",
+      toast_cs_doing: "🟡 Moved to in progress",
+      toast_cs_done: "✅ Resolved — the time is recorded",
+      toast_cs_reopen: "🔴 Back to needs check",
+      toast_cs_deleted: "The CS case was deleted",
+      ship_hint: "Once approved in Owner check they collect here whether or not payment came in. Only combined-shipping holds are left out.",
+      act_verify: "🔍 Check address",
+      act_invoice: "📄 CJ label Excel",
+      zoom_close: "✕ Close",
+      tap_zoom: "Tap to enlarge",
+      kpi_all: "All customers",
+      kpi_cs: "CS needs check",
+      kpi_wait: "Paid · awaiting approval",
+      kpi_ready: "Needs label",
+      kpi_hold: "Combined-ship hold",
+      f_all: "All",
+      f_cs: "🚨 CS · complaint",
+      f_wait: "💸 Payment · address to check",
+      f_ready: "✅ Paid · ready to send",
+      f_hold: "⏸️ Combined-ship hold",
+      a_all: "All",
+      a_review: "Awaiting approval",
+      a_sheet: "FB-sheet address",
+      b_sheet: "📄 FB sheet",
+      a_noaddr: "No address",
+      a_hold: "Hold",
+      b_hold: "⏸️ Combined-ship hold",
+      b_ready: "✅ Ready to send",
+      b_addrwait: "💸 Waiting for address",
+      b_unpaid: "💸 Unpaid",
+      b_paidchk: "• Checking",
+      b_cs_done: "CS done",
+      b_cs_doing: "CS in progress",
+      b_cs_todo: "🚨 CS needs check",
+      b_addr_ok: "Address OK",
+      b_addr_unapproved: "Address not approved",
+      b_no_addr: "No address",
+      lbl_tt: "TikTok ",
+      lbl_receiver: "Receiver ",
+      lbl_orig: "Original (chat · payment record)",
+      lbl_sheet: "📄 FB sheet original",
+      lbl_parsed: "Parsed · check against the original",
+      lbl_orig_photo: "Original photo",
+      tap_zoom2: "Tap to view large",
+      cmp_hint: "Compare with the original above, fix only the wrong boxes, then tap ✅ Approve → next.",
+      cs_status: "CS status",
+      cs_memo: "CS note",
+      cs_mark: "💬 Needs CS check",
+      cs_unmark: "💬 Not CS",
+      lbl_amount: "Order · payment amount",
+      ph_amount: "e.g. 32000",
+      ph_note: "Currency · reply, resend or not, etc.",
+      btn_addr_review: "🌏 Check address →",
+      no_name: "(no name)",
+      receiver_undecided: "Receiver not set",
+      no_phone: "No phone",
+      pay_done: "Paid",
+      pay_none: "Unpaid",
+      amount_none: "No amount",
+      cs_todo: "Needs check",
+      cs_doing: "In progress",
+      cs_done: "Resolved",
+      cs_todo_s: "Filed",
+      cs_doing_s: "Doing",
+      cs_done_s: "Done",
+      toast_paid: "Marked paid",
+      toast_unpaid: "Marked unpaid",
+      toast_approved: "Address approved",
+      toast_hold: "Marked as hold",
+      toast_unhold: "Hold released",
+      toast_saved: "Saved",
+      toast_added: "Added",
+      toast_added_owner: "Registered! You can see it in the Owner check tab",
+      toast_empty: "Please enter a name or a message",
+      toast_storage: "Not enough storage space",
+      toast_cs_on: "Marked as needing CS check — collected in the CS tab",
+      toast_cs_off: "Removed from the CS list",
+      cs_empty: "No CS matches this filter.",
+      cs_empty_all: "No CS yet. Register a problem in 'New CS' above and it piles up here.",
+      addr_empty: "No customer matches this filter.",
+      ship_empty: "Nothing approved yet. Approve an address in Owner check and it collects here whether or not payment came in.",
+      no_raw: "(no address text · need it from the customer again)",
+      photo_cap: "Payment · address capture · tap to enlarge",
+      photo_cap2: "Address · payment capture · tap to enlarge",
+      cap_slip: "Payment capture",
+      tag_slip: "Payment capture",
+      cap_addr: "Address photo",
+      tag_addr: "Address photo",
+      tag_addr_short: "🏠 Address",
+      tag_slip_short: "🧾 Payment",
+      f_name: "Receiver",
+      ph_name: "Receiver name",
+      f_phone: "Phone",
+      ph_phone: "010-0000-0000",
+      f_zip: "Postcode",
+      ph_zip: "5 digits",
+      f_msg: "Delivery message",
+      ph_msg: "photo for foreigner required",
+      f_addr: "Street address + detail",
+      ph_addr: "Street + unit/floor",
+      f_addr_sub: "Street + unit/floor, all of it",
+      addr_hint: "Edits are saved only when you press 'Approve'. (Empty phone → 010-2269-6064, empty message → '외국인사진필수' added automatically)",
+      btn_approve: "✅ Approve → next",
+      btn_unapprove: "↩️ Cancel approval (re-check)",
+      btn_unapprove_short: "↩️ Cancel approval",
+      af_approved: "Approved now (it is in the CJ label list) — to fix something use '↩️ Cancel approval' below",
+      af_wait: "Not approved yet — compare with the original and tap '✅ Approve → next'",
+      toast_unapproved: "Approval cancelled — back to awaiting approval",
+      btn_hold: "⏸️ Hold → next",
+      btn_unhold: "▶️ Release hold",
+      btn_save_only: "💾 Save only",
+      pos_approved: "Approved",
+      pos_hold: "Hold",
+      box_label: "📦 Boxes",
+      ship_eyebrow: "CJ Logistics · 32-column label list",
+      lbl_slip: "Label",
+      ship_hold: "Combined-ship hold",
+      ship_unpaid: "Unpaid",
+      ship_excluded: "Excluded",
+      ship_indep: "Approved items are all included whether or not payment came in",
+      no_zip: "No postcode",
+      no_addr: "No address",
+      btn_review: "🌏 Check",
+      won: " KRW",
+      btn_reset: "🗑️ Delete all",
+      btn_restore: "↩️ Restore",
+      cj_reset: "🧹 Reset today's labels",
+      cj_reset_arm: "Tap once more to reset today's {n} labels",
+      cj_restore: "↩️ Restore labels",
+      cj_reset_done: "Cleared today's {n} labels — you can undo with '↩️ Restore labels'",
+      cj_restore_done: "Restored {n} labels",
+      cj_nothing: "No labels to clear right now",
+      cj_no_backup: "No label record to restore",
+      cj_status: "🧾 Last reset {at} · {n} labels — '↩️ Restore labels' puts them back as they were",
+      cj_tip: "Resetting keeps addresses, memos, payments and CS, and clears only the CJ label list.",
+      cj_arch_save: "💾 Save label list",
+      cj_arch_saved: "{at} · {n} people ({b} boxes) saved",
+      cj_arch_nothing: "No labels to save right now — at least one approved address is needed",
+      cj_arch_dupe: "The same list was just saved — nothing new was added",
+      cj_arch_last: "💾 Last save {at} · {n} people ({b} boxes) — restore one from '📂 Saved label lists' below",
+      cj_arch_title: "📂 Saved label lists",
+      cj_arch_sub: "Only the items that got a label · keeps the last {max} · '↩️ Restore' puts that set back",
+      cj_arch_sub_empty: "None yet · press '💾 Save label list' above to keep that moment's label items",
+      cj_arch_empty: "No saved lists yet. '💾 Save label list' above keeps only what needs a label right now.",
+      cj_arch_count: "{n} people · 📦 {b} boxes",
+      cj_arch_show: "Show {n} customers",
+      cj_arch_restore: "↩️ Restore this list",
+      cj_arch_restore_arm: "Tap once more to restore {at} · {n} people",
+      cj_arch_arm_other: "(release the other {n} approvals)",
+      cj_arch_delete: "🗑️ Delete",
+      cj_arch_delete_arm: "Tap once more → delete",
+      cj_arch_deleted: "The saved list was deleted",
+      cj_arch_done: "Restored the {at} list — {n} people ({b} boxes)",
+      cj_arch_done_other: "· released {n} other approvals",
+      cj_arch_done_rev: "· brought back {n} deleted people",
+      cj_arch_tip: "Restoring brings back exactly that label set (address, phone, postcode, box count); other items not in the list only have their approval released. Memos, payments, CS and photos stay.",
+      daybar_save: "🌙 Close and save today's labels",
+      daybar_saved_at: "Today's labels closed and saved · {t} · {n} items ({b} boxes)",
+      daybar_hint: "Press this once when the day is done · today's labels stay in the date archive (nothing is deleted automatically)",
+      daybar_saved_toast: "Saved today's {n} labels to the date archive",
+      daybar_nothing: "No labels to close right now",
+      newwork: "🧹 Start new work",
+      newwork_q_short: "🧹 Start new work · confirm below",
+      newwork_wait: "🧹 Start new work · confirm below",
+      newwork_q: "Clear today's {n} labels? They are saved to the date archive first.",
+      newwork_yes: "Yes",
+      newwork_no: "Cancel",
+      newwork_done: "Cleared {n} labels — undo with '↩️ Restore' beside it",
+      daybar_restore: "↩️ Restore ({n})",
+      dl_now: "Today (in progress)",
+      dl_today_closed: "Today closed ✓",
+      dl_pick: "📅 Date",
+      dl_pick_hint: "Pick a saved date to see that day's labels",
+      dl_none_day: "No labels saved on {d}",
+      dl_viewing: "📌 Viewing the {d} saved copy · {n} items",
+      dl_back_now: "Today (in progress)",
+      dl_view_hint: "These are the saved labels of that day (view only) · go back to 'Today (in progress)' to edit",
+      dl_sum_arch: "Saved copy · {d}",
+      arch_title: "📂 Label archive by date",
+      arch_sub: "{n} days kept · tap a date to see that day's labels",
+      arch_sub_empty: "None yet · press '🌙 Close and save today's labels' above and they pile up by date",
+      arch_search_lb: "📅 Search date · period",
+      arch_from: "From",
+      arch_to: "To",
+      arch_go: "Search",
+      arch_clear: "Reset",
+      arch_note: "{from} ~ {to} · {d} days · {n} items ({b} boxes)",
+      arch_empty: "No labels saved in this period",
+      arch_count: "{n} items · 📦 {b} boxes",
+      arch_detail: "Details",
+      arch_view_day: "👁 View that day",
+      arch_restore_day: "↩️ Restore this day",
+      arch_restore_day_arm: "Tap once more → restore {d}",
+      arch_restored: "Put back {n} labels from {d}",
+      arch_cols: "No. · receiver · phone · address · item/memo",
+      arch_old: "💾 Older saved lists",
+      arch_tip: "Closed days stay unless deleted · 'Restore this day' puts that day's labels back and leaves other days alone.",
+      confirm_q: "Really clear it?",
+      btn_yes: "Yes",
+      btn_no: "Cancel",
+      btn_delete: "🗑️ Delete",
+      msg_reset: "Cleared everything · you can restore it",
+      msg_restored: "Restored",
+      msg_deleted: "Deleted · you can restore it"
     }
   };
 
+  /* 잠금 화면 · 설정 화면 · AI 버튼 보탬 키 (세 언어) */
+  Object.assign(I18N.ko, {
+    pin_sub: "매장 비밀번호 4자리를 눌러 주세요", pin_foot: "기기마다 한 번만 넣으면 기억해요",
+    pin_offline: "인터넷이 없어 이 기기에 저장된 내용만 보여요", pin_new_ph: "새 4자리", pin_new2_ph: "한 번 더",
+    set_title: "⚙️ 설정", gear: "⚙️ 설정", set_cloud: "☁️ 연결 상태", set_how: "📲 지금 여는 방식",
+    set_install: "📲 이 기기에 앱으로 설치",
+    set_install_how: "PC 크롬·엣지 — 주소창 오른쪽의 ⊕ 설치 아이콘(또는 ⋯ 메뉴 → 앱)을 누르면 바탕화면에서 열립니다. 아이폰(사파리) — 공유 → 홈 화면에 추가. 안드로이드(크롬) — ⋯ 메뉴 → 앱 설치 / 홈 화면에 추가",
+    set_pinsec: "🔒 매장 비밀번호 변경", set_pinsave: "비밀번호 저장",
+    set_oasec: "🤖 OpenAI API 키", set_oaopt: "보조 기능 · 선택", set_oawhere: "저장 위치",
+    set_oalocal: "이 브라우저에만 (localStorage)", set_oasave: "저장", set_oacheck: "키 확인", set_oadel: "삭제",
+    set_oanote: "키는 서버·Firebase·GitHub로 보내지 않습니다. AI 주소 읽기는 사진을 OpenAI로 보내 이름·전화·주소를 1차로 채우는 보조 기능입니다. 송장에 쓰기 전 꼭 확인하세요.",
+    set_foot: "주소", set_foot2: "폰 · PC · 직원 아이폰이 같은 주소를 열면 같은 보드를 실시간으로 봅니다.", set_foot3: "데이터는 기기에 먼저 저장되고 Firebase(무료)로 공유됩니다.",
+    ai_btn: "🤖 AI 주소 읽기", ai_btn_again: "🤖 AI 다시 읽기", ai_no_photo: "주소 사진이 있어야 읽어요", ai_no_key: "⚙️ 설정에서 OpenAI 키를 넣으면 쓸 수 있어요"
+  });
+  Object.assign(I18N.th, {
+    pin_sub: "กดรหัสผ่านร้าน 4 หลัก", pin_foot: "ใส่ครั้งเดียวต่อเครื่อง ระบบจะจำไว้",
+    pin_offline: "ไม่มีอินเทอร์เน็ต · แสดงเฉพาะข้อมูลที่บันทึกในเครื่องนี้", pin_new_ph: "เลข 4 หลักใหม่", pin_new2_ph: "อีกครั้ง",
+    set_title: "⚙️ ตั้งค่า", gear: "⚙️ ตั้งค่า", set_cloud: "☁️ สถานะการเชื่อมต่อ", set_how: "📲 วิธีเปิดตอนนี้",
+    set_install: "📲 ติดตั้งเป็นแอปในเครื่องนี้",
+    set_install_how: "PC Chrome/Edge — กดไอคอน ⊕ ติดตั้ง ข้างช่องที่อยู่ (หรือเมนู ⋯ → แอป) iPhone (Safari) — แชร์ → เพิ่มไปยังหน้าจอโฮม · Android(Chrome) — เมนู ⋯ → ติดตั้งแอป",
+    set_pinsec: "🔒 เปลี่ยนรหัสผ่านร้าน", set_pinsave: "บันทึกรหัสผ่าน",
+    set_oasec: "🤖 คีย์ OpenAI API", set_oaopt: "ฟังก์ชันเสริม · ไม่บังคับ", set_oawhere: "ที่เก็บ",
+    set_oalocal: "ในเบราว์เซอร์นี้เท่านั้น (localStorage)", set_oasave: "บันทึก", set_oacheck: "ตรวจคีย์", set_oadel: "ลบ",
+    set_oanote: "คีย์จะไม่ถูกส่งไปเซิร์ฟเวอร์ · Firebase · GitHub การอ่านที่อยู่ด้วย AI คือฟังก์ชันเสริมที่ส่งรูปไป OpenAI เพื่อเติมชื่อ·โทร·ที่อยู่ขั้นแรก ตรวจก่อนใช้กับใบปะหน้าเสมอ",
+    set_foot: "ที่อยู่", set_foot2: "มือถือ · PC · iPhone ของพนักงานเปิดที่อยู่เดียวกันจะเห็นบอร์ดเดียวกันแบบเรียลไทม์", set_foot3: "ข้อมูลถูกบันทึกในเครื่องก่อน แล้วแชร์ผ่าน Firebase (ฟรี)",
+    ai_btn: "🤖 อ่านที่อยู่ด้วย AI", ai_btn_again: "🤖 อ่านด้วย AI อีกครั้ง", ai_no_photo: "ต้องมีรูปที่อยู่ก่อนจึงจะอ่านได้", ai_no_key: "⚙️ ใส่คีย์ OpenAI ในตั้งค่าเพื่อใช้"
+  });
+  Object.assign(I18N.en, {
+    pin_sub: "Enter the 4-digit store passcode", pin_foot: "Enter it once per device and it is remembered",
+    pin_offline: "No internet — showing only what is saved on this device", pin_new_ph: "New 4 digits", pin_new2_ph: "Once more",
+    set_title: "⚙️ Settings", gear: "⚙️ Settings", set_cloud: "☁️ Connection", set_how: "📲 How it opens now",
+    set_install: "📲 Install as an app on this device",
+    set_install_how: "PC Chrome/Edge — press the ⊕ install icon at the right of the address bar (or ⋯ menu → Apps). iPhone (Safari) — Share → Add to Home Screen. Android (Chrome) — ⋯ menu → Install app / Add to Home screen",
+    set_pinsec: "🔒 Change store passcode", set_pinsave: "Save passcode",
+    set_oasec: "🤖 OpenAI API key", set_oaopt: "Optional helper", set_oawhere: "Stored",
+    set_oalocal: "In this browser only (localStorage)", set_oasave: "Save", set_oacheck: "Check key", set_oadel: "Delete",
+    set_oanote: "The key is never sent to a server, Firebase or GitHub. AI address reading is a helper that sends the photo to OpenAI to pre-fill name, phone and address. Always check before using it on a label.",
+    set_foot: "Address", set_foot2: "Phone, PC and staff iPhones open the same address and see the same board live.", set_foot3: "Data is saved on the device first and shared through Firebase (free).",
+    ai_btn: "🤖 Read address (AI)", ai_btn_again: "🤖 Read again (AI)", ai_no_photo: "An address photo is needed to read", ai_no_key: "⚙️ Add an OpenAI key in Settings to use this"
+  });
+
   var LANG = "ko";
-  try { if (sessionStorage.getItem("fbcs_lang") === "th") LANG = "th"; } catch (e) {}
+  try { var _sl = sessionStorage.getItem("fbcs_lang"); if (_sl === "th" || _sl === "en") LANG = _sl; } catch (e) {}
+  /* 세 언어 (한국어 · ไทย · English) */
+  function L3(ko, th, en) { return LANG === "en" ? en : (LANG === "th" ? th : ko); }
 
   function t(k){
     var d = I18N[LANG] || I18N.ko;
     if (d && d[k] !== undefined) return d[k];
     return I18N.ko[k] !== undefined ? I18N.ko[k] : k;
   }
-  function wonSuffix(){ return LANG === "th" ? " วอน" : "원"; }
-  function unitCase(n){ return String(n) + (LANG === "th" ? " รายการ" : "건"); }
-  function unitSlip(n){ return String(n) + (LANG === "th" ? " ใบ" : "장"); }
-  function photoCnt(n){ return LANG === "th" ? ("รูปที่เลือก " + n + " รูป") : ("선택된 사진 " + n + "장"); }
+  function wonSuffix(){ return L3("원", " วอน", " KRW"); }
+  function unitCase(n){ return String(n) + (LANG === "th" ? " รายการ" : (LANG === "en" ? " items" : "건")); }
+  function unitSlip(n){ return String(n) + (LANG === "th" ? " ใบ" : (LANG === "en" ? " boxes" : "장")); }
+  function photoCnt(n){ return L3("선택된 사진 " + n + "장", "รูปที่เลือก " + n + " รูป", n + " photos selected"); }
 
   function applyI18n(){
     document.documentElement.setAttribute("data-lang", LANG);
-    document.documentElement.setAttribute("lang", LANG === "th" ? "th" : "ko");
+    document.documentElement.setAttribute("lang", LANG === "th" ? "th" : (LANG === "en" ? "en" : "ko"));
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
       el.textContent = t(el.getAttribute("data-i18n"));
     });
@@ -2464,15 +2792,18 @@ button.btn:active { transform: translateY(1px); }
     Array.prototype.forEach.call(document.querySelectorAll("[data-setlang]"), function(el){
       el.classList.toggle("active", el.getAttribute("data-setlang") === LANG);
     });
+    var _po = document.getElementById("pinOffline");
+    if (_po) _po.textContent = t("pin_offline");
   }
 
   function setLang(l){
-    LANG = (l === "th") ? "th" : "ko";
+    LANG = (l === "en") ? "en" : ((l === "th") ? "th" : "ko");
     try { sessionStorage.setItem("fbcs_lang", LANG); } catch (e) {}
     applyI18n();
     renderDate();
     renderPending();
     renderAll();
+    try { if (window.DDCloud) window.DDCloud.paint(); } catch (e) {}
   }
 
 
@@ -4542,7 +4873,8 @@ button.btn:active { transform: translateY(1px); }
     if (isNaN(d.getTime())) return "";
     var ko = ["일", "월", "화", "수", "목", "금", "토"];
     var th = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
-    return LANG === "th" ? th[d.getDay()] : ko[d.getDay()];
+    var en = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return LANG === "en" ? en[d.getDay()] : (LANG === "th" ? th[d.getDay()] : ko[d.getDay()]);
   }
   function hhmm(iso){
     var d = new Date(iso || "");
@@ -4960,7 +5292,7 @@ button.btn:active { transform: translateY(1px); }
       else lb = (d.slice(0, 4) !== today.slice(0, 4) ? d.slice(2, 4) + "." : "") + mmdd(d) + " ✓";
       var b = E("button", "dl-chip" + (viewDate === d ? " on" : ""), lb);
       b.type = "button";
-      b.title = d + " · " + r.items.length + (LANG === "th" ? " ราย" : "건");
+      b.title = d + " · " + r.items.length + (LANG === "th" ? " ราย" : (LANG === "en" ? " items" : "건"));
       b.addEventListener("click", function(){
         viewDate = d;
         newPending = false;
@@ -5380,8 +5712,9 @@ button.btn:active { transform: translateY(1px); }
     var d = new Date();
     var kow = ["일", "월", "화", "수", "목", "금", "토"];
     var thw = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+    var enw = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     var md = LANG === "th" ? (d.getDate() + "/" + (d.getMonth() + 1)) : ((d.getMonth() + 1) + "/" + d.getDate());
-    var w = LANG === "th" ? thw[d.getDay()] : kow[d.getDay()];
+    var w = LANG === "en" ? enw[d.getDay()] : (LANG === "th" ? thw[d.getDay()] : kow[d.getDay()]);
     $("signDate").textContent = md + " (" + w + ")\n" +
       String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
@@ -6112,10 +6445,10 @@ button.btn:active { transform: translateY(1px); }
     if (!cur) return;
     var key = oaKey();
     if (!key) {
-      toast('⚙️ 설정에서 OpenAI 키를 먼저 넣어 주세요 (보조 기능)');
+      toast(t('ai_no_key'));
       openSettings();
       var m = $('ddOaMsg');
-      if (m) { m.className = 'ddmsg bad'; m.textContent = 'AI 주소 읽기를 쓰려면 키가 필요해요'; }
+      if (m) { m.className = 'ddmsg bad'; m.textContent = t('ai_no_key'); }
       return;
     }
     var photos = [];
@@ -6188,14 +6521,14 @@ button.btn:active { transform: translateY(1px); }
     if (!cur) return;
     var form = card.querySelector('.addrform');
     var bar = E('div', 'aibar');
-    var btn = E('button', 'btn ai-btn', cur.aiRead ? '🤖 AI 다시 읽기' : '🤖 AI 주소 읽기');
+    var btn = E('button', 'btn ai-btn', cur.aiRead ? t('ai_btn_again') : t('ai_btn'));
     btn.type = 'button';
     btn.addEventListener('click', function () { aiRun(btn); });
     bar.appendChild(btn);
     var hasAddrPhoto = false;
     try { hasAddrPhoto = photoList(cur).some(function (pi) { return pi.kind === 'addr'; }); } catch (e) {}
-    if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', '주소 사진이 있어야 읽어요'));
-    else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', '⚙️ 설정에서 OpenAI 키를 넣으면 쓸 수 있어요'));
+    if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', t('ai_no_photo')));
+    else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', t('ai_no_key')));
     if (form && form.parentNode) form.parentNode.insertBefore(bar, form);
     else card.appendChild(bar);
     if (cur.aiRead) {

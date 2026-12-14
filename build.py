@@ -73,7 +73,7 @@ def main():
     </div>
     <div class="dd-actions">
       <button type="button" class="iconbtn" id="ddInstall" hidden>&#8853; 설치</button>
-      <button type="button" class="iconbtn" id="ddGear" aria-label="설정">&#9881;&#65039; 설정</button>
+      <button type="button" class="iconbtn" id="ddGear" data-i18n="gear" aria-label="설정">&#9881;&#65039; 설정</button>
     </div>'''
     html = once(html, anchor, actions, 'sign-top')
 

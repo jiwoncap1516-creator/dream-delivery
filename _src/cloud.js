@@ -92,12 +92,13 @@
   /* ── 상태 줄 ───────────────────────────────────────────── */
   var TXT = {
     ko: { boot: '☁️ 연결 중…', live: '☁️ 실시간 공유 중', save: '☁️ 저장 중…', err: '⚠️ 연결이 끊겼어요', local: '📴 이 기기만 저장', locked: '🔒 잠김 — 비밀번호를 넣어 주세요' },
-    th: { boot: '☁️ กำลังเชื่อมต่อ…', live: '☁️ กำลังแชร์แบบเรียลไทม์', save: '☁️ กำลังบันทึก…', err: '⚠️ การเชื่อมต่อขาด', local: '📴 บันทึกในเครื่องนี้เท่านั้น', locked: '🔒 ล็อก — ใส่รหัสผ่าน' }
+    th: { boot: '☁️ กำลังเชื่อมต่อ…', live: '☁️ กำลังแชร์แบบเรียลไทม์', save: '☁️ กำลังบันทึก…', err: '⚠️ การเชื่อมต่อขาด', local: '📴 บันทึกในเครื่องนี้เท่านั้น', locked: '🔒 ล็อก — ใส่รหัสผ่าน' },
+    en: { boot: '☁️ Connecting…', live: '☁️ Live sharing on', save: '☁️ Saving…', err: '⚠️ Connection lost', local: '📴 This device only', locked: '🔒 Locked — enter the passcode' }
   };
   function lang() {
     var l = '';
     try { l = document.documentElement.getAttribute('data-lang') || ''; } catch (e) {}
-    return l === 'th' ? 'th' : 'ko';
+    return (l === 'th' || l === 'en') ? l : 'ko';
   }
   function tt(k) { return (TXT[lang()] || TXT.ko)[k] || ''; }
   function hhmm(ms) {
@@ -443,7 +444,7 @@
             paintPin();
             if (pad) pad.classList.remove('wait');
             var m = document.getElementById('pinMsg');
-            if (m) m.textContent = lang() === 'th' ? 'รหัสไม่ถูกต้อง' : '비밀번호가 달라요';
+            if (m) m.textContent = lang() === 'th' ? 'รหัสไม่ถูกต้อง' : (lang() === 'en' ? 'Wrong passcode' : '비밀번호가 달라요');
             shake();
             return;
           }
@@ -460,7 +461,7 @@
         pinBusy = false;
         if (pad) pad.classList.remove('wait');
         var m = document.getElementById('pinMsg');
-        if (m) m.textContent = lang() === 'th' ? 'ลองอีกครั้ง' : '다시 눌러 주세요';
+        if (m) m.textContent = lang() === 'th' ? 'ลองอีกครั้ง' : (lang() === 'en' ? 'Tap again' : '다시 눌러 주세요');
       });
     };
     if (CL.bootP && !CL.booted) CL.bootP.then(go); else go();

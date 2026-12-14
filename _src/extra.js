@@ -707,10 +707,10 @@
     if (!cur) return;
     var key = oaKey();
     if (!key) {
-      toast('⚙️ 설정에서 OpenAI 키를 먼저 넣어 주세요 (보조 기능)');
+      toast(t('ai_no_key'));
       openSettings();
       var m = $('ddOaMsg');
-      if (m) { m.className = 'ddmsg bad'; m.textContent = 'AI 주소 읽기를 쓰려면 키가 필요해요'; }
+      if (m) { m.className = 'ddmsg bad'; m.textContent = t('ai_no_key'); }
       return;
     }
     var photos = [];
@@ -783,14 +783,14 @@
     if (!cur) return;
     var form = card.querySelector('.addrform');
     var bar = E('div', 'aibar');
-    var btn = E('button', 'btn ai-btn', cur.aiRead ? '🤖 AI 다시 읽기' : '🤖 AI 주소 읽기');
+    var btn = E('button', 'btn ai-btn', cur.aiRead ? t('ai_btn_again') : t('ai_btn'));
     btn.type = 'button';
     btn.addEventListener('click', function () { aiRun(btn); });
     bar.appendChild(btn);
     var hasAddrPhoto = false;
     try { hasAddrPhoto = photoList(cur).some(function (pi) { return pi.kind === 'addr'; }); } catch (e) {}
-    if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', '주소 사진이 있어야 읽어요'));
-    else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', '⚙️ 설정에서 OpenAI 키를 넣으면 쓸 수 있어요'));
+    if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', t('ai_no_photo')));
+    else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', t('ai_no_key')));
     if (form && form.parentNode) form.parentNode.insertBefore(bar, form);
     else card.appendChild(bar);
     if (cur.aiRead) {
