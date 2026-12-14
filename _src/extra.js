@@ -1004,6 +1004,7 @@
   var AIT = {
     ko: {
       title: '아침 AI 출고 스캔',
+      reload: '🔄 새로고침',
       sub: '장부 {date} 기준 · {from}~{to} · 스캔 {gen}',
       loading: '🤖 AI 스캔 결과를 불러오는 중…',
       empty: '아직 AI 스캔 결과가 없어요. 아침 출고 스캔을 한 번 돌리면 여기에 나타납니다.',
@@ -1035,6 +1036,7 @@
     },
     th: {
       title: 'AI สแกนส่งของตอนเช้า',
+      reload: '🔄 โหลดใหม่',
       sub: 'ยอดขาย {date} · {from}~{to} · สแกน {gen}',
       loading: '🤖 กำลังโหลดผลสแกน AI…',
       empty: 'ยังไม่มีผลสแกน AI — พอรันสแกนตอนเช้าครั้งหนึ่งจะขึ้นที่นี่',
@@ -1066,6 +1068,7 @@
     },
     en: {
       title: 'Morning AI dispatch scan',
+      reload: '🔄 Reload',
       sub: 'Ledger {date} · {from}~{to} · scanned {gen}',
       loading: '🤖 Loading the AI scan…',
       empty: 'No AI scan yet — it appears here after the morning scan runs.',
@@ -1239,12 +1242,12 @@
     }
     return row;
   }
-  function aiSec(title, sub, cnt, cls, rows, open) {
+  function aiSec(title, sub, cnt, cls, rows, open, unit) {
     var box = E('details', 'aisec');
     if (open !== false) box.open = true;
     var h = E('summary', 'aisec-h ' + (cls || ''));
     h.appendChild(document.createTextNode(title));
-    if (cnt !== null && cnt !== undefined) h.appendChild(E('span', 'cnt', aiS('cnt', { n: cnt })));
+    if (cnt !== null && cnt !== undefined) h.appendChild(E('span', 'cnt', aiS(unit || 'cnt', { n: cnt })));
     if (sub) h.appendChild(E('span', 'sub', sub));
     box.appendChild(h);
     if (!rows.length) {
@@ -1266,6 +1269,8 @@
 
     /* 머리 */
     var d = AI.data || {};
+    if ($('aiTitle')) $('aiTitle').textContent = aiS('title');
+    if ($('aiReload')) $('aiReload').textContent = aiS('reload');
     var gen = '';
     if (d.generatedAt) {
       var gd = new Date(d.generatedAt);
@@ -1354,7 +1359,7 @@
     /* ② 차이 — AI에는 있는데 보드에 없는 출고 대상 */
     diffBox.appendChild(aiSec(aiS('t_aionly'), aiS('t_aionly_sub'), cmp.aiOnly.length, 'red',
       cmp.aiOnly.map(function (r) {
-        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.amount),
+        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.expected_paid || r.x.amount),
           (r.x.item_label || '') + (r.x.address ? ' · ' + r.x.address : ''),
           [aiBadge(aiS('b_none'), 'no'), r.x.noroad ? aiBadge(aiS('b_noroad'), 'road') : null], r.diff);
       })));
@@ -1375,9 +1380,9 @@
     diffBox.appendChild(aiSec(aiS('t_diff'), aiS('t_diff_sub'), cmp.diffs.length, 'ai',
       cmp.diffs.map(function (r) {
         var bc = r.hit.c;
-        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.amount), (bc.address || '') + ' / AI ' + (r.x.address || ''),
+        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.expected_paid || r.x.amount), (bc.address || '') + ' / AI ' + (r.x.address || ''),
           [aiBadge(r.st === 'active' ? aiS('b_board') : (r.st === 'hidden' ? aiS('b_hidden') : aiS('b_daylog')), r.st === 'active' ? 'ok' : 'gray')], r.diff);
-      }), false));
+      }), true));
 
     /* ③ AI 상세 — 출고 가능 */
     var shipRows = cmp.shipRows.map(function (r) {
@@ -1417,7 +1422,7 @@
           el.appendChild(document.createTextNode(txt.length > 320 ? txt.slice(0, 320) + '…' : txt));
         }
         return el;
-      }), false));
+      }), false, 'cntitems'));
 
     /* ④ 출처 */
     if (foot) foot.innerHTML = '<b>' + (LANG === 'ko' ? '자료' : (LANG === 'th' ? 'ข้อมูล' : 'Sources')) + '</b> ' +

@@ -229,6 +229,7 @@ button.btn:active { transform: translateY(1px); }
 .aip-msg.ok { color: var(--green); }
 
 /* 비교 요약 배너 */
+.aip-secs { display: flex; flex-direction: column; gap: 9px; }
 .aibn { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .aibn-col {
   background: var(--card); border: 1px solid var(--line); border-radius: 13px;
