@@ -1,0 +1,553 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Dream Delivery · ☁️ 클라우드 실시간 공유 + 🔒 매장 비밀번호
+   ───────────────────────────────────────────────────────────────────────────
+   · 저장은 이 기기(localStorage)에 먼저 → 곧바로 Firebase Firestore 로 올린다.
+     그래서 인터넷이 끊겨도 화면은 그대로 움직이고, 연결되면 그대로 올라간다.
+   · 다른 기기(지원님 폰 · PC 크롬/엣지 · 와이프 · 태국인 직원 아이폰)의 변경은
+     onSnapshot 으로 바로 받아 화면에 반영한다.
+   · 저장 위치 (dream-karrot-shop 프로젝트 · 무료 Spark · 카드 등록 없음)
+       shops/dream-delivery/config/main            매장 비밀번호 해시
+       shops/dream-delivery/items/{id}             고객 1명 (fbcs_item_{id})
+       shops/dream-delivery/cs/{id}                새로 접수한 CS 1건 (fbcs_cs_{id})
+       shops/dream-delivery/daylog/{YYYY-MM-DD}    날짜별 송장 마감 기록
+       shops/dream-delivery/kv/{key}               그 밖의 작은 값(목록·백업·보관함)
+   · 고객 1명 = 문서 1개라서 두 사람이 서로 다른 고객을 동시에 처리해도 덮어쓰지 않는다.
+   · 이 파일은 앱 본체(IIFE) 바깥에서 돌며, 저장 호출만 가로챈다(window.lsSet/lsRemove).
+     화면 다시 그리기는 앱이 DD_REFRESH 로 알려 준다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var FB_CONF = {
+    apiKey: 'AIzaSyBCHp7YWGhFD3lV7tHjDM5MMXDvDSv_nP4',
+    authDomain: 'dream-karrot-shop.firebaseapp.com',
+    projectId: 'dream-karrot-shop',
+    storageBucket: 'dream-karrot-shop.firebasestorage.app',
+    messagingSenderId: '388518468471',
+    appId: '1:388518468471:web:f8d5f901ca38d6f3369f72'
+  };
+  var SHOP = ['shops', 'dream-delivery'];
+
+  /* 목록은 두 기기 입력을 합집합으로 (덮어써서 잃지 않게) 합치는 키 */
+  var MERGE = { 'fbcs_new_ids': 1, 'fbcs_daylog_index': 1 };
+
+  var CL = {
+    on: false, db: null, fs: null, dev: '', applying: false, state: 'boot',
+    q: new Map(), timer: 0, pending: 0, lastAt: 0, booted: false, bootP: null,
+    bootResolve: null, cfgRef: null, pinHash: '', gone: {},
+    seen: { items: null, cs: null, daylog: null }, fails: 0, bigWarned: false
+  };
+
+  /* ── 작은 도구 ─────────────────────────────────────────── */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsPut(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function devId() {
+    var d = lsGet('dd_dev') || '';
+    if (!d) {
+      d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      lsPut('dd_dev', d);
+    }
+    return d;
+  }
+  function hash36(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36);
+  }
+  function docId(key) {
+    var e = encodeURIComponent(key);
+    return e.length <= 400 ? e : 'h_' + hash36(key);
+  }
+  function sha256Hex(s) {
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('no-crypto'));
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) {
+        return ('0' + x.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+  function localT(k) { return Number(lsGet('ddt_' + k) || 0) || 0; }
+  function setLocalT(k, t) { if (t) lsPut('ddt_' + k, String(t)); }
+
+  /* ── 저장 키 → Firestore 위치 ──────────────────────────── */
+  function route(k) {
+    if (typeof k !== 'string' || k.indexOf('fbcs_') !== 0) return null;
+    if (k.indexOf('fbcs_item_') === 0) return { coll: 'items', id: docId(k.slice(10)) };
+    if (k === 'fbcs_cs_ids') return { coll: 'kv', id: docId(k) };
+    if (k.indexOf('fbcs_cs_') === 0) return { coll: 'cs', id: docId(k.slice(8)) };
+    if (k === 'fbcs_daylog_index') return { coll: 'kv', id: docId(k) };
+    if (k.indexOf('fbcs_daylog_') === 0) return { coll: 'daylog', id: docId(k.slice(12)) };
+    return { coll: 'kv', id: docId(k) };
+  }
+  function keyOf(coll, docIdRaw) {
+    var id = docIdRaw;
+    if (coll === 'items') return 'fbcs_item_' + id;
+    if (coll === 'cs') return 'fbcs_cs_' + id;
+    if (coll === 'daylog') return 'fbcs_daylog_' + id;
+    return id;
+  }
+
+  /* ── 상태 줄 ───────────────────────────────────────────── */
+  var TXT = {
+    ko: { boot: '☁️ 연결 중…', live: '☁️ 실시간 공유 중', save: '☁️ 저장 중…', err: '⚠️ 연결이 끊겼어요', local: '📴 이 기기만 저장', locked: '🔒 잠김 — 비밀번호를 넣어 주세요' },
+    th: { boot: '☁️ กำลังเชื่อมต่อ…', live: '☁️ กำลังแชร์แบบเรียลไทม์', save: '☁️ กำลังบันทึก…', err: '⚠️ การเชื่อมต่อขาด', local: '📴 บันทึกในเครื่องนี้เท่านั้น', locked: '🔒 ล็อก — ใส่รหัสผ่าน' }
+  };
+  function lang() {
+    var l = '';
+    try { l = document.documentElement.getAttribute('data-lang') || ''; } catch (e) {}
+    return l === 'th' ? 'th' : 'ko';
+  }
+  function tt(k) { return (TXT[lang()] || TXT.ko)[k] || ''; }
+  function hhmm(ms) {
+    try {
+      var d = new Date(ms);
+      return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    } catch (e) { return ''; }
+  }
+  function setCloud(st) {
+    CL.state = st;
+    var dot = document.getElementById('cloudDot');
+    var el = document.getElementById('cloudText');
+    var sp = document.getElementById('cloudSp');
+    var setEl = document.getElementById('ddCloudSetText');
+    var col = { boot: '#d9a441', live: '#17683a', save: '#d9a441', err: '#b13a2a', local: '#6f6455', locked: '#6f6455' }[st] || '#6f6455';
+    var txt = tt(st);
+    if (dot) dot.style.background = col;
+    if (el) el.textContent = txt;
+    if (sp) {
+      if (st === 'save' && CL.pending) sp.textContent = String(CL.pending);
+      else if (st === 'live' && CL.lastAt) sp.textContent = hhmm(CL.lastAt);
+      else sp.textContent = '';
+    }
+    if (setEl) setEl.textContent = txt + (st === 'live' && CL.lastAt ? ' · ' + hhmm(CL.lastAt) : '');
+  }
+  function refresh() {
+    if (window.__ddRefreshTimer) return;
+    window.__ddRefreshTimer = setTimeout(function () {
+      window.__ddRefreshTimer = 0;
+      if (typeof window.DD_REFRESH === 'function') {
+        try { window.DD_REFRESH(); } catch (e) { console.warn('[dd] refresh', e); }
+      }
+    }, 120);
+  }
+
+  /* ── 올리기 ───────────────────────────────────────────── */
+  function enqueue(coll, id, data) {
+    CL.q.set(coll + '/' + id, { coll: coll, id: id, data: data });
+    setCloud('save');
+    scheduleFlush();
+  }
+  function scheduleFlush() {
+    if (CL.timer) return;
+    CL.timer = setTimeout(flush, 80);
+  }
+  function flush() {
+    CL.timer = 0;
+    if (!CL.db || !CL.fs) return;
+    var items = Array.from(CL.q.values());
+    CL.q.clear();
+    items.forEach(function (it) {
+      CL.pending++;
+      var ref = CL.fs.doc.apply(null, [CL.db].concat(SHOP, [it.coll, it.id]));
+      var p = it.data == null ? CL.fs.deleteDoc(ref) : CL.fs.setDoc(ref, it.data);
+      p.then(function () {
+        CL.pending--;
+        CL.lastAt = Date.now();
+        setCloud(CL.pending || CL.q.size ? 'save' : 'live');
+      }).catch(function (e) {
+        CL.pending--;
+        CL.fails++;
+        console.warn('[dd] write failed', it.coll, it.id, e && e.message);
+        setCloud('err');
+      });
+    });
+  }
+  function cloudPush(k, raw) {
+    if (!CL.on || CL.applying || !k) return;
+    var r = route(k);
+    if (!r) return;
+    var t = Date.now();
+    setLocalT(k, t);
+    if (raw == null) {
+      CL.gone[k] = t;
+      enqueue(r.coll, r.id, null);
+      return;
+    }
+    delete CL.gone[k];
+    if (raw.length > 700000) {            /* Firestore 문서 1MB 제한 */
+      if (!CL.bigWarned) {
+        CL.bigWarned = true;
+        if (typeof window.DD_TOAST === 'function') window.DD_TOAST('사진이 너무 커서 이 기기에만 저장했어요');
+      }
+      return;
+    }
+    if (r.coll === 'kv') enqueue('kv', r.id, { k: k, v: raw, t: t, by: CL.dev });
+    else enqueue(r.coll, r.id, { k: k, d: raw, t: t, by: CL.dev });
+  }
+
+  /* 앱 본체가 부르는 저장 함수 (localStorage 먼저 → 클라우드) */
+  window.lsSet = function (k, v) {
+    lsPut(k, v);
+    cloudPush(k, String(v));
+  };
+  window.lsRemove = function (k) {
+    lsDel(k);
+    cloudPush(k, null);
+  };
+
+  /* ── 받기 ─────────────────────────────────────────────── */
+  function applyDocColl(coll, qs) {
+    var now = Date.now();
+    var seen = {};
+    var changed = false;
+    var prev = CL.seen[coll];
+    CL.applying = true;
+    try {
+      qs.forEach(function (d) {
+        var o = d.data() || {};
+        if (typeof o.d !== 'string') return;
+        var k = (typeof o.k === 'string' && o.k) ? o.k : keyOf(coll, d.id);
+        seen[k] = 1;
+        if (CL.gone[k] && now - CL.gone[k] < 120000) return;
+        if (o.by === CL.dev && now - (o.t || 0) < 4000) return;   /* 방금 내가 쓴 것 */
+        if (lsGet(k) !== o.d) {
+          lsPut(k, o.d);
+          changed = true;
+        }
+        setLocalT(k, o.t || 0);
+      });
+      /* 다른 기기에서 지운 CS 는 이 기기에서도 지운다 (고객·마감 기록은 지우지 않음) */
+      if (prev && coll === 'cs') {
+        Object.keys(prev).forEach(function (k) {
+          if (seen[k]) return;
+          if (CL.gone[k] && now - CL.gone[k] < 120000) return;
+          if (lsGet(k) !== null) { lsDel(k); changed = true; }
+        });
+      }
+      CL.seen[coll] = seen;
+    } finally {
+      CL.applying = false;
+    }
+    if (changed) refresh();
+  }
+
+  function mergeList(k, v) {
+    var rem;
+    try { rem = JSON.parse(v); } catch (e) { return false; }
+    if (!Array.isArray(rem)) return false;
+    var cur;
+    try { cur = JSON.parse(lsGet(k) || '[]'); } catch (e) { cur = []; }
+    if (!Array.isArray(cur)) cur = [];
+    var out = cur.slice();
+    var grew = false;
+    rem.forEach(function (x) { if (out.indexOf(x) < 0) { out.push(x); grew = true; } });
+    if (!grew && lsGet(k) !== null) return false;
+    if (k === 'fbcs_daylog_index') out.sort().reverse();
+    lsPut(k, JSON.stringify(out));
+    return true;
+  }
+
+  function applyKvSnap(qs) {
+    var now = Date.now();
+    var changed = false;
+    CL.applying = true;
+    try {
+      qs.forEach(function (d) {
+        var o = d.data() || {};
+        if (typeof o.k !== 'string' || typeof o.v !== 'string') return;
+        var k = o.k, t = o.t || 0;
+        if (route(k) && route(k).coll !== 'kv') return;
+        if (CL.gone[k] && now - CL.gone[k] < 120000) return;
+        if (o.by === CL.dev && now - t < 4000) return;
+        if (MERGE[k]) {
+          if (mergeList(k, o.v)) changed = true;
+          return;
+        }
+        if (t <= localT(k)) return;
+        if (lsGet(k) !== o.v) { lsPut(k, o.v); changed = true; }
+        setLocalT(k, t);
+      });
+    } finally {
+      CL.applying = false;
+    }
+    if (changed) refresh();
+  }
+
+  function startSync() {
+    if (!CL.db || !CL.fs) return;
+    if (CL.on) return;
+    hideGate();
+    CL.on = true;
+    CL.dev = CL.dev || devId();
+    setCloud('boot');
+    var fs = CL.fs;
+    var base = [CL.db].concat(SHOP);
+    var onErr = function (tag) {
+      return function (e) { console.warn('[dd] snapshot', tag, e && e.message); setCloud('err'); };
+    };
+    fs.onSnapshot(fs.collection.apply(null, base.concat(['items'])), function (qs) {
+      applyDocColl('items', qs);
+      if (CL.state === 'boot') setCloud('live');
+    }, onErr('items'));
+    fs.onSnapshot(fs.collection.apply(null, base.concat(['cs'])), function (qs) {
+      applyDocColl('cs', qs);
+    }, onErr('cs'));
+    fs.onSnapshot(fs.collection.apply(null, base.concat(['daylog'])), function (qs) {
+      applyDocColl('daylog', qs);
+    }, onErr('daylog'));
+    fs.onSnapshot(fs.collection.apply(null, base.concat(['kv'])), function (qs) {
+      applyKvSnap(qs);
+    }, onErr('kv'));
+    setCloud('live');
+  }
+
+  /* ── 첫 연결 ──────────────────────────────────────────── */
+  function bootDone() {
+    CL.booted = true;
+    if (CL.bootResolve) { CL.bootResolve(); CL.bootResolve = null; }
+  }
+
+  function cloudBoot() {
+    setCloud('boot');
+    CL.dev = devId();
+    CL.bootP = new Promise(function (r) { CL.bootResolve = r; });
+    var mods = Promise.all([
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+    ]);
+    mods.then(function (m) {
+      var appMod = m[0], authMod = m[1], fsMod = m[2];
+      var app = (appMod.getApps && appMod.getApps().length) ? appMod.getApp() : appMod.initializeApp(FB_CONF);
+      CL.fs = fsMod;
+      CL.db = fsMod.getFirestore(app);
+      var auth = authMod.getAuth(app);
+      var signed = auth.currentUser ? Promise.resolve(auth.currentUser)
+        : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
+      return signed.then(function () {
+        CL.cfgRef = fsMod.doc.apply(null, [CL.db].concat(SHOP, ['config', 'main']));
+        return fsMod.getDoc(CL.cfgRef);
+      }).then(function (snap) {
+        var cfg = snap && snap.exists ? snap.data() : null;
+        if (!cfg || !cfg.pinHash) {
+          return sha256Hex('ddpw:1214').then(function (h) {
+            var doc = { pinHash: h, createdAt: Date.now(), note: 'Dream Delivery 매장 비밀번호 (초기 1214)' };
+            return fsMod.setDoc(CL.cfgRef, doc, { merge: true }).catch(function () {}).then(function () { return doc; });
+          });
+        }
+        return cfg;
+      }).then(function (cfg) {
+        CL.pinHash = (cfg && cfg.pinHash) || '';
+        lsPut('dd_pin_local', CL.pinHash);
+        var ok = lsGet('dd_pin_ok') || '';
+        if (ok && ok !== CL.pinHash) { lsDel('dd_pin_ok'); ok = ''; }
+        bootDone();
+        if (ok === CL.pinHash) startSync();
+        else { gateReady(); showGate(false); setCloud('locked'); }
+        watchConfig(fsMod);
+      });
+    }).catch(function (err) {
+      console.warn('[dd] boot failed', err && err.message);
+      setCloud('local');
+      var ok = lsGet('dd_pin_ok') || '';
+      bootDone();
+      gateReady();
+      if (ok) hideGate();
+      else showGate(true);
+    });
+  }
+
+  function watchConfig(fsMod) {
+    if (!CL.cfgRef) return;
+    fsMod.onSnapshot(CL.cfgRef, function (snap) {
+      if (!snap || !snap.exists()) return;
+      var h = (snap.data() || {}).pinHash;
+      if (!h || h === CL.pinHash) return;
+      CL.pinHash = h;                      /* 다른 기기에서 비밀번호를 바꿈 */
+      lsPut('dd_pin_local', h);
+    }, function () {});
+  }
+
+  /* ── 🔒 매장 비밀번호 (기기당 1회 · 설정에서 변경) ─────── */
+  var pinBuf = '';
+  var pinBusy = false;
+
+  function gateReady() {
+    var pad = document.getElementById('pinPad');
+    if (pad) pad.classList.remove('wait');
+  }
+  function showGate(offline) {
+    var g = document.getElementById('pinGate');
+    if (!g) return;
+    pinBuf = '';
+    pinBusy = false;
+    g.hidden = false;
+    g.classList.add('on');
+    var m = document.getElementById('pinMsg');
+    if (m) m.textContent = '';
+    var off = document.getElementById('pinOffline');
+    if (off) off.hidden = !offline;
+    paintPin();
+  }
+  function hideGate() {
+    var g = document.getElementById('pinGate');
+    if (!g) return;
+    g.classList.remove('on');
+    g.hidden = true;
+    pinBuf = '';
+  }
+  function paintPin() {
+    var dots = document.querySelectorAll('#pinDots i');
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < pinBuf.length);
+  }
+  function pinKey(k) {
+    if (pinBusy) return;
+    if (k === 'del') { pinBuf = pinBuf.slice(0, -1); paintPin(); return; }
+    if (k === 'ok') { if (pinBuf.length === 4) checkPin(pinBuf); return; }
+    if (!/^\d$/.test(k) || pinBuf.length >= 4) return;
+    pinBuf += k;
+    paintPin();
+    if (pinBuf.length === 4) checkPin(pinBuf);
+  }
+  function shake() {
+    var card = document.querySelector('.pin-card');
+    if (!card) return;
+    card.classList.add('shake');
+    setTimeout(function () { card.classList.remove('shake'); }, 420);
+  }
+  function checkPin(pin) {
+    pinBusy = true;
+    var pad = document.getElementById('pinPad');
+    if (pad) pad.classList.add('wait');
+    var go = function () {
+      var target = CL.pinHash || lsGet('dd_pin_local') || '';
+      var ready = target ? Promise.resolve(target) : sha256Hex('ddpw:1214').then(function (h) {
+        lsPut('dd_pin_local', h);
+        return h;
+      });
+      ready.then(function (hTarget) {
+        return sha256Hex('ddpw:' + pin).then(function (h) {
+          if (h !== hTarget) {
+            pinBusy = false;
+            pinBuf = '';
+            paintPin();
+            if (pad) pad.classList.remove('wait');
+            var m = document.getElementById('pinMsg');
+            if (m) m.textContent = lang() === 'th' ? 'รหัสไม่ถูกต้อง' : '비밀번호가 달라요';
+            shake();
+            return;
+          }
+          lsPut('dd_pin_ok', h);
+          lsPut('dd_pin_local', h);
+          pinBusy = false;
+          if (pad) pad.classList.remove('wait');
+          hideGate();
+          if (CL.db) { if (!CL.on) startSync(); else setCloud('live'); }
+          else setCloud('local');
+          refresh();
+        });
+      }).catch(function () {
+        pinBusy = false;
+        if (pad) pad.classList.remove('wait');
+        var m = document.getElementById('pinMsg');
+        if (m) m.textContent = lang() === 'th' ? 'ลองอีกครั้ง' : '다시 눌러 주세요';
+      });
+    };
+    if (CL.bootP && !CL.booted) CL.bootP.then(go); else go();
+  }
+
+  function changePin(a, b, cb) {
+    var fail = function (msg) { if (cb) cb(false, msg); };
+    if (!/^\d{4}$/.test(a)) return fail('4자리 숫자로 정해 주세요');
+    if (a !== b) return fail('두 번 넣은 비밀번호가 달라요');
+    sha256Hex('ddpw:' + a).then(function (h) {
+      var done = function () {
+        CL.pinHash = h;
+        lsPut('dd_pin_ok', h);
+        lsPut('dd_pin_local', h);
+        if (cb) cb(true, '');
+      };
+      if (CL.db && CL.cfgRef && CL.fs) {
+        CL.fs.setDoc(CL.cfgRef, { pinHash: h, updatedAt: Date.now() }, { merge: true })
+          .then(done).catch(function () { done(); });
+      } else done();
+    }).catch(function () { fail('이 브라우저에서는 비밀번호를 바꿀 수 없어요'); });
+  }
+
+  /* ── 📲 설치 (PC 크롬/엣지 주소창 ⊕ · 폰 홈 화면) ──────── */
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvt = e;
+    var b = document.getElementById('ddInstall');
+    if (b) b.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    installEvt = null;
+    var b = document.getElementById('ddInstall');
+    if (b) b.hidden = true;
+  });
+  function install() {
+    if (installEvt) {
+      installEvt.prompt();
+      installEvt.userChoice.then(function () { installEvt = null; }).catch(function () {});
+      return true;
+    }
+    return false;
+  }
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+
+  /* ── 서비스 워커 (인터넷 없어도 열리게) ───────────────── */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  /* ── 바깥에 알려 주는 것 ──────────────────────────────── */
+  window.DDCloud = {
+    paint: function () { setCloud(CL.state); },
+    install: install,
+    canInstall: function () { return !!installEvt; },
+    isStandalone: isStandalone,
+    changePin: changePin,
+    state: function () { return CL.state; },
+    ready: function () { return CL.on; }
+  };
+
+  /* ── 잠금 화면 입력 (숫자판 · PC 키보드) ──────────────── */
+  function gateOpen() {
+    var g = document.getElementById('pinGate');
+    return !!(g && !g.hidden && g.classList.contains('on'));
+  }
+  function wireGate() {
+    var pad = document.getElementById('pinPad');
+    if (pad) {
+      pad.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button[data-k]') : null;
+        if (b) pinKey(b.getAttribute('data-k'));
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!gateOpen()) return;
+      if (/^[0-9]$/.test(e.key)) { pinKey(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { pinKey('del'); e.preventDefault(); }
+      else if (e.key === 'Enter') { pinKey('ok'); e.preventDefault(); }
+    });
+  }
+
+  /* 시작 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { wireGate(); cloudBoot(); });
+  } else {
+    wireGate();
+    cloudBoot();
+  }
+})();

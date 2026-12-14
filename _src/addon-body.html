@@ -1,0 +1,66 @@
+<!-- 🔒 매장 비밀번호 (초기 1214 · 기기당 1회 · 설정에서 변경) -->
+<div id="pinGate" class="pin-gate" role="dialog" aria-modal="true" aria-label="매장 비밀번호" hidden>
+  <div class="pin-card">
+    <div class="pin-brand">📬 Dream Delivery</div>
+    <div class="pin-sub" id="pinSub">매장 비밀번호 4자리를 눌러 주세요</div>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" data-k="del" aria-label="한 자리 지우기">⌫</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" data-k="ok" aria-label="확인">✓</button>
+    </div>
+    <div class="pin-msg" id="pinMsg"></div>
+    <div class="pin-off" id="pinOffline" hidden>인터넷이 없어 이 기기에 저장된 내용만 보여요</div>
+    <div class="pin-foot">기기마다 한 번만 넣으면 기억해요 · 처음 값은 1214</div>
+  </div>
+</div>
+
+<!-- ⚙️ 설정 -->
+<div class="ddset" id="ddSettings" hidden>
+  <div class="ddset-card">
+    <div class="ddset-h"><b>⚙️ 설정</b><button type="button" id="ddSetClose" aria-label="닫기">✕</button></div>
+    <div class="ddset-row"><span>☁️ 연결 상태</span><b id="ddCloudSetText">-</b></div>
+    <div class="ddset-row"><span>📲 지금 여는 방식</span><b id="ddStandalone">-</b></div>
+    <button type="button" class="btn primary wide" id="ddInstallBtn2">📲 이 기기에 앱으로 설치</button>
+    <div class="ddinstall-how" id="ddInstallHow" hidden>
+      <b>PC 크롬·엣지</b> — 주소창 오른쪽의 <b>⊕ 설치</b> 아이콘(또는 ⋯ 메뉴 → 앱 → 이 사이트를 앱으로 설치)을 누르면
+      바탕화면·작업표시줄에서 한 번에 열립니다.<br />
+      <b>아이폰(사파리)</b> — 아래 공유 버튼 → <b>홈 화면에 추가</b><br />
+      <b>안드로이드(크롬)</b> — ⋯ 메뉴 → <b>앱 설치 / 홈 화면에 추가</b>
+    </div>
+    <div class="ddset-sec">🔒 매장 비밀번호 변경</div>
+    <div class="ddset-pinrow">
+      <input type="password" id="ddPin1" inputmode="numeric" maxlength="4" placeholder="새 4자리" aria-label="새 비밀번호" />
+      <input type="password" id="ddPin2" inputmode="numeric" maxlength="4" placeholder="한 번 더" aria-label="새 비밀번호 확인" />
+    </div>
+    <button type="button" class="btn wide" id="ddPinSave">비밀번호 저장</button>
+    <div class="ddmsg" id="ddPinMsg"></div>
+
+    <div class="ddset-sec">🤖 OpenAI API 키 <span class="ddopt">보조 기능 · 선택</span></div>
+    <div class="ddset-row"><span>저장 위치</span><b>이 브라우저에만 (localStorage)</b></div>
+    <div class="ddmsg" id="ddOaState"></div>
+    <input type="password" id="ddOaKey" placeholder="sk-…" aria-label="OpenAI API 키" autocomplete="off" spellcheck="false" />
+    <div class="ddset-row2">
+      <button type="button" class="btn primary" id="ddOaSave">저장</button>
+      <button type="button" class="btn" id="ddOaCheck">키 확인</button>
+      <button type="button" class="btn ghost" id="ddOaDel">삭제</button>
+    </div>
+    <div class="ddmsg" id="ddOaMsg"></div>
+    <div class="ddnote">키는 <b>서버·Firebase·GitHub로 보내지 않습니다.</b> ‘🤖 AI 주소 읽기’는 사진을 OpenAI로 보내 이름·전화·주소를 1차로 채우는 <b>보조 기능</b>입니다. 송장에 쓰기 전 꼭 확인하세요.</div>
+
+    <div class="ddset-foot">
+      주소: <b>jiwoncap1516-creator.github.io/dream-delivery</b><br />
+      폰 · PC · 직원 아이폰이 같은 주소를 열면 같은 보드를 실시간으로 봅니다.<br />
+      데이터는 기기에 먼저 저장되고 Firebase(무료)로 공유됩니다.
+    </div>
+  </div>
+</div>

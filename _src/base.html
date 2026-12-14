@@ -1,0 +1,4555 @@
+<!DOCTYPE html>
+<!-- 2026-12-13 17:24: 탭 순서 유지용 갱신(1번 정산 · 2번 택배) -->
+<!-- 2026-12-13 22:4x: 📄 CJ 송장 탭 개편 — 상단 🌙 오늘 송장 마감 저장 → 날짜별 보관함(fbcs_daylog_*),
+     🧹 새 작업 시작(2단계 확인) 옆 ↩️ 복구, 오늘 (진행중)·오늘 마감 ✓·지난 날짜 칩으로 그날 송장 보기,
+     📂 날짜·기간 검색 + 상세 ▾ + 이 날 복구. 예전 💾 저장 내역(fbcs_cj_archives)과 고객 22건은 그대로. -->
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Dream Delivery · จัดส่ง & CS (FB)</title>
+<!-- 2026-12-13: 💾 저장한 송장 내역 — 송장 뽑은 건(approved && !hold)만 스냅샷으로 저장(fbcs_cj_archives, 최대 30건) · 골라서 그때 세트 그대로 복구. 기존 fbcs_item_* 저장값은 건드리지 않음. 앱 탭 순서는 정산 → 페북 CS·택배(2순위)로 고정. -->
+<style>
+  :root{
+    --paper:#f5eee1;
+    --card:#fffdf8;
+    --sunken:#efe6d5;
+    --line:#e2d7c1;
+    --ink:#1e1a13;
+    --sub:#6f6455;
+    --teal:#0d6b60;
+    --teal-soft:#e1f0ec;
+    --red:#b13a2a;
+    --red-soft:#fbe8e3;
+    --amber:#9a6208;
+    --amber-soft:#fcefd5;
+    --green:#17683a;
+    --green-soft:#e2f2e6;
+    --shadow:0 1px 2px rgba(52,40,20,.06), 0 6px 16px -10px rgba(52,40,20,.35);
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --sans:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --disp:"Jua", var(--sans);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#131009;
+      --card:#1d1913;
+      --sunken:#241f17;
+      --line:#382f22;
+      --ink:#f4ecdd;
+      --sub:#a99b86;
+      --teal:#63d6c5;
+      --teal-soft:#12332e;
+      --red:#ef8d7c;
+      --red-soft:#3a1c17;
+      --amber:#eeb65f;
+      --amber-soft:#382a12;
+      --green:#75d795;
+      --green-soft:#14301d;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 20px -12px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 400px at 50% -120px, color-mix(in srgb, var(--teal) 10%, transparent), transparent 70%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(108px + env(safe-area-inset-bottom));
+  }
+  .wrap{
+    max-width:940px;margin:0 auto;padding:10px 12px 32px;
+    display:flex;flex-direction:column;gap:12px;min-width:0;
+  }
+
+  /* ── 간판(header) ─────────────────────────── */
+  .sign{
+    position:relative;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--teal) 14%, var(--card)), var(--card));
+    border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px 11px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .sign::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+    background:repeating-linear-gradient(90deg, var(--red) 0 14px, transparent 14px 22px,
+      var(--amber) 22px 36px, transparent 36px 44px, var(--teal) 44px 58px, transparent 58px 66px);
+    opacity:.55;
+  }
+  .sign-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .brand-th{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.3px;}
+  .brand-th .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px;}
+  .title{font-family:var(--disp);font-size:19px;line-height:1.25;margin-top:2px;font-weight:400;}
+  .title .th{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--sub);display:block;margin-top:1px;}
+  .sign-sub{font-size:11.5px;color:var(--sub);margin-top:5px;line-height:1.45;}
+  .sign-date{
+    flex:0 0 auto;text-align:right;font-family:var(--mono);font-size:10.5px;color:var(--sub);
+    border:1px dashed var(--line);border-radius:9px;padding:5px 7px;background:var(--card);line-height:1.35;
+    white-space:pre-line;
+  }
+
+  /* ── KPI 티켓 ─────────────────────────────── */
+  .kpis{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px;
+  }
+  .kpi{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:8px 9px 7px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .kpi::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sub);opacity:.35;
+  }
+  .kpi.k-cs::before{background:var(--red);opacity:.9;}
+  .kpi.k-wait::before{background:var(--amber);opacity:.9;}
+  .kpi.k-ready::before{background:var(--green);opacity:.9;}
+  .kpi.k-hold::before{background:var(--teal);opacity:.9;}
+  .kpi-l{font-size:10.5px;font-weight:800;line-height:1.25;color:var(--sub);}
+  .kpi-l .th{display:block;font-weight:600;font-size:9.5px;opacity:.85;margin-top:1px;}
+  .kpi-v{font-family:var(--mono);font-size:19px;font-weight:800;margin-top:3px;letter-spacing:-.5px;}
+
+  /* ── 탭 (5개: 좁은 화면에서는 두 줄로 접혀 잘리지 않음) ── */
+  .tabs{
+    display:flex;flex-wrap:wrap;gap:4px;min-width:0;
+    background:var(--sunken);padding:4px;border-radius:14px;border:1px solid var(--line);
+  }
+  .tabs button{
+    flex:1 1 28%;min-width:0;
+    font-family:var(--sans);border:none;background:TRANSPARENT;color:var(--sub);
+    padding:8px 4px;border-radius:10px;cursor:pointer;line-height:1.2;
+    font-size:10px;font-weight:800;letter-spacing:-.4px;
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .tabs button .th{display:block;font-size:8.5px;font-weight:600;opacity:.8;margin-top:2px;}
+  .tabs button.active{
+    background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+  }
+  .tabs button.active.t-owner{
+    color:var(--teal);box-shadow:var(--shadow),inset 0 -2px 0 var(--teal);
+  }
+  @media(min-width:600px){
+    .tabs{flex-wrap:nowrap;}
+    .tabs button{flex:1 1 0;font-size:11px;padding:8px 6px;}
+  }
+  section.pane{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  section.pane[hidden]{display:none;}
+
+  /* ── 필터 칩 ──────────────────────────────── */
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;min-width:0;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:999px;padding:6px 11px;font-family:var(--sans);font-size:11.5px;font-weight:800;
+    cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+  }
+  .chip .n{font-family:var(--mono);font-size:11px;opacity:.9;}
+  .chip.active{background:var(--ink);color:var(--card);border-color:var(--ink);}
+  .chip.active .n{opacity:1;}
+
+  /* ── 고객 카드 (라벨) ─────────────────────── */
+  .list{display:flex;flex-direction:column;gap:9px;min-width:0;}
+  @media(min-width:760px){
+    .list.two{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start;}
+  }
+  .ticket{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:11px 12px 10px 13px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    min-width:0;
+  }
+  .ticket::before{
+    content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--line);
+  }
+  .ticket.s-cs::before{background:var(--red);}
+  .ticket.s-wait::before{background:var(--amber);}
+  .ticket.s-ready::before{background:var(--green);}
+  .ticket.s-hold::before{background:var(--teal);}
+  .t-heada{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;}
+  .t-name{font-size:13.5px;font-weight:800;line-height:1.3;min-width:0;word-break:break-word;}
+  .t-name .ko{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-top:2px;word-break:keep-all;}
+  .t-id{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--sub);background:var(--sunken);
+    border-radius:5px;padding:1px 5px;flex:0 0 auto;align-self:flex-start;margin-top:1px;}
+  .t-badges{display:flex;flex-wrap:wrap;gap:4px;}
+  .b{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;border:1px solid transparent;white-space:nowrap;}
+  .b.cs{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,transparent);}
+  .b.wait{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent);}
+  .b.ready{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent);}
+  .b.hold{background:var(--teal-soft);color:var(--teal);border-color:color-mix(in srgb,var(--teal) 30%,transparent);}
+  .b.done{background:var(--sunken);color:var(--sub);border-color:var(--line);}
+  .t-meta{font-size:11.5px;color:var(--sub);line-height:1.5;word-break:keep-all;}
+  .t-meta b{color:var(--ink);font-weight:700;}
+  .raw{
+    font-size:11px;line-height:1.55;color:var(--ink);background:var(--sunken);
+    border-radius:9px;padding:7px 9px;white-space:pre-wrap;word-break:break-word;
+    max-height:112px;overflow-y:auto;
+  }
+  .raw.th{font-size:11px;}
+  .eyebrow{font-size:9.5px;font-weight:800;color:var(--sub);letter-spacing:.4px;}
+
+  /* 도장 */
+  .payrow{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;}
+  .stamp{
+    font-family:var(--mono);font-weight:800;font-size:14px;letter-spacing:.3px;
+    border:2px solid currentColor;border-radius:7px;padding:2px 8px;transform:rotate(-3.5deg);
+    white-space:nowrap;display:inline-block;
+  }
+  .stamp.paid{color:var(--green);}
+  .stamp.unpaid{color:var(--red);}
+  .stamp.unknown{color:var(--amber);border-style:dashed;font-size:12px;}
+  .stamp.thunk{animation:thunk .26s ease-out;}
+  @keyframes thunk{0%{transform:rotate(-3.5deg) scale(1.22);}60%{transform:rotate(-3.5deg) scale(.96);}100%{transform:rotate(-3.5deg) scale(1);}}
+  .paybtns{display:flex;gap:5px;}
+  .mini{
+    font-family:var(--sans);font-size:11px;font-weight:800;border-radius:8px;padding:5px 8px;cursor:pointer;
+    border:1px solid var(--line);background:var(--sunken);color:var(--sub);white-space:nowrap;
+  }
+  .mini.on-pay{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 35%,transparent);}
+  .mini.on-nopay{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,transparent);}
+  .mini.on{background:var(--teal-soft);color:var(--teal);border-color:color-mix(in srgb,var(--teal) 40%,transparent);}
+  .seg3{display:inline-flex;background:var(--sunken);border-radius:9px;padding:2px;gap:2px;border:1px solid var(--line);}
+  .seg3 button{
+    border:none;background:transparent;color:var(--sub);font-family:var(--sans);
+    font-size:10.5px;font-weight:800;padding:5px 7px;border-radius:7px;cursor:pointer;line-height:1.15;
+  }
+  .seg3 button small{display:block;font-size:8.5px;font-weight:600;opacity:.8;}
+  .seg3 button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+  .seg3 button.active.a-todo{color:var(--red);}
+  .seg3 button.active.a-doing{color:var(--amber);}
+  .seg3 button.active.a-done{color:var(--green);}
+
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .field > span{font-size:10px;font-weight:800;color:var(--sub);}
+  .field > span .th{font-weight:600;opacity:.85;}
+  input.in, textarea.in{
+    width:100%;font-family:var(--sans);font-size:12.5px;color:var(--ink);
+    background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:7px 8px;
+  }
+  input.in:focus, textarea.in:focus{outline:2px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:0;border-color:var(--teal);}
+  textarea.in{min-height:52px;resize:vertical;line-height:1.45;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+
+  .thumbs{display:flex;gap:6px;flex-wrap:wrap;}
+  .thumbs img{
+    width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid var(--line);
+    background:var(--sunken);cursor:zoom-in;display:block;
+  }
+  .thumbs .cap{font-size:10px;color:var(--sub);width:100%;}
+
+  /* 원본 사진 크게 ↔ 판독 결과 대조 */
+  .origwrap{display:flex;flex-direction:column;gap:8px;}
+  .origbig{position:relative;background:#101418;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .origbig img{display:block;width:100%;max-height:280px;object-fit:contain;background:#101418;cursor:zoom-in;}
+  .origmore{font-size:9.5px;color:#b9c2cc;text-align:center;padding:3px 0 4px;letter-spacing:.2px;}
+  /* ── 검수 폼: 좁은 폰(360~390px)에서도 받는분·전화·우편번호·주소가 한 글자도 안 잘리게 ── */
+  .addrform{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);min-width:0;}
+  .afrow{border-top:1px solid var(--line);padding:8px 9px;display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .afrow:first-child{border-top:none;}
+  .afrow .cl{font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.2px;line-height:1.25;}
+  .afrow .cl .sub{font-weight:600;font-size:9.5px;opacity:.85;margin-left:3px;}
+  .afrow .cv{min-width:0;}
+  .addrform input.in, .addrform textarea.in{
+    width:100%;font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.45;
+    color:var(--ink);background:var(--sunken);border:1px solid var(--line);border-radius:9px;padding:8px 9px;
+  }
+  .addrform input.in:focus, .addrform textarea.in:focus{
+    outline:2px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:0;border-color:var(--teal);
+  }
+  .addrform input.mono{font-family:var(--mono);font-size:15px;letter-spacing:-.2px;}
+  .addrform textarea.in{
+    display:block;min-height:78px;resize:vertical;overflow-y:auto;
+    white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .addrform textarea.in.sm{min-height:46px;}
+  .addrform .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0;}
+  .addrform .pair .cell{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .addrform .pair .cell .cl{font-size:10px;}
+  .addrform .boxin{background:transparent;border:none;padding:0;}
+  .afstat{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;
+    border-radius:9px;padding:6px 9px;line-height:1.4;}
+  .afstat.ok{background:var(--green-soft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);}
+  .afstat.wait{background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);}
+
+  .rowbtn{display:flex;gap:6px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--sans);font-size:11.5px;font-weight:800;border-radius:9px;padding:8px 10px;cursor:pointer;
+    border:1px solid var(--line);background:var(--sunken);color:var(--ink);text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;text-align:center;
+  }
+  .btn .th{display:block;font-size:9.5px;font-weight:600;opacity:.8;}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .btn.primary .th{opacity:.9;}
+  .btn.good{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent);}
+  .btn.warn{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent);}
+  .btn.ghost{background:transparent;color:var(--sub);}
+  .btn.wide{flex:1;}
+
+  /* ── 탭2 페이저 ───────────────────────────── */
+  .pager{
+    display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:7px 8px;box-shadow:var(--shadow);
+  }
+  .pager .mid{flex:1;min-width:0;text-align:center;}
+  .pager .who{font-size:12.5px;font-weight:800;white-space:normal;word-break:break-word;overflow-wrap:anywhere;line-height:1.3;}
+  .pager .pos{font-family:var(--mono);font-size:10.5px;color:var(--sub);margin-top:1px;}
+  .pager button{
+    font-family:var(--sans);font-size:11px;font-weight:800;border:1px solid var(--line);background:var(--sunken);
+    color:var(--ink);border-radius:8px;padding:7px 9px;cursor:pointer;white-space:nowrap;
+  }
+  .cchip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+    background:var(--card);color:var(--sub);border-radius:999px;padding:5px 9px;font-family:var(--sans);
+    font-size:10.5px;font-weight:700;cursor:pointer;max-width:170px;
+  }
+  .cchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cchip .d{width:6px;height:6px;border-radius:50%;background:var(--line);flex:0 0 auto;}
+  .cchip .d.cs{background:var(--red);}
+  .cchip .d.wait{background:var(--amber);}
+  .cchip .d.ready{background:var(--green);}
+  .cchip .d.hold{background:var(--teal);}
+  .cchip.cur{border-color:var(--ink);color:var(--ink);background:var(--sunken);}
+
+  /* ── 탭3 송장 ─────────────────────────────── */
+  .label{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 11px 8px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-width:0;
+    border-left:4px solid var(--green);
+  }
+  .label .lh{display:flex;align-items:center;gap:7px;justify-content:space-between;}
+  .label .no{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--teal);}
+  .label .to{font-size:14px;font-weight:800;line-height:1.25;word-break:break-word;}
+  .label .ln{font-size:11.5px;color:var(--sub);line-height:1.5;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;}
+  /* 주소는 말줄임 없이 상세주소까지 전부 */
+  .label .ad{font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;}
+  .label .ln b{color:var(--ink);font-family:var(--mono);font-weight:700;}
+  .label .msg{font-size:11px;color:var(--amber);font-weight:700;}
+  .label .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;}
+  .bar{height:13px;width:92px;border-radius:2px;opacity:.4;}
+  .sumline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;box-shadow:var(--shadow);}
+  .sumline .big{font-family:var(--mono);font-size:15px;font-weight:800;}
+  .hint{font-size:10.5px;color:var(--sub);line-height:1.5;padding:0 2px;word-break:keep-all;}
+
+  details.addbox{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);}
+  details.addbox > summary{
+    list-style:none;cursor:pointer;padding:11px 12px;font-size:12px;font-weight:800;display:flex;
+    align-items:center;justify-content:space-between;gap:8px;
+  }
+  details.addbox > summary::-webkit-details-marker{display:none;}
+  details.addbox > summary .th{font-size:10px;color:var(--sub);font-weight:600;}
+  details.addbox .body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;}
+
+  /* ── 탭1 상단: 직원이 주소·사진 올리는 칸 ── */
+  .intake{
+    background:linear-gradient(180deg, color-mix(in srgb, var(--teal) 9%, var(--card)), var(--card));
+    border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:13px;
+    box-shadow:var(--shadow);padding:10px 12px 12px;
+    display:flex;flex-direction:column;gap:8px;min-width:0;
+  }
+  .intake-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .intake-t{font-family:var(--disp);font-size:16px;line-height:1.25;}
+  .intake-s{font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.4;}
+  .intake .body{display:flex;flex-direction:column;gap:8px;min-width:0;}
+
+  /* ── 주소 사진 붙여넣기 (메인 입력) ───────── */
+  .pastewrap{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .pastebox{
+    min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;
+    border:2px dashed color-mix(in srgb, var(--teal) 55%, transparent);
+    border-radius:12px;background:color-mix(in srgb, var(--teal) 8%, var(--card));
+    padding:11px 12px;font-size:12.5px;font-weight:800;line-height:1.5;color:var(--ink);
+    word-break:keep-all;cursor:text;outline:none;
+    transition:background .15s, border-color .15s;
+  }
+  .pastebox:empty::before{
+    content:attr(data-ph);color:var(--teal);font-size:12.5px;font-weight:800;
+    white-space:pre-line;line-height:1.55;
+  }
+  html[data-lang="th"] .pastebox:empty::before{content:attr(data-ph-th);}
+  .pastebox:focus{border-color:var(--teal);background:color-mix(in srgb, var(--teal) 13%, var(--card));}
+  .pastebox.over{background:var(--teal-soft);border-color:var(--teal);}
+  .pastebox.done{border-style:solid;border-color:var(--green);background:var(--green-soft);}
+  .pasterow{display:flex;gap:6px;flex-wrap:wrap;}
+  .pasterow .btn{flex:1 1 0;min-width:0;font-size:11px;padding:7px 8px;}
+  .pastestat{
+    font-size:11px;font-weight:800;color:var(--green);background:var(--green-soft);
+    border:1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    border-radius:9px;padding:5px 8px;line-height:1.4;
+  }
+  .pastestat[hidden]{display:none;}
+  .sliprow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .sliprow .btn{font-size:11px;padding:6px 9px;}
+  .slipnote{font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.35;}
+  .shot .rm{
+    position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;padding:0;
+    border:1px solid var(--line);background:var(--card);color:var(--sub);
+    font-size:9.5px;line-height:1;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .shot.pv img{cursor:zoom-in;}
+  .shot.pv .shot-tag{font-size:9px;padding:2px 4px;white-space:nowrap;max-width:calc(100% - 6px);overflow:hidden;text-overflow:ellipsis;}
+
+  /* ── 하단 고정 액션바 ─────────────────────── */
+  .actionbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:color-mix(in srgb, var(--card) 94%, transparent);
+    backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  }
+  .actionbar[hidden]{display:none;}
+  .actionbar .inbar{max-width:940px;margin:0 auto;display:flex;gap:6px;}
+  .actionbar .btn{flex:1;font-size:10.5px;padding:8px 5px;flex-direction:column;gap:1px;min-width:0;}
+  .actionbar .btn .th{font-size:9px;line-height:1.15;}
+
+  /* ── 확대 모달 ────────────────────────────── */
+  .zoom{
+    position:fixed;inset:0;z-index:9000;background:rgba(12,10,7,.94);
+    display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .zoom.open{display:flex;}
+  .zoom img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:10px;background:#fff;}
+  .zoom .zcap{color:#f3ecdf;font-size:11px;text-align:center;line-height:1.4;max-width:560px;}
+  .zoom button{
+    border:none;background:#f3ecdf;color:#191510;font-family:var(--sans);font-weight:800;font-size:13px;
+    border-radius:999px;padding:10px 24px;cursor:pointer;
+  }
+  .empty{
+    text-align:center;color:var(--sub);font-size:12px;padding:22px 14px;background:var(--card);
+    border:1px dashed var(--line);border-radius:13px;line-height:1.6;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:var(--ink);color:var(--card);font-size:11.5px;font-weight:700;padding:8px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;z-index:9500;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .shot{position:relative;display:inline-block;}
+  .shot-tag{position:absolute;left:4px;bottom:4px;font-size:9.5px;font-weight:800;
+    padding:2px 5px;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;letter-spacing:-.2px;}
+  .shot-tag.k-addr{background:rgba(13,107,96,.88);}
+  .shot-tag.k-slip{background:rgba(177,58,42,.88);}
+  .boxrow{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);}
+  .boxrow .bl{font-size:11px;font-weight:800;color:var(--sub);}
+  .bstep{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--sunken);
+    color:var(--ink);font-size:16px;font-weight:800;line-height:1;cursor:pointer;}
+  .bstep:active{transform:scale(.95);}
+  .bnum{width:52px;height:30px;text-align:center;font-family:var(--mono);font-size:14px;font-weight:800;
+    border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);}
+
+  /* ── 🇰🇷 / 🇹🇭 언어 전환 ──────────────────── */
+  .sign-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto;}
+  .lang-toggle{
+    display:inline-flex;background:var(--sunken);border:1px solid var(--line);
+    border-radius:999px;padding:2px;gap:2px;
+  }
+  .lang-btn{
+    border:none;background:transparent;color:var(--sub);font-family:var(--sans);
+    font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;line-height:1.2;
+  }
+  .lang-btn.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow);}
+  html[data-lang="th"] .th:not(.raw){display:none;}
+
+  /* ── 주소 판독 흐름 안내 ─────────────────── */
+  .howto{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:10.5px;color:var(--sub);font-weight:700;padding:0 2px;}
+  .howto .st{border:1px dashed var(--line);border-radius:999px;padding:3px 8px;background:var(--card);white-space:nowrap;}
+  .howto .ar{opacity:.6;}
+
+  /* ── 첨부 사진 종류 선택 ─────────────────── */
+  .attachrow{display:flex;gap:6px;flex-wrap:wrap;}
+  .attachrow .btn{flex:1 1 0;min-width:0;}
+
+  /* ── 주소 검수 카드 안의 송장 수 ────── */
+  .boxin{display:flex;align-items:center;gap:6px;background:var(--sunken);border:1px solid var(--line);
+    border-radius:9px;padding:5px 8px;}
+  .boxin .bl{font-size:11px;font-weight:800;color:var(--sub);white-space:nowrap;margin-right:auto;}
+  .boxin .bstep{width:26px;height:26px;border-radius:7px;}
+  .boxin .bnum{width:44px;height:26px;font-size:12px;border-radius:7px;}
+
+  /* ── 관리: 전체 삭제 / 복구 ───────────────── */
+  .manage-row{
+    display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-height:34px;
+  }
+  .manage-row .btn{padding:7px 10px;font-size:11px;}
+  .manage-row .btn[hidden]{display:none;}
+  .manage-row .btn[disabled]{opacity:.4;cursor:default;}
+  .mg-msg{margin-right:auto;font-size:11px;color:var(--sub);font-weight:700;line-height:1.4;}
+  .mg-confirm{
+    display:inline-flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:4px 6px 4px 12px;font-size:11px;font-weight:800;box-shadow:var(--shadow);
+  }
+  .mg-confirm[hidden]{display:none;}
+
+  /* ── CJ 송장: 오늘 송장 초기화 / 복구 ─────────── */
+  .shiptools{display:flex;flex-direction:column;gap:6px;}
+  .shiptools .rowbtn{gap:6px;align-items:stretch;}
+  .shiptools .btn{padding:8px 8px;font-size:12px;min-height:42px;flex-direction:column;gap:1px;line-height:1.25;word-break:keep-all;}
+  .shiptools .btn .th{font-size:9px;opacity:.85;}
+  .shiptools .btn[disabled]{opacity:.45;cursor:default;}
+  .shiptools .btn.danger{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 2px 10px -4px rgba(177,58,42,.6);}
+  .shiptools .btn.danger .th{opacity:.9;}
+  .cjstat{font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.45;padding:0 2px;word-break:keep-all;}
+  .cjstat.last{color:var(--teal);}
+
+  /* ── 💾 저장한 송장 내역 (아카이브) ─────────── */
+  details.cjarbox{
+    background:linear-gradient(180deg, color-mix(in srgb, var(--teal) 7%, var(--card)), var(--card));
+    border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:13px;
+    box-shadow:var(--shadow);min-width:0;
+  }
+  details.cjarbox > summary{
+    list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;
+    justify-content:space-between;flex-wrap:wrap;
+  }
+  details.cjarbox > summary::-webkit-details-marker{display:none;}
+  details.cjarbox .sumw{min-width:0;display:flex;flex-direction:column;gap:2px;}
+  details.cjarbox .sum-t{
+    font-family:var(--disp);font-size:15px;line-height:1.2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  }
+  details.cjarbox .sum-t .cnt{
+    font-family:var(--mono);font-size:10px;font-weight:800;color:var(--teal);
+    background:var(--teal-soft);border-radius:999px;padding:2px 7px;line-height:1.3;
+  }
+  details.cjarbox .sum-s{font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.4;word-break:keep-all;}
+  details.cjarbox .fold{
+    flex:0 0 auto;font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--sub);
+    border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 7px;
+  }
+  details.cjarbox:not([open]) .fold .up{display:none;}
+  details.cjarbox[open] .fold .dn{display:none;}
+  details.cjarbox > .body{
+    padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;
+    border-top:1px dashed color-mix(in srgb, var(--teal) 30%, transparent);
+  }
+  .aseg{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:9px 10px;display:flex;flex-direction:column;gap:7px;min-width:0;
+  }
+  .aseg .ah{display:flex;align-items:baseline;gap:6px 8px;flex-wrap:wrap;justify-content:space-between;}
+  .aseg .when{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  .aseg .meta{font-size:11px;font-weight:800;color:var(--teal);}
+  .aseg .arow{display:flex;gap:6px;align-items:stretch;}
+  .aseg .arow .btn{
+    flex:1 1 0;min-width:0;padding:8px 6px;font-size:11.5px;min-height:38px;
+    flex-direction:column;gap:1px;line-height:1.25;word-break:keep-all;
+  }
+  .aseg .arow .btn .th{font-size:9px;opacity:.85;}
+  .aseg .arow .btn.arm{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb, var(--amber) 45%, transparent);}
+  .aseg .arow .btn.del{flex:0 0 82px;background:var(--card);color:var(--red);border-color:color-mix(in srgb, var(--red) 35%, var(--line));font-size:11px;}
+  .aseg .arow .btn.del.arm{flex:0 0 96px;background:var(--red);border-color:var(--red);color:#fff;}
+  details.adet{border-top:1px dashed var(--line);padding-top:6px;}
+  details.adet > summary{list-style:none;cursor:pointer;font-size:11px;font-weight:800;color:var(--sub);}
+  details.adet > summary::-webkit-details-marker{display:none;}
+  details.adet > summary::after{content:" ▾";}
+  details.adet[open] > summary::after{content:" ▴";}
+  details.adet ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;}
+  details.adet li{font-size:11px;line-height:1.5;color:var(--ink);word-break:keep-all;}
+  details.adet li .nm{font-weight:800;}
+  details.adet li .ad{display:block;color:var(--sub);font-size:10.5px;line-height:1.45;margin-top:1px;}
+  .cjarch-empty{font-size:11.5px;font-weight:700;color:var(--sub);line-height:1.5;word-break:keep-all;}
+  .cjarch-tip{font-size:10px;color:var(--sub);font-weight:700;line-height:1.45;word-break:keep-all;padding:0 2px;}
+
+  /* ── 🌙 마감 저장 · 🧹 새 작업 · 날짜 칩 ─────────── */
+  .shiptools .cj-save{flex-direction:row;min-height:46px;font-size:14px;font-weight:800;letter-spacing:-.2px;}
+  .rowbtn.daywork{align-items:stretch;}
+  .rowbtn.daywork .btn{flex:1 1 0;min-width:0;}
+  .rowbtn.daywork .btn.restore-now{
+    background:var(--green);border-color:var(--green);color:#fff;
+    box-shadow:0 2px 10px -4px rgba(23,104,58,.55);
+  }
+  .rowbtn.daywork .btn.restore-now .th{opacity:.9;}
+  .dl-confirm{
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;
+    font-size:11px;font-weight:800;color:var(--amber);line-height:1.4;word-break:keep-all;
+    background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);
+    border-radius:10px;padding:8px 10px;
+  }
+  .dl-confirm > span{flex:1 1 100%;}
+  .dl-confirm .btn{padding:6px 10px;font-size:10.5px;min-height:34px;}
+  .dl-confirm .btn.yes{background:var(--red);border-color:var(--red);color:#fff;}
+  .dl-row{display:flex;align-items:center;gap:6px;min-width:0;}
+  .dl-chips{
+    flex:1 1 auto;display:flex;gap:5px;overflow-x:auto;min-width:0;padding:1px 0;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .dl-chips::-webkit-scrollbar{display:none;}
+  .dl-chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:7px 11px;font-family:var(--sans);font-size:11px;font-weight:800;
+    line-height:1;white-space:nowrap;cursor:pointer;
+  }
+  .dl-chip.now{border-color:color-mix(in srgb,var(--green) 45%,transparent);color:var(--green);}
+  .dl-chip.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .dl-chip.pick{border-style:dashed;color:var(--sub);}
+  .dl-pick-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;}
+  .dl-date{
+    flex:0 0 auto;width:150px;max-width:100%;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);border-radius:9px;padding:7px 8px;font-family:var(--sans);font-size:12px;font-weight:800;
+  }
+  .dl-banner{
+    display:flex;align-items:center;gap:6px;min-width:0;
+    background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);
+    border-radius:10px;padding:8px 10px;color:var(--teal);
+  }
+  .dl-banner .sp{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:800;line-height:1.35;word-break:keep-all;}
+  .dl-back{
+    flex:0 0 auto;border:0;background:var(--teal);color:#fff;border-radius:8px;padding:7px 10px;
+    font-family:var(--sans);font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;
+  }
+  .label.ro{border-left-color:var(--teal);}
+  .label.ro .boxrow b{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--ink);}
+
+  /* ── 📂 날짜별 송장 보관함 ───────────────────── */
+  .asearch{
+    display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:7px 8px;min-width:0;
+    border:1px dashed var(--line);border-radius:10px;background:var(--sunken);
+  }
+  .as-lb{flex:1 1 100%;font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;}
+  .as-date{
+    flex:1 1 96px;min-width:0;max-width:150px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);border-radius:7px;padding:5px;font-family:var(--sans);font-size:11px;font-weight:700;
+  }
+  .as-tilde{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--sub);}
+  .as-btns{display:flex;gap:4px;flex:1 1 auto;justify-content:flex-end;}
+  .as-btns .btn{padding:6px 10px;font-size:11px;}
+  .anote{font-size:10px;font-weight:800;color:var(--sub);line-height:1.45;word-break:keep-all;}
+  .anote[hidden]{display:none;}
+  .adays{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .aday{
+    border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 8px;
+    display:flex;flex-direction:column;gap:5px;min-width:0;
+  }
+  .aday-main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;}
+  .aday-date{font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .aday-wd{font-size:9.5px;font-weight:700;color:var(--sub);white-space:nowrap;}
+  .aday-meta{font-size:10px;font-weight:800;color:var(--teal);white-space:nowrap;}
+  .aday-toggle{
+    margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--sunken);color:var(--sub);
+    border-radius:7px;padding:4px 8px;font-family:var(--sans);font-size:10px;font-weight:800;
+    line-height:1.1;white-space:nowrap;cursor:pointer;
+  }
+  .aday-toggle.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);}
+  .aday-acts{display:flex;gap:5px;flex-wrap:wrap;}
+  .aday-acts .btn{flex:1 1 0;min-width:0;padding:6px 8px;font-size:10.5px;min-height:32px;}
+  .aday-acts .btn.arm{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);}
+  .aday-sheet{min-width:0;}
+  .aday-sheet[hidden]{display:none;}
+  .ads{border-top:1px dashed var(--line);padding-top:6px;display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .ads-cap{font-size:9.5px;font-weight:800;color:var(--sub);line-height:1.4;word-break:keep-all;}
+  .ads-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .ads-list li{display:flex;gap:6px;min-width:0;}
+  .ads-no{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;color:var(--teal);padding-top:1px;}
+  .ads-body{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:1px;}
+  .ads-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0;}
+  .ads-top b{font-size:11.5px;font-weight:800;word-break:break-word;}
+  .ads-ph{font-family:var(--mono);font-size:10px;color:var(--sub);font-weight:700;}
+  .ads-ad{font-size:10.5px;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+  .ads-mm{display:flex;flex-wrap:wrap;gap:2px 7px;font-size:9.5px;font-weight:700;color:var(--sub);}
+  .ads-box{font-family:var(--mono);}
+  .ads-msg{color:var(--amber);}
+  .ads-amt{font-family:var(--mono);color:var(--ink);}
+  details.aset{
+    border:1px dashed var(--line);border-radius:10px;padding:2px 8px 8px;background:var(--sunken);min-width:0;
+  }
+  details.aset > summary{
+    list-style:none;cursor:pointer;padding:7px 0;font-size:11px;font-weight:800;color:var(--sub);
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  }
+  details.aset > summary::-webkit-details-marker{display:none;}
+  details.aset > summary::after{content:" ▾";}
+  details.aset[open] > summary::after{content:" ▴";}
+  details.aset > summary .cnt{
+    font-family:var(--mono);font-size:10px;font-weight:800;color:var(--teal);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 6px;line-height:1.3;
+  }
+  details.aset .body{display:flex;flex-direction:column;gap:7px;min-width:0;padding-top:2px;}
+
+  /* ── 💬 CS · 확인: 직원 접수표 · 진행 3단계 ─────────── */
+  details.csbox{
+    background:linear-gradient(180deg, color-mix(in srgb, var(--red) 7%, var(--card)), var(--card));
+    border:1px solid var(--line);border-left:4px solid var(--red);border-radius:13px;
+    box-shadow:var(--shadow);min-width:0;
+  }
+  details.csbox > summary{
+    list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;
+    justify-content:space-between;flex-wrap:wrap;
+  }
+  details.csbox > summary::-webkit-details-marker{display:none;}
+  details.csbox .sum-t{font-family:var(--disp);font-size:16px;line-height:1.2;}
+  details.csbox .sum-s{font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.4;margin-top:2px;}
+  details.csbox .fold{
+    flex:0 0 auto;font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--sub);
+    border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 7px;
+  }
+  details.csbox:not([open]) .fold .up{display:none;}
+  details.csbox[open] .fold .dn{display:none;}
+  details.csbox > .body{
+    padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px;min-width:0;
+    border-top:1px dashed color-mix(in srgb, var(--red) 30%, transparent);
+  }
+  select.in{
+    width:100%;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink);
+    background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:8px 9px;
+    -webkit-appearance:none;appearance:none;
+  }
+  select.in:focus{outline:2px solid color-mix(in srgb,var(--teal) 45%,transparent);border-color:var(--teal);}
+  .csquick{display:flex;gap:5px;flex-wrap:wrap;}
+  .csquick button{
+    font-family:var(--sans);font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 9px;
+    cursor:pointer;border:1px dashed color-mix(in srgb, var(--red) 40%, var(--line));
+    background:var(--card);color:var(--red);
+  }
+  .csquick button:active{background:var(--red-soft);}
+  .csstamp{
+    flex:0 0 auto;font-family:var(--sans);font-size:10.5px;font-weight:800;border-radius:999px;
+    padding:3px 8px;border:1px solid transparent;white-space:nowrap;line-height:1.3;
+  }
+  .csstamp.todo{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,transparent);}
+  .csstamp.doing{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent);}
+  .csstamp.done{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent);}
+  button.csstamp{cursor:pointer;}
+  .csmeta{font-family:var(--mono);font-size:10px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap;line-height:1.4;}
+  .csissue{
+    font-size:12.5px;font-weight:700;line-height:1.5;color:var(--ink);
+    background:var(--red-soft);border-left:3px solid var(--red);border-radius:0 9px 9px 0;
+    padding:7px 9px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .csissue.done{background:var(--green-soft);border-left-color:var(--green);}
+  .csprog{display:flex;gap:6px;flex-wrap:wrap;}
+  .csprog .btn{flex:1 1 44%;min-height:40px;word-break:keep-all;}
+  .cstap{flex-direction:column;gap:1px;min-height:40px;}
+  .cstap .th{font-size:9.5px;opacity:.85;}
+  .cstap.todo{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent);}
+  .cstap.doing{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent);}
+  .cstap.done{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent);}
+  .shot-tag.k-cs{background:rgba(154,98,8,.9);}
+  .btn.danger{background:var(--red);border-color:var(--red);color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="sign">
+    <div class="sign-top">
+      <div style="min-width:0">
+        <div class="brand-th"><span class="dot"></span>ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE</div>
+        <h1 class="title"><span data-i18n="app_title">페북 CS · 택배 보드</span><span class="th" data-i18n="app_title_th">ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า</span></h1>
+        <div class="sign-sub" data-i18n="app_sub">FB시트 주소 22건 기준 · 입금 · 택배 · CS는 각각 따로 체크</div>
+      </div>
+      <div class="sign-side">
+        <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
+          <button type="button" class="lang-btn active" data-setlang="ko">🇰🇷 한국어</button>
+          <button type="button" class="lang-btn" data-setlang="th">🇹🇭 ไทย</button>
+        </div>
+        <div class="sign-date" id="signDate">-</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" class="t-owner" data-tab="owner"><span data-i18n="tab_owner">👀 사장 확인</span><span class="th">เจ้าของตรวจ</span></button>
+    <button type="button" data-tab="add"><span data-i18n="tab_add">➕ 직원 등록</span><span class="th">พนักงานกรอก</span></button>
+    <button type="button" data-tab="ship"><span data-i18n="tab_ship">📄 CJ 송장 · 발송</span><span class="th">ใบปะหน้า</span></button>
+    <button type="button" data-tab="pay"><span data-i18n="tab_pay">💰 입금 · 주문</span><span class="th">โอน · ออเดอร์</span></button>
+    <button type="button" data-tab="cs"><span data-i18n="tab_cs">💬 CS · 확인</span><span class="th">ตรวจ CS</span></button>
+  </nav>
+
+  <div class="manage-row">
+    <span class="mg-msg" id="mgMsg"></span>
+    <button type="button" class="btn" id="resetBtn" data-i18n="btn_reset">🗑️ 전체 삭제</button>
+    <button type="button" class="btn" id="restoreBtn" data-i18n="btn_restore" disabled>↩️ 복구</button>
+    <span class="mg-confirm" id="mgConfirm" hidden>
+      <span data-i18n="confirm_q">정말 비울까요?</span>
+      <button type="button" class="btn" id="confirmResetBtn" data-i18n="btn_yes">확인</button>
+      <button type="button" class="btn" id="confirmCancelBtn" data-i18n="btn_no">취소</button>
+    </span>
+  </div>
+
+  <!-- 1번 탭 (기본 열림): 👀 사장 확인 — 입력란 없이 필터·페이저·고객칩·검수 카드 -->
+  <section class="pane" id="pane-owner">
+    <div class="chips" id="addrFilter"></div>
+    <div class="pager" id="addrPager">
+      <button type="button" id="addrPrev" data-i18n="prev">◀ 이전</button>
+      <div class="mid">
+        <div class="who" id="addrWho">-</div>
+        <div class="pos" id="addrPos">-</div>
+      </div>
+      <button type="button" id="addrNext" data-i18n="next">다음 ▶</button>
+    </div>
+    <div class="chips" id="addrChips"></div>
+    <div class="list" id="addrCard"></div>
+  </section>
+
+  <!-- 2번 탭: ➕ 직원 등록 (직원 입력 전용) -->
+  <section class="pane" id="pane-add" hidden>
+    <div class="intake" id="addBox">
+      <div class="intake-h">
+        <div class="intake-t" data-i18n="add_summary">➕ 주소·사진 올리기</div>
+        <div class="intake-s" data-i18n="add_summary_sub">페이스북 아이디 + 주소 글 + 사진</div>
+      </div>
+      <div class="body">
+        <div class="pastewrap">
+          <div class="pastebox" id="pasteBox" contenteditable="true" role="textbox" spellcheck="false"
+               aria-label="주소 사진 붙여넣기"
+               data-ph="📋 여기에 주소 사진 복사 후 붙여넣기&#10;Ctrl+V / 길게 눌러 붙여넣기"
+               data-ph-th="📋 แตะค้าง → วาง รูปที่อยู่ตรงนี้&#10;Ctrl+V / แตะค้างแล้ววาง"></div>
+          <div class="pastestat" id="pasteStat" hidden></div>
+          <div class="pasterow">
+            <label class="btn ghost" style="cursor:pointer">
+              🏠 <span data-i18n="btn_attach_addr">주소 사진 파일 선택</span>
+              <input type="file" id="addAddrPhotos" accept="image/*" multiple style="display:none" />
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <span><span data-i18n="f_fb">페이스북 아이디</span> <span class="th">ชื่อ Facebook</span></span>
+          <input class="in" id="addFb" placeholder="예) Natthanan Buranayanon" data-i18n-ph="ph_fb" />
+        </div>
+        <div class="field">
+          <span><span data-i18n="f_raw">주소 글 · 메시지 원문</span> <span class="th">ข้อความต้นฉบับ</span></span>
+          <textarea class="in" id="addRaw" placeholder="이름·전화·주소를 통째로 붙여넣으세요. (전화 없으면 010-2269-6064, 요청사항 '외국인사진필수' 자동)" data-i18n-ph="ph_raw"></textarea>
+        </div>
+        <div class="rowbtn" style="align-items:center;justify-content:space-between">
+          <span style="font-size:11px;color:var(--sub)" id="addPhotoCnt">선택된 사진 0장</span>
+          <button type="button" class="btn ghost" id="addClearPhotos" data-i18n="btn_clear_photos">사진 비우기</button>
+        </div>
+        <div class="rowbtn" id="addPreview"></div>
+        <div class="sliprow">
+          <label class="btn ghost" style="cursor:pointer">
+            🧾 <span data-i18n="btn_attach_slip">(선택) 입금 캡처</span>
+            <input type="file" id="addSlipPhotos" accept="image/*" multiple style="display:none" />
+          </label>
+          <span class="slipnote" data-i18n="slip_optional">입금 캡처는 없어도 추가돼요</span>
+        </div>
+        <button type="button" class="btn primary wide" id="addBtn" data-i18n="btn_add_customer">보드에 추가</button>
+      </div>
+    </div>
+    <div class="hint" data-i18n="add_tab_hint">직원은 여기서 주소·사진만 올려 주세요. 검수·승인은 사장 확인 탭에서 합니다.</div>
+    <div class="howto">
+      <span class="st" data-i18n="step1">① 주소·사진 올리기</span>
+      <span class="ar">→</span>
+      <span class="st" data-i18n="step2">② 1명씩 검수·수정</span>
+      <span class="ar">→</span>
+      <span class="st" data-i18n="step3">③ 승인 → CJ 송장</span>
+    </div>
+  </section>
+
+  <!-- 3번 탭: CJ 송장 · 발송 -->
+  <section class="pane" id="pane-ship" hidden>
+    <!-- 상단: 🌙 오늘 송장 마감 저장 · 🧹 새 작업 시작 · ↩️ 복구 · 날짜 칩 -->
+    <div class="shiptools" id="shipTools"></div>
+    <div class="sumline" id="shipSum"></div>
+    <div class="hint" id="shipHint"><span data-i18n="ship_hint">사장 확인에서 승인만 되면 입금 여부와 상관없이 여기 모입니다. 합배송 보류 건만 빠집니다.</span> <span class="th" style="opacity:.85">/ อนุมัติแล้วก็รวมที่นี่ ไม่ต้องรอโอน</span></div>
+    <div class="list two" id="shipList"></div>
+
+    <!-- 📂 날짜별 송장 보관함 — 날짜·기간 검색 · 상세 ▾ · 이 날 복구 -->
+    <details class="cjarbox" id="cjDayBox" open>
+      <summary>
+        <span class="sumw">
+          <span class="sum-t"><span data-i18n="arch_title">📂 날짜별 송장 보관함</span><span class="cnt" id="cjDayCnt"></span></span>
+          <span class="sum-s" id="cjDaySub"></span>
+        </span>
+        <span class="fold"><span class="dn">▾ <span data-i18n="cs_in_open">열기</span></span><span class="up">▴ <span data-i18n="cs_in_close">접기</span></span></span>
+      </summary>
+      <div class="body">
+        <!-- 📅 날짜 · 기간 검색 (시작일 ~ 종료일) -->
+        <div class="asearch">
+          <span class="as-lb" data-i18n="arch_search_lb">📅 날짜 · 기간 검색</span>
+          <input type="date" id="cjFrom" class="as-date" data-i18n-aria="arch_from" aria-label="시작일" />
+          <span class="as-tilde">~</span>
+          <input type="date" id="cjTo" class="as-date" data-i18n-aria="arch_to" aria-label="종료일" />
+          <span class="as-btns">
+            <button type="button" class="btn primary" id="cjGoBtn" data-i18n="arch_go">조회</button>
+            <button type="button" class="btn" id="cjClearBtn" data-i18n="arch_clear">초기화</button>
+          </span>
+        </div>
+        <div class="anote" id="cjNote" hidden></div>
+        <div class="adays" id="cjDays"></div>
+        <div class="cjarch-empty" id="cjDaysEmpty" hidden data-i18n="arch_empty">이 기간에 저장된 송장이 없어요</div>
+
+        <!-- 💾 예전 방식으로 저장한 송장 내역 (fbcs_cj_archives) — 그대로 보관 -->
+        <details class="aset" id="cjArchOld">
+          <summary><span data-i18n="arch_old">💾 예전 저장 내역</span><span class="cnt" id="cjArchCnt"></span></summary>
+          <div class="body" id="cjArch"></div>
+        </details>
+        <div class="cjarch-tip" data-i18n="arch_tip">마감한 날짜는 지우지 않는 한 계속 남아요 · '이 날 복구'는 그날 송장을 다시 올리고 다른 날 건은 건드리지 않아요.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4번 탭: 입금 · 주문 -->
+  <section class="pane" id="pane-pay" hidden>
+    <div class="chips" id="payChips"></div>
+    <div class="hint" data-i18n="pay_hint">입금 확인은 택배·CS와 별개예요. 금액을 적고 '입금완료/미입금'만 정하면 되고, 송장 대상이 되는지와는 상관없습니다.</div>
+    <div class="list two" id="payList"></div>
+  </section>
+
+  <!-- 5번 탭: CS · 확인 (직원 접수 + 진행 3단계) -->
+  <section class="pane" id="pane-cs" hidden>
+    <details class="csbox" id="csIntake" open>
+      <summary>
+        <span style="min-width:0">
+          <span class="sum-t" data-i18n="cs_in_title">➕ 새 CS 접수 (직원)</span>
+          <span class="sum-s" data-i18n="cs_in_sub">고객 고르고 문제만 적으면 바로 아래 목록에 올라가요</span>
+        </span>
+        <span class="fold"><span class="dn">▾ <span data-i18n="cs_in_open">열기</span></span><span class="up">▴ <span data-i18n="cs_in_close">접기</span></span></span>
+      </summary>
+      <div class="body">
+        <div class="field">
+          <span><span data-i18n="cs_pick">고객 선택</span> <span class="th">เลือกลูกค้า</span></span>
+          <select class="in" id="csPick"></select>
+        </div>
+        <div class="field" id="csNewWrap" hidden>
+          <span><span data-i18n="cs_new_name">고객명 / 페이스북 ID</span> <span class="th">ชื่อลูกค้า</span></span>
+          <input class="in" id="csNewName" autocomplete="off" spellcheck="false" data-i18n-ph="cs_new_ph" placeholder="예) Natthanan Buranayanon" />
+        </div>
+        <div class="field">
+          <span><span data-i18n="cs_issue">CS 문제 내용</span> <span class="th">รายละเอียดปัญหา</span></span>
+          <textarea class="in" id="csIssue" autocomplete="off" data-i18n-ph="cs_issue_ph" placeholder="예) 미수령, 반품 요청, 파손, 입금/주소 오류…"></textarea>
+          <div class="csquick" id="csQuick"></div>
+        </div>
+        <div class="field">
+          <span><span data-i18n="cs_photo">사진 붙여넣기 / 첨부 (선택)</span> <span class="th">แนบรูป</span></span>
+          <div class="pasterow">
+            <label class="btn ghost" style="cursor:pointer">
+              📷 <span data-i18n="cs_photo_pick">사진 선택</span>
+              <input type="file" id="csPhotos" accept="image/*" multiple style="display:none" />
+            </label>
+          </div>
+          <div class="pastestat" id="csPasteStat" hidden></div>
+          <div class="rowbtn" id="csPreview"></div>
+        </div>
+        <button type="button" class="btn primary wide" id="csAddBtn" data-i18n="cs_register">➕ CS 등록</button>
+      </div>
+    </details>
+    <div class="chips" id="csChips"></div>
+    <div class="hint" data-i18n="cs_hint">CS는 배송·입금과 따로 봐요. 직원은 위에서 접수하고, 사장은 카드를 눌러 🟡 처리중 → ✅ 문제 해결로 넘기면 돼요.</div>
+    <div class="list two" id="csList"></div>
+  </section>
+</div>
+
+<div class="actionbar" id="actionbar" hidden>
+  <div class="inbar">
+    <a class="btn" href="prompt:드림스튜디오 페북 CS·택배 보드에 새로 올린 고객 주소를 도로명주소·우편번호까지 검증해 채워 주세요."><span data-i18n="act_verify">🔍 주소 검증</span><span class="th">ตรวจที่อยู่</span></a>
+    <a class="btn primary" href="prompt:드림스튜디오 페북 CS·택배 보드에서 승인된(입금 여부와 상관없이) 고객들로 드림택배 CJ대한통운 32열 송장 엑셀 파일을 만들어 주세요."><span data-i18n="act_invoice">📄 CJ 송장 엑셀</span><span class="th">ไฟล์ใบปะหน้า</span></a>
+  </div>
+</div>
+
+<div class="zoom" id="zoom">
+  <img id="zoomImg" alt="" />
+  <div class="zcap" id="zoomCap"></div>
+  <button type="button" id="zoomClose" data-i18n="zoom_close">✕ 닫기 · ปิด</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════
+     저장 규칙 (다음에 이 앱을 고칠 때도 그대로 유지할 것)
+     · 고객 1명 = localStorage 키 1개:  fbcs_item_{id}
+       페이지가 저장하는 값은 { id, fb, name, phone, zip, address, msg,
+       raw, amount, paid, approved, hold, csNeed, cs, note, photos, kind, boxCount }
+       의 전체 스냅샷입니다. mini-app state get/set 도 같은 키를 읽고 씁니다.
+       붙여넣기·선택으로 받은 주소 사진은 addrImgs(파일 경로 또는 dataURL 문자열 배열),
+       입금 캡처는 photos({kind:'slip',src}) 에 넣습니다. (같은 사진을 두 곳에 저장하지 않음)
+     · 수동 추가한 고객의 id 목록만 fbcs_new_ids 에 id 배열로 둡니다.
+     · 화면에 처음 보이는 초기 데이터는 이 파일 안 SEED 이며, 페이지가
+       로드될 때 저장하지 않습니다(저장된 값을 덮어쓰지 않기 위해).
+     · 2026-12-13 리셋: SEED 는 FB 스프레드시트 주소 22건만. 메신저에서만
+       오던 고객은 SEED 에서 뺐고, 메신저를 다시 긁어오는 버튼도 없앴습니다.
+     · 입금(paid) / 택배 승인(approved) / CS(csNeed) 는 서로 별개입니다.
+       CJ 송장 탭은 approved && !hold 만 보므로 입금 여부로 막지 않습니다.
+     · 2026-12-13 CS 탭 개편: 진행 상태 cs = "todo"|"doing"|"done",
+       문제 내용 csIssue, 접수 시각 csAt, 해결 시각 csDoneAt, CS 사진
+       csPhotos([{kind:'cs',src}]). 기존 고객 레코드에 필드만 더하며
+       이름·주소·입금·승인은 건드리지 않습니다.
+     · 직원이 새로 접수한 CS는 주소록과 분리해 fbcs_cs_{id} 1건씩,
+       id 목록만 fbcs_cs_ids 에 둡니다(주소·입금·송장 목록을 흐리지 않게).
+       레코드: { id, kind:'cs', fb, issue, photos, cs, note, csAt, csDoneAt }
+     · CJ 송장 초기화는 fbcs_cj_backup 에 { at, ids } 만 둡니다. 비운 건은
+       approved=false 로 돌리고, '↩️ 송장 복구'가 그 ids 의 approved 만 true 로
+       되돌립니다 — 주소·메모·입금·CS·사진은 건드리지 않습니다.
+     · 💾 송장 내역 저장은 fbcs_cj_archives 에 스냅샷 배열(최신이 0번, 최대 30건)을
+       둡니다. 1건 = { id, at, sig, cases, boxes, amount, items[] },
+       items[] = { id, manual, kind, name, fb, phone, zip, address, msg, boxCount, amount }.
+       저장 당시 approved && !hold 만 들어가고, 미승인·보류·메모·입금·CS·사진은 넣지 않습니다.
+       '↩️ 이 내역으로 복구'는 그 items 로 승인 세트를 되살리고(지워진 고객은 다시 살림),
+       그 내역에 없던 다른 고객은 approved=false 로 내립니다.
+     · 2026-12-13 송장 새작업·날짜별 보관: 마감 저장은 fbcs_daylog_YYYY-MM-DD
+       = { date, savedAt, items[], cases, boxes, amount } 에 둡니다(items 모양은 위와 같음).
+       같은 날짜에 다시 저장하면 그날 기록에 합칩니다(id 기준, 새 값 우선). 날짜 목록은
+       fbcs_daylog_index (최신 순). 자동 만료·자동 삭제 없음.
+       '🧹 새 작업 시작'은 오늘 날짜로 한 번 더 마감 저장 → 지금 송장 대상 id 를
+       fbcs_cj_backup 에 { at, ids } 로 백업 → approved=false.
+       '↩️ 이 날 복구'는 그날 items 만 다시 올리고 다른 날 승인 건은 건드리지 않습니다.
+       예전 💾 저장 내역(fbcs_cj_archives)은 지우지 않고 보관함 안에 그대로 남깁니다.
+       아래 fbcs_item_* 고객 저장값과 SEED·images 는 이 개편에서 건드리지 않습니다.
+     ══════════════════════════════════════════════════════════ */
+  var K_ITEM = "fbcs_item_";
+  var K_NEWIDS = "fbcs_new_ids";
+  var K_HIDDEN = "fbcs_hidden";
+  var K_BACKUP = "fbcs_reset_backup";      /* 전체 삭제 백업 */
+  var K_CJ_BACKUP = "fbcs_cj_backup";      /* 오늘 송장 초기화 백업 */
+  var K_CJ_ARCH = "fbcs_cj_archives";      /* 💾 저장한 송장 내역 스냅샷 (최신 0번, 최대 30) */
+  var K_CS_ITEM = "fbcs_cs_";              /* 직원이 새로 접수한 CS 1건 */
+  var K_CS_IDS = "fbcs_cs_ids";            /* 그 CS id 목록 */
+
+  /* ══════════════════════════════════════════════════
+     🇰🇷 한국어 / 🇹🇭 ไทย
+     · 언어만 sessionStorage("fbcs_lang")에 저장 (기기별로 따로 보기)
+     · 고객 저장 키(fbcs_item_*, fbcs_new_ids)와 SEED는 건드리지 않음
+     ══════════════════════════════════════════════════ */
+  var I18N = {
+    ko: {
+      app_title: "페북 CS · 택배 보드",
+      app_title_th: "ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า",
+      app_sub: "FB시트 주소 22건 기준 · 입금 · 택배 · CS는 각각 따로 체크",
+      tab_owner: "👀 사장 확인",
+      tab_add: "➕ 직원 등록",
+      tab_ship: "📄 CJ 송장 · 발송",
+      tab_pay: "💰 입금 · 주문",
+      tab_cs: "💬 CS · 확인",
+      prev: "◀ 이전",
+      next: "다음 ▶",
+      step1: "① 주소·사진 올리기",
+      step2: "② 1명씩 검수·수정",
+      step3: "③ 승인 → CJ 송장",
+      add_summary: "➕ 주소·사진 올리기",
+      add_summary_sub: "주소 사진은 붙여넣기(Ctrl+V) · 입금 캡처는 선택",
+      add_tab_hint: "직원은 여기서 주소·사진만 올려 주세요. 검수·승인은 사장 확인 탭에서 합니다.",
+      f_fb: "페이스북 아이디",
+      f_raw: "주소 글 · 메시지 원문",
+      ph_fb: "예) Natthanan Buranayanon",
+      ph_raw: "이름·전화·주소를 통째로 붙여넣으세요. (전화 없으면 010-2269-6064, 요청사항 '외국인사진필수' 자동)",
+      btn_attach_slip: "(선택) 입금 캡처",
+      btn_attach_addr: "주소 사진 파일 선택",
+      slip_optional: "입금 캡처는 없어도 추가돼요",
+      photo_max: "사진은 최대 6장까지예요",
+      paste_addr: "✅ 주소 사진 {n}장 들어갔어요 — '보드에 추가'를 누르세요",
+      paste_slip: "🧾 입금 캡처 {n}장 들어갔어요",
+      paste_text: "주소 글은 아래 '주소 글' 칸에 넣었어요",
+      btn_clear_photos: "사진 비우기",
+      btn_add_customer: "보드에 추가",
+      add_hint: "추가한 고객은 아래 1명씩 검수에서 승인하면 CJ 송장 탭에 모입니다.",
+      pay_hint: "입금 확인은 택배·CS와 별개예요. 금액을 적고 '입금완료/미입금'만 정하면 되고, 송장 대상이 되는지와는 상관없습니다.",
+      payf_all: "전체",
+      payf_unpaid: "💸 미입금",
+      payf_check: "• 입금확인",
+      payf_paid: "✅ 입금완료",
+      pay_empty: "이 조건에 해당하는 입금·주문이 없어요.",
+      lbl_order: "주문·입금 원문",
+      csf_todo: "🔴 확인필요",
+      csf_doing: "🟡 처리중",
+      csf_done: "🟢 해결완료",
+      csf_all: "전체",
+      cs_hint: "CS는 배송·입금과 따로 봐요. 직원은 위 '새 CS 접수'에서 바로 올리고, 사장은 카드를 눌러 🟡 처리중 → ✅ 문제 해결로 넘기면 돼요.",
+      cs_in_title: "➕ 새 CS 접수 (직원)",
+      cs_in_sub: "고객 고르고 문제만 적으면 바로 아래 목록에 올라가요",
+      cs_in_open: "열기",
+      cs_in_close: "접기",
+      cs_pick: "고객 선택",
+      cs_pick_ph: "— 주소록에서 고르기 —",
+      cs_pick_new: "✏️ 새 고객 직접 입력",
+      cs_new_name: "고객명 / 페이스북 ID",
+      cs_new_ph: "예) Natthanan Buranayanon",
+      cs_issue: "CS 문제 내용",
+      cs_issue_ph: "예) 미수령, 반품 요청, 파손, 입금/주소 오류…",
+      csq_nodeliver: "미수령",
+      csq_return: "반품",
+      csq_broken: "파손",
+      csq_exchange: "교환",
+      csq_pay: "입금오류",
+      csq_addr: "주소오류",
+      cs_photo: "사진 붙여넣기 / 첨부 (선택)",
+      cs_photo_pick: "사진 선택",
+      cs_photo_n: "사진 {n}장",
+      cs_register: "➕ CS 등록",
+      cs_need_pick: "고객을 고르거나 이름을 적어 주세요",
+      cs_registered: "✅ CS 접수 완료 — 아래 목록에 올렸어요",
+      cs_registered_at: "{name} 고객 CS로 올렸어요",
+      cs_no_issue: "(문제 내용 없음)",
+      cs_staff_tag: "직원 접수",
+      cs_tap_next: "눌러서 다음 단계",
+      cs_done_tap: "눌러서 CS 탭 열기",
+      cs_open_tab: "💬 CS 메모 · 진행",
+      btn_cs_doing: "🟡 처리중",
+      btn_cs_done: "✅ 문제 해결",
+      btn_cs_reopen: "↩️ 다시 열기",
+      btn_cs_delete: "🗑️ 이 접수 지우기",
+      cs_del_arm: "한 번 더 누르면 지워요",
+      cs_at: "접수 {at}",
+      cs_done_at: "✅ 해결 {at}",
+      cs_note: "진행 메모",
+      cap_cs: "CS 사진",
+      tag_cs: "CS 사진",
+      toast_cs_doing: "🟡 처리중으로 넘겼어요",
+      toast_cs_done: "✅ 문제 해결 — 해결 시각을 적어 뒀어요",
+      toast_cs_reopen: "🔴 확인필요로 되돌렸어요",
+      toast_cs_deleted: "CS 접수 건을 지웠어요",
+      ship_hint: "사장 확인에서 승인만 되면 입금 여부와 상관없이 여기 모입니다. 합배송 보류 건만 빠집니다.",
+      act_verify: "🔍 주소 검증",
+      act_invoice: "📄 CJ 송장 엑셀",
+      zoom_close: "✕ 닫기 · ปิด",
+      tap_zoom: "눌러서 크게",
+      kpi_all: "전체 고객",
+      kpi_cs: "CS 확인필요",
+      kpi_wait: "입금완료·승인대기",
+      kpi_ready: "송장 대상",
+      kpi_hold: "합배송 보류",
+      f_all: "전체",
+      f_cs: "🚨 CS·항의",
+      f_wait: "💸 입금·주소미확인",
+      f_ready: "✅ 입금·발송준비",
+      f_hold: "⏸️ 합배송보류",
+      a_all: "전체",
+      a_review: "승인 대기",
+      a_sheet: "FB시트 주소",
+      b_sheet: "📄 FB시트",
+      a_noaddr: "주소 없음",
+      a_hold: "보류",
+      b_hold: "⏸️ 합배송보류",
+      b_ready: "✅ 발송준비",
+      b_addrwait: "💸 주소대기",
+      b_unpaid: "💸 미입금",
+      b_paidchk: "• 입금확인",
+      b_cs_done: "CS 완료",
+      b_cs_doing: "CS 확인중",
+      b_cs_todo: "🚨 CS 확인필요",
+      b_addr_ok: "주소승인",
+      b_addr_unapproved: "주소 미승인",
+      b_no_addr: "주소 없음",
+      lbl_tt: "틱톡 ",
+      lbl_receiver: "받는분 ",
+      lbl_orig: "원문 (대화·슬립 기록)",
+      lbl_sheet: "📄 FB시트 원문",
+      lbl_parsed: "판독 결과 · 원본과 대조",
+      lbl_orig_photo: "원본 사진",
+      tap_zoom2: "눌러서 크게 보기",
+      cmp_hint: "위 원본과 하나씩 맞춰 보시고, 틀린 칸만 고친 뒤 ✅ 승인 → 다음을 눌러 주세요.",
+      cs_status: "CS 상태",
+      cs_memo: "CS 메모",
+      cs_mark: "💬 CS 확인필요",
+      cs_unmark: "💬 CS 아님",
+      lbl_amount: "주문·입금 금액",
+      ph_amount: "예) 32000",
+      ph_note: "통화·답변 내용, 재발송 여부 등",
+      btn_addr_review: "🌏 주소 검수 →",
+      no_name: "(이름 없음)",
+      receiver_undecided: "받는분 미정",
+      no_phone: "전화 없음",
+      pay_done: "입금완료",
+      pay_none: "미입금",
+      amount_none: "금액 미기재",
+      cs_todo: "확인필요",
+      cs_doing: "처리중",
+      cs_done: "해결",
+      cs_todo_s: "접수",
+      cs_doing_s: "진행",
+      cs_done_s: "해결",
+      toast_paid: "입금완료로 표시",
+      toast_unpaid: "미입금으로 표시",
+      toast_approved: "주소 승인",
+      toast_hold: "보류로 표시",
+      toast_unhold: "보류 해제",
+      toast_saved: "저장했어요",
+      toast_added: "추가했어요",
+      toast_added_owner: "등록 완료! 사장 확인 탭에서 볼 수 있어요",
+      toast_empty: "이름이나 메시지를 넣어 주세요",
+      toast_storage: "저장 공간이 부족해요",
+      toast_cs_on: "CS 확인필요로 표시 — CS 탭에 모았어요",
+      toast_cs_off: "CS 목록에서 뺐어요",
+      cs_empty: "이 필터에 해당하는 CS가 없어요.",
+      cs_empty_all: "아직 올라온 CS가 없어요. 위 '새 CS 접수'에서 문제를 올리면 여기에 쌓여요.",
+      addr_empty: "이 조건에 해당하는 고객이 없어요.",
+      ship_empty: "아직 승인된 건이 없어요. 사장 확인에서 주소를 승인하면 입금 여부와 상관없이 여기 모입니다.",
+      no_raw: "(주소 원문 없음 · 고객에게 다시 받아야 함)",
+      photo_cap: "입금·주소 캡처 · 눌러서 크게",
+      photo_cap2: "주소·입금 캡처 · 눌러서 크게",
+      cap_slip: "입금 캡처",
+      tag_slip: "입금 캡처",
+      cap_addr: "주소 사진",
+      tag_addr: "주소 사진",
+      tag_addr_short: "🏠 주소",
+      tag_slip_short: "🧾 입금",
+      f_name: "받는분",
+      ph_name: "수령인 이름",
+      f_phone: "전화",
+      ph_phone: "010-0000-0000",
+      f_zip: "우편번호",
+      ph_zip: "5자리",
+      f_msg: "배송메시지",
+      ph_msg: "외국인사진필수",
+      f_addr: "도로명주소 + 상세주소",
+      ph_addr: "도로명 + 동/호수",
+      f_addr_sub: "도로명 + 동·호수까지 전부",
+      addr_hint: "고친 값은 '승인'을 눌러야 저장됩니다. (전화 비면 010-2269-6064, 메시지 비면 '외국인사진필수' 자동)",
+      btn_approve: "✅ 승인 → 다음",
+      btn_unapprove: "↩️ 승인 취소 (재검수)",
+      btn_unapprove_short: "↩️ 승인 취소",
+      af_approved: "지금 승인됨 (CJ 송장 목록에 있음) — 고칠 게 있으면 아래 '↩️ 승인 취소'",
+      af_wait: "아직 승인 전 — 원본과 맞춰 보고 '✅ 승인 → 다음'",
+      toast_unapproved: "승인 취소 — 다시 승인 대기로 돌렸어요",
+      btn_hold: "⏸️ 보류 → 다음",
+      btn_unhold: "▶️ 보류 해제",
+      btn_save_only: "💾 저장만",
+      pos_approved: "승인",
+      pos_hold: "보류",
+      box_label: "📦 송장 수",
+      ship_eyebrow: "CJ 대한통운 · 32열 송장 대상",
+      lbl_slip: "송장",
+      ship_hold: "합배송 보류",
+      ship_unpaid: "미입금",
+      ship_excluded: "제외",
+      ship_indep: "입금 여부와 상관없이 승인된 건은 모두 포함",
+      no_zip: "우편번호 없음",
+      no_addr: "주소 없음",
+      btn_review: "🌏 검수",
+      won: "원",
+      btn_reset: "🗑️ 전체 삭제",
+      btn_restore: "↩️ 복구",
+      cj_reset: "🧹 오늘 송장 초기화",
+      cj_reset_arm: "한 번 더 누르면 오늘 송장 {n}건 초기화",
+      cj_restore: "↩️ 송장 복구",
+      cj_reset_done: "오늘 송장 {n}건 비웠어요 — '↩️ 송장 복구'로 되돌릴 수 있어요",
+      cj_restore_done: "송장 {n}건 복구했어요",
+      cj_nothing: "지금 비울 송장이 없어요",
+      cj_no_backup: "되살릴 송장 기록이 없어요",
+      cj_status: "🧾 마지막 초기화 {at} · 송장 {n}건 — '↩️ 송장 복구'로 그대로 되돌릴 수 있어요",
+      cj_tip: "초기화해도 주소·메모·입금·CS는 그대로 남고, CJ 송장 목록만 비워져요.",
+      cj_arch_save: "💾 송장 내역 저장",
+      cj_arch_saved: "{at} · {n}명 ({b}장) 저장됨",
+      cj_arch_nothing: "지금 저장할 송장 대상이 없어요 — 주소 승인된 건이 있어야 저장돼요",
+      cj_arch_dupe: "방금 같은 내역을 저장했어요 — 새로 쌓지 않았어요",
+      cj_arch_last: "💾 마지막 저장 {at} · {n}명 ({b}장) — 아래 '📂 저장한 송장 내역'에서 골라 복구할 수 있어요",
+      cj_arch_title: "📂 저장한 송장 내역",
+      cj_arch_sub: "송장 뽑은 건만 저장 · 최근 {max}건 보관 · '↩️ 복구'로 그때 세트 그대로",
+      cj_arch_sub_empty: "아직 없음 · 위 '💾 송장 내역 저장'을 누르면 그때 송장 대상만 보관돼요",
+      cj_arch_empty: "아직 저장한 내역이 없어요. 위 '💾 송장 내역 저장'을 누르면 지금 송장 뽑을 건만 따로 보관합니다.",
+      cj_arch_count: "{n}명 · 📦 {b}장",
+      cj_arch_show: "고객 {n}명 보기",
+      cj_arch_restore: "↩️ 이 내역으로 복구",
+      cj_arch_restore_arm: "한 번 더 누르면 {at} · {n}명 복구",
+      cj_arch_arm_other: "(다른 승인 {n}건 해제)",
+      cj_arch_delete: "🗑️ 삭제",
+      cj_arch_delete_arm: "한 번 더 → 삭제",
+      cj_arch_deleted: "저장 내역을 지웠어요",
+      cj_arch_done: "{at} 내역으로 복구 — {n}명 ({b}장)",
+      cj_arch_done_other: "· 다른 승인 {n}건 해제",
+      cj_arch_done_rev: "· 지워졌던 {n}명 되살림",
+      cj_arch_tip: "복구하면 그때 뽑은 송장 세트(주소·전화·우편번호·박스 수)가 그대로 돌아오고, 이 내역에 없던 다른 건은 승인만 해제돼요. 메모·입금·CS·사진은 그대로 남어요.",
+      daybar_save: "🌙 오늘 송장 마감 저장",
+      daybar_saved_at: "오늘 송장 마감 저장됨 · {t} · {n}건 ({b}장)",
+      daybar_hint: "하루 일과를 마치면 한 번 눌러 두세요 · 오늘 송장이 날짜별 보관함에 그대로 남아요 (자동 삭제 없음)",
+      daybar_saved_toast: "오늘 송장 {n}건 마감 저장 — 날짜별 보관함에 넣었어요",
+      daybar_nothing: "지금 마감할 송장이 없어요",
+      newwork: "🧹 새 작업 시작",
+      newwork_q_short: "🧹 새 작업 시작 · 아래 확인",
+      newwork_wait: "🧹 새 작업 시작 · 아래 확인",
+      newwork_q: "오늘 송장 {n}건을 비울까요? 날짜별 보관함에 저장한 뒤 비워요.",
+      newwork_yes: "확인",
+      newwork_no: "취소",
+      newwork_done: "송장 {n}건 비웠어요 — 옆 '↩️ 복구'로 되돌릴 수 있어요",
+      daybar_restore: "↩️ 복구 ({n})",
+      dl_now: "오늘 (진행중)",
+      dl_today_closed: "오늘 마감 ✓",
+      dl_pick: "📅 날짜",
+      dl_pick_hint: "저장한 날짜를 고르면 그날 송장이 보여요",
+      dl_none_day: "{d}에 저장된 송장이 없어요",
+      dl_viewing: "📌 {d} 저장본 보기 · {n}건",
+      dl_back_now: "오늘 (진행중)",
+      dl_view_hint: "저장된 그날 송장이에요 (읽기 전용) · 고치려면 '오늘 (진행중)'으로 돌아가세요",
+      dl_sum_arch: "저장본 · {d}",
+      arch_title: "📂 날짜별 송장 보관함",
+      arch_sub: "{n}일 보관 · 날짜를 누르면 그날 송장이 보여요",
+      arch_sub_empty: "아직 없음 · 위 '🌙 오늘 송장 마감 저장'을 누르면 날짜별로 쌓여요",
+      arch_search_lb: "📅 날짜 · 기간 검색",
+      arch_from: "시작일",
+      arch_to: "종료일",
+      arch_go: "조회",
+      arch_clear: "초기화",
+      arch_note: "{from} ~ {to} · {d}일 · {n}건 ({b}장)",
+      arch_empty: "이 기간에 저장된 송장이 없어요",
+      arch_count: "{n}건 · 📦 {b}장",
+      arch_detail: "상세",
+      arch_view_day: "👁 그날 보기",
+      arch_restore_day: "↩️ 이 날 복구",
+      arch_restore_day_arm: "한 번 더 → {d} 복구",
+      arch_restored: "{d} 송장 {n}건을 다시 올렸어요",
+      arch_cols: "순번 · 받는분 · 연락처 · 주소 · 상품/메모",
+      arch_old: "💾 예전 저장 내역",
+      arch_tip: "마감한 날짜는 지우지 않는 한 계속 남아요 · '이 날 복구'는 그날 송장을 다시 올리고 다른 날 건은 건드리지 않아요.",
+      confirm_q: "정말 비울까요?",
+      btn_yes: "확인",
+      btn_no: "취소",
+      btn_delete: "🗑️ 삭제",
+      msg_reset: "전부 비웠어요 · 복구할 수 있어요",
+      msg_restored: "복구했어요",
+      msg_deleted: "삭제했어요 · 복구할 수 있어요"
+    },
+    th: {
+      app_title: "บอร์ด CS Facebook · พัสดุ",
+      app_title_th: "ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า",
+      app_sub: "ฐานที่อยู่จากชีต FB 22 รายการ · โอน · ใบปะหน้า · CS แยกกัน",
+      tab_owner: "👀 เจ้าของตรวจ",
+      tab_add: "➕ พนักงานกรอก",
+      tab_ship: "📄 ใบปะหน้า · ส่ง",
+      tab_pay: "💰 โอน · ออเดอร์",
+      tab_cs: "💬 CS · ตรวจ",
+      prev: "◀ ก่อนหน้า",
+      next: "ถัดไป ▶",
+      step1: "① ใส่ที่อยู่·รูป",
+      step2: "② ตรวจ·แก้ทีละคน",
+      step3: "③ อนุมัติ → ใบปะหน้า",
+      add_summary: "➕ ลงที่อยู่·รูป",
+      add_summary_sub: "วางรูปที่อยู่ (Ctrl+V) · สลิปโอนไม่บังคับ",
+      add_tab_hint: "พนักงานวางที่อยู่·รูปที่นี่เท่านั้น · ตรวจ/อนุมัติในแท็บ เจ้าของตรวจ",
+      f_fb: "ชื่อ Facebook",
+      f_raw: "ที่อยู่ · ข้อความต้นฉบับ",
+      ph_fb: "เช่น Natthanan Buranayanon",
+      ph_raw: "วางชื่อ เบอร์ และที่อยู่ทั้งก้อน (ถ้าไม่มีเบอร์ใช้ 010-2269-6064, หมายเหตุ ตั้งเป็น '외국인사진필수' อัตโนมัติ)",
+      btn_attach_slip: "(ไม่บังคับ) สลิปโอน",
+      btn_attach_addr: "เลือกไฟล์รูปที่อยู่",
+      slip_optional: "ไม่มีสลิปก็เพิ่มได้",
+      photo_max: "รูปได้สูงสุด 6 รูป",
+      paste_addr: "✅ ใส่รูปที่อยู่แล้ว {n} รูป — กด 'เพิ่มลงบอร์ด'",
+      paste_slip: "🧾 ใส่สลิปโอนแล้ว {n} รูป",
+      paste_text: "ข้อความใส่ในช่อง 'ข้อความต้นฉบับ' ด้านล่างแล้ว",
+      btn_clear_photos: "ล้างรูป",
+      btn_add_customer: "เพิ่มลงบอร์ด",
+      add_hint: "ลูกค้าที่เพิ่มจะรอให้ตรวจทีละคนด้านล่าง เมื่ออนุมัติแล้วจะไปรวมในแท็บใบปะหน้า",
+      pay_hint: "ตรวจการโอนแยกจากใบปะหน้า·CS · ใส่ยอดแล้วเลือก 'โอนแล้ว/ยังไม่โอน' เท่านั้น ไม่เกี่ยวกับว่าจะรวมในใบปะหน้าหรือไม่",
+      payf_all: "ทั้งหมด",
+      payf_unpaid: "💸 ยังไม่โอน",
+      payf_check: "• ตรวจโอน",
+      payf_paid: "✅ โอนแล้ว",
+      pay_empty: "ไม่มีรายการโอน/ออเดอร์ในหมวดนี้",
+      lbl_order: "ออเดอร์·สลิป",
+      csf_todo: "🔴 ต้องตรวจ",
+      csf_doing: "🟡 กำลังทำ",
+      csf_done: "🟢 แก้ไขแล้ว",
+      csf_all: "ทั้งหมด",
+      cs_hint: "CS แยกจากส่งของ/โอนเงิน · พนักงานแจ้งจาก 'รับแจ้ง CS ใหม่' ด้านบน ส่วนเจ้าของกดการ์ดเพื่อเลื่อน 🟡 กำลังทำ → ✅ แก้ไขแล้ว",
+      cs_in_title: "➕ รับแจ้ง CS ใหม่ (พนักงาน)",
+      cs_in_sub: "เลือกลูกค้า เขียนปัญหา แล้วขึ้นในรายการด้านล่างทันที",
+      cs_in_open: "เปิด",
+      cs_in_close: "ย่อ",
+      cs_pick: "เลือกลูกค้า",
+      cs_pick_ph: "— เลือกจากสมุดที่อยู่ —",
+      cs_pick_new: "✏️ พิมพ์ชื่อลูกค้าใหม่",
+      cs_new_name: "ชื่อลูกค้า / Facebook ID",
+      cs_new_ph: "เช่น Natthanan Buranayanon",
+      cs_issue: "รายละเอียดปัญหา CS",
+      cs_issue_ph: "เช่น ไม่ได้รับของ, ขอคืน, ของแตก, โอน/ที่อยู่ผิด…",
+      csq_nodeliver: "ไม่ได้รับของ",
+      csq_return: "ขอคืน",
+      csq_broken: "แตกหัก",
+      csq_exchange: "เปลี่ยน",
+      csq_pay: "โอนผิด",
+      csq_addr: "ที่อยู่ผิด",
+      cs_photo: "วางรูป / แนบรูป (ไม่บังคับ)",
+      cs_photo_pick: "เลือกรูป",
+      cs_photo_n: "รูป {n} รูป",
+      cs_register: "➕ ลงทะเบียน CS",
+      cs_need_pick: "เลือกลูกค้าหรือใส่ชื่อก่อน",
+      cs_registered: "✅ รับแจ้ง CS แล้ว — ขึ้นในรายการด้านล่าง",
+      cs_registered_at: "แจ้ง CS ของ {name} แล้ว",
+      cs_no_issue: "(ไม่มีรายละเอียด)",
+      cs_staff_tag: "พนักงานรับแจ้ง",
+      cs_tap_next: "แตะเพื่อไปขั้นต่อไป",
+      cs_done_tap: "แตะเพื่อเปิดแท็บ CS",
+      cs_open_tab: "💬 บันทึก CS · ดำเนินการ",
+      btn_cs_doing: "🟡 กำลังทำ",
+      btn_cs_done: "✅ แก้ไขแล้ว",
+      btn_cs_reopen: "↩️ เปิดใหม่",
+      btn_cs_delete: "🗑️ ลบรายการนี้",
+      cs_del_arm: "แตะอีกครั้งเพื่อลบ",
+      cs_at: "รับแจ้ง {at}",
+      cs_done_at: "✅ แก้ไข {at}",
+      cs_note: "บันทึกการดำเนินการ",
+      cap_cs: "รูป CS",
+      tag_cs: "รูป CS",
+      toast_cs_doing: "ย้ายไป 🟡 กำลังทำ",
+      toast_cs_done: "✅ แก้ไขแล้ว — บันทึกเวลาไว้แล้ว",
+      toast_cs_reopen: "กลับไป 🔴 ต้องตรวจ",
+      toast_cs_deleted: "ลบรายการ CS แล้ว",
+      ship_hint: "อนุมัติในแท็บ เจ้าของตรวจ แล้วจะมารวมที่นี่ทันที ไม่ต้องรอโอน · เฉพาะรายการพักรวมส่งที่ไม่ถูกนับ",
+      act_verify: "🔍 ตรวจที่อยู่",
+      act_invoice: "📄 Excel ใบปะหน้า",
+      zoom_close: "✕ ปิด",
+      tap_zoom: "แตะเพื่อดูเต็ม",
+      kpi_all: "ลูกค้าทั้งหมด",
+      kpi_cs: "ต้องตอบ CS",
+      kpi_wait: "โอนแล้ว รออนุมัติ",
+      kpi_ready: "รอออกใบปะหน้า",
+      kpi_hold: "พักรวมส่ง",
+      f_all: "ทั้งหมด",
+      f_cs: "🚨 CS·ร้องเรียน",
+      f_wait: "💸 โอน/ที่อยู่",
+      f_ready: "✅ พร้อมส่ง",
+      f_hold: "⏸️ พักรวมส่ง",
+      a_all: "ทั้งหมด",
+      a_review: "รออนุมัติ",
+      a_sheet: "ที่อยู่จากชีต FB",
+      b_sheet: "📄 ชีต FB",
+      a_noaddr: "ไม่มีที่อยู่",
+      a_hold: "พักไว้",
+      b_hold: "⏸️ พักรวมส่ง",
+      b_ready: "✅ พร้อมส่ง",
+      b_addrwait: "💸 รอที่อยู่",
+      b_unpaid: "💸 ยังไม่โอน",
+      b_paidchk: "• ตรวจโอน",
+      b_cs_done: "CS เสร็จ",
+      b_cs_doing: "CS กำลังตรวจ",
+      b_cs_todo: "🚨 ต้องตอบ CS",
+      b_addr_ok: "อนุมัติที่อยู่",
+      b_addr_unapproved: "ที่อยู่ยังไม่อนุมัติ",
+      b_no_addr: "ไม่มีที่อยู่",
+      lbl_tt: "TikTok ",
+      lbl_receiver: "ผู้รับ ",
+      lbl_orig: "ข้อความต้นฉบับ (แชท/สลิป)",
+      lbl_sheet: "📄 ข้อความในชีต FB",
+      lbl_parsed: "ผลอ่านที่อยู่ · เทียบกับต้นฉบับ",
+      lbl_orig_photo: "รูปต้นฉบับ",
+      tap_zoom2: "แตะเพื่อดูเต็มจอ",
+      cmp_hint: "เทียบรูปต้นฉบับด้านบนทีละช่อง แก้เฉพาะช่องที่ผิด แล้วกด ✅ อนุมัติ → ต่อไป",
+      cs_status: "สถานะ CS",
+      cs_memo: "บันทึก CS",
+      cs_mark: "💬 ต้องตรวจ CS",
+      cs_unmark: "💬 ไม่ใช่ CS",
+      lbl_amount: "ยอดออเดอร์ · โอน",
+      ph_amount: "เช่น 32000",
+      ph_note: "บันทึกการคุย การตอบ หรือการส่งซ้ำ",
+      btn_addr_review: "🌏 ตรวจที่อยู่ →",
+      no_name: "(ไม่มีชื่อ)",
+      receiver_undecided: "ยังไม่ระบุผู้รับ",
+      no_phone: "ไม่มีเบอร์",
+      pay_done: "โอนแล้ว",
+      pay_none: "ยังไม่โอน",
+      amount_none: "ไม่ระบุยอด",
+      cs_todo: "ต้องตรวจ",
+      cs_doing: "กำลังทำ",
+      cs_done: "แก้ไขแล้ว",
+      cs_todo_s: "รับแจ้ง",
+      cs_doing_s: "กำลัง",
+      cs_done_s: "เสร็จ",
+      toast_paid: "บันทึกว่าโอนแล้ว",
+      toast_unpaid: "บันทึกว่ายังไม่โอน",
+      toast_approved: "อนุมัติที่อยู่แล้ว",
+      toast_hold: "พักไว้",
+      toast_unhold: "ปลดพักแล้ว",
+      toast_saved: "บันทึกแล้ว",
+      toast_added: "เพิ่มลูกค้าแล้ว",
+      toast_added_owner: "ลงทะเบียนแล้ว! ดูได้ในแท็บ เจ้าของตรวจ",
+      toast_empty: "ใส่ชื่อหรือข้อความก่อน",
+      toast_storage: "พื้นที่เก็บเต็ม",
+      toast_cs_on: "บันทึกว่าต้องตรวจ CS · ไปอยู่แท็บ CS",
+      toast_cs_off: "เอาออกจากรายการ CS แล้ว",
+      cs_empty: "ไม่มีรายการ CS ในหมวดนี้",
+      cs_empty_all: "ยังไม่มี CS เข้ามา · แจ้งปัญหาจาก 'รับแจ้ง CS ใหม่' ด้านบน แล้วจะมาแสดงที่นี่",
+      addr_empty: "ไม่มีลูกค้าในหมวดนี้",
+      ship_empty: "ยังไม่มีรายการที่อนุมัติ · อนุมัติที่อยู่ที่แท็บ เจ้าของตรวจ แล้วจะมารวมที่นี่ (ไม่ต้องรอโอน)",
+      no_raw: "(ยังไม่มีที่อยู่ · ต้องขอจากลูกค้าอีกครั้ง)",
+      photo_cap: "สลิป·ที่อยู่ · แตะเพื่อดูเต็ม",
+      photo_cap2: "ที่อยู่·สลิป · แตะเพื่อดูเต็ม",
+      cap_slip: "สลิปโอนเงิน",
+      tag_slip: "สลิปโอน",
+      cap_addr: "รูปที่อยู่",
+      tag_addr: "รูปที่อยู่",
+      tag_addr_short: "🏠 ที่อยู่",
+      tag_slip_short: "🧾 สลิป",
+      f_name: "ผู้รับ",
+      ph_name: "ชื่อผู้รับ",
+      f_phone: "เบอร์โทร",
+      ph_phone: "010-0000-0000",
+      f_zip: "รหัสไปรษณีย์",
+      ph_zip: "5 หลัก",
+      f_msg: "ข้อความส่งของ",
+      ph_msg: "외국인사진필수",
+      f_addr: "ที่อยู่ + เลขห้อง",
+      ph_addr: "ที่อยู่ + ห้อง",
+      f_addr_sub: "ถนน + อาคาร/ห้อง ครบ",
+      addr_hint: "ค่าที่แก้จะบันทึกเมื่อกด 'อนุมัติ' (เบอร์ว่าง = 010-2269-6064, ข้อความว่าง = '외국인사진필수' อัตโนมัติ)",
+      btn_approve: "✅ อนุมัติ → ถัดไป",
+      btn_unapprove: "↩️ ยกเลิกอนุมัติ (ตรวจใหม่)",
+      btn_unapprove_short: "↩️ ยกเลิกอนุมัติ",
+      af_approved: "อนุมัติแล้ว (อยู่ในใบปะหน้า) — แก้ได้ที่ '↩️ ยกเลิกอนุมัติ'",
+      af_wait: "ยังไม่อนุมัติ — เทียบต้นฉบับแล้วกด '✅ อนุมัติ → ถัดไป'",
+      toast_unapproved: "ยกเลิกอนุมัติ — กลับไปรออนุมัติแล้ว",
+      btn_hold: "⏸️ พัก → ถัดไป",
+      btn_unhold: "▶️ ปลดพัก",
+      btn_save_only: "💾 บันทึกอย่างเดียว",
+      pos_approved: "อนุมัติ",
+      pos_hold: "พัก",
+      box_label: "📦 จำนวนใบปะหน้า",
+      ship_eyebrow: "CJ 대한통운 · ใบปะหน้า 32 คอลัมน์",
+      lbl_slip: "ใบปะหน้า",
+      ship_hold: "พักรวมส่ง",
+      ship_unpaid: "ยังไม่โอน",
+      ship_excluded: "ตัดออก",
+      ship_indep: "อนุมัติแล้วรวมทั้งหมด ไม่เกี่ยวกับการโอน",
+      no_zip: "ไม่มีรหัสไปรษณีย์",
+      no_addr: "ไม่มีที่อยู่",
+      btn_review: "🌏 ตรวจ",
+      won: " วอน",
+      btn_reset: "🗑️ ลบทั้งหมด",
+      btn_restore: "↩️ กู้คืน",
+      cj_reset: "🧹 ล้างรายการใบส่งวันนี้",
+      cj_reset_arm: "แตะอีกครั้งเพื่อล้างใบส่ง {n} รายการของวันนี้",
+      cj_restore: "↩️ กู้คืนใบส่ง",
+      cj_reset_done: "ล้างใบส่ง {n} รายการแล้ว — กด '↩️ กู้คืนใบส่ง' เพื่อย้อนกลับ",
+      cj_restore_done: "กู้คืนใบส่ง {n} รายการแล้ว",
+      cj_nothing: "ยังไม่มีใบส่งให้ล้างตอนนี้",
+      cj_no_backup: "ไม่พบรายการใบส่งที่ล้างไว้",
+      cj_status: "🧾 ล้างล่าสุด {at} · {n} ใบ — กด '↩️ กู้คืนใบส่ง' เพื่อย้อนกลับได้เลย",
+      cj_tip: "ล้างแล้วที่อยู่·บันทึก·โอนเงิน·CS ยังอยู่ครบ ล้างเฉพาะรายการใบปะหน้า",
+      cj_arch_save: "💾 บันทึกรายการใบส่ง",
+      cj_arch_saved: "{at} · {n} ราย ({b} ใบ) บันทึกแล้ว",
+      cj_arch_nothing: "ยังไม่มีรายการใบส่งให้บันทึก — ต้องมีรายการที่อนุมัติที่อยู่แล้ว",
+      cj_arch_dupe: "เพิ่งบันทึกรายการเดียวกันไปแล้ว — ไม่บันทึกซ้ำ",
+      cj_arch_last: "💾 บันทึกล่าสุด {at} · {n} ราย ({b} ใบ) — เลือกกู้คืนได้ที่ '📂 รายการใบส่งที่บันทึกไว้' ด้านล่าง",
+      cj_arch_title: "📂 รายการใบส่งที่บันทึกไว้",
+      cj_arch_sub: "บันทึกเฉพาะที่ออกใบส่ง · เก็บ {max} รายการล่าสุด · กด '↩️ กู้คืน' ได้ชุดเดิม",
+      cj_arch_sub_empty: "ยังไม่มี · กด '💾 บันทึกรายการใบส่ง' ด้านบนเพื่อเก็บชุดที่ออกใบวันนี้",
+      cj_arch_empty: "ยังไม่มีรายการที่บันทึกไว้ กด '💾 บันทึกรายการใบส่ง' ด้านบนเพื่อเก็บเฉพาะรายการที่จะออกใบส่งตอนนี้",
+      cj_arch_count: "{n} ราย · 📦 {b} ใบ",
+      cj_arch_show: "ดู {n} ราย",
+      cj_arch_restore: "↩️ กู้คืนชุดนี้",
+      cj_arch_restore_arm: "แตะอีกครั้งเพื่อกู้คืน {at} · {n} ราย",
+      cj_arch_arm_other: "(ปลดอนุมัติอื่น {n} ราย)",
+      cj_arch_delete: "🗑️ ลบ",
+      cj_arch_delete_arm: "แตะอีกครั้ง = ลบ",
+      cj_arch_deleted: "ลบรายการที่บันทึกไว้แล้ว",
+      cj_arch_done: "กู้คืนชุด {at} — {n} ราย ({b} ใบ)",
+      cj_arch_done_other: "· ปลดอนุมัติอื่น {n} ราย",
+      cj_arch_done_rev: "· คืนชีพ {n} รายที่เคยลบ",
+      cj_arch_tip: "กู้คืนแล้วชุดใบส่งของวันนั้น (ที่อยู่·เบอร์·รหัสไปรษณีย์·จำนวนใบ) กลับมาครบ รายการอื่นที่ไม่อยู่ในชุดนี้จะถูกปลดอนุมัติเท่านั้น บันทึก·โอนเงิน·CS·รูปยังอยู่",
+      daybar_save: "🌙 บันทึกปิดงานใบส่งวันนี้",
+      daybar_saved_at: "บันทึกปิดงานวันนี้แล้ว · {t} · {n} ราย ({b} ใบ)",
+      daybar_hint: "จบงานแต่ละวันแล้วกดเก็บไว้ · ใบส่งวันนี้จะอยู่ในคลังตามวัน (ไม่ลบอัตโนมัติ)",
+      daybar_saved_toast: "บันทึกใบส่งวันนี้ {n} ราย — เก็บในคลังตามวันแล้ว",
+      daybar_nothing: "ยังไม่มีใบส่งให้ปิดงานตอนนี้",
+      newwork: "🧹 เริ่มงานใหม่",
+      newwork_q_short: "🧹 เริ่มงานใหม่ · ยืนยันด้านล่าง",
+      newwork_wait: "🧹 เริ่มงานใหม่ · ยืนยันด้านล่าง",
+      newwork_q: "ล้างใบส่งวันนี้ {n} รายไหม? เก็บลงคลังตามวันก่อนแล้วค่อยล้าง",
+      newwork_yes: "ยืนยัน",
+      newwork_no: "ยกเลิก",
+      newwork_done: "ล้างใบส่ง {n} รายแล้ว — กด '↩️ กู้คืน' ข้าง ๆ เพื่อย้อนกลับ",
+      daybar_restore: "↩️ กู้คืน ({n})",
+      dl_now: "วันนี้ (กำลังทำ)",
+      dl_today_closed: "ปิดงานวันนี้ ✓",
+      dl_pick: "📅 วันที่",
+      dl_pick_hint: "เลือกวันที่ที่เก็บไว้ แล้วจะเห็นใบส่งของวันนั้น",
+      dl_none_day: "ไม่มีใบส่งที่เก็บไว้ของ {d}",
+      dl_viewing: "📌 ดูชุดที่เก็บไว้ {d} · {n} ราย",
+      dl_back_now: "วันนี้ (กำลังทำ)",
+      dl_view_hint: "เป็นใบส่งของวันที่เก็บไว้ (อ่านอย่างเดียว) · ถ้าจะแก้ให้กลับไป 'วันนี้ (กำลังทำ)'",
+      dl_sum_arch: "ชุดที่เก็บไว้ · {d}",
+      arch_title: "📂 คลังใบส่งตามวัน",
+      arch_sub: "เก็บ {n} วัน · กดวันที่เพื่อดูใบส่งของวันนั้น",
+      arch_sub_empty: "ยังไม่มี · กด '🌙 บันทึกปิดงานใบส่งวันนี้' ด้านบนเพื่อเก็บตามวัน",
+      arch_search_lb: "📅 ค้นหาวันที่ · ช่วงวันที่",
+      arch_from: "วันเริ่ม",
+      arch_to: "วันสิ้นสุด",
+      arch_go: "ค้นหา",
+      arch_clear: "ล้างค่า",
+      arch_note: "{from} ~ {to} · {d} วัน · {n} ราย ({b} ใบ)",
+      arch_empty: "ไม่มีใบส่งที่เก็บไว้ในช่วงนี้",
+      arch_count: "{n} ราย · 📦 {b} ใบ",
+      arch_detail: "รายละเอียด",
+      arch_view_day: "👁 ดูของวันนั้น",
+      arch_restore_day: "↩️ กู้คืนวันนี้",
+      arch_restore_day_arm: "แตะอีกครั้ง → กู้คืน {d}",
+      arch_restored: "นำใบส่งของ {d} กลับมา {n} รายแล้ว",
+      arch_cols: "ลำดับ · ผู้รับ · เบอร์ · ที่อยู่ · สินค้า/บันทึก",
+      arch_old: "💾 รายการที่บันทึกไว้แบบเดิม",
+      arch_tip: "วันที่ที่ปิดงานแล้วจะอยู่ตลอดจนกว่าจะลบ · 'กู้คืนวันนี้' จะนำใบส่งของวันนั้นกลับมา โดยไม่แตะของวันอื่น",
+      confirm_q: "ลบทั้งหมดจริงไหม?",
+      btn_yes: "ยืนยัน",
+      btn_no: "ยกเลิก",
+      btn_delete: "🗑️ ลบ",
+      msg_reset: "ล้างทั้งหมดแล้ว · กู้คืนได้",
+      msg_restored: "กู้คืนแล้ว",
+      msg_deleted: "ลบแล้ว · กู้คืนได้"
+    }
+  };
+
+  var LANG = "ko";
+  try { if (sessionStorage.getItem("fbcs_lang") === "th") LANG = "th"; } catch (e) {}
+
+  function t(k){
+    var d = I18N[LANG] || I18N.ko;
+    if (d && d[k] !== undefined) return d[k];
+    return I18N.ko[k] !== undefined ? I18N.ko[k] : k;
+  }
+  function wonSuffix(){ return LANG === "th" ? " วอน" : "원"; }
+  function unitCase(n){ return String(n) + (LANG === "th" ? " รายการ" : "건"); }
+  function unitSlip(n){ return String(n) + (LANG === "th" ? " ใบ" : "장"); }
+  function photoCnt(n){ return LANG === "th" ? ("รูปที่เลือก " + n + " รูป") : ("선택된 사진 " + n + "장"); }
+
+  function applyI18n(){
+    document.documentElement.setAttribute("data-lang", LANG);
+    document.documentElement.setAttribute("lang", LANG === "th" ? "th" : "ko");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function(el){
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function(el){
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-setlang]"), function(el){
+      el.classList.toggle("active", el.getAttribute("data-setlang") === LANG);
+    });
+  }
+
+  function setLang(l){
+    LANG = (l === "th") ? "th" : "ko";
+    try { sessionStorage.setItem("fbcs_lang", LANG); } catch (e) {}
+    applyI18n();
+    renderDate();
+    renderPending();
+    renderAll();
+  }
+
+
+  /* ── FB 스프레드시트 기준 주소 22건 (2026-12-13 자료 리셋 후 초기 데이터) ──
+     · 출처: 구글시트 FB (1YHKPJSLdwrd8lOnKK3ERccrB4OpFNvB8ZGV392tkW3M) 12-13 내려받기
+     · 주소는 행정안전부 도로명주소 조회로 검증한 값, 사진 6장은 images/sheet_*_addr.png
+     · 입금(paid)·승인(approved)·CS(csNeed)는 모두 비운 채로 시작 — 각 탭에서 따로 체크 ── */
+  var SEED = [
+    {
+      id:"kanchana",
+      kind:"addr",
+      fb:"กาญจนี บุญฮุย",
+      tt:"",
+      name:"Kanjanee bunhuy ((주)한길자원)",
+      phone:"010-8058-8874",
+      zip:"11449",
+      address:"경기도 양주시 화합로1325번길 380-34 (덕정동)",
+      msg:"외국인사진필수 8874",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:["images/sheet_kanchana_addr.png"],
+      sheet:true,
+      sheetRaw:"Fb กาญจนี บุญฮุย\n(주소는 아래 캡처 사진)",
+      boxCount:1
+    },
+    {
+      id:"jane",
+      kind:"addr",
+      fb:"Jane JiraTathongta",
+      tt:"",
+      name:"제인",
+      phone:"010-2800-3605",
+      zip:"37885",
+      address:"경상북도 포항시 남구 오천읍 냉천로308번길 51-2 로얄캐슬 106호",
+      msg:"외국인사진필수 3605",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"경상북도 포항시 남구 오천읍 냉천로308반길 51-2\n(로얄캐슬A 106 호 )\n제인\n010-2800-3605\nFb Jane JiraTathongta",
+      boxCount:1
+    },
+    {
+      id:"sirintra",
+      kind:"addr",
+      fb:"Sirintra Sangsakul",
+      tt:"",
+      name:"Ging",
+      phone:"010-7315-5904",
+      zip:"37403",
+      address:"경상북도 청송군 진보면 경동로 4678-1",
+      msg:"외국인사진필수 5904",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"경상북도 청송군 진보면 경동로 4678-1번지\nGing\nTel.01073155904\nFb Sirintra Sangsakul",
+      boxCount:1
+    },
+    {
+      id:"chaiykham",
+      kind:"addr",
+      fb:"Chaiykham Xybk",
+      tt:"",
+      name:"Chaiykham",
+      phone:"010-9805-5093",
+      zip:"15864",
+      address:"경기도 군포시 오금로 43 율곡아파트 332동 804호",
+      msg:"외국인사진필수 5093",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"경기도 군포시 오금로 43 332동 804호\nChaiykham Xybk 01098055093\n158\nFb Chaiykham Xybk",
+      boxCount:1
+    },
+    {
+      id:"ploymanee",
+      kind:"addr",
+      fb:"Ploymanee Yasaeng",
+      tt:"",
+      name:"Mina",
+      phone:"010-3399-1744",
+      zip:"41249",
+      address:"대구광역시 동구 동부로24길 32 색동빌라 305호",
+      msg:"외국인사진필수 1744",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"Mina 대구 동구 동부로24길 32\n색동빌라트 305\n010-3399-1744\nFb Ploymanee Yasaeng",
+      boxCount:1
+    },
+    {
+      id:"natthanan",
+      kind:"addr",
+      fb:"Natthanan Buranayanon",
+      tt:"",
+      name:"Natthanan Buranayanon",
+      phone:"010-4247-5335",
+      zip:"54393",
+      address:"전북특별자치도 김제시 중앙5길 48 호남빌 2 402호 (요촌동 60-20)",
+      msg:"외국인사진필수 5335",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"시트 주소 캡처 · 수령인 이름이 태국어 → 한글 이름 확인 필요",
+      photos:[],
+      addrImgs:["images/sheet_natthanan_addr.png"],
+      sheet:true,
+      sheetRaw:"Fb Natthanan Buranayanon\n(주소는 아래 캡처 사진)",
+      boxCount:1
+    },
+    {
+      id:"lastsky",
+      kind:"addr",
+      fb:"สิ่งสุดท้าย อยู่ที่ปลายฟ้า",
+      tt:"",
+      name:"민지",
+      phone:"010-8793-6996",
+      zip:"17163",
+      address:"경기도 용인시 처인구 양지읍 죽양대로2016번길 8 (3층 가인마사지)",
+      msg:"외국인사진필수 6996",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:["images/sheet_lastsky_addr.png"],
+      sheet:true,
+      sheetRaw:"Fb สิ่งสุดท้าย อยู่ที่ปลายฟ้า\n(주소는 아래 캡처 사진)",
+      boxCount:1
+    },
+    {
+      id:"pischu",
+      kind:"addr",
+      fb:"Pischu Puk",
+      tt:"",
+      name:"Pischuda",
+      phone:"010-7629-5196",
+      zip:"27939",
+      address:"충청북도 증평군 증평읍 초중12길 13, 302호 (초중리 553-4)",
+      msg:"현관 #2580# 외국인사진필수 5196",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:["images/sheet_pischu_addr.png"],
+      sheet:true,
+      sheetRaw:"Fb Pischu Puk\n(주소는 아래 캡처 사진)",
+      boxCount:1
+    },
+    {
+      id:"pang",
+      kind:"addr",
+      fb:"PaNg SorraWee",
+      tt:"",
+      name:"Lamon",
+      phone:"010-9548-0287",
+      zip:"08628",
+      address:"서울특별시 금천구 금하로 632, 3층 찜마사지",
+      msg:"외국인사진필수 0287",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"Lamon\n\n서울 금천구 금하로 632 3층\n찜마사지\n\n010-9548-0287\nFb PaNg SorraWee",
+      boxCount:1
+    },
+    {
+      id:"porly",
+      kind:"addr",
+      fb:"Porly Jitlada",
+      tt:"",
+      name:"Porly",
+      phone:"010-5703-7409",
+      zip:"04734",
+      address:"서울특별시 성동구 독서당로 218 옥수삼성아파트 111동 702호",
+      msg:"외국인사진필수 7409",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"Porly\n서울 성동구 독서당로218 옥수삼성아파트 111동702호\n010-5703-7409\nFb Porly Jitlada",
+      boxCount:1
+    },
+    {
+      id:"ihla",
+      kind:"addr",
+      fb:"อีหล่า เอ่ย",
+      tt:"",
+      name:"루비",
+      phone:"010-2439-4169",
+      zip:"50611",
+      address:"경상남도 양산시 물금읍 청운로 346 네오리더스 오피스텔 1308호",
+      msg:"공동현관 3260* 외국인사진필수 4169",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"경상남도 양산시 물금읍 청운로 346 네오리더스 오피스텔\n1층 현관 비밀번호 3260*\n1308호 루비01024394169\nFb อีหล่า เอ่ย",
+      boxCount:1
+    },
+    {
+      id:"pranaya",
+      kind:"addr",
+      fb:"Pranaya Pronpatcharadacha",
+      tt:"",
+      name:"기유라",
+      phone:"010-6492-6068",
+      zip:"58459",
+      address:"전남광주통합특별시 영암군 삼호읍 삼호중앙로 129 영암삼호퀸스빌2차아파트 203동 1202호",
+      msg:"외국인사진필수 6068",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:["images/sheet_pranaya_addr.png"],
+      sheet:true,
+      sheetRaw:"Fb Pranaya Pronpatcharadacha\n(주소는 아래 캡처 사진)",
+      boxCount:1
+    },
+    {
+      id:"okok",
+      kind:"addr",
+      fb:"OK OK",
+      tt:"",
+      name:"OK (Supharat)",
+      phone:"010-5889-6093",
+      zip:"61109",
+      address:"전남광주통합특별시 북구 설죽로217번길 38-13, 2층 (용봉동 1362-8)",
+      msg:"외국인사진필수 6093",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"OK FF 01058896093\n광주광역시 북구 용봉동 1362-8번지, 2F\nFb OK OK",
+      boxCount:1
+    },
+    {
+      id:"yod",
+      kind:"addr",
+      fb:"หยด จันทรา",
+      tt:"",
+      name:"넨",
+      phone:"010-9797-6174",
+      zip:"10381",
+      address:"경기도 고양시 일산서구 중앙로 1568 하성프라자 수필호텔 8층 프론트",
+      msg:"외국인사진필수 6174",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"시트 지번(대화동 2203) → 도로명 중앙로 1568 · 우편번호 10381 검증",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"넨\n경기도 고양시 일산서구\n대화동2203 하성프라자\n수필 호텔 8층 프론트\n010-9797-6174\nFb หยด จันทรา",
+      boxCount:1
+    },
+    {
+      id:"maew",
+      kind:"addr",
+      fb:"แมวไสว ใจเหมือนเหล็ก",
+      tt:"",
+      name:"서린",
+      phone:"010-2653-9461",
+      zip:"43008",
+      address:"대구광역시 달성군 구지읍 국가산단대로68길 12, 205호",
+      msg:"외국인사진필수 9461",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"서린\n010-2653-9461\n대구 달성군 구지면 국가산단대로 68길12 일월 205 호\nFb แมวไสว ใจเหมือนเหล็ก",
+      boxCount:1
+    },
+    {
+      id:"priyarat",
+      kind:"addr",
+      fb:"Priyarat Srisuk",
+      tt:"",
+      name:"Pompam",
+      phone:"010-2742-9405",
+      zip:"53284",
+      address:"경상남도 거제시 거제면 두동로 259-80 거제뷰CC (코스관리동)",
+      msg:"외국인사진필수 9405",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:["images/sheet_priyarat_addr.png"],
+      sheet:true,
+      sheetRaw:"Fb Priyarat Srisuk\n(주소는 아래 캡처 사진)",
+      boxCount:1
+    },
+    {
+      id:"phirata",
+      kind:"addr",
+      fb:"Phirata Kulain",
+      tt:"",
+      name:"Phirata (수)",
+      phone:"010-3606-0514",
+      zip:"50245",
+      address:"경상남도 합천군 초계면 원당3길 39-71 에이원",
+      msg:"외국인사진필수 0514",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"phirata kulain\n경상남도 합천군 초계면원당3 길39-71에이원(수)\n010-3606-0514\nFb Phirata Kulain",
+      boxCount:1
+    },
+    {
+      id:"ariya",
+      kind:"addr",
+      fb:"Ariya Theerasan",
+      tt:"",
+      name:"빱삐",
+      phone:"010-5194-1574",
+      zip:"27659",
+      address:"충청북도 음성군 대소읍 대금로105번길 5 산수화아파트 104동 301호",
+      msg:"외국인사진필수 1574",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"빱삐\n충청북도 음성군 대소면\n대금로 105번길 5\n104동 301호(산수화아파트) 010-51941574\nFb Ariya Theerasan",
+      boxCount:1
+    },
+    {
+      id:"janej",
+      kind:"addr",
+      fb:"Jane Janjila",
+      tt:"",
+      name:"Janeji",
+      phone:"010-3961-7184",
+      zip:"18516",
+      address:"경기도 화성시 정남면 세자로 304-40 보통리, B동 301호",
+      msg:"외국인사진필수 7184",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"주소정보누리집 표기는 '화성시 효행구 정남면 세자로 304-40' (송장은 기존 표기)",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"18516경기 화성시 정남면 세자로 304-40\n보통리,B동 301호\nJaneji 01039617184\nFb Jane Janjila",
+      boxCount:1
+    },
+    {
+      id:"phitjarin",
+      kind:"addr",
+      fb:"พิษฐ์จาริน ศรีสุธรรม",
+      tt:"",
+      name:"พิษฐ์จาริน ศรีสุธรรม",
+      phone:"010-6711-2737",
+      zip:"27856",
+      address:"충청북도 진천군 덕산읍 합목3길 13-2 승화빌 303호",
+      msg:"외국인사진필수 2737",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"시트 신규 · 한글 수령인명 없음(태국어 이름 그대로)",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"충북 진천군 덕산읍 합목3길 13-2. 303호\nพิษฐ์จาริน ศรีสุธรรม 01067112737\nFb พิษฐ์จาริน ศรีสุธรรม",
+      boxCount:1
+    },
+    {
+      id:"aray",
+      kind:"addr",
+      fb:"อาราย ก้อด้าย",
+      tt:"",
+      name:"야니사",
+      phone:"010-5959-2507",
+      zip:"36424",
+      address:"경상북도 영덕군 영덕읍 매정길 328 (오보리 199-1)",
+      msg:"외국인사진필수 2507",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"시트 신규 · 지번 오보리 199-1 → 도로명 매정길 328 검증",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"경북 영덕군 오보리 199-1\n010 5959 2507\n야니사\nFb อาราย ก้อด้าย",
+      boxCount:1
+    },
+    {
+      id:"nana",
+      kind:"addr",
+      fb:"Nana Alpha",
+      tt:"",
+      name:"nana",
+      phone:"010-2184-6398",
+      zip:"38132",
+      address:"경상북도 경주시 금성로426번길 15 행복담을집 103호실",
+      msg:"외국인사진필수 6398",
+      raw:"",
+      amount:null,
+      paid:null,
+      approved:false,
+      hold:false,
+      csNeed:false,
+      cs:"todo",
+      note:"시트 신규 · 도로명·우편번호 38132 검증",
+      photos:[],
+      addrImgs:[],
+      sheet:true,
+      sheetRaw:"경상북도 경주시 금성로426번길 15 (성건동) 성건동, 행복담을집 동\n103호실\n010-21846398nana\nFb Nana Alpha",
+      boxCount:1
+    }
+  ];
+
+  /* ── 작은 도구들 ─────────────────────────── */
+  function $(id){ return document.getElementById(id); }
+  function E(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function readJSON(k, fb){
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }
+    catch (e) { return fb; }
+  }
+  function load(id){
+    var v = readJSON(K_ITEM + id, null);
+    return (v && typeof v === "object") ? v : {};
+  }
+  function seedOf(id){
+    for (var i = 0; i < SEED.length; i++) if (SEED[i].id === id) return SEED[i];
+    return null;
+  }
+  function hiddenList(){
+    var h = readJSON(K_HIDDEN, []);
+    return Array.isArray(h) ? h : [];
+  }
+  function all(){
+    var out = [];
+    var hid = hiddenList();
+    SEED.forEach(function(c){
+      if (hid.indexOf(c.id) === -1) out.push(Object.assign({}, c, load(c.id)));
+    });
+    var ids = readJSON(K_NEWIDS, []);
+    if (Array.isArray(ids)) {
+      ids.slice().reverse().forEach(function(id){
+        if (hid.indexOf(id) !== -1) return;
+        var v = load(id);
+        if (v && v.id === id) out.push(Object.assign({ manual:true }, v));
+      });
+    }
+    return out;
+  }
+
+  /* ── 전체 삭제 / 복구 ────────────────────── */
+  var mgTimer = null;
+  function flashMsg(text){
+    var el = $("mgMsg");
+    el.textContent = text;
+    clearTimeout(mgTimer);
+    mgTimer = setTimeout(function(){ el.textContent = ""; }, 2600);
+  }
+  function backupHas(){
+    var b = readJSON(K_BACKUP, null);
+    return !!(b && b.items && b.items.length);
+  }
+  function refreshManage(){
+    $("restoreBtn").disabled = !backupHas();
+  }
+  function pushBackup(items){
+    if (!items || !items.length) return;
+    var prev = readJSON(K_BACKUP, null) || { items: [], manualIds: [] };
+    var byId = {};
+    ((prev && prev.items) || []).forEach(function(it){ if (it && it.id) byId[it.id] = it; });
+    items.forEach(function(it){ if (it && it.id) byId[it.id] = it; });
+    var mids = (prev && prev.manualIds ? prev.manualIds : []).slice();
+    items.forEach(function(it){
+      if (it && it.manual && mids.indexOf(it.id) === -1) mids.push(it.id);
+    });
+    localStorage.setItem(K_BACKUP, JSON.stringify({ at: new Date().toISOString(), items: Object.values(byId), manualIds: mids }));
+  }
+  function resetAll(){
+    var list = all();
+    var manualIds = readJSON(K_NEWIDS, []);
+    pushBackup(list);
+    var b = readJSON(K_BACKUP, null) || { items: [], manualIds: [] };
+    var mids = (b.manualIds || []).concat(Array.isArray(manualIds) ? manualIds : []);
+    localStorage.setItem(K_BACKUP, JSON.stringify({ at: b.at, items: b.items, manualIds: mids }));
+    localStorage.setItem(K_HIDDEN, JSON.stringify(list.map(function(c){ return c.id; })));
+    localStorage.setItem(K_NEWIDS, JSON.stringify([]));
+    renderAll();
+    refreshManage();
+    flashMsg(t("msg_reset"));
+  }
+  function restoreAll(){
+    var b = readJSON(K_BACKUP, null);
+    if (!b || !b.items || !b.items.length) return;
+    b.items.forEach(function(it){
+      if (!it || !it.id) return;
+      localStorage.setItem(K_ITEM + it.id, JSON.stringify(it));
+    });
+    var ids = readJSON(K_NEWIDS, []);
+    if (!Array.isArray(ids)) ids = [];
+    (b.manualIds || []).forEach(function(id){ if (ids.indexOf(id) === -1) ids.push(id); });
+    localStorage.setItem(K_NEWIDS, JSON.stringify(ids));
+    localStorage.setItem(K_HIDDEN, JSON.stringify([]));
+    localStorage.removeItem(K_BACKUP);
+    renderAll();
+    refreshManage();
+    flashMsg(t("msg_restored"));
+  }
+  function showConfirm(on){
+    $("resetBtn").hidden = on;
+    $("restoreBtn").hidden = on;
+    $("mgConfirm").hidden = !on;
+  }
+  $("resetBtn").addEventListener("click", function(){ showConfirm(true); });
+  $("confirmCancelBtn").addEventListener("click", function(){ showConfirm(false); });
+  $("confirmResetBtn").addEventListener("click", function(){ showConfirm(false); resetAll(); });
+  $("restoreBtn").addEventListener("click", restoreAll);
+  function esc(v){ return (v === null || v === undefined) ? "" : String(v); }
+  function won(n){
+    if (n === null || n === undefined || n === "" || isNaN(Number(n))) return null;
+    return Number(n).toLocaleString("ko-KR") + wonSuffix();
+  }
+  function hasAddr(c){ return !!(c.address && String(c.address).trim()); }
+  function addrState(c){
+    if (c.hold) return "hold";
+    if (c.approved) return "ready";          /* 송장 대상 = 승인만 (입금과 무관) */
+    if (c.csNeed && c.cs !== "done") return "cs";
+    return "wait";
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+  function save(id, patch, rerender){
+    var base = seedOf(id) || {};
+    var merged = Object.assign({}, base, load(id), patch, { id: id });
+    try { localStorage.setItem(K_ITEM + id, JSON.stringify(merged)); }
+    catch (e) { toast(t("toast_storage")); return; }
+    if (rerender !== false) renderAll();
+  }
+
+  /* ══════════════════════════════════════════════════
+     💬 CS 진행: 직원이 새로 접수한 건(fbcs_cs_*) + 주소록 고객의 CS
+     · 한 목록으로 합쳐서 보고, 같은 3단계(todo/doing/done)로 움직입니다.
+     · 새 접수 건은 주소록에 넣지 않아 승인·송장·입금 목록을 흐리지 않습니다.
+     ══════════════════════════════════════════════════ */
+  function nowISO(){ return new Date().toISOString(); }
+  function shortTime(iso){
+    var d = new Date(iso || "");
+    if (isNaN(d.getTime())) return "";
+    function p(n){ return ("0" + n).slice(-2); }
+    return LANG === "th"
+      ? (p(d.getDate()) + "/" + p(d.getMonth() + 1) + " " + p(d.getHours()) + ":" + p(d.getMinutes()))
+      : (p(d.getMonth() + 1) + "/" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()));
+  }
+  function loadCs(id){
+    var v = readJSON(K_CS_ITEM + id, null);
+    return (v && typeof v === "object" && v.id === id) ? v : null;
+  }
+  function csIds(){ var a = readJSON(K_CS_IDS, []); return Array.isArray(a) ? a : []; }
+  function csRecords(){
+    var out = [];
+    all().forEach(function(c){
+      if (c.csNeed) out.push(Object.assign({}, c, { _src: "item", csNeed: true }));
+    });
+    csIds().slice().reverse().forEach(function(id){
+      var v = loadCs(id);
+      if (!v) return;
+      out.push(Object.assign({}, v, { _src: "cs", csNeed: true }));
+    });
+    /* 접수 시각이 있는 건을 최신순으로 앞에, 나머지는 원래 순서대로 */
+    var has = [], not = [];
+    out.forEach(function(c){ (c.csAt ? has : not).push(c); });
+    has.sort(function(a, b){ return new Date(b.csAt) - new Date(a.csAt); });
+    return has.concat(not);
+  }
+  function saveCsRec(c, patch, rerender){
+    if (!c) return;
+    if (c._src === "cs") {
+      var merged = Object.assign({}, loadCs(c.id) || {}, patch, { id: c.id });
+      try { localStorage.setItem(K_CS_ITEM + c.id, JSON.stringify(merged)); }
+      catch (e) { toast(t("toast_storage")); return; }
+      if (rerender !== false) renderAll();
+    } else {
+      save(c.id, patch, rerender);
+    }
+  }
+  function csStampText(c){
+    return c.cs === "done" ? t("csf_done") : (c.cs === "doing" ? t("csf_doing") : t("csf_todo"));
+  }
+  function setCsStage(c, stage, noteVal){
+    var patch = { csNeed: true, cs: stage };
+    if (!c.csAt) patch.csAt = nowISO();
+    if (stage === "done") patch.csDoneAt = nowISO();
+    if (stage !== "done") patch.csDoneAt = null;
+    if (noteVal !== undefined) patch.note = noteVal;
+    saveCsRec(c, patch);
+  }
+
+  /* ── 확대 모달 ───────────────────────────── */
+  function openZoom(src, cap){
+    $("zoomImg").src = src;
+    $("zoomCap").textContent = cap || "";
+    $("zoom").classList.add("open");
+  }
+  $("zoom").addEventListener("click", function(){ $("zoom").classList.remove("open"); $("zoomImg").removeAttribute("src"); });
+  $("zoomClose").addEventListener("click", function(ev){ ev.stopPropagation(); $("zoom").classList.remove("open"); });
+
+  function photoInfo(p){
+    if (typeof p === "string") {
+      if (p.indexOf("addr:") === 0) return { src: p.slice(5), kind: "addr" };
+      if (p.indexOf("slip:") === 0) return { src: p.slice(5), kind: "slip" };
+      if (p.indexOf("cs:") === 0) return { src: p.slice(3), kind: "cs" };
+      return { src: p, kind: "slip" };
+    }
+    if (!p || !p.src) return null;
+    var k = (p.kind === "addr" || p.kind === "cs") ? p.kind : "slip";
+    return { src: p.src, kind: k };
+  }
+  function photoRow(photos, cap){
+    if (!photos || !photos.length) return null;
+    var slips = [], addrs = [], css = [];
+    photos.forEach(function(p){
+      var pi = photoInfo(p);
+      if (!pi) return;
+      if (pi.kind === "addr") addrs.push(pi.src);
+      else if (pi.kind === "cs") css.push(pi.src);
+      else slips.push(pi.src);
+    });
+    var box = E("div", null);
+    box.style.cssText = "display:flex;flex-direction:column;gap:7px;";
+    function group(list, label, tag, cls){
+      if (!list.length) return;
+      var g = E("div", "thumbs");
+      g.appendChild(E("div", "cap", label));
+      var ico = cls === "addr" ? "🏠 " : (cls === "cs" ? "📷 " : "💸 ");
+      list.forEach(function(src, i){
+        var wrap = E("div", "shot");
+        var im = document.createElement("img");
+        im.src = src;
+        im.alt = tag + " " + (i + 1);
+        im.loading = "lazy";
+        im.addEventListener("click", function(){ openZoom(src, tag + " · " + t("tap_zoom")); });
+        wrap.appendChild(im);
+        wrap.appendChild(E("span", "shot-tag " + (cls === "addr" ? "k-addr" : (cls === "cs" ? "k-cs" : "k-slip")), "[" + ico + tag + "]"));
+        g.appendChild(wrap);
+      });
+      box.appendChild(g);
+    }
+    group(slips, t("cap_slip"), t("tag_slip"), "slip");
+    group(addrs, t("cap_addr"), t("tag_addr"), "addr");
+    group(css, t("cap_cs"), t("tag_cs"), "cs");
+    return box.childNodes.length ? box : null;
+  }
+
+  /* 사진 모우기: 입금 캡처(photos) + 주소 사진(addrImgs) + CS 사진(csPhotos) — 같은 사진은 한 번만 */
+  function photoList(c){
+    var out = [], seen = {};
+    function push(p, forceKind){
+      var pi = photoInfo(p);
+      if (!pi) return;
+      if (seen[pi.src]) return;
+      seen[pi.src] = 1;
+      out.push({ src: pi.src, kind: forceKind || pi.kind });
+    }
+    ((c && c.photos) || []).forEach(function(p){ push(p); });
+    (c && Array.isArray(c.addrImgs) ? c.addrImgs : []).forEach(function(p){ push(p, "addr"); });
+    (c && Array.isArray(c.csPhotos) ? c.csPhotos : []).forEach(function(p){ push(p, "cs"); });
+    return out;
+  }
+
+  /* ── 바코드 (id 해시) ────────────────────── */
+  function barcode(id){
+    var h = 0, i;
+    for (i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    var pos = 0, stops = [];
+    for (i = 0; i < 13; i++) {
+      h = (h * 1103515245 + 12345) >>> 0;
+      var w = 1 + (h % 3);
+      stops.push("var(--ink) " + pos + "px " + (pos + w) + "px");
+      pos += w;
+      var g = 1 + ((h >> 7) % 3);
+      stops.push("transparent " + pos + "px " + (pos + g) + "px");
+      pos += g;
+    }
+    var d = E("div", "bar");
+    d.style.backgroundImage = "linear-gradient(90deg," + stops.join(",") + ")";
+    d.style.backgroundSize = pos + "px 100%";
+    d.style.backgroundRepeat = "repeat-x";
+    return d;
+  }
+
+  /* ── 상태 배지 ───────────────────────────── */
+  function statusBadges(c){
+    var wrap = E("div", "t-badges");
+    if (c.hold) wrap.appendChild(E("span", "b hold", t("b_hold")));
+    /* 송장 대상은 승인만으로 결정 — 입금은 따로 표시 */
+    if (!c.hold && c.approved) wrap.appendChild(E("span", "b ready", t("b_ready")));
+    if (c.paid === true) wrap.appendChild(E("span", "b done", t("pay_done")));
+    else if (c.paid === false) wrap.appendChild(E("span", "b wait", t("b_unpaid")));
+    else wrap.appendChild(E("span", "b done", t("b_paidchk")));
+    if (c.csNeed) {
+      wrap.appendChild(E("span", "b " + (c.cs === "done" ? "done" : "cs"),
+        c.cs === "done" ? t("b_cs_done") : (c.cs === "doing" ? t("b_cs_doing") : t("b_cs_todo"))));
+    }
+    if (c.approved) wrap.appendChild(E("span", "b done", t("b_addr_ok")));
+    else if (hasAddr(c)) wrap.appendChild(E("span", "b done", t("b_addr_unapproved")));
+    else wrap.appendChild(E("span", "b wait", t("b_no_addr")));
+    if (c.sheet) wrap.appendChild(E("span", "b done", t("b_sheet")));
+    return wrap;
+  }
+
+  /* ── KPI ─────────────────────────────────── */
+  function renderKpis(){
+    var list = all();
+    var csOpen = csRecords().filter(function(c){ return c.cs !== "done"; }).length;
+    var waitAddr = list.filter(function(c){ return c.paid === true && !c.approved && !c.hold; }).length;
+    var ready = list.filter(function(c){ return !!c.approved && !c.hold; }).length;   /* 입금과 무관 */
+    var hold = list.filter(function(c){ return !!c.hold; }).length;
+    var box = $("kpis");
+    box.textContent = "";
+    [
+      { cls:"", k:"kpi_all", th:"ลูกค้าทั้งหมด", v:list.length },
+      { cls:"k-cs", k:"kpi_cs", th:"ต้องตอบ", v:csOpen },
+      { cls:"k-wait", k:"kpi_wait", th:"โอนแล้ว รออนุมัติ", v:waitAddr },
+      { cls:"k-ready", k:"kpi_ready", th:"รอใบปะหน้า", v:ready },
+      { cls:"k-hold", k:"kpi_hold", th:"พักรวมส่ง", v:hold }
+    ].forEach(function(k){
+      var d = E("div", "kpi " + k.cls);
+      var l = E("div", "kpi-l", t(k.k));
+      l.appendChild(E("span", "th", k.th));
+      d.appendChild(l);
+      d.appendChild(E("div", "kpi-v", k.v));
+      box.appendChild(d);
+    });
+  }
+
+  /* ── 탭 전환 (순서: 👀 사장 확인 → ➕ 직원 등록 → CJ 송장 → 입금·주문 → CS) ── */
+  var TABS = ["owner", "add", "ship", "pay", "cs"];
+  var tab = "owner";
+  function setTab(t){
+    if (TABS.indexOf(t) === -1) t = "owner";
+    tab = t;
+    TABS.forEach(function(k){
+      $("pane-" + k).hidden = (k !== t);
+    });
+    Array.prototype.forEach.call($("tabs").children, function(b){
+      b.classList.toggle("active", b.dataset.tab === t);
+    });
+    $("actionbar").hidden = (t !== "ship");
+    /* 다른 탭에 갔다 오면 저장본 보기 → 지금 작업으로 (헷갈리지 않게) */
+    if (t !== "ship") { viewDate = null; newPending = false; pickOpen = false; }
+    if (t === "ship") renderShip();
+  }
+  $("tabs").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-tab]");
+    if (b) { setTab(b.dataset.tab); window.scrollTo(0, 0); }
+  });
+
+  /* ── 탭4: CS · 확인 ─────────────────────── */
+  var csFilter = "all";
+  var FILTERS = [
+    { id:"all", k:"csf_all" },
+    { id:"todo", k:"csf_todo" },
+    { id:"doing", k:"csf_doing" },
+    { id:"done", k:"csf_done" }
+  ];
+  function matchFilter(c, f){
+    if (f === "all") return !!c.csNeed;   /* CS 탭은 CS 건만 — 배송·입금과 무관 */
+    if (f === "todo") return !!(c.csNeed && c.cs !== "done" && c.cs !== "doing");
+    if (f === "doing") return !!(c.csNeed && c.cs === "doing");
+    if (f === "done") return !!(c.csNeed && c.cs === "done");
+    return true;
+  }
+
+  function renderCsChips(){
+    var list = csRecords();
+    var box = $("csChips");
+    box.textContent = "";
+    FILTERS.forEach(function(f){
+      var n = list.filter(function(c){ return matchFilter(c, f.id); }).length;
+      var b = E("button", "chip" + (csFilter === f.id ? " active" : ""));
+      b.type = "button";
+      b.appendChild(E("span", null, t(f.k)));
+      b.appendChild(E("span", "n", n));
+      b.addEventListener("click", function(){ csFilter = f.id; renderCsChips(); renderCsList(); });
+      box.appendChild(b);
+    });
+  }
+
+  function payControl(c){
+    var row = E("div", "paybtns");
+    var pd = (c.paid === true), np = (c.paid === false);
+    var b1 = E("button", "mini" + (pd ? " on-pay" : ""), t("pay_done"));
+    b1.type = "button";
+    b1.addEventListener("click", function(){
+      save(c.id, { paid: true });
+      toast(t("toast_paid"));
+    });
+    var b2 = E("button", "mini" + (np ? " on-nopay" : ""), t("pay_none"));
+    b2.type = "button";
+    b2.addEventListener("click", function(){
+      save(c.id, { paid: false });
+      toast(t("toast_unpaid"));
+    });
+    row.appendChild(b1);
+    row.appendChild(b2);
+    return row;
+  }
+
+  function stampOf(c){
+    var v = won(c.amount);
+    if (v === null) {
+      var u = E("span", "stamp unknown", t("amount_none"));
+      return u;
+    }
+    if (c.paid === true) return E("span", "stamp paid", v);
+    if (c.paid === false) return E("span", "stamp unpaid", v);
+    return E("span", "stamp unknown", v);
+  }
+
+  /* 사장 확인 카드의 CS 칸 — 누를 때마다 다음 단계로
+     확인필요 → 🟡 처리중 → ✅ 문제 해결 (해결된 칸을 누르면 CS 탭으로) */
+  function csControl(c){
+    var row = E("div", "csprog");
+    if (!c.csNeed) {
+      var mk = E("button", "btn ghost wide", t("cs_mark"));
+      mk.type = "button";
+      mk.addEventListener("click", function(){
+        save(c.id, { csNeed: true, cs: (c.cs === "done" ? "todo" : (c.cs || "todo")), csAt: c.csAt || nowISO() });
+        toast(t("toast_cs_on"));
+      });
+      row.appendChild(mk);
+      return row;
+    }
+    var stage = (c.cs === "done") ? "done" : (c.cs === "doing" ? "doing" : "todo");
+    var adv = E("button", "btn wide cstap " + stage);
+    adv.type = "button";
+    adv.appendChild(E("span", null, csStampText(c)));
+    adv.appendChild(E("span", "th", stage === "done" ? t("cs_done_tap") : t("cs_tap_next")));
+    adv.addEventListener("click", function(){
+      if (stage === "done") { openCsTab(c.id); return; }
+      if (stage === "doing") { setCsStage(c, "done"); toast(t("toast_cs_done")); }
+      else { setCsStage(c, "doing"); toast(t("toast_cs_doing")); }
+    });
+    row.appendChild(adv);
+    var jb = E("button", "btn ghost", t("cs_open_tab"));
+    jb.type = "button";
+    jb.addEventListener("click", function(){ openCsTab(c.id); });
+    row.appendChild(jb);
+    return row;
+  }
+
+  /* CS 탭을 열어 해당 고객 카드로 이동 */
+  function openCsTab(id){
+    csFilter = "all";
+    setTab("cs");
+    renderCsChips();
+    renderCsList();
+    var el = null;
+    try { el = document.getElementById("csrow_" + id); } catch (e) { el = null; }
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); return; } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function renderCsList(){
+    var allCs = csRecords();
+    var list = allCs.filter(function(c){ return matchFilter(c, csFilter); });
+    var box = $("csList");
+    box.textContent = "";
+    if (!list.length) {
+      box.appendChild(E("div", "empty", allCs.length ? t("cs_empty") : t("cs_empty_all")));
+      return;
+    }
+    list.forEach(function(c){
+      var stage = (c.cs === "done") ? "done" : (c.cs === "doing" ? "doing" : "todo");
+      var card = E("div", "ticket " + (stage === "done" ? "s-ready" : (stage === "doing" ? "s-wait" : "s-cs")));
+      card.id = "csrow_" + c.id;
+
+      var head = E("div", "t-heada");
+      var lt = E("div", null);
+      lt.style.minWidth = "0";
+      var nm = E("div", "t-name", esc(c.fb) || esc(c.name) || t("no_name"));
+      if (c.name && c.fb) nm.appendChild(E("span", "ko", t("lbl_receiver") + c.name));
+      if (c.tt) nm.appendChild(E("span", "ko", t("lbl_tt") + c.tt));
+      lt.appendChild(nm);
+      head.appendChild(lt);
+
+      /* 상태 도장 — 눌러도 다음 단계로 (사장 확인 카드와 같은 방식) */
+      var pill = E("button", "csstamp " + stage, csStampText(c));
+      pill.type = "button";
+      pill.addEventListener("click", function(){
+        if (stage === "done") return;
+        setCsStage(c, stage === "doing" ? "done" : "doing");
+        toast(stage === "doing" ? t("toast_cs_done") : t("toast_cs_doing"));
+      });
+      head.appendChild(pill);
+      card.appendChild(head);
+
+      var mt = E("div", "csmeta");
+      if (c._src === "cs") mt.appendChild(E("span", null, t("cs_staff_tag")));
+      if (c.csAt) mt.appendChild(E("span", null, t("cs_at").replace("{at}", shortTime(c.csAt))));
+      if (stage === "done" && c.csDoneAt) mt.appendChild(E("span", null, t("cs_done_at").replace("{at}", shortTime(c.csDoneAt))));
+      if (mt.childNodes.length) card.appendChild(mt);
+
+      /* 문제 내용 */
+      var issue = String(c.issue || "").trim();
+      card.appendChild(E("div", "csissue" + (stage === "done" ? " done" : ""), issue || t("cs_no_issue")));
+
+      /* 주소가 있는 고객이면 어느 주문인지 한 줄로 */
+      if (hasAddr(c) || c.phone) {
+        var meta = E("div", "t-meta");
+        meta.appendChild(E("b", null, (c.name || t("receiver_undecided"))));
+        if (c.phone) meta.appendChild(document.createTextNode(" · " + c.phone));
+        if (hasAddr(c)) {
+          meta.appendChild(document.createElement("br"));
+          meta.appendChild(document.createTextNode((c.zip ? "[" + c.zip + "] " : "") + c.address));
+        }
+        card.appendChild(meta);
+      }
+
+      var ph = photoRow(photoList(c), t("photo_cap"));
+      if (ph) card.appendChild(ph);
+
+      /* 진행 메모 — 버튼을 누를 때 이 내용까지 같이 저장 */
+      var nf = E("div", "field");
+      nf.appendChild(E("span", null, t("cs_note")));
+      var ta = E("textarea", "in");
+      ta.placeholder = t("ph_note");
+      ta.value = c.note || "";
+      var tmr = null;
+      ta.addEventListener("input", function(){
+        clearTimeout(tmr);
+        tmr = setTimeout(function(){ saveCsRec(c, { note: ta.value }, false); }, 450);
+      });
+      ta.addEventListener("blur", function(){ saveCsRec(c, { note: ta.value }, false); });
+      nf.appendChild(ta);
+      card.appendChild(nf);
+
+      var prog = E("div", "csprog");
+      function noteNow(){ return String(ta.value || ""); }
+      if (stage === "todo") {
+        var bd = E("button", "btn warn wide", t("btn_cs_doing"));
+        bd.type = "button";
+        bd.addEventListener("click", function(){
+          setCsStage(c, "doing", noteNow());
+          toast(t("toast_cs_doing"));
+        });
+        prog.appendChild(bd);
+      }
+      if (stage !== "done") {
+        var dok = E("button", "btn good wide", t("btn_cs_done"));
+        dok.type = "button";
+        dok.addEventListener("click", function(){
+          setCsStage(c, "done", noteNow());
+          toast(t("toast_cs_done"));
+        });
+        prog.appendChild(dok);
+      } else {
+        var back = E("button", "btn wide", t("btn_cs_reopen"));
+        back.type = "button";
+        back.addEventListener("click", function(){
+          setCsStage(c, "todo", noteNow());
+          toast(t("toast_cs_reopen"));
+        });
+        prog.appendChild(back);
+      }
+      card.appendChild(prog);
+
+      var go = E("div", "rowbtn");
+      if (c._src === "item") {
+        var gb = E("button", "btn ghost", t("btn_addr_review"));
+        gb.type = "button";
+        gb.addEventListener("click", function(){ jumpToAddr(c.id); });
+        go.appendChild(gb);
+        var off = E("button", "btn ghost", t("cs_unmark"));
+        off.type = "button";
+        off.addEventListener("click", function(){
+          save(c.id, { csNeed: false });
+          toast(t("toast_cs_off"));
+        });
+        go.appendChild(off);
+      } else {
+        var del = E("button", "btn ghost", t("btn_cs_delete"));
+        del.type = "button";
+        del.addEventListener("click", function(){ armDeleteCs(c, del); });
+        go.appendChild(del);
+      }
+      card.appendChild(go);
+
+      box.appendChild(card);
+    });
+  }
+
+  /* ── 직원 CS 접수표 ──────────────────────── */
+  var csPending = [];
+  var CS_MAX = 4;
+  var CS_QUICK = ["csq_nodeliver", "csq_return", "csq_broken", "csq_exchange", "csq_pay", "csq_addr"];
+
+  /* 고객 고르기: 주소록 22명 + 새 이름 직접 입력 */
+  function renderCsPick(){
+    var sel = $("csPick");
+    if (!sel) return;
+    var keep = String(sel.value || "");
+    sel.textContent = "";
+    var o0 = E("option", null, t("cs_pick_ph"));
+    o0.value = "";
+    sel.appendChild(o0);
+    all().forEach(function(c){
+      var label = (c.fb || c.name || c.id) + ((c.fb && c.name) ? " · " + c.name : "");
+      var o = E("option", null, label);
+      o.value = c.id;
+      sel.appendChild(o);
+    });
+    var on = E("option", null, t("cs_pick_new"));
+    on.value = "__new__";
+    sel.appendChild(on);
+    sel.value = keep;
+    $("csNewWrap").hidden = (String(sel.value || "") !== "__new__");
+  }
+
+  function renderCsQuick(){
+    var box = $("csQuick");
+    if (!box) return;
+    box.textContent = "";
+    CS_QUICK.forEach(function(k){
+      var b = E("button", null, t(k));
+      b.type = "button";
+      b.addEventListener("click", function(){
+        var ta = $("csIssue");
+        var cur = String(ta.value || "").replace(/\s+$/, "");
+        ta.value = cur ? (cur + ", " + t(k)) : t(k);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderCsPending(){
+    var pv = $("csPreview");
+    if (!pv) return;
+    pv.textContent = "";
+    csPending.forEach(function(p, idx){
+      var wrap = E("div", "shot pv");
+      var im = document.createElement("img");
+      im.src = p.src;
+      im.style.cssText = "width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid var(--line);";
+      im.addEventListener("click", function(){ openZoom(p.src, t("tag_cs") + " · " + t("tap_zoom")); });
+      wrap.appendChild(im);
+      var rm = E("button", "rm", "✕");
+      rm.type = "button";
+      rm.addEventListener("click", function(){
+        csPending.splice(idx, 1);
+        renderCsPending();
+      });
+      wrap.appendChild(rm);
+      pv.appendChild(wrap);
+    });
+    var st = $("csPasteStat");
+    if (st) {
+      if (csPending.length) {
+        st.textContent = t("cs_photo_n").replace("{n}", csPending.length);
+        st.hidden = false;
+      } else {
+        st.hidden = true;
+      }
+    }
+  }
+
+  function addCsFiles(files){
+    var arr = Array.prototype.slice.call(files || []);
+    if (!arr.length) return;
+    var room = CS_MAX - csPending.length;
+    if (room <= 0) { toast(t("photo_max")); return; }
+    if (arr.length > room) { arr = arr.slice(0, room); toast(t("photo_max")); }
+    Promise.all(arr.map(resizeImage)).then(function(list){
+      list.forEach(function(src){ if (src) csPending.push({ kind: "cs", src: src }); });
+      renderCsPending();
+    });
+  }
+
+  function resetCsForm(){
+    $("csIssue").value = "";
+    $("csNewName").value = "";
+    $("csPick").value = "";
+    $("csNewWrap").hidden = true;
+    csPending = [];
+    renderCsPending();
+  }
+
+  /* ➕ CS 등록 — 기존 고객이면 그 고객 레코드에 CS 를 달고,
+     새 이름이면 fbcs_cs_{id} 로 따로 접수합니다. */
+  function registerCs(){
+    var pick = String($("csPick").value || "");
+    var issue = String($("csIssue").value || "").trim();
+    var newName = String($("csNewName").value || "").trim();
+    var photos = csPending.map(function(p){ return { kind: "cs", src: p.src }; });
+
+    if (pick && pick !== "__new__") {
+      var prev = Object.assign({}, seedOf(pick) || {}, load(pick));
+      var mergedIssue = issue || String(prev.issue || "").trim();
+      var mergedPhotos = ((prev.photos) || []).slice();
+      photos.forEach(function(p){
+        var dup = mergedPhotos.some(function(q){ var qi = photoInfo(q); return qi && qi.src === p.src; });
+        if (!dup) mergedPhotos.push(p);
+      });
+      csFilter = "all";
+      save(pick, {
+        csNeed: true,
+        cs: (prev.cs === "done" ? "todo" : (prev.cs || "todo")),
+        issue: mergedIssue,
+        csAt: prev.csAt || nowISO(),
+        csDoneAt: null,
+        photos: mergedPhotos
+      });
+      resetCsForm();
+      toast(t("cs_registered_at").replace("{name}", (prev.fb || prev.name || pick)));
+      return;
+    }
+
+    if (pick === "__new__" || newName) {
+      if (!newName && !issue) { toast(t("cs_need_pick")); return; }
+      var id = "cs_" + Date.now();
+      var rec = {
+        id: id, kind: "cs", fb: newName || issue.slice(0, 24), issue: issue,
+        photos: photos, csNeed: true, cs: "todo", note: "",
+        csAt: nowISO(), csDoneAt: null
+      };
+      try { localStorage.setItem(K_CS_ITEM + id, JSON.stringify(rec)); }
+      catch (e) { toast(t("toast_storage")); return; }
+      var ids = csIds();
+      ids.push(id);
+      try { localStorage.setItem(K_CS_IDS, JSON.stringify(ids)); } catch (e2) {}
+      csFilter = "all";
+      resetCsForm();
+      renderAll();
+      toast(t("cs_registered"));
+      return;
+    }
+
+    toast(t("cs_need_pick"));
+  }
+
+  /* 직원 접수 건 지우기 — 한 번 더 눌러야 지워짐 */
+  var csDelArm = null;
+  function disarmCsDelete(){
+    if (!csDelArm) return;
+    clearTimeout(csDelArm.timer);
+    if (csDelArm.btn) csDelArm.btn.textContent = t("btn_cs_delete");
+    csDelArm = null;
+  }
+  function armDeleteCs(c, btn){
+    if (csDelArm && csDelArm.id === c.id) {
+      disarmCsDelete();
+      deleteCsRecord(c);
+      return;
+    }
+    disarmCsDelete();
+    if (btn) {
+      btn.textContent = t("cs_del_arm");
+      try { btn.classList.add("danger"); } catch (e) {}
+    }
+    csDelArm = {
+      id: c.id,
+      btn: btn,
+      timer: setTimeout(function(){ disarmCsDelete(); }, 3500)
+    };
+  }
+  function deleteCsRecord(c){
+    try { localStorage.removeItem(K_CS_ITEM + c.id); } catch (e) {}
+    try { localStorage.setItem(K_CS_IDS, JSON.stringify(csIds().filter(function(i){ return i !== c.id; }))); } catch (e2) {}
+    csDelArm = null;
+    renderAll();
+    toast(t("toast_cs_deleted"));
+  }
+
+  /* 접수표 접힘 상태는 이 기기에서만 기억 (직원은 펼침, 사장은 접어 두고 진행) */
+  (function(){
+    var box = $("csIntake");
+    if (!box) return;
+    try { if (sessionStorage.getItem("fbcs_cs_open") === "0") box.open = false; } catch (e) {}
+    box.addEventListener("toggle", function(){
+      try { sessionStorage.setItem("fbcs_cs_open", box.open ? "1" : "0"); } catch (e) {}
+    });
+  })();
+
+  $("csPick").addEventListener("change", function(){
+    var sel = $("csPick");
+    var isNew = (String(sel.value || "") === "__new__");
+    $("csNewWrap").hidden = !isNew;
+    if (isNew) { try { $("csNewName").focus(); } catch (e) {} }
+  });
+  $("csPhotos").addEventListener("change", function(ev){
+    addCsFiles(ev.target.files);
+    ev.target.value = "";
+  });
+  $("csAddBtn").addEventListener("click", registerCs);
+  /* 접수표 안에 사진을 붙여넣어도 됨 (글자는 그대로) */
+  $("csIntake").addEventListener("paste", function(ev){
+    var files = imageFilesFrom(ev.clipboardData || window.clipboardData);
+    if (!files.length) return;
+    if (ev.preventDefault) ev.preventDefault();
+    addCsFiles(files);
+  });
+
+  /* ── 탭3: 입금 · 주문 ───────────────────── */
+  var payFilter = "all";
+  var PAY_FILTERS = [
+    { id:"all", k:"payf_all" },
+    { id:"unpaid", k:"payf_unpaid" },
+    { id:"check", k:"payf_check" },
+    { id:"paid", k:"payf_paid" }
+  ];
+  function matchPayFilter(c, f){
+    if (f === "all") return true;
+    if (f === "unpaid") return c.paid === false;
+    if (f === "check") return c.paid !== true && c.paid !== false;
+    if (f === "paid") return c.paid === true;
+    return true;
+  }
+  /* 입금은 고객 누구나 따로 체크 — 주문 금액이 없어도 목록에 나온다(송장·CS와 무관) */
+  function payList(){
+    return all().filter(function(c){ return matchPayFilter(c, payFilter); });
+  }
+  function renderPayChips(){
+    var base = all();
+    var box = $("payChips");
+    box.textContent = "";
+    PAY_FILTERS.forEach(function(f){
+      var n = base.filter(function(c){ return matchPayFilter(c, f.id); }).length;
+      var b = E("button", "chip" + (payFilter === f.id ? " active" : ""));
+      b.type = "button";
+      b.appendChild(E("span", null, t(f.k)));
+      b.appendChild(E("span", "n", n));
+      b.addEventListener("click", function(){ payFilter = f.id; renderPayChips(); renderPayList(); });
+      box.appendChild(b);
+    });
+  }
+  function renderPayList(){
+    var list = payList();
+    var box = $("payList");
+    box.textContent = "";
+    if (!list.length) {
+      box.appendChild(E("div", "empty", t("pay_empty")));
+      return;
+    }
+    list.forEach(function(c){
+      var card = E("div", "ticket s-" + addrState(c));
+
+      var head = E("div", "t-heada");
+      var left = E("div", null);
+      left.style.minWidth = "0";
+      var nm = E("div", "t-name", esc(c.fb) || t("no_name"));
+      if (c.tt) nm.appendChild(E("span", "ko", t("lbl_tt") + c.tt));
+      if (c.name) nm.appendChild(E("span", "ko", t("lbl_receiver") + c.name));
+      left.appendChild(nm);
+      head.appendChild(left);
+      head.appendChild(E("div", "t-id", c.id));
+      card.appendChild(head);
+
+      card.appendChild(statusBadges(c));
+
+      if (hasAddr(c)) {
+        var meta = E("div", "t-meta");
+        meta.appendChild(E("b", null, (c.name || t("receiver_undecided"))));
+        meta.appendChild(document.createTextNode(" · " + (c.phone || t("no_phone"))));
+        meta.appendChild(document.createElement("br"));
+        meta.appendChild(document.createTextNode((c.zip ? "[" + c.zip + "] " : "") + c.address));
+        card.appendChild(meta);
+      }
+
+      var pay = E("div", "payrow");
+      pay.appendChild(stampOf(c));
+      pay.appendChild(payControl(c));
+      card.appendChild(pay);
+
+      // 금액 칸 — 입금 화면에서 직접 적을 수 있음 (송장·CS와 별개)
+      var af = E("div", "field");
+      af.appendChild(E("span", null, t("lbl_amount")));
+      var ai = E("input", "in");
+      ai.type = "number";
+      ai.inputMode = "numeric";
+      ai.min = "0";
+      ai.step = "1000";
+      ai.value = (c.amount === null || c.amount === undefined || c.amount === "") ? "" : String(c.amount);
+      ai.placeholder = t("ph_amount");
+      ai.addEventListener("change", function(){
+        var v = String(ai.value || "").trim();
+        save(c.id, { amount: v === "" ? null : Number(v) });
+      });
+      af.appendChild(ai);
+      card.appendChild(af);
+
+      if (c.raw) {
+        card.appendChild(E("div", "eyebrow", t("lbl_order")));
+        card.appendChild(E("div", "raw" + (/[\u0E00-\u0E7F]/.test(c.raw) ? " th" : ""), c.raw));
+      }
+
+      var ph = photoRow(photoList(c), t("photo_cap"));
+      if (ph) card.appendChild(ph);
+
+      var go = E("div", "rowbtn");
+      var gb = E("button", "btn ghost", t("btn_addr_review"));
+      gb.type = "button";
+      gb.addEventListener("click", function(){ jumpToAddr(c.id); });
+      go.appendChild(gb);
+      card.appendChild(go);
+
+      box.appendChild(card);
+    });
+  }
+
+  /* ── 탭1: 주소 등록 · 검수 ───────────────── */
+  var addrIdx = 0;
+  var addrFilter = "all";
+  var ADDR_FILTERS = [
+    { id:"all", k:"a_all" },
+    { id:"review", k:"a_review" },
+    { id:"sheet", k:"a_sheet" },
+    { id:"noaddr", k:"a_noaddr" },
+    { id:"hold", k:"a_hold" }
+  ];
+  function matchAddr(c, f){
+    if (f === "all") return true;
+    if (f === "review") return !c.hold && !c.approved;
+    if (f === "sheet") return !!c.sheet;
+    if (f === "noaddr") return !hasAddr(c);
+    if (f === "hold") return !!c.hold;
+    return true;
+  }
+  function addrList(){ return all().filter(function(c){ return matchAddr(c, addrFilter); }); }
+  function jumpToAddr(id){
+    addrFilter = "all";
+    var list = addrList();
+    var i = list.findIndex(function(c){ return c.id === id; });
+    addrIdx = i >= 0 ? i : 0;
+    setTab("owner");
+    renderAddr();
+    var p = $("addrPager");
+    if (p && p.scrollIntoView) {
+      try { p.scrollIntoView({ block: "start", behavior: "smooth" }); return; } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function renderAddrFilterRow(){
+    var list = all();
+    var box = $("addrFilter");
+    box.textContent = "";
+    ADDR_FILTERS.forEach(function(f){
+      var n = list.filter(function(c){ return matchAddr(c, f.id); }).length;
+      var b = E("button", "chip" + (addrFilter === f.id ? " active" : ""));
+      b.type = "button";
+      b.appendChild(E("span", null, t(f.k)));
+      b.appendChild(E("span", "n", n));
+      b.addEventListener("click", function(){ addrFilter = f.id; addrIdx = 0; renderAddr(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderAddr(){
+    renderAddrFilterRow();
+    var list = addrList();
+    if (addrIdx >= list.length) addrIdx = Math.max(0, list.length - 1);
+    if (addrIdx < 0) addrIdx = 0;
+    var cur = list[addrIdx] || null;
+
+    $("addrWho").textContent = cur ? (cur.fb || t("no_name")) : "-";
+    $("addrPos").textContent = cur ? ((addrIdx + 1) + " / " + list.length + " · " + t("pos_approved") + " " +
+      all().filter(function(c){ return c.approved && !c.hold; }).length + " · " + t("pos_hold") + " " +
+      all().filter(function(c){ return !!c.hold; }).length + " / " + all().length) : "-";
+
+    // 고객 칩
+    var chips = $("addrChips");
+    chips.textContent = "";
+    list.forEach(function(c, i){
+      var st = addrState(c);
+      var b = E("button", "cchip" + (i === addrIdx ? " cur" : ""));
+      b.type = "button";
+      b.appendChild(E("span", "d " + st));
+      b.appendChild(E("span", "nm", (c.name || c.fb || c.id)));
+      b.addEventListener("click", function(){ addrIdx = i; renderAddr(); });
+      chips.appendChild(b);
+    });
+
+    var box = $("addrCard");
+    box.textContent = "";
+    if (!cur) {
+      box.appendChild(E("div", "empty", t("addr_empty")));
+      return;
+    }
+
+    var card = E("div", "ticket s-" + addrState(cur));
+    var head = E("div", "t-heada");
+    var nmEl = E("div", "t-name", cur.fb || t("no_name"));
+    if (cur.tt) nmEl.appendChild(E("span", "ko", t("lbl_tt") + cur.tt));
+    head.appendChild(nmEl);
+    head.appendChild(E("div", "t-id", cur.id));
+    card.appendChild(head);
+    card.appendChild(statusBadges(cur));
+
+    var pr = E("div", "payrow");
+    pr.appendChild(stampOf(cur));
+    pr.appendChild(payControl(cur));
+    card.appendChild(pr);
+
+    // ── CS는 배송·입금과 별개: 이 칸을 누르면 다음 단계로 진행 ──
+    var csr = E("div", "payrow");
+    csr.appendChild(E("div", "eyebrow", t("cs_status")));
+    csr.appendChild(csControl(cur));
+    card.appendChild(csr);
+
+    // ── 원본 사진: 카드 안에서 크게 (붙여넣은 addrImgs 우선, 없으면 photos의 주소 사진) ──
+    var origs = photoList(cur).filter(function(pi){ return pi.kind === "addr"; }).map(function(pi){ return pi.src; });
+    if (origs.length) {
+      card.appendChild(E("div", "eyebrow", t("lbl_orig_photo")));
+      var ow = E("div", "origwrap");
+      origs.forEach(function(src, i){
+        var ob = E("div", "origbig");
+        var im = document.createElement("img");
+        im.src = src;
+        im.alt = t("lbl_orig_photo") + " " + (i + 1);
+        im.loading = "lazy";
+        im.addEventListener("click", function(){ openZoom(src, t("lbl_orig_photo") + " · " + t("tap_zoom2")); });
+        ob.appendChild(im);
+        ob.appendChild(E("div", "origmore", (origs.length > 1 ? ((i + 1) + " / " + origs.length + " · ") : "") + t("tap_zoom2")));
+        ow.appendChild(ob);
+      });
+      card.appendChild(ow);
+    }
+
+    // ── FB시트 원본 글 (시트에 적힌 그대로) ──
+    if (cur.sheetRaw) {
+      card.appendChild(E("div", "eyebrow", t("lbl_sheet")));
+      var sraw = E("div", "raw" + (/[\u0E00-\u0E7F]/.test(cur.sheetRaw) ? " th" : ""), cur.sheetRaw);
+      sraw.style.maxHeight = "150px";
+      card.appendChild(sraw);
+    }
+
+    if (cur.raw) {
+      card.appendChild(E("div", "eyebrow", t("lbl_orig")));
+      card.appendChild(E("div", "raw" + (/[\u0E00-\u0E7F]/.test(cur.raw) ? " th" : ""), cur.raw));
+    }
+
+    // ── 판독 결과 (원본 바로 아래에서 한 줄씩 대조하며 수정) ──
+    card.appendChild(E("div", "eyebrow", t("lbl_parsed")));
+
+    // 지금 상태를 카드 맨 위에 한 줄로 — 승인됐으면 여기서 바로 되돌리기 가능
+    var afst = E("div", "afstat " + (cur.approved ? "ok" : "wait"),
+      cur.approved ? ("✅ " + t("af_approved")) : ("⏳ " + t("af_wait")));
+    card.appendChild(afst);
+
+    var cmp = E("div", "addrform");
+    var autoTAs = [];
+    function afRow(label, node, sub){
+      var r = E("div", "afrow");
+      var cl = E("div", "cl", label);
+      if (sub) cl.appendChild(E("span", "sub", sub));
+      r.appendChild(cl);
+      var cv = E("div", "cv");
+      cv.appendChild(node);
+      r.appendChild(cv);
+      cmp.appendChild(r);
+      return r;
+    }
+    function mkInput(value, ph2, mono){
+      var inp = E("input", "in" + (mono ? " mono" : ""));
+      inp.type = "text";
+      inp.value = value || "";
+      inp.placeholder = ph2 || "";
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("autocapitalize", "off");
+      inp.setAttribute("spellcheck", "false");
+      return inp;
+    }
+    function estLines(txt, per){
+      var s = String(txt === null || txt === undefined ? "" : txt);
+      var n = 0;
+      s.split("\n").forEach(function(seg){ n += Math.max(1, Math.ceil(seg.length / per)); });
+      return n;
+    }
+    function autosize(ta, minH){
+      var mh = minH || 78;
+      if (ta.scrollHeight && ta.scrollHeight > 12) {
+        ta.style.height = Math.max(mh, ta.scrollHeight + 2) + "px";
+      } else {
+        /* 숨겨진 탭에서 그릴 때는 scrollHeight가 0 → 글자 수로 줄 수를 어림해 넉넉히 */
+        ta.style.height = Math.max(mh, estLines(ta.value, 17) * 23 + 20) + "px";
+      }
+    }
+    function mkArea(value, ph2, minH){
+      var ta = E("textarea", "in" + (minH && minH < 70 ? " sm" : ""));
+      ta.rows = 3;
+      ta.value = value || "";
+      ta.placeholder = ph2 || "";
+      ta.setAttribute("autocomplete", "off");
+      ta.setAttribute("spellcheck", "false");
+      ta.addEventListener("input", function(){ autosize(ta, minH); });
+      autoTAs.push({ el: ta, min: minH || 78 });
+      return ta;
+    }
+
+    var fName = mkInput(cur.name, t("ph_name"));
+    afRow(t("f_name"), fName);
+
+    // 전화 · 우편번호는 나란히 (좁은 폰에서도 15px로 끝까지 보임)
+    var fPhone = mkInput(cur.phone, t("ph_phone"), true);
+    var fZip = mkInput(cur.zip, t("ph_zip"), true);
+    var pr = E("div", "afrow");
+    var prg = E("div", "pair");
+    var pc1 = E("div", "cell");
+    pc1.appendChild(E("div", "cl", t("f_phone")));
+    var pc1v = E("div", "cv"); pc1v.appendChild(fPhone); pc1.appendChild(pc1v);
+    var pc2 = E("div", "cell");
+    pc2.appendChild(E("div", "cl", t("f_zip")));
+    var pc2v = E("div", "cv"); pc2v.appendChild(fZip); pc2.appendChild(pc2v);
+    prg.appendChild(pc1); prg.appendChild(pc2);
+    pr.appendChild(prg);
+    cmp.appendChild(pr);
+
+    // 도로명주소 + 상세주소: 여러 줄 textarea라 길어도 전부 한눈에
+    var fAddr = mkArea(cur.address, t("ph_addr"), 78);
+    afRow(t("f_addr"), fAddr, t("f_addr_sub"));
+
+    var fMsg = mkArea(cur.msg, t("ph_msg"), 46);
+    afRow(t("f_msg"), fMsg);
+
+    // 📦 송장 수 (boxCount) — 셀러 정산 보드에서 옮겨온 기능
+    var bx = E("div", "boxin");
+    var bm = E("button", "bstep", "−");
+    bm.type = "button";
+    var bn = E("input", "bnum");
+    bn.type = "number"; bn.min = "1"; bn.max = "99"; bn.step = "1";
+    bn.value = String(boxCount(cur));
+    var bp = E("button", "bstep", "＋");
+    bp.type = "button";
+    function setBoxCount(v){
+      var n = Math.max(1, Math.min(99, Math.round(Number(v) || 1)));
+      bn.value = String(n);
+      cur.boxCount = n;
+      save(cur.id, { boxCount: n }, false);
+    }
+    bm.addEventListener("click", function(){ setBoxCount(boxCount(cur) - 1); });
+    bp.addEventListener("click", function(){ setBoxCount(boxCount(cur) + 1); });
+    bn.addEventListener("change", function(){ setBoxCount(bn.value); });
+    bx.appendChild(bm); bx.appendChild(bn); bx.appendChild(bp);
+    afRow(t("box_label"), bx);
+
+    card.appendChild(cmp);
+
+    // 남는 입금·송장 캡처(슬립) 썸네일
+    var slipOnly = photoList(cur).filter(function(pi){ return pi.kind !== "addr"; });
+    var ph = photoRow(slipOnly, t("photo_cap2"));
+    if (ph) card.appendChild(ph);
+
+    card.appendChild(E("div", "hint", t("cmp_hint")));
+
+    function collect(){
+      return {
+        name: fName.value.trim(),
+        phone: fPhone.value.trim() || "010-2269-6064",
+        zip: fZip.value.trim(),
+        address: fAddr.value.trim(),
+        msg: fMsg.value.trim() || "외국인사진필수"
+      };
+    }
+    function autoFill(){
+      if (!fPhone.value.trim()) fPhone.value = "010-2269-6064";
+      if (!fMsg.value.trim()) fMsg.value = "외국인사진필수";
+    }
+    /* 승인/보류로 지금 고객이 필터에서 빠져도 다음 고객을 건너뛰지 않게 */
+    function nextIdAfter(){
+      var lst = addrList();
+      var pos = lst.findIndex(function(c){ return c.id === cur.id; });
+      if (pos < 0) pos = addrIdx;
+      for (var i = pos + 1; i < lst.length; i++) {
+        if (lst[i].id !== cur.id) return lst[i].id;
+      }
+      return null;
+    }
+    function goNext(nid){
+      var lst = addrList();
+      if (nid) {
+        var ni = lst.findIndex(function(c){ return c.id === nid; });
+        if (ni >= 0) { addrIdx = ni; renderAddr(); return; }
+      }
+      if (addrIdx >= lst.length) addrIdx = Math.max(0, lst.length - 1);
+      renderAddr();
+    }
+
+    var btns = E("div", "rowbtn");
+    var delBtn = E("button", "btn ghost", t("btn_delete"));
+    delBtn.type = "button";
+    delBtn.addEventListener("click", function(){
+      pushBackup([cur]);
+      var hid = hiddenList();
+      if (hid.indexOf(cur.id) === -1) hid.push(cur.id);
+      localStorage.setItem(K_HIDDEN, JSON.stringify(hid));
+      var mids = readJSON(K_NEWIDS, []);
+      localStorage.setItem(K_NEWIDS, JSON.stringify((Array.isArray(mids) ? mids : []).filter(function(i){ return i !== cur.id; })));
+      if (addrIdx > 0) addrIdx--;
+      renderAll();
+      refreshManage();
+      toast(t("msg_deleted"));
+    });
+    var ok = E("button", "btn good wide", t("btn_approve"));
+    ok.type = "button";
+    ok.addEventListener("click", function(){
+      autoFill();
+      var p = collect();
+      p.approved = true; p.hold = false;
+      var nid = nextIdAfter();
+      save(cur.id, p);
+      toast(t("toast_approved"));
+      goNext(nid);
+    });
+    // 이미 승인된 건도 여기서 바로 승인 취소(재검수)
+    var unap = null;
+    if (cur.approved) {
+      unap = E("button", "btn warn wide", t("btn_unapprove"));
+      unap.type = "button";
+      unap.addEventListener("click", function(){
+        autoFill();
+        var p = collect();
+        p.approved = false;
+        save(cur.id, p);
+        toast(t("toast_unapproved"));
+      });
+    }
+    var hold = E("button", "btn warn wide", cur.hold ? t("btn_unhold") : t("btn_hold"));
+    hold.type = "button";
+    hold.addEventListener("click", function(){
+      autoFill();
+      var p = collect();
+      var on = !cur.hold;
+      p.hold = on;
+      if (on) p.approved = false;
+      var nid = nextIdAfter();
+      save(cur.id, p);
+      toast(on ? t("toast_hold") : t("toast_unhold"));
+      goNext(nid);
+    });
+    var only = E("button", "btn ghost", t("btn_save_only"));
+    only.type = "button";
+    only.addEventListener("click", function(){
+      save(cur.id, collect());
+      toast(t("toast_saved"));
+    });
+    if (unap) btns.appendChild(unap);
+    btns.appendChild(ok);
+    btns.appendChild(hold);
+    btns.appendChild(only);
+    btns.appendChild(delBtn);
+    card.appendChild(btns);
+
+    box.appendChild(card);
+
+    // 카드가 화면(DOM)에 붙은 뒤 주소 칸 높이를 내용 길이에 맞춤
+    autoTAs.forEach(function(o){ autosize(o.el, o.min); });
+  }
+
+  $("addrPrev").addEventListener("click", function(){
+    var n = addrList().length;
+    if (!n) return;
+    addrIdx = (addrIdx - 1 + n) % n;
+    renderAddr();
+  });
+  $("addrNext").addEventListener("click", function(){
+    var n = addrList().length;
+    if (!n) return;
+    addrIdx = (addrIdx + 1) % n;
+    renderAddr();
+  });
+
+  /* ── 수동 추가 ───────────────────────────── */
+  var pendingPhotos = [];
+  var MAX_PHOTOS = 6;
+  function resizeImage(file){
+    return new Promise(function(resolve){
+      var r = new FileReader();
+      r.onload = function(e){
+        var img = new Image();
+        img.onload = function(){
+          var maxW = 900;
+          var sc = Math.min(1, maxW / img.width);
+          var cv = document.createElement("canvas");
+          cv.width = Math.round(img.width * sc);
+          cv.height = Math.round(img.height * sc);
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          resolve(cv.toDataURL("image/jpeg", 0.75));
+        };
+        img.onerror = function(){ resolve(null); };
+        img.src = e.target.result;
+      };
+      r.onerror = function(){ resolve(null); };
+      r.readAsDataURL(file);
+    });
+  }
+  function renderPending(){
+    $("addPhotoCnt").textContent = photoCnt(pendingPhotos.length);
+    var pv = $("addPreview");
+    pv.textContent = "";
+    pendingPhotos.forEach(function(p, idx){
+      var wrap = E("div", "shot pv");
+      var im = document.createElement("img");
+      im.src = p.src;
+      im.style.cssText = "width:68px;height:68px;object-fit:cover;border-radius:9px;border:1px solid var(--line);";
+      im.addEventListener("click", function(){ openZoom(p.src, (p.kind === "addr" ? t("tag_addr") : t("tag_slip")) + " · " + t("tap_zoom")); });
+      wrap.appendChild(im);
+      wrap.appendChild(E("span", "shot-tag " + (p.kind === "addr" ? "k-addr" : "k-slip"),
+        t(p.kind === "addr" ? "tag_addr_short" : "tag_slip_short")));
+      var rm = E("button", "rm", "✕");
+      rm.type = "button";
+      rm.setAttribute("aria-label", "remove");
+      rm.addEventListener("click", function(){
+        pendingPhotos.splice(idx, 1);
+        if (!pendingPhotos.length) $("pasteStat").hidden = true;
+        renderPending();
+      });
+      wrap.appendChild(rm);
+      pv.appendChild(wrap);
+    });
+  }
+  function addFiles(files, kind){
+    var arr = Array.prototype.slice.call(files || []);
+    if (!arr.length) return;
+    var room = MAX_PHOTOS - pendingPhotos.length;
+    if (room <= 0) { toast(t("photo_max")); return; }
+    if (arr.length > room) { arr = arr.slice(0, room); toast(t("photo_max")); }
+    Promise.all(arr.map(resizeImage)).then(function(list){
+      var n = 0;
+      list.forEach(function(src){ if (src) { pendingPhotos.push({ kind: kind, src: src }); n++; } });
+      renderPending();
+      if (n) pasteStat(kind, n);
+    });
+  }
+  $("addSlipPhotos").addEventListener("change", function(ev){
+    addFiles(ev.target.files, "slip");
+    ev.target.value = "";
+  });
+  $("addAddrPhotos").addEventListener("change", function(ev){
+    addFiles(ev.target.files, "addr");
+    ev.target.value = "";
+  });
+  $("addClearPhotos").addEventListener("click", function(){
+    pendingPhotos = [];
+    $("pasteStat").hidden = true;
+    renderPending();
+  });
+
+  /* ── 주소 사진 복사 → 붙여넣기 ───────────────────────────────
+     드림택배 파일을 찾아 들어갈 시간이 없으니, 주소 사진은 복사해서
+     붙여넣기(Ctrl+V / 길게 눌러 붙여넣기)만으로 들어가게 합니다.
+     · 붙인 사진은 resizeImage와 같은 base64(최대 900px · JPEG 0.75)로 줄여
+       '보드에 추가'할 때 addrImgs 에 넣습니다.
+     · 입금 캡처는 선택 사항 — 주소 글/사진만 있어도 추가할 수 있습니다.
+  */
+  function imageFilesFrom(dt){
+    var out = [];
+    if (!dt) return out;
+    var items = dt.items;
+    if (items && items.length){
+      for (var i = 0; i < items.length; i++){
+        var it = items[i];
+        if (!it || it.kind !== "file" || !it.type || it.type.indexOf("image/") !== 0) continue;
+        var f = null;
+        try { f = it.getAsFile(); } catch (e) { f = null; }
+        if (f) out.push(f);
+      }
+    }
+    if (!out.length && dt.files && dt.files.length){
+      for (var j = 0; j < dt.files.length; j++){
+        var fj = dt.files[j];
+        if (fj && fj.type && fj.type.indexOf("image/") === 0) out.push(fj);
+      }
+    }
+    return out;
+  }
+  function clipText(dt){
+    if (!dt) return "";
+    try { return dt.getData("text/plain") || dt.getData("text") || ""; }
+    catch (e) { return ""; }
+  }
+  function appendRaw(txt){
+    var raw = $("addRaw");
+    var cur = raw.value;
+    raw.value = cur ? (cur.replace(/\s+$/, "") + "\n" + txt) : txt;
+    raw.focus();
+  }
+  var pasteTimer = null;
+  function pasteStat(kind, n){
+    var el = $("pasteStat");
+    el.textContent = t(kind === "addr" ? "paste_addr" : "paste_slip").replace("{n}", n);
+    el.hidden = false;
+    var box = $("pasteBox");
+    box.classList.add("done");
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(function(){ box.classList.remove("done"); }, 1300);
+  }
+  // 입력 카드 어디에 붙여넣어도(붙여넣기 박스·주소 글 칸·카드 전체) 이미지면 주소 사진으로
+  $("addBox").addEventListener("paste", function(ev){
+    var files = imageFilesFrom(ev.clipboardData || window.clipboardData);
+    if (!files.length) return;
+    ev.preventDefault();
+    addFiles(files, "addr");
+    var pb = $("pasteBox");
+    if (pb && pb.innerHTML) pb.innerHTML = "";
+  });
+  (function(){
+    var pb = $("pasteBox");
+    if (!pb) return;
+    pb.addEventListener("paste", function(ev){
+      var dt = ev.clipboardData || window.clipboardData;
+      if (imageFilesFrom(dt).length) return;   // 이미지 → addBox 핸들러가 처리
+      var txt = clipText(dt);
+      if (!txt || !txt.trim()) return;
+      ev.preventDefault();
+      appendRaw(txt);
+      pb.innerHTML = "";
+      toast(t("paste_text"));
+    });
+    // 브라우저가 붙여넣기 칸에 넣는 임시 DOM/글자는 비우고 미리보기만 남긴다
+    pb.addEventListener("input", function(){
+      var txt = pb.innerText || pb.textContent || "";
+      pb.innerHTML = "";
+      if (txt && txt.trim()) appendRaw(txt.replace(/\s+$/, ""));
+    });
+    ["dragenter", "dragover"].forEach(function(k){
+      pb.addEventListener(k, function(ev){
+        if (!ev.dataTransfer) return;
+        ev.preventDefault();
+        pb.classList.add("over");
+      });
+    });
+    ["dragleave", "dragend"].forEach(function(k){
+      pb.addEventListener(k, function(){ pb.classList.remove("over"); });
+    });
+    pb.addEventListener("drop", function(ev){
+      var files = imageFilesFrom(ev.dataTransfer);
+      pb.classList.remove("over");
+      if (!files.length) return;
+      ev.preventDefault();
+      addFiles(files, "addr");
+    });
+  })();
+
+  $("addBtn").addEventListener("click", function(){
+    var fb = $("addFb").value.trim();
+    var raw = $("addRaw").value.trim();
+    if (!fb && !raw && !pendingPhotos.length) { toast(t("toast_empty")); return; }
+    var id = "m_" + Date.now();
+    var addrImgs = [], slipPhotos = [];
+    pendingPhotos.forEach(function(p){
+      if (p.kind === "addr") addrImgs.push(p.src);
+      else slipPhotos.push({ kind: p.kind, src: p.src });
+    });
+    var item = {
+      id: id, kind: "manual", fb: fb, name: "", phone: "010-2269-6064",
+      zip: "", address: "", msg: "외국인사진필수", raw: raw,
+      amount: null, paid: null, approved: false, hold: false,
+      csNeed: false, cs: "todo", note: "",
+      photos: slipPhotos, addrImgs: addrImgs, boxCount: 1
+    };
+    try { localStorage.setItem(K_ITEM + id, JSON.stringify(item)); }
+    catch (e2) { toast(t("toast_storage")); return; }
+    var ids = readJSON(K_NEWIDS, []);
+    ids.push(id);
+    localStorage.setItem(K_NEWIDS, JSON.stringify(ids));
+    $("addFb").value = ""; $("addRaw").value = "";
+    pendingPhotos = [];
+    renderPending();
+    $("pasteStat").hidden = true;
+    $("pasteBox").innerHTML = "";
+    addrFilter = "all";
+    var nlist = addrList();
+    var ni = nlist.findIndex(function(c){ return c.id === id; });
+    addrIdx = ni >= 0 ? ni : 0;
+    renderAll();
+    toast(t("toast_added_owner"));
+  });
+
+  /* ── 탭3: 송장 ───────────────────────────── */
+  function boxCount(c){
+    var n = Number(c.boxCount);
+    if (!isFinite(n) || n < 1) return 1;
+    return Math.min(99, Math.round(n));
+  }
+  function shipList(){
+    /* 사장 확인 승인(approved && !hold)만 — 입금 여부와 별개 */
+    return all().filter(function(c){ return !!c.approved && !c.hold; });
+  }
+
+  /* ── 송장 마감 저장 · 새 작업 시작 · 날짜별 보관 ─────────────
+     · 🌙 마감 저장: 지금 송장 대상(approved && !hold)을 오늘 날짜로
+       fbcs_daylog_YYYY-MM-DD = { date, savedAt, items[], cases, boxes, amount } 에 남깁니다.
+       같은 날짜에 다시 저장하면 그날 기록에 합쳐집니다(같은 id는 새 값으로).
+       자동 만료·자동 삭제 없음 · 날짜 목록은 fbcs_daylog_index (최신 순).
+     · 🧹 새 작업 시작: 2단계 확인 → 오늘 날짜로 한 번 더 마감 저장(합치기) →
+       지금 송장 대상 id 를 fbcs_cj_backup 에 { at, ids } 로 백업 → approved=false.
+       주소·메모·입금·CS·사진·합배송 보류는 그대로 둡니다.
+     · ↩️ 복구: fbcs_cj_backup 이 있으면 그 ids 를 approved=true 로,
+       없고 오늘 마감 기록이 있으면 그날 items 를 다시 올립니다(지워진 고객은 되살림).
+     · 📅 날짜 칩: 저장한 날짜를 누르면 그날 송장이 읽기 전용으로 보이고,
+       '오늘 (진행중)'을 누르면 지금 작업으로 돌아옵니다.
+     · 📂 날짜별 송장 보관함: 날짜·기간 검색, '상세 ▾'로 그날 고객 목록,
+       '↩️ 이 날 복구'는 그날 송장만 다시 올리고 다른 날 건은 건드리지 않습니다.
+     · 💾 송장 내역 저장(fbcs_cj_archives)은 예전 방식 그대로 보관함 안에 남겨 둡니다. */
+  var K_DAYLOG = "fbcs_daylog_";
+  var K_DAYLOG_IDX = "fbcs_daylog_index";
+  var CJ_ARM_MS = 4000;
+  var viewDate = null;        /* null = 오늘 (진행중) · 'YYYY-MM-DD' = 그날 저장본 보기 */
+  var newPending = false;     /* 🧹 새 작업 시작 2단계 확인 */
+  var pickOpen = false;       /* 📅 날짜 입력 줄 열림 */
+  var dayRange = null;        /* { from, to } 기간 검색 */
+  var dayOpen = {};           /* 상세 ▾ 펼친 날짜 */
+  var dayArm = "";            /* '이 날 복구' 1탭 무장 날짜 */
+  var dayArmTimer = null;
+
+  function pad2(n){ return ("0" + n).slice(-2); }
+  function dateStr(d){
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function todayStr(){ return dateStr(new Date()); }
+  function parseDate(ds){
+    var p = String(ds || "").split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function mmdd(ds){
+    var p = String(ds || "").split("-");
+    return (p[1] || "") + "/" + (p[2] || "");
+  }
+  function wdName(ds){
+    var d = parseDate(ds);
+    if (isNaN(d.getTime())) return "";
+    var ko = ["일", "월", "화", "수", "목", "금", "토"];
+    var th = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+    return LANG === "th" ? th[d.getDay()] : ko[d.getDay()];
+  }
+  function hhmm(iso){
+    var d = new Date(iso || "");
+    if (isNaN(d.getTime())) return "";
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
+  function cjBackup(){
+    var b = readJSON(K_CJ_BACKUP, null);
+    return (b && b.ids && b.ids.length) ? b : null;
+  }
+  function cjTime(iso){
+    var d = new Date(iso || "");
+    if (isNaN(d.getTime())) return "";
+    return LANG === "th"
+      ? (pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()))
+      : (pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()));
+  }
+
+  /* ── 날짜별 보관함(fbcs_daylog_*) 읽기 ─────────── */
+  function daylogIndex(){
+    var idx = readJSON(K_DAYLOG_IDX, []);
+    if (!Array.isArray(idx)) return [];
+    return idx.filter(function(d){ return /^\d{4}-\d{2}-\d{2}$/.test(String(d)); }).sort().reverse();
+  }
+  function getDaylog(d){
+    var r = readJSON(K_DAYLOG + d, null);
+    return (r && r.date === d && Array.isArray(r.items)) ? r : null;
+  }
+  function itemBoxes(items){
+    return (items || []).reduce(function(a, it){ return a + boxCount({ boxCount: it.boxCount }); }, 0);
+  }
+  function itemAmount(items){
+    return (items || []).reduce(function(a, it){
+      var v = Number(it.amount);
+      return a + (isFinite(v) ? v : 0);
+    }, 0);
+  }
+  function daylogItemsFromBoard(){
+    return shipList().map(function(c){
+      var amt = (c.amount === null || c.amount === undefined || c.amount === "") ? null : Number(c.amount);
+      return {
+        id: c.id, manual: !!c.manual, kind: c.kind || "addr",
+        name: c.name || "", fb: c.fb || "", phone: c.phone || "",
+        zip: c.zip || "", address: c.address || "", msg: c.msg || "",
+        boxCount: boxCount(c), amount: isFinite(amt) ? amt : null
+      };
+    });
+  }
+
+  /* 🌙 오늘 송장 마감 저장 — 같은 날 다시 저장하면 그날 기록에 합칩니다 */
+  function saveDaylog(silent){
+    var d = todayStr();
+    var items = daylogItemsFromBoard();
+    var prev = getDaylog(d);
+    if (!items.length && !prev) {
+      if (!silent) toast(t("daybar_nothing"));
+      return 0;
+    }
+    var byId = {};
+    if (prev) prev.items.forEach(function(it){ if (it && it.id) byId[it.id] = it; });
+    items.forEach(function(it){ if (it && it.id) byId[it.id] = it; });
+    var merged = [], seen = {};
+    items.forEach(function(it){
+      if (!it.id || seen[it.id]) return;
+      seen[it.id] = 1;
+      merged.push(byId[it.id]);
+    });
+    if (prev) prev.items.forEach(function(it){
+      if (!it || !it.id || seen[it.id]) return;
+      seen[it.id] = 1;
+      merged.push(byId[it.id]);
+    });
+    var rec = {
+      date: d, savedAt: new Date().toISOString(), items: merged,
+      cases: merged.length, boxes: itemBoxes(merged), amount: itemAmount(merged)
+    };
+    try { localStorage.setItem(K_DAYLOG + d, JSON.stringify(rec)); }
+    catch (e) { toast(t("toast_storage")); return 0; }
+    var idx = daylogIndex().filter(function(x){ return x !== d; });
+    idx.push(d);
+    idx.sort().reverse();
+    try { localStorage.setItem(K_DAYLOG_IDX, JSON.stringify(idx)); } catch (e) {}
+    if (!silent) {
+      toast(t("daybar_saved_toast").replace("{n}", items.length));
+      renderShip();
+    }
+    return items.length;
+  }
+
+  /* 🧹 새 작업 시작 — 마감 저장 → 백업 → 승인만 해제 */
+  function startNewWork(){
+    var list = shipList();
+    if (!list.length) {
+      newPending = false;
+      renderShip();
+      toast(t("cj_nothing"));
+      return;
+    }
+    var ids = list.map(function(c){ return c.id; });
+    saveDaylog(true);                    /* 그날 기록에 합쳐 둠 (실패해도 계속) */
+    try {
+      localStorage.setItem(K_CJ_BACKUP, JSON.stringify({ at: new Date().toISOString(), ids: ids }));
+    } catch (e) { toast(t("toast_storage")); return; }
+    list.forEach(function(c){
+      var merged = Object.assign({}, seedOf(c.id) || {}, load(c.id), { id: c.id, approved: false });
+      try { localStorage.setItem(K_ITEM + c.id, JSON.stringify(merged)); } catch (e) {}
+    });
+    newPending = false;
+    viewDate = null;
+    dayArm = "";
+    renderAll();
+    toast(t("newwork_done").replace("{n}", ids.length));
+  }
+
+  /* ↩️ 복구 — 백업 ids 가 있으면 그것을, 없으면 오늘 마감 기록을 되살림 */
+  function restoreCj(){
+    newPending = false;
+    dayArm = "";
+    var b = cjBackup();
+    if (!b) {
+      if (getDaylog(todayStr())) { restoreDaylog(todayStr()); return; }
+      toast(t("cj_no_backup"));
+      return;
+    }
+    var done = 0, failed = false;
+    b.ids.forEach(function(id){
+      var base = seedOf(id) || {};
+      var cur = load(id);
+      if (!(base.id === id) && !(cur.id === id)) return;      /* 사라진 기록은 건넌뜀 */
+      var merged = Object.assign({}, base, cur, { id: id, approved: true });
+      try { localStorage.setItem(K_ITEM + id, JSON.stringify(merged)); done++; }
+      catch (e) { failed = true; }
+    });
+    if (!done) { toast(failed ? t("toast_storage") : t("cj_no_backup")); return; }
+    if (!failed) { try { localStorage.removeItem(K_CJ_BACKUP); } catch (e) {} }
+    viewDate = null;
+    renderAll();
+    toast((failed ? t("toast_storage") + " · " : "") + t("cj_restore_done").replace("{n}", done));
+  }
+
+  /* 저장된 items 를 보드로 되살림 (지워졌으면 새로 살림)
+     · clearOthers=true 면 이 세트에 없던 승인 건을 해제 (예전 💾 복구 방식) */
+  function applyItems(items, clearOthers){
+    var before = all();
+    var hid = hiddenList();
+    var newIds = readJSON(K_NEWIDS, []);
+    if (!Array.isArray(newIds)) newIds = [];
+    var wantIds = [], failed = false, revived = 0, kept = 0;
+
+    items.forEach(function(it){
+      if (!it || !it.id) return;
+      var id = it.id;
+      if (wantIds.indexOf(id) === -1) wantIds.push(id);
+      var base = seedOf(id) || {};
+      var cur = load(id);
+      var onBoard = (base.id === id || cur.id === id) && hid.indexOf(id) === -1;
+      var rec;
+      if (!onBoard) {
+        rec = {
+          id: id, kind: it.kind || "addr", manual: !!it.manual, fb: it.fb || "",
+          name: it.name || "", phone: it.phone || "010-2269-6064", zip: it.zip || "",
+          address: it.address || "", msg: it.msg || "외국인사진필수", raw: "",
+          amount: (it.amount === null || it.amount === undefined) ? null : it.amount,
+          paid: null, approved: true, hold: false, csNeed: false, cs: "todo",
+          note: "", photos: [], addrImgs: [], boxCount: 1
+        };
+        revived++;
+      } else {
+        rec = Object.assign({}, base, cur, { id: id });
+        ["name", "phone", "zip", "address", "msg"].forEach(function(f){
+          var v = it[f];
+          if (v !== undefined && v !== null && String(v).trim() !== "") rec[f] = v;
+        });
+        if (it.fb) rec.fb = it.fb;
+        if (it.amount !== null && it.amount !== undefined && isFinite(Number(it.amount))) rec.amount = Number(it.amount);
+        kept++;
+      }
+      rec.approved = true;
+      rec.hold = false;
+      rec.boxCount = boxCount({ boxCount: it.boxCount });
+      try { localStorage.setItem(K_ITEM + id, JSON.stringify(rec)); }
+      catch (e) { failed = true; }
+      var hi = hid.indexOf(id);
+      if (hi !== -1) hid.splice(hi, 1);
+      if (rec.manual && newIds.indexOf(id) === -1) newIds.push(id);
+    });
+
+    var cleared = 0;
+    if (clearOthers) {
+      before.forEach(function(c){
+        if (wantIds.indexOf(c.id) !== -1) return;
+        if (!c.approved) return;
+        var merged = Object.assign({}, seedOf(c.id) || {}, load(c.id), { id: c.id, approved: false });
+        try { localStorage.setItem(K_ITEM + c.id, JSON.stringify(merged)); cleared++; }
+        catch (e) { failed = true; }
+      });
+    }
+    try {
+      localStorage.setItem(K_HIDDEN, JSON.stringify(hid));
+      localStorage.setItem(K_NEWIDS, JSON.stringify(newIds));
+    } catch (e) { failed = true; }
+    return { n: wantIds.length, revived: revived, kept: kept, cleared: cleared, failed: failed };
+  }
+
+  /* ↩️ 이 날 복구 — 그날 송장만 다시 올림 (다른 날 건은 그대로) */
+  function restoreDaylog(d){
+    var rec = getDaylog(d);
+    if (!rec || !rec.items.length) { toast(t("cj_no_backup")); return; }
+    var r = applyItems(rec.items, false);
+    dayArm = "";
+    clearTimeout(dayArmTimer);
+    dayArmTimer = null;
+    newPending = false;
+    viewDate = null;
+    renderAll();
+    var msg = t("arch_restored").replace("{d}", d).replace("{n}", r.n);
+    if (r.revived) msg += " " + t("cj_arch_done_rev").replace("{n}", r.revived);
+    toast(r.failed ? t("toast_storage") : msg);
+  }
+
+  /* ── 💾 저장한 송장 내역 (예전 방식 아카이브, fbcs_cj_archives) ──────
+     · 저장: 지금 송장 대상(= approved && !hold)만 최신 0번, 최대 30건.
+     · 복구: 그 내역의 고객을 다시 올리고, 이 내역에 없던 다른 승인 건은 해제.
+     · 실수 방지: 복구·삭제 모두 1탭 무장(4초), 그 안에 다시 누를 때만 실행. */
+  var CJ_ARCH_MAX = 30;
+  var cjArchArm = null;        /* { id, kind:'restore'|'del' } */
+  var cjArchArmTimer = null;
+  function cjArchives(){
+    var a = readJSON(K_CJ_ARCH, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function findArchive(id){
+    var a = cjArchives();
+    for (var i = 0; i < a.length; i++) if (a[i] && a[i].id === id) return a[i];
+    return null;
+  }
+  function cjArchDisarm(){
+    cjArchArm = null;
+    clearTimeout(cjArchArmTimer);
+    cjArchArmTimer = null;
+  }
+  function cjArchArmOn(id, kind){
+    cjArchArm = { id: id, kind: kind };
+    clearTimeout(cjArchArmTimer);
+    cjArchArmTimer = setTimeout(function(){ cjArchArm = null; cjArchArmTimer = null; renderCjArch(); }, CJ_ARM_MS);
+    renderCjArch();
+  }
+  function saveCjArchive(){
+    var list = shipList();
+    if (!list.length) { toast(t("cj_arch_nothing")); return; }
+    var at = new Date().toISOString();
+    var items = list.map(function(c){
+      var amt = (c.amount === null || c.amount === undefined || c.amount === "") ? null : Number(c.amount);
+      return {
+        id: c.id, manual: !!c.manual, kind: c.kind || "addr",
+        name: c.name || "", fb: c.fb || "", phone: c.phone || "",
+        zip: c.zip || "", address: c.address || "", msg: c.msg || "",
+        boxCount: boxCount(c), amount: isFinite(amt) ? amt : null
+      };
+    });
+    var sig = items.map(function(it){ return it.id + ":" + it.boxCount; }).sort().join("|");
+    var arr = cjArchives();
+    var last = arr[0];
+    if (last && last.sig === sig && last.cases === items.length &&
+        (Date.now() - new Date(last.at).getTime()) < 60000) {
+      toast(t("cj_arch_dupe"));
+      return;
+    }
+    var snap = {
+      id: "s_" + Date.now(), at: at, sig: sig, items: items,
+      cases: items.length,
+      boxes: itemBoxes(items),
+      amount: itemAmount(items)
+    };
+    arr.unshift(snap);
+    if (arr.length > CJ_ARCH_MAX) arr = arr.slice(0, CJ_ARCH_MAX);
+    try { localStorage.setItem(K_CJ_ARCH, JSON.stringify(arr)); }
+    catch (e) { toast(t("toast_storage")); return; }
+    cjArchDisarm();
+    renderCjArch();
+    toast(t("cj_arch_saved").replace("{at}", cjTime(at)).replace("{n}", snap.cases).replace("{b}", snap.boxes));
+  }
+  function restoreCjArchive(snapId){
+    var snap = findArchive(snapId);
+    if (!snap || !snap.items || !snap.items.length) { toast(t("cj_no_backup")); return; }
+    var r = applyItems(snap.items, true);
+    cjArchDisarm();
+    viewDate = null;
+    renderAll();
+    var msg = t("cj_arch_done").replace("{at}", cjTime(snap.at))
+      .replace("{n}", snap.cases).replace("{b}", snap.boxes);
+    if (r.cleared) msg += " " + t("cj_arch_done_other").replace("{n}", r.cleared);
+    if (r.revived) msg += " " + t("cj_arch_done_rev").replace("{n}", r.revived);
+    toast((r.failed ? t("toast_storage") + " · " : "") + msg);
+  }
+  function deleteCjArchive(snapId){
+    var arr = cjArchives();
+    var next = arr.filter(function(s){ return !(s && s.id === snapId); });
+    if (next.length === arr.length) { toast(t("cj_no_backup")); return; }
+    try { localStorage.setItem(K_CJ_ARCH, JSON.stringify(next)); }
+    catch (e) { toast(t("toast_storage")); return; }
+    cjArchDisarm();
+    renderCjArch();
+    toast(t("cj_arch_deleted"));
+  }
+  function renderCjArch(){
+    var box = $("cjArch");
+    if (!box) return;
+    box.textContent = "";
+    var arr = cjArchives();
+    var cnt = $("cjArchCnt");
+    if (cnt) cnt.textContent = arr.length ? String(arr.length) : "";
+
+    /* 예전 방식 저장 버튼은 여기에 남겨 둡니다 (새 마감 저장과 별개) */
+    var srow = E("div", "rowbtn");
+    var sb = E("button", "btn wide", t("cj_arch_save"));
+    sb.type = "button";
+    sb.disabled = !shipList().length;
+    sb.addEventListener("click", saveCjArchive);
+    srow.appendChild(sb);
+    box.appendChild(srow);
+    if (arr.length && arr[0]) {
+      box.appendChild(E("div", "cjstat", t("cj_arch_last").replace("{at}", cjTime(arr[0].at))
+        .replace("{n}", arr[0].cases).replace("{b}", arr[0].boxes)));
+    }
+
+    if (!arr.length) {
+      box.appendChild(E("div", "cjarch-empty", t("cj_arch_empty")));
+      return;
+    }
+
+    var board = all();
+    arr.forEach(function(snap){
+      if (!snap || !snap.items || !snap.items.length) return;
+      var ids = snap.items.map(function(it){ return it.id; });
+      var others = board.filter(function(c){ return c.approved && ids.indexOf(c.id) === -1; }).length;
+      var armedR = !!(cjArchArm && cjArchArm.id === snap.id && cjArchArm.kind === "restore");
+      var armedD = !!(cjArchArm && cjArchArm.id === snap.id && cjArchArm.kind === "del");
+
+      var card = E("div", "aseg");
+      var ah = E("div", "ah");
+      ah.appendChild(E("span", "when", cjTime(snap.at) || "—"));
+      var cntTxt = t("cj_arch_count").replace("{n}", snap.cases).replace("{b}", snap.boxes);
+      if (Number(snap.amount) > 0) cntTxt += " · " + Number(snap.amount).toLocaleString("ko-KR") + wonSuffix();
+      ah.appendChild(E("span", "meta", cntTxt));
+      card.appendChild(ah);
+
+      var det = document.createElement("details");
+      det.className = "adet";
+      var sum = document.createElement("summary");
+      sum.textContent = t("cj_arch_show").replace("{n}", snap.items.length);
+      det.appendChild(sum);
+      var ol = document.createElement("ol");
+      snap.items.forEach(function(it){
+        var li = document.createElement("li");
+        li.appendChild(E("span", "nm", it.name || it.fb || it.id));
+        li.appendChild(document.createTextNode(" · " + (it.phone || "010-2269-6064") +
+          " · " + (it.zip || t("no_zip")) + " · 📦 " + (Number(it.boxCount) || 1)));
+        li.appendChild(E("span", "ad", it.address || t("no_addr")));
+        ol.appendChild(li);
+      });
+      det.appendChild(ol);
+      card.appendChild(det);
+
+      var arow = E("div", "arow");
+      var rb = E("button", "btn" + (armedR ? " arm" : ""));
+      rb.type = "button";
+      if (armedR) {
+        rb.textContent = t("cj_arch_restore_arm").replace("{at}", cjTime(snap.at)).replace("{n}", snap.cases) +
+          (others ? " " + t("cj_arch_arm_other").replace("{n}", others) : "");
+      } else {
+        rb.textContent = t("cj_arch_restore");
+        if (LANG === "ko" && I18N.th && I18N.th.cj_arch_restore) rb.appendChild(E("span", "th", I18N.th.cj_arch_restore));
+      }
+      rb.addEventListener("click", function(){
+        if (!armedR) { cjArchArmOn(snap.id, "restore"); return; }
+        restoreCjArchive(snap.id);
+      });
+      arow.appendChild(rb);
+
+      var db = E("button", "btn del" + (armedD ? " arm" : ""));
+      db.type = "button";
+      db.textContent = armedD ? t("cj_arch_delete_arm") : t("cj_arch_delete");
+      db.addEventListener("click", function(){
+        if (!armedD) { cjArchArmOn(snap.id, "del"); return; }
+        deleteCjArchive(snap.id);
+      });
+      arow.appendChild(db);
+      card.appendChild(arow);
+
+      box.appendChild(card);
+    });
+
+    box.appendChild(E("div", "cjarch-tip", t("cj_arch_tip")));
+  }
+
+  /* ── 날짜 칩 줄: 오늘 (진행중) · 오늘 마감 ✓ · 지난 날짜 · 📅 날짜 ── */
+  function renderChips(today, tRec){
+    var row = E("div", "dl-row");
+    var chips = E("div", "dl-chips");
+
+    var now = E("button", "dl-chip now" + (viewDate ? "" : " on"), t("dl_now"));
+    now.type = "button";
+    now.addEventListener("click", function(){
+      if (viewDate) { viewDate = null; newPending = false; renderShip(); }
+    });
+    chips.appendChild(now);
+
+    daylogIndex().forEach(function(d){
+      var r = getDaylog(d);
+      if (!r) return;
+      var lb;
+      if (d === today) lb = t("dl_today_closed");
+      else lb = (d.slice(0, 4) !== today.slice(0, 4) ? d.slice(2, 4) + "." : "") + mmdd(d) + " ✓";
+      var b = E("button", "dl-chip" + (viewDate === d ? " on" : ""), lb);
+      b.type = "button";
+      b.title = d + " · " + r.items.length + (LANG === "th" ? " ราย" : "건");
+      b.addEventListener("click", function(){
+        viewDate = d;
+        newPending = false;
+        pickOpen = false;
+        renderShip();
+        window.scrollTo(0, 0);
+      });
+      chips.appendChild(b);
+    });
+
+    row.appendChild(chips);
+
+    /* 📅 날짜 칩은 스크롤 밖에 고정 — 지난 날짜가 많아도 항상 보이게 */
+    var pick = E("button", "dl-chip pick", t("dl_pick"));
+    pick.type = "button";
+    pick.addEventListener("click", function(){
+      pickOpen = !pickOpen;
+      renderShipTools();
+    });
+    row.appendChild(pick);
+    return row;
+  }
+  function renderPick(){
+    var row = E("div", "dl-pick-row");
+    var inp = E("input", "dl-date");
+    inp.type = "date";
+    inp.value = viewDate || "";
+    inp.setAttribute("aria-label", t("arch_search_lb"));
+    inp.addEventListener("change", function(){
+      var d = inp.value;
+      pickOpen = false;
+      if (!d) { renderShipTools(); return; }
+      if (getDaylog(d)) { viewDate = d; newPending = false; }
+      else toast(t("dl_none_day").replace("{d}", d));
+      renderShip();
+    });
+    row.appendChild(inp);
+    row.appendChild(E("span", "hint", t("dl_pick_hint")));
+    return row;
+  }
+
+  /* ── 상단: 마감 저장 · 새 작업 · 복구 · 날짜 칩 ─────────── */
+  function renderShipTools(){
+    var box = $("shipTools");
+    if (!box) return;
+    var today = todayStr();
+    var rec = viewDate ? getDaylog(viewDate) : null;
+    var n = shipList().length;
+    var tRec = getDaylog(today);
+    var bk = cjBackup();
+    box.textContent = "";
+
+    if (!rec) {
+      /* 🌙 오늘 송장 마감 저장 */
+      var save = E("button", "btn primary wide cj-save", t("daybar_save"));
+      save.type = "button";
+      save.disabled = (n === 0);
+      save.addEventListener("click", function(){ saveDaylog(false); });
+      box.appendChild(save);
+
+      var st = E("div", "cjstat" + (tRec ? " last" : ""));
+      st.textContent = tRec
+        ? t("daybar_saved_at").replace("{t}", hhmm(tRec.savedAt)).replace("{n}", tRec.items.length).replace("{b}", tRec.boxes)
+        : t("daybar_hint");
+      box.appendChild(st);
+
+      /* 🧹 새 작업 시작 + ↩️ 복구 (N) */
+      var row = E("div", "rowbtn daywork");
+      var nb = E("button", "btn wide warn", newPending ? t("newwork_wait") : t("newwork"));
+      nb.type = "button";
+      nb.disabled = (n === 0 && !newPending);
+      nb.addEventListener("click", function(){
+        newPending = !newPending;
+        renderShipTools();
+      });
+      row.appendChild(nb);
+
+      var restN = bk ? bk.ids.length : ((tRec && n === 0) ? tRec.items.length : 0);
+      if (restN > 0) {
+        var rb = E("button", "btn good restore-now", t("daybar_restore").replace("{n}", restN));
+        rb.type = "button";
+        rb.addEventListener("click", restoreCj);
+        row.appendChild(rb);
+      }
+      box.appendChild(row);
+
+      if (newPending) {
+        var q = E("div", "dl-confirm");
+        q.appendChild(E("span", null, t("newwork_q").replace("{n}", n)));
+        var yes = E("button", "btn yes", t("newwork_yes"));
+        yes.type = "button";
+        yes.addEventListener("click", startNewWork);
+        var no = E("button", "btn", t("newwork_no"));
+        no.type = "button";
+        no.addEventListener("click", function(){ newPending = false; renderShipTools(); });
+        q.appendChild(yes);
+        q.appendChild(no);
+        box.appendChild(q);
+      }
+    } else {
+      /* 📌 저장본 보기 배너 */
+      var ban = E("div", "dl-banner show");
+      ban.appendChild(E("span", "sp", t("dl_viewing")
+        .replace("{d}", rec.date + " (" + wdName(rec.date) + ")")
+        .replace("{n}", rec.items.length)));
+      var back = E("button", "dl-back", t("dl_back_now"));
+      back.type = "button";
+      back.addEventListener("click", function(){ viewDate = null; renderShip(); });
+      ban.appendChild(back);
+      box.appendChild(ban);
+    }
+
+    box.appendChild(renderChips(today, tRec));
+    if (pickOpen) box.appendChild(renderPick());
+  }
+
+  /* ── 📂 날짜별 송장 보관함 ────────────────── */
+  function dayRows(){
+    var idx = daylogIndex().filter(function(d){ return !!getDaylog(d); });
+    if (dayRange) idx = idx.filter(function(d){ return d >= dayRange.from && d <= dayRange.to; });
+    return idx;
+  }
+  function armDay(d){
+    dayArm = d;
+    clearTimeout(dayArmTimer);
+    dayArmTimer = setTimeout(function(){
+      dayArm = "";
+      dayArmTimer = null;
+      renderCjDays();
+    }, CJ_ARM_MS);
+    renderCjDays();
+  }
+  function daySheet(r){
+    var wrap = E("div", "ads");
+    wrap.appendChild(E("div", "ads-cap", t("arch_cols")));
+    var ol = document.createElement("ol");
+    ol.className = "ads-list";
+    r.items.forEach(function(it, i){
+      var li = document.createElement("li");
+      li.appendChild(E("span", "ads-no", pad2(i + 1)));
+      var b = E("div", "ads-body");
+      var top = E("div", "ads-top");
+      top.appendChild(E("b", null, it.name || it.fb || it.id));
+      top.appendChild(E("span", "ads-ph", it.phone || "010-2269-6064"));
+      b.appendChild(top);
+      b.appendChild(E("div", "ads-ad", (it.zip ? "(" + it.zip + ") " : "") + (it.address || t("no_addr"))));
+      var mm = E("div", "ads-mm");
+      mm.appendChild(E("span", "ads-box", "📦 " + boxCount(it)));
+      if (it.msg) mm.appendChild(E("span", "ads-msg", "🚚 " + it.msg));
+      if (it.amount !== null && it.amount !== undefined && isFinite(Number(it.amount)))
+        mm.appendChild(E("span", "ads-amt", Number(it.amount).toLocaleString("ko-KR") + wonSuffix()));
+      b.appendChild(mm);
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    wrap.appendChild(ol);
+    return wrap;
+  }
+  function renderCjDays(){
+    var box = $("cjDays");
+    if (!box) return;
+    box.textContent = "";
+    var idx = dayRows();
+    var total = daylogIndex().filter(function(d){ return !!getDaylog(d); }).length;
+    var cnt = $("cjDayCnt");
+    if (cnt) cnt.textContent = total ? String(total) : "";
+    var sub = $("cjDaySub");
+    if (sub) sub.textContent = total ? t("arch_sub").replace("{n}", total) : t("arch_sub_empty");
+
+    var empty = $("cjDaysEmpty");
+    if (empty) empty.hidden = !!idx.length;
+
+    var note = $("cjNote");
+    if (note) {
+      if (dayRange) {
+        var cases = 0, boxes = 0;
+        idx.forEach(function(d){
+          var r = getDaylog(d);
+          if (!r) return;
+          cases += r.items.length;
+          boxes += Number(r.boxes) || 0;
+        });
+        note.hidden = false;
+        note.textContent = t("arch_note")
+          .replace("{from}", dayRange.from).replace("{to}", dayRange.to)
+          .replace("{d}", idx.length).replace("{n}", cases).replace("{b}", boxes);
+      } else {
+        note.hidden = true;
+        note.textContent = "";
+      }
+    }
+
+    idx.forEach(function(d){
+      var r = getDaylog(d);
+      if (!r) return;
+      var row = E("div", "aday");
+      var main = E("div", "aday-main");
+      main.appendChild(E("span", "aday-date", d));
+      main.appendChild(E("span", "aday-wd", wdName(d)));
+      main.appendChild(E("span", "aday-meta", t("arch_count").replace("{n}", r.items.length).replace("{b}", r.boxes || itemBoxes(r.items))));
+      var tg = E("button", "aday-toggle" + (dayOpen[d] ? " on" : ""), t("arch_detail") + (dayOpen[d] ? " ▴" : " ▾"));
+      tg.type = "button";
+      tg.addEventListener("click", function(){
+        dayOpen[d] = !dayOpen[d];
+        renderCjDays();
+      });
+      main.appendChild(tg);
+      row.appendChild(main);
+
+      var acts = E("div", "aday-acts");
+      var vb = E("button", "btn", t("arch_view_day"));
+      vb.type = "button";
+      vb.addEventListener("click", function(){
+        viewDate = d;
+        newPending = false;
+        renderShip();
+        window.scrollTo(0, 0);
+      });
+      acts.appendChild(vb);
+
+      var armed = (dayArm === d);
+      var rb = E("button", "btn good" + (armed ? " arm" : ""),
+        armed ? t("arch_restore_day_arm").replace("{d}", mmdd(d)) : t("arch_restore_day"));
+      rb.type = "button";
+      rb.addEventListener("click", function(){
+        if (!armed) { armDay(d); return; }
+        restoreDaylog(d);
+      });
+      acts.appendChild(rb);
+      row.appendChild(acts);
+
+      var sheet = E("div", "aday-sheet");
+      sheet.hidden = !dayOpen[d];
+      if (dayOpen[d]) sheet.appendChild(daySheet(r));
+      row.appendChild(sheet);
+      box.appendChild(row);
+    });
+  }
+
+  /* ── 📅 날짜 · 기간 검색 — 하루만 골라도 그 하루, 두 날짜면 그 기간 ── */
+  function applyDayRange(){
+    var from = ($("cjFrom").value || "");
+    var to = ($("cjTo").value || "");
+    if (!from && !to) { dayRange = null; renderCjDays(); return; }
+    if (!from) from = to;
+    if (!to) to = from;
+    if (from > to) { var sw = from; from = to; to = sw; }
+    dayRange = { from: from, to: to };
+    dayOpen = {};
+    $("cjFrom").value = from;
+    $("cjTo").value = to;
+    renderCjDays();
+  }
+  $("cjGoBtn").addEventListener("click", applyDayRange);
+  $("cjClearBtn").addEventListener("click", function(){
+    dayRange = null;
+    dayOpen = {};
+    $("cjFrom").value = "";
+    $("cjTo").value = "";
+    renderCjDays();
+  });
+  ["cjFrom", "cjTo"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); applyDayRange(); }
+    });
+  });
+
+  /* ── 송장 한 장(고객) 카드 ─────────────────── */
+  function labelCard(c, i){
+    var d = E("div", "label");
+    var h = E("div", "lh");
+    h.appendChild(E("div", "no", String(i + 1).padStart(2, "0") + " · " + c.id));
+    h.appendChild(E("div", "no", won(c.amount) || t("amount_none")));
+    d.appendChild(h);
+
+    d.appendChild(E("div", "to", c.name || t("receiver_undecided")));
+    var ln = E("div", "ln");
+    ln.appendChild(E("b", null, c.phone || "010-2269-6064"));
+    ln.appendChild(document.createTextNode(" · "));
+    ln.appendChild(E("b", null, c.zip || t("no_zip")));
+    d.appendChild(ln);
+    /* 주소는 말줄임 없이 도로명 + 상세주소까지 전부 보이게 */
+    d.appendChild(E("div", "ad", c.address || t("no_addr")));
+    if (c.msg) d.appendChild(E("div", "msg", "🚚 " + c.msg));
+    d.appendChild(E("div", "ln", "FB " + (c.fb || "-") + (c.tt ? " · " + t("lbl_tt") + c.tt : "")));
+
+    var bx = E("div", "boxrow");
+    bx.appendChild(E("span", "bl", t("box_label")));
+    var minus = E("button", "bstep", "−");
+    minus.type = "button";
+    var num = E("input", "bnum");
+    num.type = "number";
+    num.min = "1"; num.max = "99"; num.step = "1";
+    num.value = String(boxCount(c));
+    var plus = E("button", "bstep", "＋");
+    plus.type = "button";
+    function setBox(v){
+      var n2 = Math.max(1, Math.min(99, Math.round(Number(v) || 1)));
+      num.value = String(n2);
+      save(c.id, { boxCount: n2 }, false);
+      renderShip();
+      renderKpis();
+    }
+    minus.addEventListener("click", function(){ setBox(boxCount(c) - 1); });
+    plus.addEventListener("click", function(){ setBox(boxCount(c) + 1); });
+    num.addEventListener("change", function(){ setBox(num.value); });
+    bx.appendChild(minus); bx.appendChild(num); bx.appendChild(plus);
+    d.appendChild(bx);
+
+    var foot = E("div", "foot");
+    foot.appendChild(barcode(c.id));
+    var jb = E("button", "mini", t("btn_review"));
+    jb.type = "button";
+    jb.addEventListener("click", function(){ jumpToAddr(c.id); });
+    foot.appendChild(jb);
+    /* 승인한 건도 여기서 바로 승인 취소(재검수) — 사장 확인 탭으로 되돌림 */
+    var ub = E("button", "mini", t("btn_unapprove_short"));
+    ub.type = "button";
+    ub.addEventListener("click", function(){
+      save(c.id, { approved: false });
+      toast(t("toast_unapproved"));
+    });
+    foot.appendChild(ub);
+    d.appendChild(foot);
+    return d;
+  }
+  /* 저장본(읽기 전용) 카드 — 박스 수정·검수 버튼 없음 */
+  function labelCardSaved(it, i){
+    var d = E("div", "label ro");
+    var h = E("div", "lh");
+    h.appendChild(E("div", "no", String(i + 1).padStart(2, "0") + " · " + (it.id || "")));
+    h.appendChild(E("div", "no", won(it.amount) || t("amount_none")));
+    d.appendChild(h);
+    d.appendChild(E("div", "to", it.name || it.fb || t("receiver_undecided")));
+    var ln = E("div", "ln");
+    ln.appendChild(E("b", null, it.phone || "010-2269-6064"));
+    ln.appendChild(document.createTextNode(" · "));
+    ln.appendChild(E("b", null, it.zip || t("no_zip")));
+    d.appendChild(ln);
+    d.appendChild(E("div", "ad", it.address || t("no_addr")));
+    if (it.msg) d.appendChild(E("div", "msg", "🚚 " + it.msg));
+    d.appendChild(E("div", "ln", "FB " + (it.fb || "-")));
+    var bx = E("div", "boxrow");
+    bx.appendChild(E("span", "bl", t("box_label")));
+    bx.appendChild(E("b", null, String(boxCount(it))));
+    d.appendChild(bx);
+    return d;
+  }
+
+  function renderShip(){
+    var rec = viewDate ? getDaylog(viewDate) : null;
+    if (viewDate && !rec) viewDate = null;
+    var list = shipList();
+    var items = rec ? rec.items : null;
+    var cases = rec ? items.length : list.length;
+    var totalBox = rec ? itemBoxes(items) : list.reduce(function(a, c){ return a + boxCount(c); }, 0);
+    var sum = rec ? itemAmount(items) : list.reduce(function(a, c){ return a + (Number(c.amount) || 0); }, 0);
+
+    var box = $("shipSum");
+    box.textContent = "";
+    var l = E("div", null);
+    l.appendChild(E("div", "eyebrow", rec
+      ? t("dl_sum_arch").replace("{d}", rec.date + " (" + wdName(rec.date) + ")")
+      : t("ship_eyebrow")));
+    var big = E("div", "big", unitCase(cases) + " · 📦 " + t("lbl_slip") + " " + unitSlip(totalBox) +
+      (sum ? " · " + sum.toLocaleString("ko-KR") + wonSuffix() : ""));
+    l.appendChild(big);
+    box.appendChild(l);
+
+    var note = E("div", "hint", rec
+      ? t("dl_view_hint")
+      : (t("ship_hold") + " " + unitCase(all().filter(function(c){ return !!c.hold; }).length) +
+         " " + t("ship_excluded") + " · " + t("ship_indep")));
+    box.appendChild(note);
+
+    /* 저장본을 볼 땐 아래 고정 안내문도 숨김 (지금 작업이 아니라서) */
+    var shint = $("shipHint");
+    if (shint) shint.hidden = !!rec;
+
+    /* 저장본을 보는 동안은 CJ 송장 엑셀·주소 검증 바를 닫음 (지금 작업이 아님) */
+    var abar = $("actionbar");
+    if (abar) abar.hidden = (tab !== "ship") || !!rec;
+
+    renderShipTools();
+    renderCjArch();
+    renderCjDays();
+
+    var lb = $("shipList");
+    lb.textContent = "";
+    if (!cases) {
+      lb.appendChild(E("div", "empty", rec ? t("arch_empty") : t("ship_empty")));
+      return;
+    }
+    if (rec) {
+      items.forEach(function(it, i){ lb.appendChild(labelCardSaved(it, i)); });
+    } else {
+      list.forEach(function(c, i){ lb.appendChild(labelCard(c, i)); });
+    }
+  }
+
+  /* ── 전체 렌더 ───────────────────────────── */
+  function renderAll(){
+    renderKpis();
+    renderAddr();
+    renderPayChips();
+    renderPayList();
+    renderCsPick();
+    renderCsQuick();
+    renderCsChips();
+    renderCsList();
+    renderCsPending();
+    if (tab === "ship") renderShip();
+  }
+
+  // 헤더 날짜 (언어에 맞춰 요일 표기)
+  function renderDate(){
+    var d = new Date();
+    var kow = ["일", "월", "화", "수", "목", "금", "토"];
+    var thw = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+    var md = LANG === "th" ? (d.getDate() + "/" + (d.getMonth() + 1)) : ((d.getMonth() + 1) + "/" + d.getDate());
+    var w = LANG === "th" ? thw[d.getDay()] : kow[d.getDay()];
+    $("signDate").textContent = md + " (" + w + ")\n" +
+      String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-setlang]"), function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); });
+  });
+  applyI18n();
+  renderDate();
+  renderPending();
+  // 열자마자 1번 탭(👀 사장 확인) — 이전에 보던 탭은 기억하지 않음
+  setTab("owner");
+  renderAll();
+  refreshManage();
+
+  // 다른 기기/세션에서 저장값이 바뀌면 다시 그리기
+  window.addEventListener("storage", function(ev){
+    if (ev.key && (ev.key.indexOf(K_ITEM) === 0 || ev.key.indexOf(K_CS_ITEM) === 0)) renderAll();
+    else if (ev.key && ev.key.indexOf(K_DAYLOG) === 0) renderAll();
+    else if (ev.key === K_NEWIDS || ev.key === K_CS_IDS || ev.key === K_CJ_BACKUP || ev.key === K_CJ_ARCH || ev.key === K_BACKUP || ev.key === K_DAYLOG_IDX) renderAll();
+  });
+})();
+</script>
+</body>
+</html>
