@@ -5623,6 +5623,12 @@ button.btn:active { transform: translateY(1px); }
   function cjName(c) {
     var n = String((c && c.name) || '').trim();
     var fb = String((c && c.fb) || '').trim();
+    /* 이름이 페이스북 전체 이름을 그대로 복사한 경우(실제 이름이 없을 때)
+       → CJ 에는 영문 앞이름만 (예: 'Somboon Karuram' → 'Somboon') */
+    if (n && fb && n.replace(/\s+/g, ' ').toLowerCase() === fb.replace(/\s+/g, ' ').toLowerCase()) {
+      var first = n.split(' ')[0];
+      if (first.length >= 2 && !THAI_RE.test(first)) n = first;
+    }
     if (!n || THAI_RE.test(n)) {
       var latin = '';
       if (fb) {

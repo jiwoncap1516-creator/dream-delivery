@@ -177,8 +177,8 @@ def main():
         a.wait_for_selector('#shipList .label .bstep')
         first_id = a.eval_on_selector('#shipList .label .no', 'el=>el.textContent')
         before_b = b.evaluate("JSON.parse(localStorage.getItem('fbcs_item_amika')||'{}').boxCount")
-        a.eval_on_selector('#shipList .label .bstep:nth-of-type(2)',
-                           'el=>el.click()')  # ＋ 버튼
+        a.evaluate("() => document.querySelectorAll('#shipList .label')[0]"
+                   ".querySelectorAll('.bstep')[1].click()")  # ＋ 버튼
         a.wait_for_timeout(2500)
         after_b = b.evaluate("JSON.parse(localStorage.getItem('fbcs_item_amika')||'{}').boxCount")
         if before_b == after_b:
@@ -186,7 +186,8 @@ def main():
         ok('PC → 폰 동기화: amika boxCount %s → %s' % (before_b, after_b))
 
         # 되돌리기 (원래 1)
-        a.eval_on_selector('#shipList .label .bstep', 'el=>el.click()')  # − 버튼
+        a.evaluate("() => document.querySelectorAll('#shipList .label')[0]"
+                   ".querySelectorAll('.bstep')[0].click()")  # − 버튼
         a.wait_for_timeout(2500)
         back = b.evaluate("JSON.parse(localStorage.getItem('fbcs_item_amika')||'{}').boxCount")
         if back != before_b:
