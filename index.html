@@ -1005,7 +1005,7 @@ button.btn:active { transform: translateY(1px); }
       <div style="min-width:0">
         <div class="brand-th"><span class="dot"></span>ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE</div>
         <h1 class="title"><span data-i18n="app_title">페북 CS · 택배 보드</span><span class="th" data-i18n="app_title_th">ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า</span></h1>
-        <div class="sign-sub" data-i18n="app_sub">FB시트 주소 22건 기준 · 입금 · 택배 · CS는 각각 따로 체크</div>
+        <div class="sign-sub" data-i18n="app_sub">지난 건은 📂 날짜별 보관함 · 입금 · 택배 · CS는 각각 따로 체크</div>
       </div>
       <div class="sign-side">
         <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
@@ -1818,6 +1818,9 @@ button.btn:active { transform: translateY(1px); }
        로드될 때 저장하지 않습니다(저장된 값을 덮어쓰지 않기 위해).
      · 2026-12-13 리셋: SEED 는 FB 스프레드시트 주소 22건만. 메신저에서만
        오던 고객은 SEED 에서 뺐고, 메신저를 다시 긁어오는 버튼도 없앴습니다.
+     · 2026-12-15 지원님 지시로 SEED 를 완전히 비웠습니다(SEED = []).
+       예제·지난 송장은 날짜별 보관함(fbcs_daylog_YYYY-MM-DD)에만 남기고,
+       새 보드는 늘 0건에서 시작합니다. 되살리기는 📂 날짜별 보관함 → ↩️ 이 날 복구.
      · 입금(paid) / 택배 승인(approved) / CS(csNeed) 는 서로 별개입니다.
        CJ 송장 탭은 approved && !hold 만 보므로 입금 여부로 막지 않습니다.
      · 2026-12-13 CS 탭 개편: 진행 상태 cs = "todo"|"doing"|"done",
@@ -1864,7 +1867,7 @@ button.btn:active { transform: translateY(1px); }
     ko: {
       app_title: "페북 CS · 택배 보드",
       app_title_th: "ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า",
-      app_sub: "FB시트 주소 22건 기준 · 입금 · 택배 · CS는 각각 따로 체크",
+      app_sub: "지난 건은 📂 날짜별 보관함 · 입금 · 택배 · CS는 각각 따로 체크",
       tab_owner: "👀 사장 확인",
       tab_add: "➕ 직원 등록",
       tab_ship: "📄 CJ 송장 · 발송",
@@ -2151,7 +2154,7 @@ button.btn:active { transform: translateY(1px); }
     th: {
       app_title: "บอร์ด CS Facebook · พัสดุ",
       app_title_th: "ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า",
-      app_sub: "ฐานที่อยู่จากชีต FB 22 รายการ · โอน · ใบปะหน้า · CS แยกกัน",
+      app_sub: "งานเก่าอยู่ใน 📂 คลังตามวัน · โอน · ใบปะหน้า · CS แยกกัน",
       tab_owner: "👀 เจ้าของตรวจ",
       tab_add: "➕ พนักงานกรอก",
       tab_ship: "📄 ใบปะหน้า · ส่ง",
@@ -2438,7 +2441,7 @@ button.btn:active { transform: translateY(1px); }
     en: {
       app_title: "FB CS · Delivery board",
       app_title_th: "Messages · payments · address · labels",
-      app_sub: "22 FB-sheet addresses · payment, delivery and CS are checked separately",
+      app_sub: "Past jobs live in 📂 date archive · payment, delivery and CS are checked separately",
       tab_owner: "👀 Owner check",
       tab_add: "➕ Staff entry",
       tab_ship: "📄 CJ labels · dispatch",
@@ -2810,540 +2813,13 @@ button.btn:active { transform: translateY(1px); }
   }
 
 
-  /* ── FB 스프레드시트 기준 주소 22건 (2026-12-13 자료 리셋 후 초기 데이터) ──
-     · 출처: 구글시트 FB (1YHKPJSLdwrd8lOnKK3ERccrB4OpFNvB8ZGV392tkW3M) 12-13 내려받기
-     · 주소는 행정안전부 도로명주소 조회로 검증한 값, 사진 6장은 images/sheet_*_addr.png
-     · 입금(paid)·승인(approved)·CS(csNeed)는 모두 비운 채로 시작 — 각 탭에서 따로 체크 ── */
-  var SEED = [
-    {
-      id:"kanchana",
-      kind:"addr",
-      fb:"กาญจนี บุญฮุย",
-      tt:"",
-      name:"Kanjanee bunhuy ((주)한길자원)",
-      phone:"010-8058-8874",
-      zip:"11449",
-      address:"경기도 양주시 화합로1325번길 380-34 (덕정동)",
-      msg:"외국인사진필수 8874",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:["images/sheet_kanchana_addr.png"],
-      sheet:true,
-      sheetRaw:"Fb กาญจนี บุญฮุย\n(주소는 아래 캡처 사진)",
-      boxCount:1
-    },
-    {
-      id:"jane",
-      kind:"addr",
-      fb:"Jane JiraTathongta",
-      tt:"",
-      name:"제인",
-      phone:"010-2800-3605",
-      zip:"37885",
-      address:"경상북도 포항시 남구 오천읍 냉천로308번길 51-2 로얄캐슬 106호",
-      msg:"외국인사진필수 3605",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"경상북도 포항시 남구 오천읍 냉천로308반길 51-2\n(로얄캐슬A 106 호 )\n제인\n010-2800-3605\nFb Jane JiraTathongta",
-      boxCount:1
-    },
-    {
-      id:"sirintra",
-      kind:"addr",
-      fb:"Sirintra Sangsakul",
-      tt:"",
-      name:"Ging",
-      phone:"010-7315-5904",
-      zip:"37403",
-      address:"경상북도 청송군 진보면 경동로 4678-1",
-      msg:"외국인사진필수 5904",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"경상북도 청송군 진보면 경동로 4678-1번지\nGing\nTel.01073155904\nFb Sirintra Sangsakul",
-      boxCount:1
-    },
-    {
-      id:"chaiykham",
-      kind:"addr",
-      fb:"Chaiykham Xybk",
-      tt:"",
-      name:"Chaiykham",
-      phone:"010-9805-5093",
-      zip:"15864",
-      address:"경기도 군포시 오금로 43 율곡아파트 332동 804호",
-      msg:"외국인사진필수 5093",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"경기도 군포시 오금로 43 332동 804호\nChaiykham Xybk 01098055093\n158\nFb Chaiykham Xybk",
-      boxCount:1
-    },
-    {
-      id:"ploymanee",
-      kind:"addr",
-      fb:"Ploymanee Yasaeng",
-      tt:"",
-      name:"Mina",
-      phone:"010-3399-1744",
-      zip:"41249",
-      address:"대구광역시 동구 동부로24길 32 색동빌라 305호",
-      msg:"외국인사진필수 1744",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"Mina 대구 동구 동부로24길 32\n색동빌라트 305\n010-3399-1744\nFb Ploymanee Yasaeng",
-      boxCount:1
-    },
-    {
-      id:"natthanan",
-      kind:"addr",
-      fb:"Natthanan Buranayanon",
-      tt:"",
-      name:"Natthanan Buranayanon",
-      phone:"010-4247-5335",
-      zip:"54393",
-      address:"전북특별자치도 김제시 중앙5길 48 호남빌 2 402호 (요촌동 60-20)",
-      msg:"외국인사진필수 5335",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"시트 주소 캡처 · 수령인 이름이 태국어 → 한글 이름 확인 필요",
-      photos:[],
-      addrImgs:["images/sheet_natthanan_addr.png"],
-      sheet:true,
-      sheetRaw:"Fb Natthanan Buranayanon\n(주소는 아래 캡처 사진)",
-      boxCount:1
-    },
-    {
-      id:"lastsky",
-      kind:"addr",
-      fb:"สิ่งสุดท้าย อยู่ที่ปลายฟ้า",
-      tt:"",
-      name:"민지",
-      phone:"010-8793-6996",
-      zip:"17163",
-      address:"경기도 용인시 처인구 양지읍 죽양대로2016번길 8 (3층 가인마사지)",
-      msg:"외국인사진필수 6996",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:["images/sheet_lastsky_addr.png"],
-      sheet:true,
-      sheetRaw:"Fb สิ่งสุดท้าย อยู่ที่ปลายฟ้า\n(주소는 아래 캡처 사진)",
-      boxCount:1
-    },
-    {
-      id:"pischu",
-      kind:"addr",
-      fb:"Pischu Puk",
-      tt:"",
-      name:"Pischuda",
-      phone:"010-7629-5196",
-      zip:"27939",
-      address:"충청북도 증평군 증평읍 초중12길 13, 302호 (초중리 553-4)",
-      msg:"현관 #2580# 외국인사진필수 5196",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:["images/sheet_pischu_addr.png"],
-      sheet:true,
-      sheetRaw:"Fb Pischu Puk\n(주소는 아래 캡처 사진)",
-      boxCount:1
-    },
-    {
-      id:"pang",
-      kind:"addr",
-      fb:"PaNg SorraWee",
-      tt:"",
-      name:"Lamon",
-      phone:"010-9548-0287",
-      zip:"08628",
-      address:"서울특별시 금천구 금하로 632, 3층 찜마사지",
-      msg:"외국인사진필수 0287",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"Lamon\n\n서울 금천구 금하로 632 3층\n찜마사지\n\n010-9548-0287\nFb PaNg SorraWee",
-      boxCount:1
-    },
-    {
-      id:"porly",
-      kind:"addr",
-      fb:"Porly Jitlada",
-      tt:"",
-      name:"Porly",
-      phone:"010-5703-7409",
-      zip:"04734",
-      address:"서울특별시 성동구 독서당로 218 옥수삼성아파트 111동 702호",
-      msg:"외국인사진필수 7409",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"Porly\n서울 성동구 독서당로218 옥수삼성아파트 111동702호\n010-5703-7409\nFb Porly Jitlada",
-      boxCount:1
-    },
-    {
-      id:"ihla",
-      kind:"addr",
-      fb:"อีหล่า เอ่ย",
-      tt:"",
-      name:"루비",
-      phone:"010-2439-4169",
-      zip:"50611",
-      address:"경상남도 양산시 물금읍 청운로 346 네오리더스 오피스텔 1308호",
-      msg:"공동현관 3260* 외국인사진필수 4169",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"경상남도 양산시 물금읍 청운로 346 네오리더스 오피스텔\n1층 현관 비밀번호 3260*\n1308호 루비01024394169\nFb อีหล่า เอ่ย",
-      boxCount:1
-    },
-    {
-      id:"pranaya",
-      kind:"addr",
-      fb:"Pranaya Pronpatcharadacha",
-      tt:"",
-      name:"기유라",
-      phone:"010-6492-6068",
-      zip:"58459",
-      address:"전남광주통합특별시 영암군 삼호읍 삼호중앙로 129 영암삼호퀸스빌2차아파트 203동 1202호",
-      msg:"외국인사진필수 6068",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:["images/sheet_pranaya_addr.png"],
-      sheet:true,
-      sheetRaw:"Fb Pranaya Pronpatcharadacha\n(주소는 아래 캡처 사진)",
-      boxCount:1
-    },
-    {
-      id:"okok",
-      kind:"addr",
-      fb:"OK OK",
-      tt:"",
-      name:"OK (Supharat)",
-      phone:"010-5889-6093",
-      zip:"61109",
-      address:"전남광주통합특별시 북구 설죽로217번길 38-13, 2층 (용봉동 1362-8)",
-      msg:"외국인사진필수 6093",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"OK FF 01058896093\n광주광역시 북구 용봉동 1362-8번지, 2F\nFb OK OK",
-      boxCount:1
-    },
-    {
-      id:"yod",
-      kind:"addr",
-      fb:"หยด จันทรา",
-      tt:"",
-      name:"넨",
-      phone:"010-9797-6174",
-      zip:"10381",
-      address:"경기도 고양시 일산서구 중앙로 1568 하성프라자 수필호텔 8층 프론트",
-      msg:"외국인사진필수 6174",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"시트 지번(대화동 2203) → 도로명 중앙로 1568 · 우편번호 10381 검증",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"넨\n경기도 고양시 일산서구\n대화동2203 하성프라자\n수필 호텔 8층 프론트\n010-9797-6174\nFb หยด จันทรา",
-      boxCount:1
-    },
-    {
-      id:"maew",
-      kind:"addr",
-      fb:"แมวไสว ใจเหมือนเหล็ก",
-      tt:"",
-      name:"서린",
-      phone:"010-2653-9461",
-      zip:"43008",
-      address:"대구광역시 달성군 구지읍 국가산단대로68길 12, 205호",
-      msg:"외국인사진필수 9461",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"서린\n010-2653-9461\n대구 달성군 구지면 국가산단대로 68길12 일월 205 호\nFb แมวไสว ใจเหมือนเหล็ก",
-      boxCount:1
-    },
-    {
-      id:"priyarat",
-      kind:"addr",
-      fb:"Priyarat Srisuk",
-      tt:"",
-      name:"Pompam",
-      phone:"010-2742-9405",
-      zip:"53284",
-      address:"경상남도 거제시 거제면 두동로 259-80 거제뷰CC (코스관리동)",
-      msg:"외국인사진필수 9405",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:["images/sheet_priyarat_addr.png"],
-      sheet:true,
-      sheetRaw:"Fb Priyarat Srisuk\n(주소는 아래 캡처 사진)",
-      boxCount:1
-    },
-    {
-      id:"phirata",
-      kind:"addr",
-      fb:"Phirata Kulain",
-      tt:"",
-      name:"Phirata (수)",
-      phone:"010-3606-0514",
-      zip:"50245",
-      address:"경상남도 합천군 초계면 원당3길 39-71 에이원",
-      msg:"외국인사진필수 0514",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"phirata kulain\n경상남도 합천군 초계면원당3 길39-71에이원(수)\n010-3606-0514\nFb Phirata Kulain",
-      boxCount:1
-    },
-    {
-      id:"ariya",
-      kind:"addr",
-      fb:"Ariya Theerasan",
-      tt:"",
-      name:"빱삐",
-      phone:"010-5194-1574",
-      zip:"27659",
-      address:"충청북도 음성군 대소읍 대금로105번길 5 산수화아파트 104동 301호",
-      msg:"외국인사진필수 1574",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"빱삐\n충청북도 음성군 대소면\n대금로 105번길 5\n104동 301호(산수화아파트) 010-51941574\nFb Ariya Theerasan",
-      boxCount:1
-    },
-    {
-      id:"janej",
-      kind:"addr",
-      fb:"Jane Janjila",
-      tt:"",
-      name:"Janeji",
-      phone:"010-3961-7184",
-      zip:"18516",
-      address:"경기도 화성시 정남면 세자로 304-40 보통리, B동 301호",
-      msg:"외국인사진필수 7184",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"주소정보누리집 표기는 '화성시 효행구 정남면 세자로 304-40' (송장은 기존 표기)",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"18516경기 화성시 정남면 세자로 304-40\n보통리,B동 301호\nJaneji 01039617184\nFb Jane Janjila",
-      boxCount:1
-    },
-    {
-      id:"phitjarin",
-      kind:"addr",
-      fb:"พิษฐ์จาริน ศรีสุธรรม",
-      tt:"",
-      name:"พิษฐ์จาริน ศรีสุธรรม",
-      phone:"010-6711-2737",
-      zip:"27856",
-      address:"충청북도 진천군 덕산읍 합목3길 13-2 승화빌 303호",
-      msg:"외국인사진필수 2737",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"시트 신규 · 한글 수령인명 없음(태국어 이름 그대로)",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"충북 진천군 덕산읍 합목3길 13-2. 303호\nพิษฐ์จาริน ศรีสุธรรม 01067112737\nFb พิษฐ์จาริน ศรีสุธรรม",
-      boxCount:1
-    },
-    {
-      id:"aray",
-      kind:"addr",
-      fb:"อาราย ก้อด้าย",
-      tt:"",
-      name:"야니사",
-      phone:"010-5959-2507",
-      zip:"36424",
-      address:"경상북도 영덕군 영덕읍 매정길 328 (오보리 199-1)",
-      msg:"외국인사진필수 2507",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"시트 신규 · 지번 오보리 199-1 → 도로명 매정길 328 검증",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"경북 영덕군 오보리 199-1\n010 5959 2507\n야니사\nFb อาราย ก้อด้าย",
-      boxCount:1
-    },
-    {
-      id:"nana",
-      kind:"addr",
-      fb:"Nana Alpha",
-      tt:"",
-      name:"nana",
-      phone:"010-2184-6398",
-      zip:"38132",
-      address:"경상북도 경주시 금성로426번길 15 행복담을집 103호실",
-      msg:"외국인사진필수 6398",
-      raw:"",
-      amount:null,
-      paid:null,
-      approved:false,
-      hold:false,
-      csNeed:false,
-      cs:"todo",
-      note:"시트 신규 · 도로명·우편번호 38132 검증",
-      photos:[],
-      addrImgs:[],
-      sheet:true,
-      sheetRaw:"경상북도 경주시 금성로426번길 15 (성건동) 성건동, 행복담을집 동\n103호실\n010-21846398nana\nFb Nana Alpha",
-      boxCount:1
-    }
-  ];
+  /* ── 초기 데이터 없음 (2026-12-15 지원님 지시: 예제·지난 건은 날짜별 보관함으로) ──
+     · 예전에는 FB 스프레드시트 주소 22건을 SEED 로 들고 있어서, 보드를 비워도 새로 열 때마다
+       그 22건이 다시 올라왔습니다. 지원님 "택배보드 예제껀 다 보관함 만들어서 보내줘 아직도 있음"에
+       따라 SEED 를 비웁니다. 그 22건은 이미 12-13 보관함(fbcs_daylog_2026-12-13)과
+       고객 저장값(fbcs_item_*)에 그대로 남아 있고, 📂 날짜별 보관함 → ↩️ 이 날 복구 로 되살릴 수 있습니다.
+     · 새 보드는 항상 0건에서 시작하고, 지난 건은 날짜별 보관함(daylog)에만 남깁니다. */
+  var SEED = [];
 
   /* ── 작은 도구들 ─────────────────────────── */
   function $(id){ return document.getElementById(id); }
@@ -5004,6 +4480,9 @@ button.btn:active { transform: translateY(1px); }
       return;
     }
     var done = 0, failed = false;
+    var hid = hiddenList();
+    var newIds = readJSON(K_NEWIDS, []);
+    if (!Array.isArray(newIds)) newIds = [];
     b.ids.forEach(function(id){
       var base = seedOf(id) || {};
       var cur = load(id);
@@ -5011,8 +4490,16 @@ button.btn:active { transform: translateY(1px); }
       var merged = Object.assign({}, base, cur, { id: id, approved: true });
       try { lsSet(K_ITEM + id, JSON.stringify(merged)); done++; }
       catch (e) { failed = true; }
+      /* 2026-12-15 SEED 를 비운 뒤: 숨김 목록에서 빼고 목록(fbcs_new_ids)에 넣어야 화면에 보인다 */
+      var hi = hid.indexOf(id);
+      if (hi !== -1) hid.splice(hi, 1);
+      if (!(base.id === id) && newIds.indexOf(id) === -1) newIds.push(id);
     });
     if (!done) { toast(failed ? t("toast_storage") : t("cj_no_backup")); return; }
+    try {
+      lsSet(K_HIDDEN, JSON.stringify(hid));
+      lsSet(K_NEWIDS, JSON.stringify(newIds));
+    } catch (e) { failed = true; }
     if (!failed) { try { lsRemove(K_CJ_BACKUP); } catch (e) {} }
     viewDate = null;
     renderAll();
@@ -5034,7 +4521,9 @@ button.btn:active { transform: translateY(1px); }
       if (wantIds.indexOf(id) === -1) wantIds.push(id);
       var base = seedOf(id) || {};
       var cur = load(id);
-      var onBoard = (base.id === id || cur.id === id) && hid.indexOf(id) === -1;
+      /* 저장된 고객 문서가 있으면 숨겨져 있었어도 그 값을 살려서 되살린다
+         (2026-12-15 예제·지난 건을 fbcs_hidden 으로만 숨기므로, 사진·메모·CS 를 잃지 않게) */
+      var onBoard = (base.id === id || cur.id === id);
       var rec;
       if (!onBoard) {
         rec = {
@@ -5064,6 +4553,8 @@ button.btn:active { transform: translateY(1px); }
       var hi = hid.indexOf(id);
       if (hi !== -1) hid.splice(hi, 1);
       if (rec.manual && newIds.indexOf(id) === -1) newIds.push(id);
+      /* SEED 에 없는 고객(=예전 SEED·직원 등록)은 fbcs_new_ids 로만 화면에 나온다 */
+      if (!(base.id === id) && newIds.indexOf(id) === -1) newIds.push(id);
     });
 
     var cleared = 0;
