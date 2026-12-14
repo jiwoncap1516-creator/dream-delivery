@@ -649,7 +649,7 @@
       })
       .catch(function () {
         msg.className = 'ddmsg bad';
-        msg.textContent = '⚠️ 인터넷 연결을 확인해 주세요';
+        msg.textContent = '⚠️ 연결이 막혔어요 — 인터넷을 확인하거나, 키가 맞는지 한 번 더 넣어 보세요';
       });
   }
 
@@ -755,7 +755,17 @@
       aiFill(cur, data);
       toast('🤖 AI 1차 판독 완료 — 꼭 확인해 주세요');
     }).catch(function (e) {
-      toast('🤖 AI 판독 실패: ' + (e && e.message ? e.message : '다시 시도해 주세요'));
+      var msg = (e && e.message) ? e.message : '';
+      if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
+        /* 네트워크·CORS 로 막힌 경우: 키 문제인지 브라우저 문제인지 알려 준다 */
+        toast('🤖 OpenAI 연결이 막혔어요 — ⚙️ 설정에서 키를 확인하고, 계속 안 되면 피클에게 사진을 보내 주세요');
+      } else if (/401|Incorrect API key|invalid_api_key/i.test(msg)) {
+        toast('🤖 OpenAI 가 키를 거절했어요 — ⚙️ 설정에서 새 키를 넣어 주세요');
+      } else if (/429|quota|billing/i.test(msg)) {
+        toast('🤖 OpenAI 사용 한도/결제 문제예요 — 키 계정의 결제·한도를 확인해 주세요');
+      } else {
+        toast('🤖 AI 판독 실패: ' + (msg || '다시 시도해 주세요'));
+      }
       if (btn) { btn.disabled = false; btn.textContent = old || '🤖 AI 주소 읽기'; }
     });
   }
