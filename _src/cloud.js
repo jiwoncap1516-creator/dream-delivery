@@ -327,6 +327,14 @@
       var signed = auth.currentUser ? Promise.resolve(auth.currentUser)
         : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
       return signed.then(function () {
+        try {
+          fsMod.getDoc(fsMod.doc(CL.db, 'shops', 'common', 'config', 'openai')).then(function (d) {
+            if (d && d.exists && d.exists()) {
+              window.__ddSharedAiKey = (d.data() || {}).apiKey || '';
+              if (window.__ddPaintOaState) window.__ddPaintOaState();
+            }
+          }).catch(function () {});
+        } catch (e) {}
         CL.cfgRef = fsMod.doc.apply(null, [CL.db].concat(SHOP, ['config', 'main']));
         return fsMod.getDoc(CL.cfgRef);
       }).then(function (snap) {

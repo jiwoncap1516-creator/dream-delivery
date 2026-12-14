@@ -1568,6 +1568,14 @@ button.btn:active { transform: translateY(1px); }
       var signed = auth.currentUser ? Promise.resolve(auth.currentUser)
         : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
       return signed.then(function () {
+        try {
+          fsMod.getDoc(fsMod.doc(CL.db, 'shops', 'common', 'config', 'openai')).then(function (d) {
+            if (d && d.exists && d.exists()) {
+              window.__ddSharedAiKey = (d.data() || {}).apiKey || '';
+              if (window.__ddPaintOaState) window.__ddPaintOaState();
+            }
+          }).catch(function () {});
+        } catch (e) {}
         CL.cfgRef = fsMod.doc.apply(null, [CL.db].concat(SHOP, ['config', 'main']));
         return fsMod.getDoc(CL.cfgRef);
       }).then(function (snap) {
@@ -5990,7 +5998,7 @@ button.btn:active { transform: translateY(1px); }
     '규칙: 사진에 없는 값은 빈 문자열로 둔다. 추측해서 만들지 않는다. 태국어 이름은 그대로 적는다. 주소는 줄바꿈 없이 한 줄로 잇는다.';
   var AI_BADGE = '🤖 AI 1차 판독 완료 (피클 최종 검수 전 꼭 확인해 주세요)';
 
-  function oaKey() { try { return localStorage.getItem(OA_KEY) || ''; } catch (e) { return ''; } }
+  function oaKey() { try { return localStorage.getItem(OA_KEY) || window.__ddSharedAiKey || ''; } catch (e) { return window.__ddSharedAiKey || ''; } }
 
   function oaSaveKey() {
     var el = $('ddOaKey');
@@ -6021,13 +6029,16 @@ button.btn:active { transform: translateY(1px); }
   function paintOaState() {
     var st = $('ddOaState');
     var el = $('ddOaKey');
-    var k = oaKey();
+    var local = '';
+    try { local = localStorage.getItem(OA_KEY) || ''; } catch (e) {}
+    var shared = window.__ddSharedAiKey || '';
     if (st) {
-      st.textContent = k ? ('저장됨 · ' + k.slice(0, 6) + '…' + k.slice(-4)) : '아직 없음 (보조 기능은 키가 있을 때만 동작)';
-      st.style.color = k ? 'var(--green)' : 'var(--sub)';
+      st.textContent = local ? ('저장됨 · ' + local.slice(0, 6) + '…' + local.slice(-4)) : (shared ? '✅ 매장 공용 AI 키 연결됨' : '아직 없음 (보조 기능은 키가 있을 때만 동작)');
+      st.style.color = (local || shared) ? 'var(--green)' : 'var(--sub)';
     }
     if (el) el.value = '';
   }
+  window.__ddPaintOaState = paintOaState;
   function oaCheckKey() {
     var msg = $('ddOaMsg');
     var k = oaKey();
