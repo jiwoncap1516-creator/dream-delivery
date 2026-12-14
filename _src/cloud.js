@@ -341,8 +341,8 @@
       }).then(function (snap) {
         var cfg = snap && snap.exists ? snap.data() : null;
         if (!cfg || !cfg.pinHash) {
-          return sha256Hex('ddpw:1214').then(function (h) {
-            var doc = { pinHash: h, createdAt: Date.now(), note: 'Dream Delivery 매장 비밀번호 (초기 1214)' };
+          return sha256Hex('ddpw:1515').then(function (h) {
+            var doc = { pinHash: h, createdAt: Date.now(), note: 'Dream Delivery 매장 비밀번호' };
             return fsMod.setDoc(CL.cfgRef, doc, { merge: true }).catch(function () {}).then(function () { return doc; });
           });
         }
@@ -432,7 +432,7 @@
     if (pad) pad.classList.add('wait');
     var go = function () {
       var target = CL.pinHash || lsGet('dd_pin_local') || '';
-      var ready = target ? Promise.resolve(target) : sha256Hex('ddpw:1214').then(function (h) {
+      var ready = target ? Promise.resolve(target) : sha256Hex('ddpw:1515').then(function (h) {
         lsPut('dd_pin_local', h);
         return h;
       });
