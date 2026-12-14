@@ -279,6 +279,30 @@ def main():
             bad('복구 후 보관함 날짜가 사라짐: %d' % days2)
         ok('복구 후에도 보관함 12/13 · 12/14 기록 유지')
         pg.screenshot(path=os.path.join(shots, '21_after_restore_day.png'), full_page=True)
+
+        # ── 5. 위쪽 ↩️ 복구(fbcs_cj_backup)도 숨김을 풀고 다시 보이게 ──
+        pg.evaluate("""(a) => {
+            const [hid] = a;
+            localStorage.setItem('fbcs_hidden', JSON.stringify(hid));
+            localStorage.setItem('fbcs_new_ids', '[]');
+            localStorage.setItem('fbcs_cj_backup', JSON.stringify({ at: '2026-12-15T00:00:00Z', ids: hid.slice(0, 5) }));
+        }""", [list(ITEMS.keys())])
+        pg.reload(wait_until='load')
+        pg.wait_for_timeout(500)
+        pg.click('button[data-tab="ship"]')
+        pg.wait_for_timeout(500)
+        btn = pg.query_selector('#shipTools .restore-now')
+        if not btn:
+            bad('↩️ 복구 버튼이 안 보임')
+        print('  복구 버튼:', btn.inner_text())
+        btn.click()
+        pg.wait_for_timeout(600)
+        n = pg.eval_on_selector_all('#shipList .label', 'els => els.length')
+        hid_after = pg.evaluate("() => JSON.parse(localStorage.getItem('fbcs_hidden') || '[]').length")
+        print('  ↩️ 복구 뒤 송장', n, '· hidden', hid_after)
+        if n != 5:
+            bad('↩️ 복구로 5건이 안 돌아옴: %d' % n)
+        ok('상단 ↩️ 복구: 숨겨 둔 5명을 다시 목록으로 (hidden %d → %d)' % (len(ITEMS), hid_after))
         br.close()
 
     print('\n콘솔 오류:', len(errs))
