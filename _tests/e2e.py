@@ -9,6 +9,12 @@
   6. 콘솔 에러 0건
 
     python3 _tests/e2e.py
+
+  ⚠️ 2026-12-15 이후: 이 검증은 **실서비스 Firestore** 를 쓰고 '송장 대상이 0건'이면 3번에서 멈춥니다.
+     (12-15에 어제·12-13 송장을 보관함으로 옮겨 활성 송장이 0건)
+     또한 이제 **CJ 송장 엑셀을 내면 그 송장이 오늘 보관함으로 자동 이동**합니다.
+     그 동작만 실데이터 없이 확인하려면 `_tests/archive_on_export.py`,
+     지금 보드 상태를 읽기만 하려면 `_tests/live_readonly_check.py` 를 쓰세요.
 """
 import http.server
 import json
@@ -26,7 +32,7 @@ PORT = 8791
 URL = os.environ.get('E2E_URL') or ('http://127.0.0.1:%d/' % PORT)
 
 PROJ = 'dream-karrot-shop'
-KEY = 'AIzaSyBCHp7YWGhFD3lV7tHjDM5MMXDvDSv_nP4'
+KEY = 'AIzaSyCoZde-lypuS1SPmrItZVVDjgeOl_7FV0A'
 DOCS = ('https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents/'
         'shops/dream-delivery' % PROJ)
 
