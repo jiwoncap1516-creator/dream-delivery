@@ -751,6 +751,30 @@
     </div>
   </header>
 
+  <!-- ── 🔀 큰 모드 탭 2개 (맨 위) ──────────────────────────────────
+       2026-12-15 지원님 지시(#13815 "탭을 크게 두개 나눠서"):
+       작은 탭 옆에 AI 탭을 붙이지 않고, 화면 맨 위에서
+         🏢 실제 작업  = 지금까지 쓰던 보드 전체(사장 확인·직원 등록·송장·입금·CS·날짜별 보관함)
+         🤖 AI 테스트  = 아침 AI 출고 스캔 결과 + 직원 보드와의 비교 대조(읽기 전용)
+       두 화면이 섞이지 않게 큰 탭 두 개만 눌러 오간다. (한·영·태) -->
+  <nav class="modetabs" id="modeTabs" role="tablist" aria-label="Mode / โหมด / 모드">
+    <button type="button" class="mt mt-work active" data-mode="work" role="tab" aria-selected="true">
+      <span class="mt-ic" aria-hidden="true">🏢</span>
+      <span class="mt-tx">
+        <span class="mt-t" data-i18n="mode_work">실제 작업</span>
+        <span class="mt-s" data-i18n="mode_work_s">사장 확인 · 송장 · 입금 · CS · 보관함</span>
+      </span>
+    </button>
+    <button type="button" class="mt mt-ai" data-mode="ai" role="tab" aria-selected="false">
+      <span class="mt-ic" aria-hidden="true">🤖</span>
+      <span class="mt-tx">
+        <span class="mt-t" data-i18n="mode_ai">AI 테스트</span>
+        <span class="mt-s" data-i18n="mode_ai_s">아침 AI 출고 vs 직원 작업 비교</span>
+      </span>
+    </button>
+  </nav>
+
+  <div class="modebody" id="mode-work">
   <div class="kpis" id="kpis"></div>
 
   <nav class="tabs" id="tabs">
@@ -933,6 +957,26 @@
     <div class="hint" data-i18n="cs_hint">CS는 배송·입금과 따로 봐요. 직원은 위에서 접수하고, 사장은 카드를 눌러 🟡 처리중 → ✅ 문제 해결로 넘기면 돼요.</div>
     <div class="list two" id="csList"></div>
   </section>
+  </div><!-- /#mode-work -->
+
+  <!-- ── 🤖 AI 테스트 (읽기 전용 — 직원 보드 자료는 그대로 두고 비교만) ── -->
+  <div class="modebody" id="mode-ai" hidden>
+    <section class="aip">
+      <div class="aip-head">
+        <div class="aip-ht">
+          <div class="aip-eyebrow">🤖 AI TEST MODE</div>
+          <div class="aip-title" id="aiTitle">아침 AI 출고 스캔</div>
+          <div class="aip-sub" id="aiSub">-</div>
+        </div>
+        <button type="button" class="btn aip-reload" id="aiReload">🔄 새로고침</button>
+      </div>
+      <div class="aip-msg" id="aiMsg" role="status" aria-live="polite"></div>
+      <div id="aiBanner"></div>
+      <div id="aiDiff"></div>
+      <div id="aiDetail"></div>
+      <div class="aip-foot" id="aiFoot"></div>
+    </section>
+  </div>
 </div>
 
 <div class="actionbar" id="actionbar" hidden>
@@ -1016,6 +1060,8 @@
       app_title: "페북 CS · 택배 보드",
       app_title_th: "ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า",
       app_sub: "지난 건은 📂 날짜별 보관함 · 입금 · 택배 · CS는 각각 따로 체크",
+      mode_work: "실제 작업", mode_work_s: "사장 확인 · 송장 · 입금 · CS · 보관함",
+      mode_ai: "AI 테스트", mode_ai_s: "아침 AI 출고 vs 직원 작업 비교",
       tab_owner: "👀 사장 확인",
       tab_add: "➕ 직원 등록",
       tab_ship: "📄 CJ 송장 · 발송",
@@ -1303,6 +1349,8 @@
       app_title: "บอร์ด CS Facebook · พัสดุ",
       app_title_th: "ข้อความ · โอนเงิน · ที่อยู่ · ใบปะหน้า",
       app_sub: "งานเก่าอยู่ใน 📂 คลังตามวัน · โอน · ใบปะหน้า · CS แยกกัน",
+      mode_work: "งานจริง", mode_work_s: "เจ้าของตรวจ · ใบปะหน้า · โอน · CS · คลัง",
+      mode_ai: "ทดสอบ AI", mode_ai_s: "AI สแกนตอนเช้า เทียบกับงานพนักงาน",
       tab_owner: "👀 เจ้าของตรวจ",
       tab_add: "➕ พนักงานกรอก",
       tab_ship: "📄 ใบปะหน้า · ส่ง",
@@ -1590,6 +1638,8 @@
       app_title: "FB CS · Delivery board",
       app_title_th: "Messages · payments · address · labels",
       app_sub: "Past jobs live in 📂 date archive · payment, delivery and CS are checked separately",
+      mode_work: "Real work", mode_work_s: "Owner check · labels · payment · CS · archive",
+      mode_ai: "AI test", mode_ai_s: "Morning AI dispatch vs staff work",
       tab_owner: "👀 Owner check",
       tab_add: "➕ Staff entry",
       tab_ship: "📄 CJ labels · dispatch",

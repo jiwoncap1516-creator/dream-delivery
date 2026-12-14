@@ -528,7 +528,19 @@
     isStandalone: isStandalone,
     changePin: changePin,
     state: function () { return CL.state; },
-    ready: function () { return CL.on; }
+    ready: function () { return CL.on; },
+    /* 🤖 AI 테스트 탭 — shops/dream-delivery/{coll}/{id} 문서 하나를 읽어 온다.
+       (아침 출고 스캔 결과가 ai_dispatch/latest 에 있다. 읽기 전용 — 쓰지 않는다.) */
+    readDoc: function (coll, id) {
+      var wait = (CL.db && CL.fs) ? Promise.resolve() : (CL.bootP || Promise.resolve());
+      return wait.then(function () {
+        if (!CL.db || !CL.fs) return null;
+        var ref = CL.fs.doc.apply(null, [CL.db].concat(SHOP, [coll, id]));
+        return CL.fs.getDoc(ref).then(function (snap) {
+          return (snap && snap.exists && snap.exists()) ? (snap.data() || {}) : null;
+        });
+      });
+    }
   };
 
   /* ── 잠금 화면 입력 (숫자판 · PC 키보드) ──────────────── */

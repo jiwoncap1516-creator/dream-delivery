@@ -988,11 +988,527 @@
     box.hidden = true;
   }
 
+  /* ═══════════════════════════════════════════════════════════════════════
+     🔀 큰 모드 탭 2개 + 🤖 AI 테스트 탭 (2026-12-15 지원님 지시 #13812 · #13815)
+     ───────────────────────────────────────────────────────────────────────
+     · 맨 위 큰 탭:  🏢 실제 작업(#mode-work)  /  🤖 AI 테스트(#mode-ai)
+       실제 작업 안에 지금까지의 작은 탭(사장 확인·직원 등록·송장·입금·CS·날짜별 보관함)이
+       그대로 들어 있고, AI 테스트는 완전히 따로 그린다(화면이 섞이지 않음).
+     · AI 테스트는 **읽기 전용**이다. 직원 보드 자료(items·hidden·daylog)는 하나도 고치지 않고,
+       아침 출고 스캔 결과(Firestore shops/dream-delivery/ai_dispatch/latest)와 견주기만 한다.
+     · 고객 이름·전화·주소는 GitHub(공개)에 넣지 않는다 — Firestore 문서에서 그때그때 읽는다.
+     ═══════════════════════════════════════════════════════════════════════ */
+  var AI_COLL = 'ai_dispatch';
+  var AI = { data: null, at: 0, loading: false, err: '', tried: 0 };
+
+  var AIT = {
+    ko: {
+      title: '아침 AI 출고 스캔',
+      sub: '장부 {date} 기준 · {from}~{to} · 스캔 {gen}',
+      loading: '🤖 AI 스캔 결과를 불러오는 중…',
+      empty: '아직 AI 스캔 결과가 없어요. 아침 출고 스캔을 한 번 돌리면 여기에 나타납니다.',
+      fail: 'AI 스캔 결과를 불러오지 못했어요. ☁️ 연결을 확인하고 🔄 새로고침을 눌러 주세요.',
+      locked: '🔒 매장 비밀번호를 먼저 풀어 주세요 — AI 스캔은 잠금 뒤에서만 보여요.',
+      staff: '🏢 직원 수동 작업', staffsub: '지금 이 보드',
+      ai: '🤖 AI 아침 스캔', aisub: '자동 스캔 결과',
+      s_active: '보드 고객', s_wait: '사장 확인 대기', s_ready: '송장 대상', s_hold: '보류(합배송)',
+      s_paid: '입금 완료', s_unpaid: '입금 미확인', s_cs: 'CS 진행', s_arch: '보관함(지난 송장)',
+      a_ship: '출고 가능', a_noroad: '도로명없음', a_noaddr: '주소 대기', a_unpaid: '미입금', a_cs: 'CS 확인', a_csopen: 'CS 미해결',
+      g_same: '양쪽 일치', g_aionly: 'AI에만', g_staffonly: '보드에만', g_diff: '주소·금액 차이',
+      t_aionly: '🔴 AI에는 있는데 보드에 없는 출고 대상',
+      t_aionly_sub: 'AI 아침 스캔이 출고하라고 찾은 사람인데 직원 보드에는 없어요 — 보드에 올릴지 확인하세요.',
+      t_staffonly: '🟠 보드에 있는데 AI 스캔에는 없는 고객',
+      t_staffonly_sub: '보드에만 있거나 AI 스캔 범위(최근 14일 장부) 밖인 사람이에요.',
+      t_diff: '🔎 주소·금액 차이',
+      t_diff_sub: '같은 고객인데 보드와 AI의 주소·우편번호·전화·금액이 달라요.',
+      t_ship: '📦 AI 출고 가능', t_ship_sub: 'AI가 입금·주소를 확인한 사람이에요. 보드 상태와 나란히 봐요.',
+      t_noaddr: '📍 입금 O · 주소 미입력', t_noaddr_sub: '입금은 됐는데 주소가 없어 출고를 못 해요.',
+      t_unpaid: '⏳ 미입금', t_unpaid_sub: '아직 입금 확인이 안 된 주문이에요 — 출고 제외.',
+      t_cs: '💬 CS 확인', t_cs_sub: '아침에 확인할 메신저·입금·주소 건이에요.',
+      b_noroad: '🖐 도로명없음', b_board: '보드 활성', b_hidden: '보관함에 있음', b_daylog: '마감 기록 있음', b_none: '보드에 없음',
+      b_ai: 'AI만', b_paid: '입금 확인', b_wait: '미확인',
+      none: '없음', cnt: '{n}명', cntitems: '{n}건',
+      addr_ai: 'AI 주소', addr_board: '보드 주소', amt_ai: 'AI 금액', amt_board: '보드 금액',
+      zip: '우편', phone: '전화',
+      foot: '<b>자료</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` (아침 출고 스캔 · {gen}) · 직원: 이 기기의 Dream Delivery 보드(items·보관함·날짜별 마감). 이 탭은 읽기만 하고 보드 자료는 바꾸지 않아요.',
+      items: '벌', won: '원'
+    },
+    th: {
+      title: 'AI สแกนส่งของตอนเช้า',
+      sub: 'ยอดขาย {date} · {from}~{to} · สแกน {gen}',
+      loading: '🤖 กำลังโหลดผลสแกน AI…',
+      empty: 'ยังไม่มีผลสแกน AI — พอรันสแกนตอนเช้าครั้งหนึ่งจะขึ้นที่นี่',
+      fail: 'โหลดผลสแกน AI ไม่ได้ — ตรวจการเชื่อมต่อ ☁️ แล้วกด 🔄 โหลดใหม่',
+      locked: '🔒 ใส่รหัสผ่านร้านก่อน — ผลสแกน AI อยู่หลังรหัส',
+      staff: '🏢 งานพนักงาน', staffsub: 'บอร์ดนี้ตอนนี้',
+      ai: '🤖 AI สแกนเช้า', aisub: 'ผลสแกนอัตโนมัติ',
+      s_active: 'ลูกค้าในบอร์ด', s_wait: 'รอเจ้าของตรวจ', s_ready: 'รอใบปะหน้า', s_hold: 'พักรวมส่ง',
+      s_paid: 'โอนแล้ว', s_unpaid: 'ยังไม่โอน', s_cs: 'CS กำลังทำ', s_arch: 'คลัง (ใบเก่า)',
+      a_ship: 'ส่งได้', a_noroad: 'ไม่มีชื่อถนน', a_noaddr: 'รอที่อยู่', a_unpaid: 'ยังไม่โอน', a_cs: 'ตรวจ CS', a_csopen: 'CS ค้าง',
+      g_same: 'ตรงกัน', g_aionly: 'AI เท่านั้น', g_staffonly: 'บอร์ดเท่านั้น', g_diff: 'ที่อยู่/ยอดต่าง',
+      t_aionly: '🔴 AI มี แต่บอร์ดไม่มี (ต้องส่ง)',
+      t_aionly_sub: 'AI สแกนเจอว่าต้องส่ง แต่ไม่มีในบอร์ดพนักงาน — ตรวจว่าต้องเพิ่มในบอร์ดไหม',
+      t_staffonly: '🟠 บอร์ดมี แต่ AI สแกนไม่มี',
+      t_staffonly_sub: 'มีแค่ในบอร์ด หรืออยู่นอกช่วง 14 วันของ AI',
+      t_diff: '🔎 ที่อยู่/ยอดต่างกัน',
+      t_diff_sub: 'คนเดียวกัน แต่ที่อยู่ รหัสไปรษณีย์ เบอร์ หรือยอดไม่ตรงกัน',
+      t_ship: '📦 AI ส่งได้', t_ship_sub: 'AI ตรวจการโอนและที่อยู่แล้ว — เทียบกับบอร์ด',
+      t_noaddr: '📍 โอนแล้ว · ยังไม่มีที่อยู่', t_noaddr_sub: 'โอนแล้วแต่ไม่มีที่อยู่ จึงส่งไม่ได้',
+      t_unpaid: '⏳ ยังไม่โอน', t_unpaid_sub: 'ยังไม่ยืนยันการโอน — ไม่รวมส่ง',
+      t_cs: '💬 ตรวจ CS', t_cs_sub: 'แชท/โอน/ที่อยู่ ที่ต้องตรวจตอนเช้า',
+      b_noroad: '🖐 ไม่มีชื่อถนน', b_board: 'อยู่ในบอร์ด', b_hidden: 'อยู่ในคลัง', b_daylog: 'มีในคลังวัน', b_none: 'ไม่มีในบอร์ด',
+      b_ai: 'AI เท่านั้น', b_paid: 'โอนแล้ว', b_wait: 'ยังไม่ชัด',
+      none: 'ไม่มี', cnt: '{n} คน', cntitems: '{n} รายการ',
+      addr_ai: 'ที่อยู่ AI', addr_board: 'ที่อยู่บอร์ด', amt_ai: 'ยอด AI', amt_board: 'ยอดบอร์ด',
+      zip: 'ไปรษณีย์', phone: 'เบอร์',
+      foot: '<b>ข้อมูล</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` ({gen}) · พนักงาน: บอร์ด Dream Delivery ในเครื่องนี้ (items·คลัง·ปิดวัน). แท็บนี้อ่านเท่านั้น ไม่แก้ข้อมูลบอร์ด',
+      items: 'ตัว', won: 'วอน'
+    },
+    en: {
+      title: 'Morning AI dispatch scan',
+      sub: 'Ledger {date} · {from}~{to} · scanned {gen}',
+      loading: '🤖 Loading the AI scan…',
+      empty: 'No AI scan yet — it appears here after the morning scan runs.',
+      fail: 'Could not load the AI scan. Check ☁️ connection and press 🔄 reload.',
+      locked: '🔒 Unlock with the shop passcode first — the AI scan sits behind the lock.',
+      staff: '🏢 Staff work', staffsub: 'This board now',
+      ai: '🤖 Morning AI scan', aisub: 'Automatic scan result',
+      s_active: 'Board customers', s_wait: 'Waiting for owner', s_ready: 'Ready for labels', s_hold: 'Held (combined)',
+      s_paid: 'Paid', s_unpaid: 'Unpaid', s_cs: 'CS in progress', s_arch: 'Archive (past labels)',
+      a_ship: 'Ready to ship', a_noroad: 'No road name', a_noaddr: 'Waiting address', a_unpaid: 'Unpaid', a_cs: 'CS items', a_csopen: 'CS open',
+      g_same: 'Matched', g_aionly: 'AI only', g_staffonly: 'Board only', g_diff: 'Address/amount diff',
+      t_aionly: '🔴 In AI scan but not on the board (to ship)',
+      t_aionly_sub: 'The AI scan found these to ship, but the staff board does not have them — decide whether to add them.',
+      t_staffonly: '🟠 On the board but not in the AI scan',
+      t_staffonly_sub: 'Board-only customers, or outside the AI scan window (last 14 days).',
+      t_diff: '🔎 Address / amount differences',
+      t_diff_sub: 'Same customer, but address, zip, phone or amount differ.',
+      t_ship: '📦 AI ready to ship', t_ship_sub: 'AI confirmed payment and address — compare with the board.',
+      t_noaddr: '📍 Paid · no address', t_noaddr_sub: 'Paid but no address, so it cannot ship.',
+      t_unpaid: '⏳ Unpaid', t_unpaid_sub: 'No payment confirmed yet — excluded from shipping.',
+      t_cs: '💬 CS to check', t_cs_sub: 'Messages, payments and addresses to check this morning.',
+      b_noroad: '🖐 No road name', b_board: 'On board', b_hidden: 'In archive', b_daylog: 'In day archive', b_none: 'Not on board',
+      b_ai: 'AI only', b_paid: 'payment OK', b_wait: 'not set',
+      none: 'none', cnt: '{n}', cntitems: '{n} items',
+      addr_ai: 'AI address', addr_board: 'Board address', amt_ai: 'AI amount', amt_board: 'Board amount',
+      zip: 'zip', phone: 'phone',
+      foot: '<b>Sources</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` ({gen}) · staff: this device\'s Dream Delivery board (items · archive · day log). This tab only reads — board data is never changed.',
+      items: 'pcs', won: ' KRW'
+    }
+  };
+  function aiS(k, vars) {
+    var d = AIT[LANG] || AIT.ko;
+    var s = (d[k] !== undefined) ? d[k] : (AIT.ko[k] !== undefined ? AIT.ko[k] : k);
+    if (vars) Object.keys(vars).forEach(function (n) { s = s.split('{' + n + '}').join(vars[n]); });
+    return s;
+  }
+
+  /* ── 이름·전화·주소 맞추기 (표기 차이 흡수) ────────────── */
+  function aiNorm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\s\-_.·()[\]{}'"`~!@#$%^&*+=|\\/:;,?<>]/g, '');
+  }
+  function aiDigits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  function aiAddrNorm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/\([^)]*\)/g, '')
+      .replace(/[\s\-_,.·]/g, '');
+  }
+  function aiWon(n) {
+    if (n === null || n === undefined || n === '' || isNaN(Number(n))) return aiS('none');
+    return Number(n).toLocaleString('ko-KR') + aiS('won');
+  }
+
+  /* 이 기기 보드의 고객들 — 활성 / 보관함 / 날짜별 마감 기록까지 모아 색인 */
+  function aiBoardIndex() {
+    var rows = [];
+    var byKey = {}, byPhone = {};
+    function add(c, where, day) {
+      if (!c) return;
+      var rec = { c: c, where: where, day: day || '' };
+      rows.push(rec);
+      var keys = [aiNorm(c.fb), aiNorm(c.name)];
+      keys.forEach(function (k) {
+        if (k && k.length >= 2 && !byKey[k]) byKey[k] = rec;
+      });
+      var ph = aiDigits(c.phone);
+      if (ph.length >= 9 && !byPhone[ph]) byPhone[ph] = rec;
+    }
+    try { all().forEach(function (c) { add(c, 'active'); }); } catch (e) {}
+    try {
+      var hid = hiddenList();
+      hid.forEach(function (id) { var v = load(id); if (v && v.id) add(v, 'hidden'); });
+    } catch (e) {}
+    try {
+      (daylogIndex() || []).forEach(function (d) {
+        var rec = getDaylog(d);
+        if (!rec) return;
+        (rec.items || []).forEach(function (it) {
+          if (!it) return;
+          var dup = it.phone ? byPhone[aiDigits(it.phone)] : null;
+          if (dup && (dup.where === 'active' || dup.where === 'hidden')) return;
+          add(it, 'daylog', d);
+        });
+      });
+    } catch (e) {}
+    return { rows: rows, byKey: byKey, byPhone: byPhone };
+  }
+
+  function aiFind(idx, x) {
+    if (!idx || !x) return null;
+    var ph = aiDigits(x.phone);
+    if (ph.length >= 9 && idx.byPhone[ph]) return idx.byPhone[ph];
+    var keys = [aiNorm(x.fb), aiNorm(x.name), aiNorm(x.cj_name)];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k && k.length >= 2 && idx.byKey[k]) return idx.byKey[k];
+    }
+    return null;
+  }
+
+  /* AI 스캔 = 보드에 있는지(활성·보관함·마감) + 주소·금액 차이 */
+  function aiCompare() {
+    var d = AI.data || {};
+    var idx = aiBoardIndex();
+    var ship = d.ship || [], noAddr = d.no_addr || [], unpaid = d.unpaid || [], cs = d.cs || [];
+    var seen = {};          /* AI 쪽에서 이미 본 보드 id */
+    var shipRows = [], diffs = [], aiOnly = [], same = 0;
+    function check(x, kind, label) {
+      var hit = aiFind(idx, x);
+      var row = { x: x, kind: kind, hit: hit, st: hit ? hit.where : 'none', diff: [] };
+      if (hit) {
+        seen[hit.c.id] = 1;
+        var bc = hit.c;
+        var aAddr = aiAddrNorm(x.address), bAddr = aiAddrNorm(bc.address);
+        if (aAddr && bAddr && aAddr !== bAddr) {
+          row.diff.push(aiS('addr_board') + ': ' + (bc.address || '') + ' ≠ AI: ' + (x.address || ''));
+        }
+        var az = String(x.zip || '').trim(), bz = String(bc.zip || '').trim();
+        if (az && bz && az !== bz) row.diff.push(aiS('zip') + ' ' + bz + ' ≠ ' + az);
+        var ap = aiDigits(x.phone), bp = aiDigits(bc.phone);
+        if (ap.length >= 9 && bp.length >= 9 && ap !== bp) row.diff.push(aiS('phone') + ' ' + (bc.phone || '') + ' ≠ ' + (x.phone || ''));
+        var am = Number(x.amount), bm = Number(bc.amount);
+        if (isFinite(am) && am > 0 && isFinite(bm) && bm > 0 && am !== bm) {
+          row.diff.push(aiS('amt_board') + ' ' + aiWon(bm) + ' ≠ AI ' + aiWon(am));
+        }
+        if (row.diff.length) diffs.push(row);
+      }
+      if (kind === 'ship') {
+        if (hit) same++; else aiOnly.push(row);
+        shipRows.push(row);
+      }
+      return row;
+    }
+    ship.forEach(function (x) { check(x, 'ship', x.cj_name || x.fb); });
+    noAddr.forEach(function (x) { check(x, 'noaddr', x.fb); });
+    unpaid.forEach(function (x) { check(x, 'unpaid', x.fb); });
+    cs.forEach(function (x) { check({ fb: x.fb, name: x.name, phone: '' }, 'cs', x.fb || x.name); });
+    var active = [];
+    try { active = all(); } catch (e) { active = []; }
+    var staffOnly = active.filter(function (c) { return !seen[c.id]; });
+    return {
+      idx: idx, shipRows: shipRows, diffs: diffs, aiOnly: aiOnly,
+      staffOnly: staffOnly, same: same, noAddr: noAddr, unpaid: unpaid, cs: cs, ship: ship
+    };
+  }
+
+  /* ── 그리기 ──────────────────────────────── */
+  function aiBadge(text, cls) { return E('span', 'aibdg ' + (cls || 'gray'), text); }
+  function aiRowEl(who, sub, right, addr, tags, diff) {
+    var row = E('div', 'airow' + (diff && diff.length ? ' miss' : ''));
+    var w = E('div', 'w');
+    w.appendChild(document.createTextNode(who || '-'));
+    if (sub) w.appendChild(E('span', 'fb', ' · ' + sub));
+    row.appendChild(w);
+    row.appendChild(E('div', 'v', right || ''));
+    if (addr) row.appendChild(E('div', 'ad', addr));
+    if (tags && tags.length) {
+      var t = E('div', 'tags');
+      tags.forEach(function (b) { if (b) t.appendChild(b); });
+      row.appendChild(t);
+    }
+    if (diff && diff.length) {
+      var dd = E('div', 'diff');
+      diff.forEach(function (line, i) {
+        if (i) dd.appendChild(document.createElement('br'));
+        var b = E('b', null, '≠ ');
+        dd.appendChild(b);
+        dd.appendChild(document.createTextNode(line));
+      });
+      row.appendChild(dd);
+    }
+    return row;
+  }
+  function aiSec(title, sub, cnt, cls, rows, open) {
+    var box = E('details', 'aisec');
+    if (open !== false) box.open = true;
+    var h = E('summary', 'aisec-h ' + (cls || ''));
+    h.appendChild(document.createTextNode(title));
+    if (cnt !== null && cnt !== undefined) h.appendChild(E('span', 'cnt', aiS('cnt', { n: cnt })));
+    if (sub) h.appendChild(E('span', 'sub', sub));
+    box.appendChild(h);
+    if (!rows.length) {
+      box.appendChild(E('div', 'aisec-b', aiS('none')));
+      return box;
+    }
+    var body = E('div', 'aisec-b');
+    rows.forEach(function (r) { body.appendChild(r); });
+    box.appendChild(body);
+    return box;
+  }
+
+  function paintAi() {
+    if (MODE !== 'ai') return;
+    var box = $('aiBanner'), diffBox = $('aiDiff'), det = $('aiDetail'), msg = $('aiMsg'), foot = $('aiFoot');
+    if (!box) return;
+    box.textContent = ''; diffBox.textContent = ''; det.textContent = '';
+    if (foot) foot.innerHTML = '';
+
+    /* 머리 */
+    var d = AI.data || {};
+    var gen = '';
+    if (d.generatedAt) {
+      var gd = new Date(d.generatedAt);
+      if (!isNaN(gd.getTime())) gen = pad2(gd.getMonth() + 1) + '/' + pad2(gd.getDate()) + ' ' + pad2(gd.getHours()) + ':' + pad2(gd.getMinutes());
+    }
+    if ($('aiSub')) {
+      $('aiSub').textContent = d.stamp ? aiS('sub', {
+        date: d.date || '-', from: (d.window || {}).from || '-', to: (d.window || {}).to || '-', gen: gen || '-'
+      }) : '-';
+    }
+    if (msg) {
+      msg.className = 'aip-msg';
+      if (AI.loading) { msg.textContent = aiS('loading'); }
+      else if (AI.err === 'locked') { msg.classList.add('bad'); msg.textContent = aiS('locked'); }
+      else if (AI.err === 'empty') { msg.textContent = aiS('empty'); }
+      else if (AI.err === 'fail') { msg.classList.add('bad'); msg.textContent = aiS('fail'); }
+      else msg.textContent = '';
+    }
+    if (!AI.data) return;
+
+    var cmp = aiCompare();
+    var t = d.totals || {};
+
+    /* ① 비교 요약 배너 — 직원 수동 vs AI 스캔 */
+    var staff = {};
+    try {
+      var list = all();
+      staff.active = list.length;
+      staff.wait = list.filter(function (c) { return !c.approved && !c.hold && !(c.csNeed && c.cs !== 'done'); }).length;
+      staff.ready = list.filter(function (c) { return !!c.approved && !c.hold; }).length;
+      staff.hold = list.filter(function (c) { return !!c.hold; }).length;
+      staff.paid = list.filter(function (c) { return c.paid === true; }).length;
+      staff.unpaid = list.filter(function (c) { return c.paid === false; }).length;
+      staff.cs = csRecords().filter(function (c) { return c.cs !== 'done'; }).length;
+      staff.arch = (function () {
+        var n = 0;
+        (daylogIndex() || []).forEach(function (dd) { var r = getDaylog(dd); if (r) n += (r.items || []).length; });
+        return n;
+      })();
+    } catch (e) { staff = { active: 0, wait: 0, ready: 0, hold: 0, paid: 0, unpaid: 0, cs: 0, arch: 0 }; }
+
+    function col(cls, title, sub, rows) {
+      var c = E('div', 'aibn-col ' + cls);
+      var h = E('div', 'aibn-h', title);
+      h.appendChild(E('span', 'who', sub));
+      c.appendChild(h);
+      var rs = E('div', 'aibn-rows');
+      rows.forEach(function (r) {
+        var row = E('div', 'aibn-row' + (r.dim ? ' dim' : ''));
+        row.appendChild(E('span', null, r.k));
+        row.appendChild(E('span', 'n', String(r.n)));
+        rs.appendChild(row);
+      });
+      c.appendChild(rs);
+      return c;
+    }
+    box.appendChild(col('staff', aiS('staff'), aiS('staffsub'), [
+      { k: aiS('s_active'), n: staff.active },
+      { k: aiS('s_wait'), n: staff.wait },
+      { k: aiS('s_ready'), n: staff.ready },
+      { k: aiS('s_hold'), n: staff.hold },
+      { k: aiS('s_cs'), n: staff.cs },
+      { k: aiS('s_arch'), n: staff.arch, dim: true }
+    ]));
+    box.appendChild(col('ai', aiS('ai'), aiS('aisub'), [
+      { k: aiS('a_ship'), n: t.ship_customers || (d.ship || []).length },
+      { k: aiS('a_noroad'), n: t.noroad_customers || (d.noroad || []).length },
+      { k: aiS('a_noaddr'), n: t.no_addr_customers || (d.no_addr || []).length },
+      { k: aiS('a_unpaid'), n: t.unpaid_customers || (d.unpaid || []).length },
+      { k: aiS('a_cs'), n: t.cs_count || (d.cs || []).length },
+      { k: aiS('a_csopen'), n: t.cs_open || 0, dim: true }
+    ]));
+    var gap = E('div', 'aibn-gap');
+    function g(cls, k, n) {
+      var s = E('span', 'g ' + cls);
+      s.appendChild(document.createTextNode(k + ' '));
+      s.appendChild(E('b', null, String(n)));
+      return s;
+    }
+    gap.appendChild(g('same', aiS('g_same'), cmp.same));
+    gap.appendChild(g('aionly', aiS('g_aionly'), cmp.aiOnly.length));
+    gap.appendChild(g('staffonly', aiS('g_staffonly'), cmp.staffOnly.length));
+    gap.appendChild(g('aionly', aiS('g_diff'), cmp.diffs.length));
+    box.appendChild(gap);
+
+    /* ② 차이 — AI에는 있는데 보드에 없는 출고 대상 */
+    diffBox.appendChild(aiSec(aiS('t_aionly'), aiS('t_aionly_sub'), cmp.aiOnly.length, 'red',
+      cmp.aiOnly.map(function (r) {
+        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.amount),
+          (r.x.item_label || '') + (r.x.address ? ' · ' + r.x.address : ''),
+          [aiBadge(aiS('b_none'), 'no'), r.x.noroad ? aiBadge(aiS('b_noroad'), 'road') : null], r.diff);
+      })));
+
+    /* ②-2 보드에는 있는데 AI에 없는 고객 */
+    diffBox.appendChild(aiSec(aiS('t_staffonly'), aiS('t_staffonly_sub'), cmp.staffOnly.length, 'amber',
+      cmp.staffOnly.slice(0, 40).map(function (c) {
+        var tags = [];
+        if (c.approved && !c.hold) tags.push(aiBadge(aiS('s_ready'), 'ok'));
+        else if (c.hold) tags.push(aiBadge(aiS('s_hold'), 'road'));
+        else tags.push(aiBadge(aiS('s_wait'), 'gray'));
+        if (c.paid === true) tags.push(aiBadge(aiS('b_paid'), 'ok'));
+        else if (c.paid === false) tags.push(aiBadge(aiS('s_unpaid'), 'no'));
+        return aiRowEl(cjName(c), c.fb, aiWon(c.amount), c.address || '', tags, null);
+      }), cmp.staffOnly.length > 0));
+
+    /* ②-3 주소·금액 차이 */
+    diffBox.appendChild(aiSec(aiS('t_diff'), aiS('t_diff_sub'), cmp.diffs.length, 'ai',
+      cmp.diffs.map(function (r) {
+        var bc = r.hit.c;
+        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.amount), (bc.address || '') + ' / AI ' + (r.x.address || ''),
+          [aiBadge(r.st === 'active' ? aiS('b_board') : (r.st === 'hidden' ? aiS('b_hidden') : aiS('b_daylog')), r.st === 'active' ? 'ok' : 'gray')], r.diff);
+      }), false));
+
+    /* ③ AI 상세 — 출고 가능 */
+    var shipRows = cmp.shipRows.map(function (r) {
+      var st = r.st;
+      var bdg = st === 'active' ? aiBadge(aiS('b_board'), 'ok')
+        : st === 'hidden' ? aiBadge(aiS('b_hidden'), 'gray')
+        : st === 'daylog' ? aiBadge(aiS('b_daylog'), 'gray')
+        : aiBadge(aiS('b_none'), 'no');
+      var tags = [bdg];
+      if (r.x.noroad) tags.push(aiBadge(aiS('b_noroad'), 'road'));
+      if (r.x.paid_confirmed) tags.push(aiBadge(aiS('b_paid'), 'ok'));
+      var right = aiWon(r.x.expected_paid || r.x.amount);
+      var addr = (r.x.item_label || '') + (r.x.zip ? ' · ' + r.x.zip : '') + (r.x.address ? ' · ' + r.x.address : '');
+      return aiRowEl(cjName(r.x), r.x.fb, right, addr, tags, r.diff);
+    });
+    det.appendChild(aiSec(aiS('t_ship'), aiS('t_ship_sub'), (d.ship || []).length, 'green', shipRows));
+
+    /* ③-2 주소 대기 / 미입금 / CS */
+    det.appendChild(aiSec(aiS('t_noaddr'), aiS('t_noaddr_sub'), (d.no_addr || []).length, 'amber',
+      (d.no_addr || []).map(function (x) {
+        return aiRowEl(x.fb, x.nick, aiWon(x.amount), (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')', [aiBadge(aiS('b_none'), 'no')], null);
+      })));
+    det.appendChild(aiSec(aiS('t_unpaid'), aiS('t_unpaid_sub'), (d.unpaid || []).length, 'amber',
+      (d.unpaid || []).map(function (x) {
+        return aiRowEl(x.fb, x.tt || x.nick, aiWon(x.amount), (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')', null, null);
+      }), false));
+    det.appendChild(aiSec(aiS('t_cs'), aiS('t_cs_sub'), (d.cs || []).length, 'red',
+      (d.cs || []).map(function (x) {
+        var el = E('div', 'aics');
+        var h = E('b', null, (x.name || x.fb || '-') + (x.at ? ' · ' + x.at : ''));
+        el.appendChild(h);
+        if (x.category) el.appendChild(E('span', 'cat', '  ' + x.category));
+        if (x.status) el.appendChild(E('span', 'bad', '  ' + x.status));
+        var txt = (x.detail || x.text || '');
+        if (txt) {
+          el.appendChild(document.createElement('br'));
+          el.appendChild(document.createTextNode(txt.length > 320 ? txt.slice(0, 320) + '…' : txt));
+        }
+        return el;
+      }), false));
+
+    /* ④ 출처 */
+    if (foot) foot.innerHTML = '<b>' + (LANG === 'ko' ? '자료' : (LANG === 'th' ? 'ข้อมูล' : 'Sources')) + '</b> ' +
+      'AI: Firestore <code>shops/dream-delivery/ai_dispatch/latest</code>' + (gen ? ' (' + gen + ')' : '') +
+      ' · ' + (LANG === 'ko' ? '직원: 이 기기 Dream Delivery 보드(items · 보관함 · 날짜별 마감)' : (LANG === 'th' ? 'พนักงาน: บอร์ด Dream Delivery ในเครื่องนี้' : 'staff: this device\'s Dream Delivery board')) +
+      (LANG === 'ko' ? '. 이 탭은 읽기 전용 — 보드 자료를 바꾸지 않아요.' : (LANG === 'th' ? '. แท็บนี้อ่านเท่านั้น ไม่แก้บอร์ด' : '. Read-only — it never changes board data.'));
+  }
+
+  /* ── 불러오기 ────────────────────────────── */
+  function aiLoad(force) {
+    if (AI.loading) return;
+    if (AI.data && !force) { paintAi(); return; }
+    AI.loading = true;
+    AI.err = '';
+    paintAi();
+    var read = (window.DDCloud && window.DDCloud.readDoc) ? window.DDCloud.readDoc(AI_COLL, 'latest') : Promise.resolve(null);
+    read.then(function (doc) {
+      AI.loading = false;
+      if (!doc) { AI.err = (window.DDCloud && window.DDCloud.state && window.DDCloud.state() === 'locked') ? 'locked' : 'fail'; paintAi(); return; }
+      var raw = doc.json || '';
+      if (!raw) { AI.err = 'empty'; paintAi(); return; }
+      try {
+        AI.data = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+        AI.at = Date.now();
+        AI.err = '';
+      } catch (e) {
+        AI.err = 'fail';
+        AI.data = null;
+      }
+      paintAi();
+    }).catch(function () {
+      AI.loading = false;
+      AI.err = 'fail';
+      paintAi();
+    });
+  }
+
+  /* ── 모드 전환 ───────────────────────────── */
+  var MODE = 'work';
+  function paintActionbar() {
+    var ab = $('actionbar');
+    if (!ab) return;
+    ab.hidden = (MODE !== 'work') || (tab !== 'ship') || !!viewDate;
+  }
+  function setMode(m, noScroll) {
+    MODE = (m === 'ai') ? 'ai' : 'work';
+    var w = $('mode-work'), a = $('mode-ai');
+    if (w) w.hidden = (MODE !== 'work');
+    if (a) a.hidden = (MODE !== 'ai');
+    var nav = $('modeTabs');
+    if (nav) {
+      Array.prototype.forEach.call(nav.children, function (b) {
+        var on = b.getAttribute('data-mode') === MODE;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    paintActionbar();
+    if (MODE === 'ai') aiLoad(false);
+    if (!noScroll) window.scrollTo(0, 0);
+  }
+  var __ddSetTab = setTab;
+  setTab = function (t) {
+    __ddSetTab(t);
+    paintActionbar();
+    if (MODE === 'ai') setMode('work', true);
+  };
+  var __ddRenderAllAi = renderAll;
+  renderAll = function () {
+    __ddRenderAllAi();
+    if (MODE === 'ai') paintAi();
+  };
+
+  (function wireMode() {
+    var nav = $('modeTabs');
+    if (nav) nav.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-mode]');
+      if (b) setMode(b.getAttribute('data-mode'));
+    });
+    var rl = $('aiReload');
+    if (rl) rl.addEventListener('click', function () { AI.data = null; aiLoad(true); });
+  })();
+
   /* ?tab=owner|add|ship|pay|cs 로 바로 열기 (PC 바로가기·북마크용) */
   (function () {
     try {
-      var q = new URLSearchParams(location.search).get('tab');
+      var sp = new URLSearchParams(location.search);
+      var q = sp.get('tab');
       if (q && ['owner', 'add', 'ship', 'pay', 'cs'].indexOf(q) >= 0) setTab(q);
+      var md = sp.get('mode');
+      if (md === 'ai') setMode('ai', true);
     } catch (e) {}
   })();
 
