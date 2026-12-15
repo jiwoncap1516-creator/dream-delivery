@@ -1436,6 +1436,7 @@
     if (AI.loading) return;
     if (AI.data && !force) { paintAi(); return; }
     AI.loading = true;
+    AI.tried = Date.now();
     AI.err = '';
     paintAi();
     var read = (window.DDCloud && window.DDCloud.readDoc) ? window.DDCloud.readDoc(AI_COLL, 'latest') : Promise.resolve(null);
@@ -1493,7 +1494,11 @@
   var __ddRenderAllAi = renderAll;
   renderAll = function () {
     __ddRenderAllAi();
-    if (MODE === 'ai') paintAi();
+    if (MODE === 'ai') {
+      paintAi();
+      /* 연결이 늦게 붙었거나 잠금을 막 풀었을 때 — 놓친 불러오기를 한 번 더 */
+      if (!AI.data && !AI.loading && (Date.now() - (AI.tried || 0) > 2500)) aiLoad(false);
+    }
   };
 
   (function wireMode() {
