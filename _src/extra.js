@@ -1191,6 +1191,27 @@
       .replace(/[\s\-_.·()[\]{}'"`~!@#$%^&*+=|\\/:;,?<>]/g, '');
   }
   function aiDigits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  /* 스캔 자료의 카테고리 글자(한국어)를 화면 언어로 (데이터는 그대로 둔다) */
+  var CAT_T = {
+    th: {
+      '수동 출고(장부에 주문 없음)': 'ส่งเอง (ไม่มีในบัญชี)', '장부 불일치': 'บัญชีไม่ตรงกัน',
+      '입금 확인': 'ตรวจการโอน', '입금 예정': 'จะโอน', '발송 보류': 'พักส่ง', '붑음 발송': 'รวมส่ง',
+      '보류': 'พัก', '스레드 없음': 'ไม่พบแชท', '주소만(장부에 주문 없음)': 'มีแต่ที่อยู่',
+      '사기 의심': 'สงสัยโกง', '주소 확인': 'ตรวจที่อยู่', '주소': 'ที่อยู่', '합배송': 'รวมส่ง',
+      '입금·주소 확인': 'ตรวจโอน/ที่อยู่', 'แจ้งโอน': 'จะโอน'
+    },
+    en: {
+      '수동 출고(장부에 주문 없음)': 'manual (not in ledger)', '장부 불일치': 'ledger mismatch',
+      '입금 확인': 'payment check', '입금 예정': 'payment promised', '발송 보류': 'ship hold', '붑음 발송': 'combined ship',
+      '보류': 'keep', '스레드 없음': 'no chat thread', '주소만(장부에 주문 없음)': 'address only',
+      '사기 의심': 'fraud doubt', '주소 확인': 'address check', '주소': 'address', '합배송': 'combined ship',
+      '입금·주소 확인': 'payment/address OK'
+    }
+  };
+  function catS(c) {
+    var m = CAT_T[LANG];
+    return (m && m[String(c || '')]) || c || '';
+  }
   function aiAddrNorm(s) {
     return String(s || '').toLowerCase()
       .replace(/\([^)]*\)/g, '')
@@ -1456,7 +1477,7 @@
     });
     csOpen.slice(0, 5).forEach(function (x) {
       s1.push(aiSR(x.name || x.fb, x.at, null,
-        [aiBadge(x.category || aiS('si_cs'), /사기|의심/.test(x.category || '') ? 'no' : 'road')],
+        [aiBadge(catS(x.category) || aiS('si_cs'), /사기|의심/.test(x.category || '') ? 'no' : 'road')],
         (x.text || x.detail || '').slice(0, 90)));
     });
     var s1all = csOpen.length + noAddr.length;
@@ -1506,7 +1527,7 @@
     var manualCs = csAll.filter(function (x) { return /수동|불일치|주문 없음|주소만/.test((x.category || '') + ' ' + (x.detail || '')); });
     var s4 = [];
     manualCs.slice(0, 4).forEach(function (x) {
-      s4.push(aiSR(x.name || x.fb, x.at, null, [aiBadge(x.category || aiS('si_owner'), 'ai')],
+      s4.push(aiSR(x.name || x.fb, x.at, null, [aiBadge(catS(x.category) || aiS('si_owner'), 'ai')],
         (x.detail || x.text || '').slice(0, 90)));
     });
     waitList.slice(0, 3).forEach(function (c) {
@@ -1626,7 +1647,7 @@
         csAll.map(function (x) {
           var el = E('div', 'aics');
           el.appendChild(E('b', null, (x.name || x.fb || '-') + (x.at ? ' · ' + x.at : '')));
-          if (x.category) el.appendChild(E('span', 'cat', ' · ' + x.category));
+          if (x.category) el.appendChild(E('span', 'cat', ' · ' + catS(x.category)));
           if (x.status) el.appendChild(E('span', 'bad', ' · ' + x.status));
           var txt = (x.detail || x.text || '');
           if (txt) {
