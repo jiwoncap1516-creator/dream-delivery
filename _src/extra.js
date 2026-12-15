@@ -1438,13 +1438,24 @@
     AI.loading = true;
     AI.tried = Date.now();
     AI.err = '';
+    if (force) AI.retry = 0;
     paintAi();
+    var retryLater = function () {
+      if ((AI.retry || 0) >= 2) return;
+      AI.retry = (AI.retry || 0) + 1;
+      setTimeout(function () { if (MODE === 'ai' && !AI.data) aiLoad(false); }, 1800 * AI.retry);
+    };
     var read = (window.DDCloud && window.DDCloud.readDoc) ? window.DDCloud.readDoc(AI_COLL, 'latest') : Promise.resolve(null);
     read.then(function (doc) {
       AI.loading = false;
-      if (!doc) { AI.err = (window.DDCloud && window.DDCloud.state && window.DDCloud.state() === 'locked') ? 'locked' : 'fail'; paintAi(); return; }
+      if (!doc) {
+        AI.err = (window.DDCloud && window.DDCloud.state && window.DDCloud.state() === 'locked') ? 'locked' : 'fail';
+        paintAi();
+        retryLater();
+        return;
+      }
       var raw = doc.json || '';
-      if (!raw) { AI.err = 'empty'; paintAi(); return; }
+      if (!raw) { AI.err = 'empty'; paintAi(); retryLater(); return; }
       try {
         AI.data = (typeof raw === 'string') ? JSON.parse(raw) : raw;
         AI.at = Date.now();
@@ -1458,6 +1469,7 @@
       AI.loading = false;
       AI.err = 'fail';
       paintAi();
+      retryLater();
     });
   }
 

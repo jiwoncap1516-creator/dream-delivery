@@ -1949,13 +1949,15 @@ button.btn:active { transform: translateY(1px); }
     /* 🤖 AI 테스트 탭 — shops/dream-delivery/{coll}/{id} 문서 하나를 읽어 온다.
        (아침 출고 스캔 결과가 ai_dispatch/latest 에 있다. 읽기 전용 — 쓰지 않는다.)
        앱이 Firebase 를 막 켜는 중이거나 PIN 앞에서 부를 수 있어서,
-       연결이 준비될 때까지 잠깐 기다렸다가(최대 8초) 읽는다. */
+       로그인·설정이 끝날 때까지(CL.booted) 잠깐 기다렸다가(최대 10초) 읽는다.
+       (db 객체만 있고 익명 로그인이 끝나기 전에 읽으면 permission-denied 가 난다) */
     readDoc: function (coll, id) {
       var t0 = Date.now();
       var ready = new Promise(function (resolve) {
         (function tick() {
-          if (CL.db && CL.fs) { resolve(true); return; }
-          if (Date.now() - t0 > 8000) { resolve(false); return; }
+          if (CL.booted && CL.db && CL.fs) { resolve(true); return; }
+          if (CL.booted && !CL.db) { resolve(false); return; }   /* 오프라인 */
+          if (Date.now() - t0 > 10000) { resolve(false); return; }
           setTimeout(tick, 120);
         })();
       });
@@ -6879,13 +6881,24 @@ button.btn:active { transform: translateY(1px); }
     AI.loading = true;
     AI.tried = Date.now();
     AI.err = '';
+    if (force) AI.retry = 0;
     paintAi();
+    var retryLater = function () {
+      if ((AI.retry || 0) >= 2) return;
+      AI.retry = (AI.retry || 0) + 1;
+      setTimeout(function () { if (MODE === 'ai' && !AI.data) aiLoad(false); }, 1800 * AI.retry);
+    };
     var read = (window.DDCloud && window.DDCloud.readDoc) ? window.DDCloud.readDoc(AI_COLL, 'latest') : Promise.resolve(null);
     read.then(function (doc) {
       AI.loading = false;
-      if (!doc) { AI.err = (window.DDCloud && window.DDCloud.state && window.DDCloud.state() === 'locked') ? 'locked' : 'fail'; paintAi(); return; }
+      if (!doc) {
+        AI.err = (window.DDCloud && window.DDCloud.state && window.DDCloud.state() === 'locked') ? 'locked' : 'fail';
+        paintAi();
+        retryLater();
+        return;
+      }
       var raw = doc.json || '';
-      if (!raw) { AI.err = 'empty'; paintAi(); return; }
+      if (!raw) { AI.err = 'empty'; paintAi(); retryLater(); return; }
       try {
         AI.data = (typeof raw === 'string') ? JSON.parse(raw) : raw;
         AI.at = Date.now();
@@ -6899,6 +6912,7 @@ button.btn:active { transform: translateY(1px); }
       AI.loading = false;
       AI.err = 'fail';
       paintAi();
+      retryLater();
     });
   }
 
