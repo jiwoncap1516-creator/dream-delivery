@@ -1126,6 +1126,12 @@
     document.body.classList.add('dd-role-on');
     var ok = '', role = '';
     try { ok = localStorage.getItem('dd_pin_ok') || ''; role = localStorage.getItem('dd_role') || ''; } catch (e) {}
+    /* 2026-12-16 역할 화면으로 바꾸기 전에 잠금을 풀어 둔 기기는 **한 번 더 번호를 넣게** 한다
+       (사장 폰이 '직원용'으로 바로 열리면 헷갈리므로 — 1515 / 3535 중에 고르게) */
+    if (ok && role !== 'owner' && role !== 'staff') {
+      try { localStorage.removeItem('dd_pin_ok'); } catch (e2) {}
+      ok = '';
+    }
     if (ok) drEnter(role === 'owner' ? 'owner' : 'staff');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drInit);

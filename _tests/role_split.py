@@ -357,6 +357,30 @@ with sync_playwright() as p:
       () => { const b = document.querySelector('.pin-card').innerText;
               return /1515|3535/.test(b); }"""))
     ctx3.close()
+
+    # ── 4) 예전 기기(역할 없이 잠금만 풀어 둔 기기) → 한 번 더 번호를 넣게 ──
+    ctx4 = mkctx(br, 390, 844)
+    pg4 = ctx4.new_page()
+    pg4.goto('http://127.0.0.1:%d/' % PORT, wait_until='domcontentloaded')
+    pg4.wait_for_selector('#pinGate.on', timeout=20000)
+    pg4.evaluate("""() => {
+        localStorage.setItem('dd_pin_ok', 'old-hash');
+        localStorage.removeItem('dd_role');
+    }""")
+    pg4.reload()
+    pg4.wait_for_selector('#pinGate.on', timeout=20000)
+    print('[예전 기기] 다시 잠금 =', pg4.is_visible('#pinGate'),
+          '| dd_pin_ok =', pg4.evaluate("localStorage.getItem('dd_pin_ok')"))
+    pg4.keyboard.type('3535', delay=25)
+    pg4.wait_for_selector('#pinGate', state='hidden', timeout=20000)
+    pg4.wait_for_timeout(900)
+    print('[예전 기기] 3535 넣으니 =', pg4.evaluate("document.documentElement.getAttribute('data-dd-role')"),
+          '| 저장된 역할 =', pg4.evaluate("localStorage.getItem('dd_role')"))
+    pg4.reload()
+    pg4.wait_for_timeout(2500)
+    print('[예전 기기] 새로고침 뒤 =', pg4.evaluate("document.documentElement.getAttribute('data-dd-role')"),
+          '| 게이트 =', pg4.evaluate("document.getElementById('pinGate').hidden ? '숨김' : '보임'"))
+    ctx4.close()
     br.close()
 
 print('\n콘솔/페이지 오류 %d건' % len(errs))
