@@ -21,12 +21,20 @@
     ko: {
       role_staff: '직원용', role_owner: '사장님', today: '오늘',
       b_cs: 'CS 확인', b_keep: '킵 요청', b_ship: '발송 요청',
-      l_cs: '💬 CS 확인 요망', l_keep: '📦 킵 요청 고객', l_ship: '🚚 발송 요청 고객',
+      l_cs: '💬 CS 확인', l_keep: '📦 킵 요청 고객', l_ship: '🚚 발송 요청 고객',
       people: '명', tap_hint: '카드를 누르면 전체 내용',
       k_msg: '💬 고객 메시지', k_ai: '🤖 AI 정리', k_auto: '자동 정리',
       k_sum: '요약', k_pay: '입금', k_addr: '주소', k_hold: '보류', k_read: '판독',
       v_paid: '입금 확인', v_unpaid: '미입금', v_check: '확인 필요', v_none: '없음',
       v_hold: '합배송 보류', v_ready: '송장 바로 접수 가능',
+      hint_staff: '답장 안 한 손님은 모두 💬 CS 확인에 모여 있어요',
+      hint_owner: '보드를 누르면 손님이 열려요 · 답장은 피클에게 시킬 수 있어요',
+      note_cs: '답장을 안 한 손님은 모두 여기로 모았어요',
+      reply_t: '📋 추천 답장', reply_th: '태국어', reply_ko: '한국어', reply_edit: '✏️ 수정',
+      b_copy: '추천 답장 복사', b_copy_done: '복사됨 ✓', b_fb: '페북 채팅 열기', b_pkl: '피클 답변 시키기',
+      pkl_note: '복사했어요 — 피클 채팅에 붙여넣고 보내면 이 답장을 다듬어 줘요.',
+      copy_ok: '태국어 답장을 복사했어요', copy_bad: '복사하지 못했어요 — 답장을 길게 눌러 복사해 주세요',
+      fb_open: '페북 채팅을 열었어요', fb_none: '이 손님의 대화방 번호가 없어 페이지 인박스로 열어요',
       btn_reply_done: '✅ 답장 완료', btn_keep: '📦 킵 요청',
       btn_unkeep: '✅ 킵 해제', btn_keep_more: '📦 계속 킵',
       btn_ship_ok: '✅ 송장 대상', btn_hold: '📦 보류',
@@ -67,6 +75,14 @@
       k_sum: 'สรุป', k_pay: 'โอน', k_addr: 'ที่อยู่', k_hold: 'พัก', k_read: 'อ่านรูป',
       v_paid: 'โอนแล้ว', v_unpaid: 'ยังไม่โอน', v_check: 'ต้องตรวจ', v_none: 'ไม่มี',
       v_hold: 'พักรวมส่ง', v_ready: 'ออกใบปะหน้าได้เลย',
+      hint_staff: 'ลูกค้าที่ยังไม่ได้ตอบอยู่ในบอร์ด 💬 ตรวจ CS',
+      hint_owner: 'แตะบอร์ดเพื่อเปิดรายชื่อ · ให้พิกเคิลช่วยตอบได้',
+      note_cs: 'ลูกค้าที่ยังไม่ได้ตอบจะรวมอยู่ที่นี่',
+      reply_t: '📋 ข้อความตอบที่แนะนำ', reply_th: 'ภาษาไทย', reply_ko: 'ภาษาเกาหลี', reply_edit: '✏️ แก้ไข',
+      b_copy: 'คัดลอกข้อความตอบ', b_copy_done: 'คัดลอกแล้ว ✓', b_fb: 'เปิดแชท Facebook', b_pkl: 'ให้พิกเคิลตอบ',
+      pkl_note: 'คัดลอกแล้ว — วางในแชทพิกเคิลแล้วส่ง เพื่อให้พิกเคิลช่วยเกลาข้อความ',
+      copy_ok: 'คัดลอกข้อความภาษาไทยแล้ว', copy_bad: 'คัดลอกไม่ได้ — กดค้างที่ข้อความเพื่อคัดลอก',
+      fb_open: 'เปิดแชท Facebook แล้ว', fb_none: 'ไม่มีเลขห้องแชทของลูกค้า — เปิดกล่องข้อความเพจ',
       btn_reply_done: '✅ ตอบแล้ว', btn_keep: '📦 ฝากเก็บ',
       btn_unkeep: '✅ เลิกฝากเก็บ', btn_keep_more: '📦 ฝากเก็บต่อ',
       btn_ship_ok: '✅ ตั้งเป็นใบปะหน้า', btn_hold: '📦 พักไว้',
@@ -107,6 +123,14 @@
       k_sum: 'Summary', k_pay: 'Paid', k_addr: 'Address', k_hold: 'Hold', k_read: 'Read',
       v_paid: 'Paid', v_unpaid: 'Unpaid', v_check: 'Needs check', v_none: 'None',
       v_hold: 'Combined-ship hold', v_ready: 'Ready for the invoice',
+      hint_staff: 'Everyone who needs a reply is in 💬 CS check',
+      hint_owner: 'Tap a board to open the customers · Pickle can send the reply',
+      note_cs: 'Customers without a reply are all collected here',
+      reply_t: '📋 Suggested reply', reply_th: 'Thai', reply_ko: 'Korean', reply_edit: '✏️ Edit',
+      b_copy: 'Copy reply', b_copy_done: 'Copied ✓', b_fb: 'Open FB chat', b_pkl: 'Let Pickle reply',
+      pkl_note: 'Copied — paste it in the Pickle chat and send, and Pickle will polish the reply.',
+      copy_ok: 'Thai reply copied', copy_bad: 'Could not copy — long-press the reply to copy it',
+      fb_open: 'Opened the Facebook chat', fb_none: 'No thread ID for this customer — opening the page inbox',
       btn_reply_done: '✅ Replied', btn_keep: '📦 Keep',
       btn_unkeep: '✅ Release keep', btn_keep_more: '📦 Keep longer',
       btn_ship_ok: '✅ Mark to ship', btn_hold: '📦 Hold',
@@ -147,7 +171,9 @@
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var ROLE = '';                 /* 'staff' | 'owner' */
-  var STAB = 'cs';               /* 직원: 열린 보드 cs | keep | ship */
+  var STAB = '';                 /* 직원: 열린 보드 '' (접힘) | cs | keep | ship — 2026-12-16 첫 화면은 늘 접힘 */
+  var OTAB = '';                 /* 사장: 열린 보드 '' (접힘) | cs | keep | ship */
+  var PICKL = {};                /* 🤖 피클 답변 시키기 안내를 펼친 카드 */
   var OVIEW = 'work';            /* 사장: work | ai */
   var OSUB = '';                 /* 사장: '' | cs | pay | arch */
   var OPEN = {};                 /* 펼친 카드 id */
@@ -252,6 +278,148 @@
     return md + ' (' + w + ')';
   }
 
+  /* ── 📋 추천 답장 (태국어 + 한국어 뜻) ─────────────────────
+     OpenAI 호출 없이 손님 글이나 AI 정리에서 갈래를 골라 문구를 냅니다(과금 없음).
+     직원이 화면에서 고친 문구는 이 기기에 남겨 다시 열어도 그대로 나옵니다. */
+  var REPLYK = 'dd_reply_v1';
+  function drReplyStore() {
+    try { return JSON.parse(localStorage.getItem(REPLYK) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function drReplyRemember(id, txt) {
+    var m = drReplyStore();
+    var v = String(txt === null || txt === undefined ? '' : txt).replace(/\s+/g, ' ').trim();
+    if (v) m[id] = v; else delete m[id];
+    try { localStorage.setItem(REPLYK, JSON.stringify(m)); } catch (e) {}
+  }
+  function drReplyTemplate(c) {
+    var txt = (String(c.raw || '') + ' ' + String(c.issue || '')).toLowerCase();
+    function has() {
+      for (var i = 0; i < arguments.length; i++) if (txt.indexOf(arguments[i]) >= 0) return true;
+      return false;
+    }
+    if (has('주소', 'ที่อยู่', '이사', 'address')) return {
+      th: 'สวัสดีค่ะ รบกวนส่งที่อยู่ใหม่มาทางแชทได้เลยค่ะ',
+      ko: '안녕하세요, 새 주소를 채팅으로 보내주세요'
+    };
+    if (has('교환', '반품', '환불', '사이즈', '색깔', '색상', 'เปลี่ยน', 'คืน')) return {
+      th: 'สวัสดีค่ะ รับทราบเรื่องเปลี่ยนสินค้านะคะ จะจัดส่งให้ใหม่เร็วที่สุดค่ะ',
+      ko: '교환 요청 확인했어요. 최대한 빨리 다시 보내드릴게요'
+    };
+    if (has('입금', '송금', '캡처', '슬립', '계좌', 'โอน', 'สลิป')) return {
+      th: 'สวัสดีค่ะ รบกวนส่งสลิปโอนเงินอีกครั้งได้ไหมคะ',
+      ko: '입금 캡처를 한 번만 다시 보내주세요'
+    };
+    if (has('킵', '같이', '합배송', '다음주', '다음 주', '기다', 'รวม', 'รอ')) return {
+      th: 'สวัสดีค่ะ รับทราบค่ะ จะเก็บไว้ส่งพร้อมรอบถัดไปนะคะ',
+      ko: '네, 다음 발송에 함께 보내드릴게요'
+    };
+    if (has('언제', '발송', '보내', '출고', 'ส่ง', 'เมื่อไหร่')) return {
+      th: 'สวัสดีค่ะ จะจัดส่งวันนี้และส่งเลขพัสดุให้ค่ะ',
+      ko: '오늘 발송하고 송장번호 보내드릴게요'
+    };
+    if (c.paid === false) return {
+      th: 'สวัสดีค่ะ รบกวนส่งสลิปโอนเงินอีกครั้งได้ไหมคะ',
+      ko: '입금 캡처를 한 번만 다시 보내주세요'
+    };
+    return {
+      th: 'สวัสดีค่ะ รับทราบแล้วค่ะ จะตรวจสอบและแจ้งให้ทราบโดยเร็วที่สุดค่ะ',
+      ko: '네, 확인하고 바로 알려드릴게요'
+    };
+  }
+  function drReplyOf(c) {
+    var t = drReplyTemplate(c);
+    var m = drReplyStore();
+    t.edited = false;
+    if (m[c.id]) {
+      t.th = m[c.id];
+      t.edited = (t.th !== drReplyTemplate(c).th);
+    }
+    return t;
+  }
+
+  /* ── 📋 복사 (클립보드가 막힌 브라우저는 글자 칸으로 대신) ──────── */
+  function drCopyText(txt) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) { ok = false; }
+        resolve(!!ok);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { resolve(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  /* ── 💬 페북 채팅 열기 ───────────────────────────────────
+     threadId(대화방 번호)가 있으면 그 손님 대화방으로 직행,
+     없으면 페이지 인박스로. 페이지 번호는 ⚙️ 설정에서 한 번 넣으면 모든 기기가 씁니다. */
+  /* 새 창으로 열기 — 앱 화면은 그대로 둔다(팝업이 막히면 같은 창으로 가지 않는다) */
+  function drOpenUrl(url) {
+    try {
+      var a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.style.position = 'fixed';
+      a.style.opacity = '0';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} }, 0);
+      return;
+    } catch (e) {}
+    try { window.open(url, '_blank'); } catch (e2) {}
+  }
+  function drFbPage() {
+    var v = '';
+    try { v = localStorage.getItem('fbcs_fbpage') || ''; } catch (e) {}
+    v = String(v).replace(/[^0-9]/g, '');
+    return v;
+  }
+  function drFbUrl(c) {
+    var page = drFbPage();
+    var tid = String((c && (c.threadId || c.thread)) || '').replace(/[^0-9A-Za-z_.:-]/g, '');
+    var base = 'https://business.facebook.com/latest/inbox/messenger';
+    if (tid && page) return base + '/all?asset_id=' + page + '&selected_item_id=' + encodeURIComponent(tid);
+    if (page) return base + '/all?asset_id=' + page;
+    return base;
+  }
+  function drPickleText(c, rp) {
+    var name = String(c.fb || c.name || '').trim() || R('no_name');
+    return L3(
+      '피클, 이 고객 답장을 도와줘.\n' +
+      '고객: ' + name + (c.name && c.fb ? ' (' + c.name + ')' : '') + '\n' +
+      '보낼 문구(태국어): ' + rp.th + '\n' +
+      '한국어 뜻: ' + rp.ko + '\n' +
+      '요청: 페북 메신저에 보낼 수 있게 태국어 답장을 자연스럽게 다듬어 줘. 존댓말(ค่ะ/คะ)로 짧게.',
+      'พิกเคิล ช่วยตอบลูกค้าคนนี้หน่อย\n' +
+      'ลูกค้า: ' + name + '\n' +
+      'ข้อความ (ไทย): ' + rp.th + '\n' +
+      'ความหมาย (เกาหลี): ' + rp.ko + '\n' +
+      'ขอ: เกลาข้อความภาษาไทยให้เป็นธรรมชาติและสั้น เพื่อส่งใน Messenger',
+      'Pickle, help me reply to this customer.\n' +
+      'Customer: ' + name + '\n' +
+      'Message (Thai): ' + rp.th + '\n' +
+      'Meaning (Korean): ' + rp.ko + '\n' +
+      'Request: polish the Thai reply, short and polite, ready to send in Messenger.');
+  }
+
   /* ── 저장 도우미 ──────────────────────────────────────── */
   function drSave(id, patch) {
     var c = drFind(id);
@@ -269,12 +437,24 @@
   /* ── 동작 (data-act) ──────────────────────────────────── */
   function drAct(act, id, el) {
     var c = id ? drFind(id) : null;
-    if (act === 'tab') {                 /* 직원 보드 전환 */
-      STAB = el.getAttribute('data-board');
+    if (act === 'tab') {                 /* 직원 보드 — 한 번 더 누르면 접힘 */
+      var b = el.getAttribute('data-board');
+      STAB = (STAB === b) ? '' : b;
       OPEN = {};
-      var first = ({ cs: drCs(), keep: drKeep(), ship: drStaffShip() })[STAB] || [];
-      if (first.length) OPEN[first[0].id] = true;
       drRefresh();
+      return;
+    }
+    if (act === 'otab') {                /* 사장 보드 */
+      var ob = el.getAttribute('data-board');
+      OTAB = (OTAB === ob) ? '' : ob;
+      OPEN = {};
+      drRefresh();
+      return;
+    }
+    if (act === 'bclose') {              /* ✕ 접기 — 첫 화면(클린 메인)으로 */
+      STAB = ''; OTAB = ''; OPEN = {};
+      drRefresh();
+      try { window.scrollTo(0, 0); } catch (e) {}
       return;
     }
     if (act === 'acc') {                 /* 카드 펼치기 */
@@ -284,9 +464,49 @@
     /* data-id 없이도 되는 동작 (서브 탭 · 아래 바 · 보관함 · 잠금 …) 은 c 없이 진행 */
     var NOID = {
       back: 1, sub: 1, oview: 1, cj: 1, 'close-day': 1, gear: 1, lock: 1,
-      day: 1, restore: 1, zoom: 1, 'clear-pend': 1, 'clear-slip': 1
+      day: 1, restore: 1, zoom: 1, 'clear-pend': 1, 'clear-slip': 1,
+      bclose: 1
     };
     if (!c && !NOID[act]) { return; }
+
+    if (act === 'copy') {                 /* 📋 추천 답장 복사 (화면에서 고친 문구 우선) */
+      var card = el.closest ? el.closest('.d-who') : null;
+      var box = card ? card.querySelector('.d-reply-th') : null;
+      var txt = String((box ? box.textContent : drReplyOf(c).th) || '').trim();
+      drReplyRemember(c.id, txt);
+      var lab = el.querySelector('.t');
+      var oldLab = lab ? lab.textContent : '';
+      drCopyText(txt).then(function (ok) {
+        toast(ok ? R('copy_ok') : R('copy_bad'));
+        if (!ok) return;
+        el.classList.add('done');
+        if (lab) lab.textContent = R('b_copy_done');
+        setTimeout(function () {
+          el.classList.remove('done');
+          if (lab && lab.textContent === R('b_copy_done')) lab.textContent = oldLab || R('b_copy');
+        }, 1600);
+      });
+      return;
+    }
+    if (act === 'fb') {                   /* 💬 페북 채팅 열기 — 앱 화면은 그대로 두고 새 창 */
+      drOpenUrl(drFbUrl(c));
+      if (String(c.threadId || c.thread || '') === '' && !drFbPage()) toast(R('fb_none'));
+      else toast(R('fb_open'));
+      return;
+    }
+    if (act === 'pkl') {                  /* 🤖 피클 답변 시키기 (사장) */
+      var pcard = el.closest ? el.closest('.d-who') : null;
+      var pbox = pcard ? pcard.querySelector('.d-reply-th') : null;
+      var rp = drReplyOf(c);
+      if (pbox) rp.th = String(pbox.textContent || '').trim() || rp.th;
+      drReplyRemember(c.id, rp.th);
+      PICKL[c.id] = true;
+      drCopyText(drPickleText(c, rp)).then(function (ok) {
+        toast(ok ? R('pkl_note') : R('copy_bad'));
+      });
+      drRefresh();
+      return;
+    }
 
     if (act === 'cs-done') {
       drSave(c.id, { cs: 'done', csDoneAt: nowISO() });
@@ -471,14 +691,21 @@
 
   /* ── 직원 화면 ─────────────────────────────────────────── */
   function drStaffBody() {
+    return '<nav class="d-tiles" role="tablist">' + drTileBtns('tab', STAB) + '</nav>' +
+      '<p class="d-hint"' + (STAB ? ' hidden' : '') + '>' + R('hint_staff') + '</p>' +
+      '<div id="dStaffLists"></div>' + drInputBox();
+  }
+
+  /* 3개 큰 보드 타일 (직원 d-act=tab · 사장 d-act=otab) */
+  function drTileBtns(act, cur) {
     var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
-    var h = '<nav class="d-tiles" role="tablist">';
+    var h = '';
     [['cs', '💬', 'b_cs'], ['keep', '📦', 'b_keep'], ['ship', '🚚', 'b_ship']].forEach(function (b) {
-      h += '<button type="button" class="d-tile' + (STAB === b[0] ? ' on' : '') + '" data-act="tab" data-board="' + b[0] + '">' +
+      h += '<button type="button" class="d-tile' + (cur === b[0] ? ' on' : '') + '" data-act="' + act +
+        '" data-board="' + b[0] + '" aria-expanded="' + (cur === b[0] ? 'true' : 'false') + '">' +
         '<span class="tic">' + b[1] + '</span><span class="tn">' + n[b[0]] + '</span>' +
         '<span class="tl">' + R(b[2]) + '</span></button>';
     });
-    h += '</nav><div id="dStaffLists"></div>' + drInputBox();
     return h;
   }
 
@@ -506,24 +733,32 @@
       ['keep', 'l_keep', 'empty_keep', drKeep()],
       ['ship', 'l_ship', 'empty_ship', drStaffShip()]
     ];
+    return drBoardLists(map, STAB, 'staff');
+  }
+
+  /* 고객 목록 — 직원·사장이 같은 함수를 쓴다 (role 이 카드 내용을 가른다) */
+  function drBoardLists(map, cur, role) {
     var h = '';
     map.forEach(function (g) {
       var kind = g[0], list = g[3];
-      h += '<section class="d-list' + (STAB === kind ? ' show' : '') + '" data-board="' + kind + '">' +
+      if (cur !== kind) return;                    /* 접힌 보드는 그리지 않는다 */
+      h += '<section class="d-list show" data-board="' + kind + '">' +
         '<div class="d-list-h"><b>' + R(g[1]) + '</b><i>' + list.length + R('people') + '</i>' +
-        '<span class="more">' + R('tap_hint') + '</span></div>';
+        '<button type="button" class="x" data-act="bclose" aria-label="' + drEsc(L3('접기', 'ปิด', 'Close')) + '">✕</button></div>' +
+        (kind === 'cs' ? '<p class="d-list-note">' + R('note_cs') + '</p>' : '');
       if (!list.length) {
         h += '<div class="d-empty">' + R(g[2]) + '</div>';
       } else {
-        list.forEach(function (c) { h += drStaffCard(c, kind); });
+        list.forEach(function (c) { h += drCard(c, kind, role); });
       }
       h += '</section>';
     });
     return h;
   }
 
-  function drStaffCard(c, kind) {
+  function drCard(c, kind, role) {
     var open = !!OPEN[c.id];
+    var owner = (role === 'owner');
     var name = String(c.fb || c.name || '').trim() || R('no_name');
     var addr = c.address ? ((c.zip ? '[' + c.zip + '] ' : '') + c.address) : '';
     var badge = '', badgeCls = '';
@@ -548,6 +783,7 @@
     if (open) {
       var msg = String(c.raw || '').trim();
       var issue = String(c.issue || '').trim();
+      var rp = drReplyOf(c);
       h += '<div class="d-who-body">';
       h += '<div class="d-msg"><div class="d-blk">' + R('k_msg') + '</div><p>' +
         (msg ? drEsc(msg) : drEsc(issue || L3('(메시지 없음)', '(ไม่มีข้อความ)', '(no message)'))) +
@@ -567,6 +803,32 @@
           h += '<img src="' + drEsc(thumbOf(c, p.src)) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
         });
         h += '<span>' + (ph.length > 1 ? ph.length + R('photo_n') : R('src_photo')) + '</span></div>';
+      }
+
+      /* 📋 태국어 추천 답장 — 직원이 그 자리에서 고칠 수 있다 */
+      h += '<div class="d-reply"><div class="d-rh"><b>' + R('reply_t') + '</b><i>' + R('reply_th') + '</i>' +
+        '<i class="ed">' + R('reply_edit') + '</i></div>' +
+        '<p class="d-reply-th" contenteditable="true" spellcheck="false" role="textbox" ' +
+        'aria-label="' + drEsc(R('reply_t')) + '" data-reply="' + drEsc(c.id) + '">' + drEsc(rp.th) + '</p>' +
+        (owner ? '<p class="d-reply-ko"><b>' + R('reply_ko') + '</b> ' + drEsc(rp.ko) +
+          (rp.edited ? ' <i class="ed">' + L3('· 고친 문구예요', '· แก้ข้อความเอง', '· edited by hand') + '</i>' : '') + '</p>' : '') +
+        '</div>';
+
+      /* 두 개 큰 버튼 — 복사 · 페북 채팅 */
+      h += '<div class="d-acts2">' +
+        '<button type="button" class="d-big b-copy" data-act="copy" data-id="' + drEsc(c.id) + '">' +
+        '<span class="ic">📋</span><span class="t">' + R('b_copy') + '</span></button>' +
+        '<button type="button" class="d-big b-fb" data-act="fb" data-id="' + drEsc(c.id) + '">' +
+        '<span class="ic">💬</span><span class="t">' + R('b_fb') + '</span></button></div>';
+
+      /* 🤖 피클 답변 시키기 — 사장님만 */
+      if (owner) {
+        h += '<button type="button" class="d-pkl" data-act="pkl" data-id="' + drEsc(c.id) + '">' +
+          '<span class="ic">🤖</span><span class="t">' + R('b_pkl') + '</span></button>';
+        if (PICKL[c.id]) {
+          h += '<div class="d-pkl-note"><b>' + R('pkl_note') + '</b>' +
+            '<span class="txt">' + drEsc(drPickleText(c, rp)) + '</span></div>';
+        }
       }
 
       h += '<div class="d-wacts">';
@@ -594,6 +856,9 @@
       '<button type="button" class="d-mode' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai">' +
       '<b>' + R('m_ai') + '</b><span>' + R('m_ai_s') + '</span></button></nav>' +
       '<div class="d-chips" id="dChips"></div>' +
+      '<nav class="d-tiles" id="dOTiles"></nav>' +
+      '<p class="d-hint" id="dOHint">' + R('hint_owner') + '</p>' +
+      '<div id="dOLists"></div>' +
       '<div id="dOwnerPane"></div>' +
       '<nav class="d-subs" id="dSubs"></nav>' +
       '<div class="d-aihost" id="dAiHost" hidden></div>';
@@ -605,13 +870,31 @@
     var root = $('ddRole');
     if (!root) return;
     var chips = $('dChips'), pane = $('dOwnerPane'), subs = $('dSubs'), host = $('dAiHost');
+    var tiles = $('dOTiles'), hint = $('dOHint'), lists = $('dOLists');
     var rev = drReview().length, shp = drShip().length, pay = drPayList().length;
     var aiMode = (OVIEW === 'ai');
+    var showBoards = !aiMode && !OSUB;
     if (chips) {
       chips.hidden = aiMode;
       chips.innerHTML = '<span class="d-chip hot"><b>' + rev + '</b> ' + R('c_review') + '</span>' +
         '<span class="d-chip"><b>' + shp + '</b> ' + R('c_ship') + '</span>' +
         '<span class="d-chip warn"><b>' + pay + '</b> ' + R('c_pay') + '</span>';
+    }
+    if (tiles) {
+      tiles.hidden = !showBoards;
+      if (showBoards) tiles.innerHTML = drTileBtns('otab', OTAB);
+      else tiles.innerHTML = '';
+    }
+    if (hint) {
+      hint.hidden = !showBoards || !!OTAB;
+      hint.textContent = R('hint_owner');
+    }
+    if (lists) {
+      lists.innerHTML = showBoards ? drBoardLists([
+        ['cs', 'l_cs', 'empty_cs', drCs()],
+        ['keep', 'l_keep', 'empty_keep', drKeep()],
+        ['ship', 'l_ship', 'empty_ship', drStaffShip()]
+      ], OTAB, 'owner') : '';
     }
     if (pane) {
       pane.hidden = aiMode;
@@ -851,11 +1134,14 @@
       Array.prototype.forEach.call(root.querySelectorAll('.d-tile'), function (b) {
         var k = b.getAttribute('data-board');
         b.classList.toggle('on', k === STAB);
+        b.setAttribute('aria-expanded', k === STAB ? 'true' : 'false');
         var tn = b.querySelector('.tn');
         if (tn && n[k] !== undefined) tn.textContent = String(n[k]);
         var tl = b.querySelector('.tl');
         if (tl) tl.textContent = R('b_' + k);
       });
+      var hint = root.querySelector('.d-hint');
+      if (hint) { hint.hidden = !!STAB; hint.textContent = R('hint_staff'); }
       var lh = $('dStaffLists');
       if (lh) lh.innerHTML = drStaffLists();
     } else {
@@ -931,6 +1217,8 @@
       var f = t.getAttribute('data-f');
       var id = t.getAttribute('data-id');
       if (f && id && EDIT[id] && f !== 'juso') EDIT[id][f] = t.value;
+      var rep = t.getAttribute('data-reply');
+      if (rep) drReplyRemember(rep, t.textContent);
       var pay = t.getAttribute('data-pay');
       if (pay && (t.type === 'number')) {
         var v = String(t.value || '').trim();
@@ -1059,10 +1347,10 @@
     ROLE = (role === 'owner') ? 'owner' : 'staff';
     document.body.classList.add('dd-role-on');
     document.documentElement.setAttribute('data-dd-role', ROLE);
-    STAB = 'cs';
-    var first = drCs();
+    STAB = '';                     /* 첫 화면은 늘 접힘 — 3개 타일만 (지원님 컨펌 시안) */
+    OTAB = '';
+    PICKL = {};
     OPEN = {};
-    if (first.length) OPEN[first[0].id] = true;
     built = '';
     drBuild();
   }
@@ -1071,6 +1359,38 @@
 
   /* ── 설정: 사장님 비밀번호 · 지금 역할 ────────────────── */
   function drWireSettings() {
+    /* 💬 페북 페이지 번호 — 💬 페북 채팅 열기 주소에 쓴다 (한 번 넣으면 모든 기기 공유) */
+    var fpIn = $('ddFbPage');
+    if (fpIn && fpIn.getAttribute('data-wired') !== '1') {
+      fpIn.setAttribute('data-wired', '1');
+    }
+    var fpCur = drFbPage();
+    if (fpIn && document.activeElement !== fpIn) fpIn.value = fpCur;
+    var fpState = $('ddFbPageState');
+    if (fpState) {
+      fpState.textContent = fpCur ? fpCur : L3('아직 없음', 'ยังไม่มี', 'Not set');
+    }
+    var fpSave = $('ddFbPageSave');
+    if (fpSave && fpSave.getAttribute('data-wired') !== '1') {
+      fpSave.setAttribute('data-wired', '1');
+      fpSave.addEventListener('click', function () {
+        var v = String(($('ddFbPage') && $('ddFbPage').value) || '').replace(/[^0-9]/g, '');
+        try {
+          if (window.lsSet) window.lsSet('fbcs_fbpage', v);
+          else localStorage.setItem('fbcs_fbpage', v);
+        } catch (e) {}
+        if ($('ddFbPage')) $('ddFbPage').value = v;
+        var m = $('ddFbPageMsg');
+        if (m) {
+          m.className = 'ddmsg ok';
+          m.textContent = v
+            ? L3('✅ 저장했어요 — 💬 페북 채팅 열기가 이 페이지 인박스로 갑니다',
+              '✅ บันทึกแล้ว — ปุ่มเปิดแชทจะไปที่กล่องข้อความเพจนี้',
+              '✅ Saved — the chat button opens this page inbox')
+            : L3('지웠어요 — 페이지 인박스로 엽니다', 'ลบแล้ว — เปิดกล่องข้อความเพจ', 'Cleared — opens the page inbox');
+        }
+      });
+    }
     var b = $('ddOwPinSave');
     if (b && b.getAttribute('data-wired') !== '1') {
       b.setAttribute('data-wired', '1');

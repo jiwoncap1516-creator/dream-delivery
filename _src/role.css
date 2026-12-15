@@ -413,6 +413,83 @@ body.dd-role-on > .addjump{display:none !important;}
 #ddRole .d-bar > button:active{transform:translateY(1px);}
 
 /* ── 320px 등 좁은 폰 ─────────────────────────── */
+/* ── 접힌 첫 화면 안내 한 줄 ───────────────────── */
+#ddRole .d-hint{
+  margin:-2px 4px 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--sub);line-height:1.4;
+}
+#ddRole .d-hint[hidden]{display:none;}
+
+/* 목록 머리 ✕ 접기 · 한 줄 설명 */
+#ddRole .d-list-h .x{
+  margin-left:auto;width:32px;height:32px;flex:0 0 auto;border-radius:50%;cursor:pointer;padding:0;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);
+  font-family:var(--dsans);font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;
+  box-shadow:var(--dshadow);
+}
+#ddRole .d-list-note{margin:-3px 3px 1px;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.4;}
+
+/* ── 📋 태국어 추천 답장 (직원이 그 자리에서 고침) ─────── */
+#ddRole .d-reply{
+  margin-top:8px;border-radius:13px;padding:10px 12px 11px 15px;position:relative;
+  background:linear-gradient(158deg,#FBF3DF 0%,#FFFDF7 100%);
+  border:1px solid rgba(174,133,43,.26);
+}
+#ddRole .d-reply::before{
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(#D8B25E,#AE852B);
+}
+#ddRole .d-rh{display:flex;align-items:center;gap:6px;}
+#ddRole .d-rh b{font-size:10px;font-weight:800;letter-spacing:.2px;color:#7E5C15;}
+#ddRole .d-rh i{
+  margin-left:auto;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.2px;color:#7E5C15;
+  background:rgba(174,133,43,.14);border:1px solid rgba(174,133,43,.24);padding:1px 6px;border-radius:999px;
+}
+#ddRole .d-rh i.ed{background:transparent;border-color:transparent;opacity:.75;}
+#ddRole .d-reply-th{
+  margin:7px 0 0 -4px;padding:2px 4px;border-radius:8px;outline:none;
+  font-family:"Noto Sans Thai",var(--dsans);font-size:13.5px;font-weight:600;line-height:1.52;
+  color:#2C2416;letter-spacing:-.1px;white-space:pre-wrap;word-break:break-word;
+}
+#ddRole .d-reply-th:focus{background:#FFFCF2;box-shadow:0 0 0 2px rgba(174,133,43,.25);}
+#ddRole .d-reply-ko{margin:6px 0 0;font-size:11px;font-weight:700;line-height:1.4;color:#8A7A60;}
+#ddRole .d-reply-ko b{font-weight:800;color:#7E5C15;margin-right:4px;}
+#ddRole .d-reply-ko i.ed{font-style:normal;font-size:9.5px;font-weight:800;color:#A98C4E;}
+
+/* ── 두 개 큰 버튼 + 🤖 피클 ───────────────────── */
+#ddRole .d-acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;}
+#ddRole .d-big{
+  height:50px;border:0;border-radius:14px;cursor:pointer;font-family:var(--dsans);
+  display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;
+  font-size:13px;font-weight:800;letter-spacing:-.3px;color:#fff;white-space:nowrap;
+}
+#ddRole .d-big .ic{font-size:14px;line-height:1;flex:0 0 auto;}
+#ddRole .d-big:active{transform:translateY(1px);}
+#ddRole .b-copy{
+  background:linear-gradient(158deg,#12897A 0%,#0A5A50 100%);
+  box-shadow:0 12px 20px -14px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.2);
+}
+#ddRole .b-copy.done{background:linear-gradient(158deg,#2C9E6A 0%,#1B7A4E 100%);}
+#ddRole .b-fb{
+  background:linear-gradient(158deg,#2E8BF7 0%,#166FE5 100%);
+  box-shadow:0 12px 20px -14px rgba(22,111,229,.95), inset 0 1px 0 rgba(255,255,255,.24);
+}
+#ddRole .d-pkl{
+  margin-top:8px;width:100%;height:46px;border-radius:13px;cursor:pointer;font-family:var(--dsans);
+  font-size:12.5px;font-weight:800;color:#3B2F6E;background:#EFEDFB;border:1px solid rgba(90,70,180,.25);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+#ddRole .d-pkl .ic{font-size:14px;line-height:1;}
+#ddRole .d-pkl:active{transform:translateY(1px);}
+#ddRole .d-pkl-note{
+  margin-top:7px;border-radius:12px;padding:9px 11px;background:#F6F4FE;
+  border:1px dashed rgba(90,70,180,.3);display:flex;flex-direction:column;gap:5px;
+}
+#ddRole .d-pkl-note b{font-size:10.5px;font-weight:800;color:#3B2F6E;line-height:1.4;}
+#ddRole .d-pkl-note .txt{
+  font-size:10.5px;font-weight:600;color:#5E5342;line-height:1.5;
+  white-space:pre-wrap;word-break:break-word;max-height:150px;overflow:auto;
+}
+
 @media (max-width:420px){
   #ddRole .d-wrap{padding:12px 12px 24px;gap:13px;}
   #ddRole .d-hd{gap:7px;}
@@ -437,4 +514,11 @@ body.dd-role-on > .addjump{display:none !important;}
   #ddRole .d-mode b{font-size:12.5px;}
   #ddRole .d-mode span{font-size:9.5px;}
   #ddRole .d-hd-t h1{font-size:17px;}
+  #ddRole .d-hint{font-size:10.5px;}
+  #ddRole .d-big{height:46px;font-size:12px;gap:4px;border-radius:12px;}
+  #ddRole .d-big .ic{font-size:13px;}
+  #ddRole .d-reply-th{font-size:12.5px;}
+  #ddRole .d-reply-ko{font-size:10.5px;}
+  #ddRole .d-list-h .x{width:30px;height:30px;}
+  #ddRole .d-pkl{height:44px;font-size:12px;}
 }

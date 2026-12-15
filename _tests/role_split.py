@@ -96,7 +96,10 @@ with sync_playwright() as p:
     pg.click('#ddRole .d-tile[data-board=ship]')
     pg.wait_for_timeout(300)
     print('[staff] 발송 카드 수 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'))
-    print('[staff] 보드 전환 때 첫 카드 펼침 =', pg.evaluate("!!document.querySelector('#ddRole .d-who.open .d-who-body')"))
+    print('[staff] 보드 전환 때 첫 카드 접힘(v17) =', pg.evaluate("!document.querySelector('#ddRole .d-who.open .d-who-body')"))
+    # 카드 한 장 펼치기 (v17: 목록만 열리고 카드는 눌러야 펼침)
+    pg.locator('#ddRole .d-list.show .d-who-head').first.click()
+    pg.wait_for_timeout(300)
     # 접었다 펴기
     pg.locator('#ddRole .d-list.show .d-who-head').first.click()
     pg.wait_for_timeout(250)
@@ -106,6 +109,8 @@ with sync_playwright() as p:
     print('[staff] 카드 펼침 =', pg.evaluate("!!document.querySelector('#ddRole .d-who.open .d-who-body')"),
           '| AI 정리 줄 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-ai dt', 'e => e.map(x => x.innerText)'))
     print('[staff] 카드 버튼 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
+    print('[staff] 추천 답장 =', pg.evaluate("!!document.querySelector('#ddRole .d-who.open .d-reply-th')"),
+          '| 복사·페북 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'))
     pg.screenshot(path=os.path.join(SHOTS, 'role_staff_390_card.png'))
 
     # 송장 대상 표시 → 사장 확인 대기로 (ownerAt=null)
@@ -130,14 +135,19 @@ with sync_playwright() as p:
     pg.fill('#dRaw', '나야\n010-2222-3333\n서울 동대문구 장한로 24 101동 903호')
     pg.click('#dAddBtn')
     pg.wait_for_timeout(900)
-    pg.click('#ddRole .d-tile[data-board=ship]')
+    if pg.evaluate("!document.querySelector('#ddRole .d-list.show[data-board=ship]')"):
+        pg.click('#ddRole .d-tile[data-board=ship]')
     pg.wait_for_timeout(350)
+    pg.locator('#ddRole .d-list.show .d-who-head').first.click()   # v17: 카드는 눌러야 펼침
+    pg.wait_for_timeout(300)
     print('[staff keep] 새 고객 카드 이름 =', pg.evaluate("(document.querySelector('#ddRole .d-who.open .d-who-n')||{}).innerText"))
     pg.locator('#ddRole .d-who.open .d-wacts .sec').first.click()  # 📦 보류
     pg.wait_for_timeout(700)
     print('[staff keep] 킵 타일 =', pg.evaluate("document.querySelector('#ddRole .d-tile[data-board=keep] .tn').textContent"),
           '| 발송 타일 =', pg.evaluate("document.querySelector('#ddRole .d-tile[data-board=ship] .tn').textContent"))
     pg.click('#ddRole .d-tile[data-board=keep]')
+    pg.wait_for_timeout(300)
+    pg.locator('#ddRole .d-list.show .d-who-head').first.click()   # v17: 카드는 눌러야 펼침
     pg.wait_for_timeout(300)
     print('[staff keep] 카드 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'),
           '| 버튼 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
@@ -165,6 +175,8 @@ with sync_playwright() as p:
     print('[staff cs] CS 타일 =', pg.evaluate("document.querySelector('#ddRole .d-tile[data-board=cs] .tn').textContent"))
     pg.click('#ddRole .d-tile[data-board=cs]')
     pg.wait_for_timeout(350)
+    pg.locator('#ddRole .d-list.show .d-who-head').first.click()   # v17: 카드는 눌러야 펼침
+    pg.wait_for_timeout(300)
     print('[staff cs] 카드 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'),
           '| 버튼 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
     pg.screenshot(path=os.path.join(SHOTS, 'role_staff_390_cs.png'))
@@ -208,7 +220,8 @@ with sync_playwright() as p:
     print('[owner] 칩 =', pg.eval_on_selector_all('#ddRole .d-chip', 'e => e.map(x => x.innerText)'))
     print('[owner] 검수 카드 =', pg.eval_on_selector_all('#ddRole .d-ord', 'e => e.length'))
     print('[owner] 아래 버튼 =', pg.eval_on_selector_all('#ddRole .d-bar button', 'e => e.map(x => x.innerText.trim())'))
-    print('[owner] 직원용 보드 없나 =', pg.evaluate("!document.querySelector('#ddRole .d-tiles')"))
+    print('[owner] 3보드 타일(접힘) =', pg.eval_on_selector_all('#ddRole .d-tile', 'e => e.map(x => x.innerText.replace(/\\n/g,"|"))'),
+          '| 목록 접힘 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"))
     print('[owner] 검수 카드 내용 =', pg.evaluate("""() => {
         const c = document.querySelector('#ddRole .d-ord');
         if (!c) return null;
