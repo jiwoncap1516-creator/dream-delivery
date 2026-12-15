@@ -895,6 +895,27 @@
     var av = $('addrVerifyBtn');
     if (av) av.addEventListener('click', function (e) { e.preventDefault(); verifyAddr(); });
 
+    /* ❷-b 🖼️+📝 하나로 합친 입력 박스 — 사진을 끌어다 놀아도 주소 사진으로 (#14023) */
+    var bp = $('bigPaste');
+    if (bp) {
+      ['dragenter', 'dragover'].forEach(function (k) {
+        bp.addEventListener(k, function (ev) {
+          if (!ev.dataTransfer) return;
+          ev.preventDefault();
+          bp.classList.add('over');
+        });
+      });
+      ['dragleave', 'dragend', 'drop'].forEach(function (k) {
+        bp.addEventListener(k, function () { bp.classList.remove('over'); });
+      });
+      bp.addEventListener('drop', function (ev) {
+        var dt = ev.dataTransfer;
+        if (!dt) return;
+        var files = imageFilesFrom(dt);
+        if (files.length) { ev.preventDefault(); addFiles(files, 'addr'); }
+      });
+    }
+
     /* ② 업로드 */
     var f = $('xlFile');
     if (f) f.addEventListener('change', function () {
@@ -1032,7 +1053,27 @@
       addr_ai: 'AI 주소', addr_board: '보드 주소', amt_ai: 'AI 금액', amt_board: '보드 금액',
       zip: '우편', phone: '전화',
       foot: '<b>자료</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` (아침 출고 스캔 · {gen}) · 직원: 이 기기의 Dream Delivery 보드(items·보관함·날짜별 마감). 이 탭은 읽기만 하고 보드 자료는 바꾸지 않아요.',
-      items: '벌', won: '원'
+      items: '벌', won: '원',
+      /* ── 4단계 (작업순서 ①CS → ②입금 → ③송장 → ④사장확인) ── */
+      si_cs: '💬 CS 확인', si_pay: '💰 입금', si_ship: '📦 송장 대상', si_owner: '👀 사장 확인',
+      sc_cs: '사기·이체 전 의심 · 입금 말만 있음 · 주소 문의',
+      sc_pay: '입금 확인 · 킵 대기 · 미입금 {n}명',
+      sc_ship: '합배송·보류 · 🖐 도로명없음 {n} · 보드 보류 {h}',
+      sc_owner: '장부 미등록·불일치 수동 확인 (예: Chayada Bow)',
+      u_items: '건', u_ppl: '명',
+      pay_ok: '💵 입금 확인된 주문', pay_ok_note: '출고 가능 · 주소 대기 포함',
+      b_noaddr: '주소 미입력', b_keep: '킵 대기', b_unpaid2: '미입금', b_hold: '합배송·보류', b_wait_owner: '사장 확인 대기',
+      hold_note: '보드에서 합배송·보류로 묶어 둥 건', wait_note: '아직 사장 승인 전',
+      note_miss: '⚠️ 이 중 {n}명은 직원 보드에 없어요 — 보드에 올릴지 확인하세요',
+      note_staffonly: '보드에는 있는데 AI 스캔에는 없는 고객 {n}명은 상세에서 확인',
+      more: '📦 AI 스캔 상세 / 비교 데이터 보기',
+      more_sub: '직원 보드와의 비교 수치 · 전체 목록 · 원문 데이터',
+      more_json: '🗂 원문 스캔 데이터 (JSON)',
+      more_n: '{n}건 더 — 상세에서 보기',
+      m_compare: '🤖 AI 스캔 vs 🏢 직원 보드 (비교 수치)',
+      a_paid: '입금 확인 품목',
+      src: '자료', src_staff: '직원: 이 기기 Dream Delivery 보드(items · 보관함 · 날짜별 마감)',
+      src_ro: '. 읽기 전용 — 보드 자료를 바꾸지 않아요.'
     },
     th: {
       title: 'AI สแกนส่งของตอนเช้า',
@@ -1064,7 +1105,26 @@
       addr_ai: 'ที่อยู่ AI', addr_board: 'ที่อยู่บอร์ด', amt_ai: 'ยอด AI', amt_board: 'ยอดบอร์ด',
       zip: 'ไปรษณีย์', phone: 'เบอร์',
       foot: '<b>ข้อมูล</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` ({gen}) · พนักงาน: บอร์ด Dream Delivery ในเครื่องนี้ (items·คลัง·ปิดวัน). แท็บนี้อ่านเท่านั้น ไม่แก้ข้อมูลบอร์ด',
-      items: 'ตัว', won: 'วอน'
+      items: 'ตัว', won: 'วอน',
+      si_cs: '💬 ตรวจ CS', si_pay: '💰 โอนเงิน', si_ship: '📦 ใบปะหน้า', si_owner: '👀 เจ้าของตรวจ',
+      sc_cs: 'สงสัยโกง/สลิปปลอม · บอกว่าจะโอน · ถามที่อยู่',
+      sc_pay: 'โอนแล้ว · รอฝาก · ยังไม่โอน {n} คน',
+      sc_ship: 'รวมส่ง·พัก · 🖐 ไม่มีชื่อถนน {n} · พักในบอร์ด {h}',
+      sc_owner: 'ไม่มีในบอร์ด/ไม่ตรงกัน ต้องตรวจเอง (เช่น Chayada Bow)',
+      u_items: ' รายการ', u_ppl: ' คน',
+      pay_ok: '💵 ออเดอร์ที่โอนแล้ว', pay_ok_note: 'ส่งได้ · รวมรอที่อยู่',
+      b_noaddr: 'ยังไม่มีที่อยู่', b_keep: 'รอฝาก', b_unpaid2: 'ยังไม่โอน', b_hold: 'รวมส่ง·พัก', b_wait_owner: 'รอเจ้าของตรวจ',
+      hold_note: 'บอร์ดรวมส่ง/พักไว้ก่อน', wait_note: 'ยังไม่อนุมัติ',
+      note_miss: '⚠️ {n} คนในนี้ยังไม่มีในบอร์ดพนักงาน — ตรวจว่าต้องเพิ่มไหม',
+      note_staffonly: 'มีในบอร์ดแต่ไม่มีใน AI {n} คน — ดูในส่วนรายละเอียด',
+      more: '📦 ดูรายละเอียดสแกน AI / ข้อมูลเทียบ',
+      more_sub: 'ตัวเลขเทียบกับบอร์ด · รายการทั้งหมด · ข้อมูลต้นฉบับ',
+      more_json: '🗂 ข้อมูลสแกนต้นฉบับ (JSON)',
+      more_n: 'อีก {n} รายการ — ดูในรายละเอียด',
+      m_compare: '🤖 AI สแกน vs 🏢 บอร์ดพนักงาน (ตัวเลขเทียบ)',
+      a_paid: 'รายการที่โอนแล้ว',
+      src: 'ข้อมูล', src_staff: 'พนักงาน: บอร์ด Dream Delivery ในเครื่องนี้',
+      src_ro: ' อ่านเท่านั้น — ไม่แก้ข้อมูลบอร์ด'
     },
     en: {
       title: 'Morning AI dispatch scan',
@@ -1096,7 +1156,26 @@
       addr_ai: 'AI address', addr_board: 'Board address', amt_ai: 'AI amount', amt_board: 'Board amount',
       zip: 'zip', phone: 'phone',
       foot: '<b>Sources</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` ({gen}) · staff: this device\'s Dream Delivery board (items · archive · day log). This tab only reads — board data is never changed.',
-      items: 'pcs', won: ' KRW'
+      items: 'pcs', won: ' KRW',
+      si_cs: '💬 CS check', si_pay: '💰 Payment', si_ship: '📦 Ship queue', si_owner: '👀 Owner check',
+      sc_cs: 'Fraud/slip doubts · payment promised · address questions',
+      sc_pay: 'Paid · keep waiting · {n} unpaid',
+      sc_ship: 'Combined/hold · 🖐 no road name {n} · board holds {h}',
+      sc_owner: 'Not in ledger / mismatch — check by hand (e.g. Chayada Bow)',
+      u_items: ' items', u_ppl: '',
+      pay_ok: '💵 Orders paid', pay_ok_note: 'ready to ship · incl. waiting address',
+      b_noaddr: 'no address', b_keep: 'keep waiting', b_unpaid2: 'unpaid', b_hold: 'combined/hold', b_wait_owner: 'waiting owner',
+      hold_note: 'held on the board to ship together', wait_note: 'not approved yet',
+      note_miss: '⚠️ {n} of these are not on the staff board — decide whether to add them',
+      note_staffonly: '{n} customers are on the board but not in the AI scan — see details',
+      more: '📦 AI scan detail / comparison data',
+      more_sub: 'Comparison numbers · full lists · raw data',
+      more_json: '🗂 Raw scan data (JSON)',
+      more_n: '+{n} more — see details',
+      m_compare: '🤖 AI scan vs 🏢 staff board (comparison)',
+      a_paid: 'paid items',
+      src: 'Sources', src_staff: "staff: this device's Dream Delivery board",
+      src_ro: '. Read-only — board data is never changed.'
     }
   };
   function aiS(k, vars) {
@@ -1234,8 +1313,7 @@
       var dd = E('div', 'diff');
       diff.forEach(function (line, i) {
         if (i) dd.appendChild(document.createElement('br'));
-        var b = E('b', null, '≠ ');
-        dd.appendChild(b);
+        dd.appendChild(E('b', null, '≠ '));
         dd.appendChild(document.createTextNode(line));
       });
       row.appendChild(dd);
@@ -1260,22 +1338,67 @@
     return box;
   }
 
+  /* 4단계 카드의 한 줄 (이름 · 금액 · 배지 · 짧은 메모) */
+  function aiSR(who, sub, right, badges, note) {
+    var row = E('div', 'aisr');
+    var w = E('div', 'w');
+    w.appendChild(document.createTextNode(who || '-'));
+    if (sub) w.appendChild(E('span', 'sub', ' · ' + sub));
+    row.appendChild(w);
+    row.appendChild(E('div', 'v', right || ''));
+    if ((badges && badges.length) || note) {
+      var line = E('div', 'n2');
+      (badges || []).forEach(function (b) { if (b) line.appendChild(b); });
+      if (note) {
+        if (line.childNodes.length) line.appendChild(document.createTextNode(' '));
+        line.appendChild(document.createTextNode(note));
+      }
+      row.appendChild(line);
+    }
+    return row;
+  }
+
+  /* 단계 카드 ①~④ */
+  function aiStage(num, cls, title, sub, count, unit, rows, moreText, noteText) {
+    var box = E('details', 'aistage ' + cls);
+    box.open = true;
+    var h = E('summary', 'aist-h');
+    h.appendChild(E('span', 'aist-n', String(num)));
+    var tt = E('span', 'aist-t');
+    tt.appendChild(document.createTextNode(title));
+    if (sub) tt.appendChild(E('span', 'aist-s', sub));
+    h.appendChild(tt);
+    var c = E('span', 'aist-c', String(count));
+    if (unit) c.appendChild(E('small', null, unit));
+    h.appendChild(c);
+    box.appendChild(h);
+    if (noteText) box.appendChild(E('div', 'aist-note', noteText));
+    var body = E('div', 'aist-b');
+    if (!rows || !rows.length) body.appendChild(E('div', 'aisec-b', aiS('none')));
+    else rows.forEach(function (r) { body.appendChild(r); });
+    box.appendChild(body);
+    if (moreText) box.appendChild(E('div', 'aist-more', moreText));
+    return box;
+  }
+
   function paintAi() {
     if (MODE !== 'ai') return;
-    var box = $('aiBanner'), diffBox = $('aiDiff'), det = $('aiDetail'), msg = $('aiMsg'), foot = $('aiFoot');
-    if (!box) return;
-    box.textContent = ''; diffBox.textContent = ''; det.textContent = '';
-    if (foot) foot.innerHTML = '';
+    var stages = $('aiStages'), moreBox = $('aiMore'), msg = $('aiMsg'), foot = $('aiFoot');
+    if (!stages) return;
+    stages.textContent = '';
+    if (moreBox) moreBox.textContent = '';
 
-    /* 머리 */
+    /* 머리 · 상태 */
     var d = AI.data || {};
-    if ($('aiTitle')) $('aiTitle').textContent = aiS('title');
-    if ($('aiReload')) $('aiReload').textContent = aiS('reload');
     var gen = '';
     if (d.generatedAt) {
       var gd = new Date(d.generatedAt);
-      if (!isNaN(gd.getTime())) gen = pad2(gd.getMonth() + 1) + '/' + pad2(gd.getDate()) + ' ' + pad2(gd.getHours()) + ':' + pad2(gd.getMinutes());
+      if (!isNaN(gd.getTime())) {
+        gen = pad2(gd.getMonth() + 1) + '/' + pad2(gd.getDate()) + ' ' + pad2(gd.getHours()) + ':' + pad2(gd.getMinutes());
+      }
     }
+    if ($('aiTitle')) $('aiTitle').textContent = aiS('title');
+    if ($('aiReload')) $('aiReload').textContent = aiS('reload');
     if ($('aiSub')) {
       $('aiSub').textContent = d.stamp ? aiS('sub', {
         date: d.date || '-', from: (d.window || {}).from || '-', to: (d.window || {}).to || '-', gen: gen || '-'
@@ -1283,152 +1406,262 @@
     }
     if (msg) {
       msg.className = 'aip-msg';
-      if (AI.loading) { msg.textContent = aiS('loading'); }
+      if (AI.loading) msg.textContent = aiS('loading');
       else if (AI.err === 'locked') { msg.classList.add('bad'); msg.textContent = aiS('locked'); }
-      else if (AI.err === 'empty') { msg.textContent = aiS('empty'); }
+      else if (AI.err === 'empty') msg.textContent = aiS('empty');
       else if (AI.err === 'fail') { msg.classList.add('bad'); msg.textContent = aiS('fail'); }
       else msg.textContent = '';
     }
     if (!AI.data) return;
 
-    var cmp = aiCompare();
     var t = d.totals || {};
+    var cmp = aiCompare();
+    var ship = d.ship || [], noAddr = d.no_addr || [], unpaid = d.unpaid || [],
+      csAll = d.cs || [], keep = d.keep_wait || [];
 
-    /* ① 비교 요약 배너 — 직원 수동 vs AI 스캔 */
-    var staff = {};
+    /* 이 기기 보드 숫자 */
+    var list = [], holdList = [], waitList = [], paidN = 0, archN = 0, csBoardN = 0;
     try {
-      var list = all();
-      staff.active = list.length;
-      staff.wait = list.filter(function (c) { return !c.approved && !c.hold && !(c.csNeed && c.cs !== 'done'); }).length;
-      staff.ready = list.filter(function (c) { return !!c.approved && !c.hold; }).length;
-      staff.hold = list.filter(function (c) { return !!c.hold; }).length;
-      staff.paid = list.filter(function (c) { return c.paid === true; }).length;
-      staff.unpaid = list.filter(function (c) { return c.paid === false; }).length;
-      staff.cs = csRecords().filter(function (c) { return c.cs !== 'done'; }).length;
-      staff.arch = (function () {
-        var n = 0;
-        (daylogIndex() || []).forEach(function (dd) { var r = getDaylog(dd); if (r) n += (r.items || []).length; });
-        return n;
-      })();
-    } catch (e) { staff = { active: 0, wait: 0, ready: 0, hold: 0, paid: 0, unpaid: 0, cs: 0, arch: 0 }; }
-
-    function col(cls, title, sub, rows) {
-      var c = E('div', 'aibn-col ' + cls);
-      var h = E('div', 'aibn-h', title);
-      h.appendChild(E('span', 'who', sub));
-      c.appendChild(h);
-      var rs = E('div', 'aibn-rows');
-      rows.forEach(function (r) {
-        var row = E('div', 'aibn-row' + (r.dim ? ' dim' : ''));
-        row.appendChild(E('span', null, r.k));
-        row.appendChild(E('span', 'n', String(r.n)));
-        rs.appendChild(row);
+      list = all();
+      holdList = list.filter(function (c) { return !!c.hold; });
+      waitList = list.filter(function (c) { return !c.approved && !c.hold; });
+      paidN = list.filter(function (c) { return c.paid === true; }).length;
+      csBoardN = csRecords().filter(function (c) { return c.cs !== 'done'; }).length;
+      (daylogIndex() || []).forEach(function (dd) {
+        var r = getDaylog(dd);
+        if (r) archN += (r.items || []).length;
       });
-      c.appendChild(rs);
-      return c;
+    } catch (e) {}
+
+    var stBy = {};
+    cmp.shipRows.forEach(function (r) { stBy[aiNorm(r.x.fb)] = r.st; });
+    function boardBadge(fb) {
+      var st = stBy[aiNorm(fb)] || 'none';
+      if (st === 'active') return aiBadge(aiS('b_board'), 'ok');
+      if (st === 'hidden') return aiBadge(aiS('b_hidden'), 'gray');
+      if (st === 'daylog') return aiBadge(aiS('b_daylog'), 'gray');
+      return aiBadge(aiS('b_none'), 'no');
     }
-    box.appendChild(col('staff', aiS('staff'), aiS('staffsub'), [
-      { k: aiS('s_active'), n: staff.active },
-      { k: aiS('s_wait'), n: staff.wait },
-      { k: aiS('s_ready'), n: staff.ready },
-      { k: aiS('s_hold'), n: staff.hold },
-      { k: aiS('s_cs'), n: staff.cs },
-      { k: aiS('s_arch'), n: staff.arch, dim: true }
-    ]));
-    box.appendChild(col('ai', aiS('ai'), aiS('aisub'), [
-      { k: aiS('a_ship'), n: t.ship_customers || (d.ship || []).length },
-      { k: aiS('a_noroad'), n: t.noroad_customers || (d.noroad || []).length },
-      { k: aiS('a_noaddr'), n: t.no_addr_customers || (d.no_addr || []).length },
-      { k: aiS('a_unpaid'), n: t.unpaid_customers || (d.unpaid || []).length },
-      { k: aiS('a_cs'), n: t.cs_count || (d.cs || []).length },
-      { k: aiS('a_csopen'), n: t.cs_open || 0, dim: true }
-    ]));
-    var gap = E('div', 'aibn-gap');
-    function g(cls, k, n) {
-      var s = E('span', 'g ' + cls);
-      s.appendChild(document.createTextNode(k + ' '));
-      s.appendChild(E('b', null, String(n)));
-      return s;
-    }
-    gap.appendChild(g('same', aiS('g_same'), cmp.same));
-    gap.appendChild(g('aionly', aiS('g_aionly'), cmp.aiOnly.length));
-    gap.appendChild(g('staffonly', aiS('g_staffonly'), cmp.staffOnly.length));
-    gap.appendChild(g('aionly', aiS('g_diff'), cmp.diffs.length));
-    box.appendChild(gap);
 
-    /* ② 차이 — AI에는 있는데 보드에 없는 출고 대상 */
-    diffBox.appendChild(aiSec(aiS('t_aionly'), aiS('t_aionly_sub'), cmp.aiOnly.length, 'red',
-      cmp.aiOnly.map(function (r) {
-        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.expected_paid || r.x.amount),
-          (r.x.item_label || '') + (r.x.address ? ' · ' + r.x.address : ''),
-          [aiBadge(aiS('b_none'), 'no'), r.x.noroad ? aiBadge(aiS('b_noroad'), 'road') : null], r.diff);
-      })));
-
-    /* ②-2 보드에는 있는데 AI에 없는 고객 */
-    diffBox.appendChild(aiSec(aiS('t_staffonly'), aiS('t_staffonly_sub'), cmp.staffOnly.length, 'amber',
-      cmp.staffOnly.slice(0, 40).map(function (c) {
-        var tags = [];
-        if (c.approved && !c.hold) tags.push(aiBadge(aiS('s_ready'), 'ok'));
-        else if (c.hold) tags.push(aiBadge(aiS('s_hold'), 'road'));
-        else tags.push(aiBadge(aiS('s_wait'), 'gray'));
-        if (c.paid === true) tags.push(aiBadge(aiS('b_paid'), 'ok'));
-        else if (c.paid === false) tags.push(aiBadge(aiS('s_unpaid'), 'no'));
-        return aiRowEl(cjName(c), c.fb, aiWon(c.amount), c.address || '', tags, null);
-      }), cmp.staffOnly.length > 0));
-
-    /* ②-3 주소·금액 차이 */
-    diffBox.appendChild(aiSec(aiS('t_diff'), aiS('t_diff_sub'), cmp.diffs.length, 'ai',
-      cmp.diffs.map(function (r) {
-        var bc = r.hit.c;
-        return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.expected_paid || r.x.amount), (bc.address || '') + ' / AI ' + (r.x.address || ''),
-          [aiBadge(r.st === 'active' ? aiS('b_board') : (r.st === 'hidden' ? aiS('b_hidden') : aiS('b_daylog')), r.st === 'active' ? 'ok' : 'gray')], r.diff);
-      }), true));
-
-    /* ③ AI 상세 — 출고 가능 */
-    var shipRows = cmp.shipRows.map(function (r) {
-      var st = r.st;
-      var bdg = st === 'active' ? aiBadge(aiS('b_board'), 'ok')
-        : st === 'hidden' ? aiBadge(aiS('b_hidden'), 'gray')
-        : st === 'daylog' ? aiBadge(aiS('b_daylog'), 'gray')
-        : aiBadge(aiS('b_none'), 'no');
-      var tags = [bdg];
-      if (r.x.noroad) tags.push(aiBadge(aiS('b_noroad'), 'road'));
-      if (r.x.paid_confirmed) tags.push(aiBadge(aiS('b_paid'), 'ok'));
-      var right = aiWon(r.x.expected_paid || r.x.amount);
-      var addr = (r.x.item_label || '') + (r.x.zip ? ' · ' + r.x.zip : '') + (r.x.address ? ' · ' + r.x.address : '');
-      return aiRowEl(cjName(r.x), r.x.fb, right, addr, tags, r.diff);
+    /* ── ① 💬 CS 확인 ─────────────────────────── */
+    var csOpen = csAll.filter(function (x) { return x.status !== '확인 완료'; });
+    csOpen.sort(function (a, b) {
+      return (/사기|의심/.test(a.category || '') ? 0 : 1) - (/사기|의심/.test(b.category || '') ? 0 : 1);
     });
-    det.appendChild(aiSec(aiS('t_ship'), aiS('t_ship_sub'), (d.ship || []).length, 'green', shipRows));
+    var s1 = [];
+    noAddr.forEach(function (x) {
+      s1.push(aiSR(x.fb, x.nick, aiWon(x.amount),
+        [aiBadge(aiS('b_noaddr'), 'road'), aiBadge(aiS('b_paid'), 'ok')],
+        (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')'));
+    });
+    csOpen.slice(0, 5).forEach(function (x) {
+      s1.push(aiSR(x.name || x.fb, x.at, null,
+        [aiBadge(x.category || aiS('si_cs'), /사기|의심/.test(x.category || '') ? 'no' : 'road')],
+        (x.text || x.detail || '').slice(0, 90)));
+    });
+    var s1all = csOpen.length + noAddr.length;
+    stages.appendChild(aiStage(1, 'c1', aiS('si_cs'), aiS('sc_cs'), s1all, aiS('u_items'), s1,
+      s1all > s1.length ? aiS('more_n', { n: s1all - s1.length }) : ''));
 
-    /* ③-2 주소 대기 / 미입금 / CS */
-    det.appendChild(aiSec(aiS('t_noaddr'), aiS('t_noaddr_sub'), (d.no_addr || []).length, 'amber',
-      (d.no_addr || []).map(function (x) {
-        return aiRowEl(x.fb, x.nick, aiWon(x.amount), (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')', [aiBadge(aiS('b_none'), 'no')], null);
-      })));
-    det.appendChild(aiSec(aiS('t_unpaid'), aiS('t_unpaid_sub'), (d.unpaid || []).length, 'amber',
-      (d.unpaid || []).map(function (x) {
-        return aiRowEl(x.fb, x.tt || x.nick, aiWon(x.amount), (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')', null, null);
-      }), false));
-    det.appendChild(aiSec(aiS('t_cs'), aiS('t_cs_sub'), (d.cs || []).length, 'red',
-      (d.cs || []).map(function (x) {
-        var el = E('div', 'aics');
-        var h = E('b', null, (x.name || x.fb || '-') + (x.at ? ' · ' + x.at : ''));
-        el.appendChild(h);
-        if (x.category) el.appendChild(E('span', 'cat', ' · ' + x.category));
-        if (x.status) el.appendChild(E('span', 'bad', ' · ' + x.status));
-        var txt = (x.detail || x.text || '');
-        if (txt) {
-          el.appendChild(document.createElement('br'));
-          el.appendChild(document.createTextNode(txt.length > 320 ? txt.slice(0, 320) + '…' : txt));
-        }
-        return el;
-      }), false, 'cntitems'));
+    /* ── ② 💰 입금 ────────────────────────────── */
+    var s2 = [];
+    var paidShow = ship.length + noAddr.length;
+    if (paidShow) {
+      s2.push(aiSR(aiS('pay_ok'), null, String(paidShow) + aiS('u_ppl'),
+        [aiBadge(aiS('b_paid'), 'ok')], aiS('pay_ok_note')));
+    }
+    if (keep.length) {
+      keep.slice(0, 3).forEach(function (x) {
+        s2.push(aiSR(x.fb, x.tt || x.nick, aiWon(x.amount), [aiBadge(aiS('b_keep'), 'road')],
+          (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')'));
+      });
+    }
+    unpaid.slice(0, 4).forEach(function (x) {
+      s2.push(aiSR(x.fb, x.tt || x.nick, aiWon(x.amount), [aiBadge(aiS('b_unpaid2'), 'no')],
+        (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')'));
+    });
+    stages.appendChild(aiStage(2, 'c2', aiS('si_pay'), aiS('sc_pay', { n: unpaid.length }), unpaid.length + keep.length,
+      aiS('u_ppl'), s2, unpaid.length > 4 ? aiS('more_n', { n: unpaid.length - 4 }) : ''));
 
-    /* ④ 출처 */
-    if (foot) foot.innerHTML = '<b>' + (LANG === 'ko' ? '자료' : (LANG === 'th' ? 'ข้อมูล' : 'Sources')) + '</b> ' +
-      'AI: Firestore <code>shops/dream-delivery/ai_dispatch/latest</code>' + (gen ? ' (' + gen + ')' : '') +
-      ' · ' + (LANG === 'ko' ? '직원: 이 기기 Dream Delivery 보드(items · 보관함 · 날짜별 마감)' : (LANG === 'th' ? 'พนักงาน: บอร์ด Dream Delivery ในเครื่องนี้' : 'staff: this device\'s Dream Delivery board')) +
-      (LANG === 'ko' ? '. 이 탭은 읽기 전용 — 보드 자료를 바꾸지 않아요.' : (LANG === 'th' ? '. แท็บนี้อ่านเท่านั้น ไม่แก้บอร์ด' : '. Read-only — it never changes board data.'));
+    /* ── ③ 📦 송장 대상 (합배송 · 보류 · 도로명없음) ───── */
+    var s3 = [];
+    var noRoadN = 0, boardMiss = 0;
+    ship.forEach(function (x) {
+      if (x.noroad) noRoadN++;
+      if ((stBy[aiNorm(x.fb)] || 'none') === 'none') boardMiss++;
+      var bd = [boardBadge(x.fb)];
+      if (x.noroad) bd.push(aiBadge(aiS('b_noroad'), 'road'));
+      if (x.paid_confirmed) bd.push(aiBadge(aiS('b_paid'), 'ok'));
+      s3.push(aiSR(cjName(x), x.fb, aiWon(x.expected_paid || x.amount), bd,
+        (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')'));
+    });
+    holdList.slice(0, 3).forEach(function (c) {
+      s3.push(aiSR(cjName(c), c.fb, aiWon(c.amount), [aiBadge(aiS('b_hold'), 'road')], aiS('hold_note')));
+    });
+    stages.appendChild(aiStage(3, 'c3', aiS('si_ship'), aiS('sc_ship', { n: noRoadN, h: holdList.length }),
+      ship.length + holdList.length, aiS('u_ppl'), s3, '',
+      boardMiss ? aiS('note_miss', { n: boardMiss }) : ''));
+
+    /* ── ④ 👀 사장 확인 ────────────────────────── */
+    var manualCs = csAll.filter(function (x) { return /수동|불일치|주문 없음|주소만/.test((x.category || '') + ' ' + (x.detail || '')); });
+    var s4 = [];
+    manualCs.slice(0, 4).forEach(function (x) {
+      s4.push(aiSR(x.name || x.fb, x.at, null, [aiBadge(x.category || aiS('si_owner'), 'ai')],
+        (x.detail || x.text || '').slice(0, 90)));
+    });
+    waitList.slice(0, 3).forEach(function (c) {
+      s4.push(aiSR(cjName(c), c.fb, aiWon(c.amount), [aiBadge(aiS('b_wait_owner'), 'gray')], aiS('wait_note')));
+    });
+    if (cmp.diffs.length) {
+      s4.push(aiSR(cmp.diffs[0].x.cj_name || cmp.diffs[0].x.fb, cmp.diffs[0].x.fb, null,
+        [aiBadge(aiS('g_diff'), 'no')], cmp.diffs[0].diff[0] || ''));
+    }
+    var s4all = manualCs.length + waitList.length + (cmp.diffs.length ? 1 : 0);
+    stages.appendChild(aiStage(4, 'c4', aiS('si_owner'), aiS('sc_owner'), s4all, aiS('u_items'), s4,
+      s4all > s4.length ? aiS('more_n', { n: s4all - s4.length }) : '',
+      cmp.staffOnly.length ? aiS('note_staffonly', { n: cmp.staffOnly.length }) : ''));
+
+    /* ── 📦 AI 스캔 상세 / 비교 데이터 (접이식 하나로) ───────── */
+    if (moreBox) {
+      var acc = E('details', 'aimore');
+      var ah = E('summary', null);
+      ah.appendChild(document.createTextNode(aiS('more')));
+      ah.appendChild(E('span', 'sub', aiS('more_sub')));
+      acc.appendChild(ah);
+      var body = E('div', 'body');
+
+      /* 비교 수치 */
+      body.appendChild(E('div', 'aimh', aiS('m_compare')));
+      var grid = E('div', 'aibn');
+      function col(cls, title, sub2, rows2) {
+        var c = E('div', 'aibn-col ' + cls);
+        var h = E('div', 'aibn-h', title);
+        h.appendChild(E('span', 'who', sub2));
+        c.appendChild(h);
+        var rs = E('div', 'aibn-rows');
+        rows2.forEach(function (r) {
+          var row = E('div', 'aibn-row' + (r.dim ? ' dim' : ''));
+          row.appendChild(E('span', null, r.k));
+          row.appendChild(E('span', 'n', String(r.n)));
+          rs.appendChild(row);
+        });
+        c.appendChild(rs);
+        return c;
+      }
+      grid.appendChild(col('staff', aiS('staff'), aiS('staffsub'), [
+        { k: aiS('s_cs'), n: csBoardN },
+        { k: aiS('s_paid'), n: paidN },
+        { k: aiS('s_ready'), n: list.filter(function (c) { return !!c.approved && !c.hold; }).length },
+        { k: aiS('s_hold'), n: holdList.length },
+        { k: aiS('s_wait'), n: waitList.length },
+        { k: aiS('s_active'), n: list.length, dim: true },
+        { k: aiS('s_arch'), n: archN, dim: true }
+      ]));
+      grid.appendChild(col('ai', aiS('ai'), aiS('aisub'), [
+        { k: aiS('a_cs'), n: csAll.length },
+        { k: aiS('a_paid'), n: (t.paid_items || 0) },
+        { k: aiS('a_ship'), n: ship.length },
+        { k: aiS('a_noroad'), n: noRoadN },
+        { k: aiS('a_noaddr'), n: noAddr.length },
+        { k: aiS('a_unpaid'), n: unpaid.length },
+        { k: aiS('a_csopen'), n: t.cs_open || csOpen.length, dim: true }
+      ]));
+      var gap = E('div', 'aibn-gap');
+      function g(cls, k, n) {
+        var s = E('span', 'g ' + cls);
+        s.appendChild(document.createTextNode(k + ' '));
+        s.appendChild(E('b', null, String(n)));
+        return s;
+      }
+      gap.appendChild(g('same', aiS('g_same'), cmp.same));
+      gap.appendChild(g('aionly', aiS('g_aionly'), cmp.aiOnly.length));
+      gap.appendChild(g('staffonly', aiS('g_staffonly'), cmp.staffOnly.length));
+      gap.appendChild(g('aionly', aiS('g_diff'), cmp.diffs.length));
+      grid.appendChild(gap);
+      body.appendChild(grid);
+
+      /* 전체 목록 */
+      body.appendChild(aiSec(aiS('t_aionly'), aiS('t_aionly_sub'), cmp.aiOnly.length, 'red',
+        cmp.aiOnly.map(function (r) {
+          return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.expected_paid || r.x.amount),
+            (r.x.item_label || '') + (r.x.address ? ' · ' + r.x.address : ''),
+            [aiBadge(aiS('b_none'), 'no'), r.x.noroad ? aiBadge(aiS('b_noroad'), 'road') : null], r.diff);
+        }), false));
+      body.appendChild(aiSec(aiS('t_staffonly'), aiS('t_staffonly_sub'), cmp.staffOnly.length, 'amber',
+        cmp.staffOnly.slice(0, 40).map(function (c) {
+          var tags = [];
+          if (c.approved && !c.hold) tags.push(aiBadge(aiS('s_ready'), 'ok'));
+          else if (c.hold) tags.push(aiBadge(aiS('s_hold'), 'road'));
+          else tags.push(aiBadge(aiS('s_wait'), 'gray'));
+          if (c.paid === true) tags.push(aiBadge(aiS('b_paid'), 'ok'));
+          else if (c.paid === false) tags.push(aiBadge(aiS('s_unpaid'), 'no'));
+          return aiRowEl(cjName(c), c.fb, aiWon(c.amount), c.address || '', tags, null);
+        }), false));
+      body.appendChild(aiSec(aiS('t_diff'), aiS('t_diff_sub'), cmp.diffs.length, 'ai',
+        cmp.diffs.map(function (r) {
+          var bc = r.hit.c;
+          return aiRowEl(r.x.cj_name || r.x.fb, r.x.fb, aiWon(r.x.expected_paid || r.x.amount),
+            (bc.address || '') + ' / AI ' + (r.x.address || ''),
+            [aiBadge(r.st === 'active' ? aiS('b_board') : (r.st === 'hidden' ? aiS('b_hidden') : aiS('b_daylog')), r.st === 'active' ? 'ok' : 'gray')], r.diff);
+        }), false));
+      body.appendChild(aiSec(aiS('t_ship'), aiS('t_ship_sub'), ship.length, 'green',
+        ship.map(function (x) {
+          var tags = [boardBadge(x.fb)];
+          if (x.noroad) tags.push(aiBadge(aiS('b_noroad'), 'road'));
+          if (x.paid_confirmed) tags.push(aiBadge(aiS('b_paid'), 'ok'));
+          return aiRowEl(cjName(x), x.fb, aiWon(x.expected_paid || x.amount),
+            (x.item_label || '') + (x.zip ? ' · ' + x.zip : '') + (x.address ? ' · ' + x.address : ''), tags, null);
+        }), false));
+      body.appendChild(aiSec(aiS('t_noaddr'), aiS('t_noaddr_sub'), noAddr.length, 'amber',
+        noAddr.map(function (x) {
+          return aiRowEl(x.fb, x.nick, aiWon(x.amount),
+            (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')', [aiBadge(aiS('b_none'), 'no')], null);
+        }), false));
+      body.appendChild(aiSec(aiS('t_unpaid'), aiS('t_unpaid_sub'), unpaid.length, 'amber',
+        unpaid.map(function (x) {
+          return aiRowEl(x.fb, x.tt || x.nick, aiWon(x.amount),
+            (x.nos || []).join(', ') + ' (' + (x.count || 0) + aiS('items') + ')', null, null);
+        }), false));
+      body.appendChild(aiSec(aiS('t_cs'), aiS('t_cs_sub'), csAll.length, 'red',
+        csAll.map(function (x) {
+          var el = E('div', 'aics');
+          el.appendChild(E('b', null, (x.name || x.fb || '-') + (x.at ? ' · ' + x.at : '')));
+          if (x.category) el.appendChild(E('span', 'cat', ' · ' + x.category));
+          if (x.status) el.appendChild(E('span', 'bad', ' · ' + x.status));
+          var txt = (x.detail || x.text || '');
+          if (txt) {
+            el.appendChild(document.createElement('br'));
+            el.appendChild(document.createTextNode(txt.length > 320 ? txt.slice(0, 320) + '…' : txt));
+          }
+          return el;
+        }), false, 'cntitems'));
+
+      /* 원문 (기술 데이터) */
+      var jd = E('details', 'aimore');
+      var jh = E('summary', null);
+      jh.appendChild(document.createTextNode(aiS('more_json')));
+      jd.appendChild(jh);
+      var jbody = E('div', 'body');
+      try {
+        jbody.appendChild(E('pre', 'aipre', JSON.stringify(AI.data, null, 1)));
+      } catch (e) {
+        jbody.appendChild(E('div', 'aisec-b', 'JSON 표시 실패'));
+      }
+      jd.appendChild(jbody);
+      body.appendChild(jd);
+
+      acc.appendChild(body);
+      moreBox.appendChild(acc);
+    }
+
+    /* 출처 */
+    if (foot) {
+      foot.innerHTML = '';
+      foot.appendChild(E('b', null, aiS('src')));
+      foot.appendChild(document.createTextNode(' AI: Firestore '));
+      foot.appendChild(E('code', null, 'shops/dream-delivery/ai_dispatch/latest'));
+      foot.appendChild(document.createTextNode((gen ? ' (' + gen + ')' : '') + ' · ' + aiS('src_staff') + aiS('src_ro')));
+    }
   }
 
   /* ── 불러오기 ────────────────────────────── */

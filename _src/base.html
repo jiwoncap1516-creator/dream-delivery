@@ -778,11 +778,12 @@
   <div class="kpis" id="kpis"></div>
 
   <nav class="tabs" id="tabs">
-    <button type="button" class="t-owner" data-tab="owner"><span data-i18n="tab_owner">👀 사장 확인</span><span class="th">เจ้าของตรวจ</span></button>
-    <button type="button" data-tab="add"><span data-i18n="tab_add">➕ 직원 등록</span><span class="th">พนักงานกรอก</span></button>
-    <button type="button" data-tab="ship"><span data-i18n="tab_ship">📄 CJ 송장 · 발송</span><span class="th">ใบปะหน้า</span></button>
-    <button type="button" data-tab="pay"><span data-i18n="tab_pay">💰 입금 · 주문</span><span class="th">โอน · ออเดอร์</span></button>
+    <!-- 2026-12-15 지원님 지시(#13954): 작업 순서대로 — ① CS 확인 → ② 입금 → ③ 송장 대상 → ④ 사장 확인 -->
     <button type="button" data-tab="cs"><span data-i18n="tab_cs">💬 CS · 확인</span><span class="th">ตรวจ CS</span></button>
+    <button type="button" data-tab="pay"><span data-i18n="tab_pay">💰 입금 · 주문</span><span class="th">โอน · ออเดอร์</span></button>
+    <button type="button" data-tab="ship"><span data-i18n="tab_ship">📦 송장 대상</span><span class="th">ใบปะหน้า · รวมส่ง</span></button>
+    <button type="button" class="t-owner" data-tab="owner"><span data-i18n="tab_owner">👀 사장 확인</span><span class="th">เจ้าของตรวจ</span></button>
+    <button type="button" class="aux" data-tab="add"><span data-i18n="tab_add">➕ 직원 등록</span><span class="th">พนักงานกรอก</span></button>
   </nav>
 
   <div class="manage-row">
@@ -819,32 +820,37 @@
         <div class="intake-s" data-i18n="add_summary_sub">페이스북 아이디 + 주소 글 + 사진</div>
       </div>
       <div class="body">
-        <div class="pastewrap">
-          <div class="pastebox" id="pasteBox" contenteditable="true" role="textbox" spellcheck="false"
-               aria-label="주소 사진 붙여넣기"
-               data-ph="📋 여기에 주소 사진 복사 후 붙여넣기&#10;Ctrl+V / 길게 눌러 붙여넣기"
-               data-ph-th="📋 แตะค้าง → วาง รูปที่อยู่ตรงนี้&#10;Ctrl+V / แตะค้างแล้ววาง"></div>
-          <div class="pastestat" id="pasteStat" hidden></div>
-          <div class="pasterow">
-            <label class="btn ghost" style="cursor:pointer">
+        <!-- 2026-12-15 지원님 지시(#14023 "텍스트도 같이 넣게 하나로 크게 합쳐줘"):
+             주소 사진 붙여넣기 칸과 주소 글 칸을 하나의 큰 입력 박스로 합침.
+             · 사진을 붙여넣기(Ctrl+V)·드래그·파일 선택 → 주소 사진으로 첨부(주소 자동 판독 연동)
+             · 글은 이 박스 안에 그대로 입력·붙여넣기 (이름·전화·주소 자동 추출)
+             · #pasteBox 는 예전 코드 호환용으로 숨겨서 남겨 둘 (붙여넣기 처리기 그대로 유지) -->
+        <div class="bigpaste" id="bigPaste">
+          <div class="bp-head">
+            <span class="bp-t" data-i18n="bp_head">📋 여기에 주소 사진이나 글을 바로 붙여넣기</span>
+            <span class="bp-s" data-i18n="bp_sub">Ctrl+V / 길게 눌러 붙여넣기 · 직접 입력도 돼요</span>
+          </div>
+          <textarea class="bp-ta" id="addRaw" spellcheck="false" aria-label="주소 사진이나 글 붙여넣기"
+                    placeholder="이름·전화·주소를 통째로 붙여넣으세요. (전화 없으면 010-2269-6064, 요청사항 '외국인사진필수' 자동)"
+                    data-i18n-ph="ph_raw"></textarea>
+          <div class="bp-shots" id="addPreview"></div>
+          <div class="bp-row">
+            <label class="btn ghost bp-file" style="cursor:pointer">
               🏠 <span data-i18n="btn_attach_addr">주소 사진 파일 선택</span>
               <input type="file" id="addAddrPhotos" accept="image/*" multiple style="display:none" />
             </label>
+            <span class="bp-cnt" id="addPhotoCnt">선택된 사진 0장</span>
+            <button type="button" class="btn ghost bp-clear" id="addClearPhotos" data-i18n="btn_clear_photos">사진 비우기</button>
           </div>
+          <div class="pastestat" id="pasteStat" hidden></div>
+          <div class="bp-tip" data-i18n="bp_tip">사진은 붙여넣기·드래그·파일 선택 모두 돼요 · 글은 그대로 남아 있어요</div>
         </div>
         <div class="field">
           <span><span data-i18n="f_fb">페이스북 아이디</span> <span class="th">ชื่อ Facebook</span></span>
           <input class="in" id="addFb" placeholder="예) Natthanan Buranayanon" data-i18n-ph="ph_fb" />
         </div>
-        <div class="field">
-          <span><span data-i18n="f_raw">주소 글 · 메시지 원문</span> <span class="th">ข้อความต้นฉบับ</span></span>
-          <textarea class="in" id="addRaw" placeholder="이름·전화·주소를 통째로 붙여넣으세요. (전화 없으면 010-2269-6064, 요청사항 '외국인사진필수' 자동)" data-i18n-ph="ph_raw"></textarea>
-        </div>
-        <div class="rowbtn" style="align-items:center;justify-content:space-between">
-          <span style="font-size:11px;color:var(--sub)" id="addPhotoCnt">선택된 사진 0장</span>
-          <button type="button" class="btn ghost" id="addClearPhotos" data-i18n="btn_clear_photos">사진 비우기</button>
-        </div>
-        <div class="rowbtn" id="addPreview"></div>
+        <!-- 예전 붙여넣기 칸(숨김) — 기존 붙여넣기·드래그 처리기가 이어서 쓰도록 남겨 둔다 -->
+        <div class="pastebox hidepaste" id="pasteBox" contenteditable="true" spellcheck="false" aria-hidden="true"></div>
         <div class="sliprow">
           <label class="btn ghost" style="cursor:pointer">
             🧾 <span data-i18n="btn_attach_slip">(선택) 입금 캡처</span>
@@ -971,9 +977,8 @@
         <button type="button" class="btn aip-reload" id="aiReload">🔄 새로고침</button>
       </div>
       <div class="aip-msg" id="aiMsg" role="status" aria-live="polite"></div>
-      <div class="aibn" id="aiBanner"></div>
-      <div class="aip-secs" id="aiDiff"></div>
-      <div class="aip-secs" id="aiDetail"></div>
+      <div class="aip-secs" id="aiStages"></div>
+      <div id="aiMore"></div>
       <div class="aip-foot" id="aiFoot"></div>
     </section>
   </div>
@@ -1062,9 +1067,12 @@
       app_sub: "지난 건은 📂 날짜별 보관함 · 입금 · 택배 · CS는 각각 따로 체크",
       mode_work: "실제 작업", mode_work_s: "사장 확인 · 송장 · 입금 · CS · 보관함",
       mode_ai: "AI 테스트", mode_ai_s: "아침 AI 출고 vs 직원 작업 비교",
+      bp_head: "📋 여기에 주소 사진이나 글을 바로 붙여넣기",
+      bp_sub: "Ctrl+V / 길게 눌러 붙여넣기 · 직접 입력도 돼요",
+      bp_tip: "사진은 붙여넣기·드래그·파일 선택 모두 돼요 · 글은 그대로 남아 있어요",
       tab_owner: "👀 사장 확인",
       tab_add: "➕ 직원 등록",
-      tab_ship: "📄 CJ 송장 · 발송",
+      tab_ship: "📦 송장 대상 · 합배송·보류",
       tab_pay: "💰 입금 · 주문",
       tab_cs: "💬 CS · 확인",
       prev: "◀ 이전",
@@ -1151,7 +1159,8 @@
       tap_zoom: "눌러서 크게",
       kpi_all: "전체 고객",
       kpi_cs: "CS 확인필요",
-      kpi_wait: "입금완료·승인대기",
+      kpi_pay: "입금 미확인",
+      kpi_wait: "사장 확인 대기",
       kpi_ready: "송장 대상",
       kpi_hold: "합배송 보류",
       f_all: "전체",
@@ -1351,9 +1360,12 @@
       app_sub: "งานเก่าอยู่ใน 📂 คลังตามวัน · โอน · ใบปะหน้า · CS แยกกัน",
       mode_work: "งานจริง", mode_work_s: "เจ้าของตรวจ · ใบปะหน้า · โอน · CS · คลัง",
       mode_ai: "ทดสอบ AI", mode_ai_s: "AI สแกนตอนเช้า เทียบกับงานพนักงาน",
+      bp_head: "📋 วางรูปที่อยู่หรือข้อความตรงนี้ได้เลย",
+      bp_sub: "Ctrl+V / แตะค้างแล้ววาง · พิมพ์เองก็ได้",
+      bp_tip: "รูป: วาง · ลาก · เลือกไฟล์ ได้หมด · ข้อความยังอยู่เหมือนเดิม",
       tab_owner: "👀 เจ้าของตรวจ",
       tab_add: "➕ พนักงานกรอก",
-      tab_ship: "📄 ใบปะหน้า · ส่ง",
+      tab_ship: "📦 ใบปะหน้า · รวมส่ง/พัก",
       tab_pay: "💰 โอน · ออเดอร์",
       tab_cs: "💬 CS · ตรวจ",
       prev: "◀ ก่อนหน้า",
@@ -1440,7 +1452,8 @@
       tap_zoom: "แตะเพื่อดูเต็ม",
       kpi_all: "ลูกค้าทั้งหมด",
       kpi_cs: "ต้องตอบ CS",
-      kpi_wait: "โอนแล้ว รออนุมัติ",
+      kpi_pay: "ยังไม่โอน",
+      kpi_wait: "รอเจ้าของตรวจ",
       kpi_ready: "รอออกใบปะหน้า",
       kpi_hold: "พักรวมส่ง",
       f_all: "ทั้งหมด",
@@ -1640,9 +1653,12 @@
       app_sub: "Past jobs live in 📂 date archive · payment, delivery and CS are checked separately",
       mode_work: "Real work", mode_work_s: "Owner check · labels · payment · CS · archive",
       mode_ai: "AI test", mode_ai_s: "Morning AI dispatch vs staff work",
+      bp_head: "📋 Paste the address photo or text right here",
+      bp_sub: "Ctrl+V / press and hold to paste · you can type too",
+      bp_tip: "Photos: paste, drag or pick a file · your text stays as is",
       tab_owner: "👀 Owner check",
       tab_add: "➕ Staff entry",
-      tab_ship: "📄 CJ labels · dispatch",
+      tab_ship: "📦 Ship queue · combined/hold",
       tab_pay: "💰 Payment · orders",
       tab_cs: "💬 CS · check",
       prev: "◀ Prev",
@@ -1729,7 +1745,8 @@
       tap_zoom: "Tap to enlarge",
       kpi_all: "All customers",
       kpi_cs: "CS needs check",
-      kpi_wait: "Paid · awaiting approval",
+      kpi_pay: "Unpaid",
+      kpi_wait: "Owner check",
       kpi_ready: "Needs label",
       kpi_hold: "Combined-ship hold",
       f_all: "All",
@@ -2329,17 +2346,20 @@
   function renderKpis(){
     var list = all();
     var csOpen = csRecords().filter(function(c){ return c.cs !== "done"; }).length;
-    var waitAddr = list.filter(function(c){ return c.paid === true && !c.approved && !c.hold; }).length;
+    var unpaid = list.filter(function(c){ return c.paid === false; }).length;
     var ready = list.filter(function(c){ return !!c.approved && !c.hold; }).length;   /* 입금과 무관 */
     var hold = list.filter(function(c){ return !!c.hold; }).length;
+    var waitOwner = list.filter(function(c){ return !c.approved && !c.hold; }).length;
     var box = $("kpis");
     box.textContent = "";
+    /* 2026-12-15 지원님 지시(#13954): KPI 도 작업 순서대로 — CS → 입금 → 송장 → (합배송·보류) → 사장 확인 → 전체 */
     [
-      { cls:"", k:"kpi_all", th:"ลูกค้าทั้งหมด", v:list.length },
       { cls:"k-cs", k:"kpi_cs", th:"ต้องตอบ", v:csOpen },
-      { cls:"k-wait", k:"kpi_wait", th:"โอนแล้ว รออนุมัติ", v:waitAddr },
+      { cls:"k-wait", k:"kpi_pay", th:"ยังไม่โอน", v:unpaid },
       { cls:"k-ready", k:"kpi_ready", th:"รอใบปะหน้า", v:ready },
-      { cls:"k-hold", k:"kpi_hold", th:"พักรวมส่ง", v:hold }
+      { cls:"k-hold", k:"kpi_hold", th:"พักรวมส่ง", v:hold },
+      { cls:"k-owner", k:"kpi_wait", th:"รอเจ้าของตรวจ", v:waitOwner },
+      { cls:"", k:"kpi_all", th:"ลูกค้าทั้งหมด", v:list.length }
     ].forEach(function(k){
       var d = E("div", "kpi " + k.cls);
       var l = E("div", "kpi-l", t(k.k));
@@ -2350,11 +2370,11 @@
     });
   }
 
-  /* ── 탭 전환 (순서: 👀 사장 확인 → ➕ 직원 등록 → CJ 송장 → 입금·주문 → CS) ── */
-  var TABS = ["owner", "add", "ship", "pay", "cs"];
-  var tab = "owner";
+  /* ── 탭 전환 (작업 순서: ① 💬 CS 확인 → ② 💰 입금·주문 → ③ 📦 송장 대상 → ④ 👀 사장 확인 · ➕ 직원 등록은 보조) ── */
+  var TABS = ["cs", "pay", "ship", "owner", "add"];
+  var tab = "cs";
   function setTab(t){
-    if (TABS.indexOf(t) === -1) t = "owner";
+    if (TABS.indexOf(t) === -1) t = "cs";
     tab = t;
     TABS.forEach(function(k){
       $("pane-" + k).hidden = (k !== t);
@@ -4421,8 +4441,8 @@
   applyI18n();
   renderDate();
   renderPending();
-  // 열자마자 1번 탭(👀 사장 확인) — 이전에 보던 탭은 기억하지 않음
-  setTab("owner");
+  // 열자마자 첫 단계(💬 CS 확인) — 작업 순서 ①CS → ②입금 → ③송장 → ④사장 확인 (이전 탭은 기억하지 않음)
+  setTab("cs");
   renderAll();
   refreshManage();
 
