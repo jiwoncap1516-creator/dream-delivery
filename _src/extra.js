@@ -1156,7 +1156,7 @@
       addr_ai: 'AI address', addr_board: 'Board address', amt_ai: 'AI amount', amt_board: 'Board amount',
       zip: 'zip', phone: 'phone',
       foot: '<b>Sources</b> AI: Firestore `shops/dream-delivery/ai_dispatch/latest` ({gen}) · staff: this device\'s Dream Delivery board (items · archive · day log). This tab only reads — board data is never changed.',
-      items: 'pcs', won: ' KRW',
+      items: ' pcs', won: ' KRW',
       si_cs: '💬 CS check', si_pay: '💰 Payment', si_ship: '📦 Ship queue', si_owner: '👀 Owner check',
       sc_cs: 'Fraud/slip doubts · payment promised · address questions',
       sc_pay: 'Paid · keep waiting · unpaid list',
