@@ -286,7 +286,7 @@ body.dd-role-on > .addjump{display:none !important;}
 #ddRole .d-srcmet{margin-top:7px;font-size:10.5px;font-weight:800;color:var(--sub);word-break:break-all;}
 #ddRole .d-dst{background:linear-gradient(160deg,#F2FAF6,#FCFDF9);border-color:rgba(12,106,95,.22);}
 #ddRole .d-dst .d-pane-h{color:var(--teal);}
-#ddRole .d-kv{display:grid;grid-template-columns:58px 1fr;gap:5px 8px;font-size:12.5px;line-height:1.35;margin:0;}
+#ddRole .d-kv{display:grid;grid-template-columns:64px 1fr;gap:5px 8px;font-size:12.5px;line-height:1.35;margin:0;}
 #ddRole .d-kv dt{font-size:10.5px;font-weight:800;color:var(--sub);padding-top:2px;}
 #ddRole .d-kv dd{margin:0;font-weight:800;letter-spacing:-.1px;word-break:keep-all;overflow-wrap:anywhere;}
 #ddRole .d-kv dd small{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-top:1px;}

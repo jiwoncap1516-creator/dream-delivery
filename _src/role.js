@@ -46,7 +46,9 @@
       bar_cj: '📄 CJ 송장 접수', bar_close: '🌙 오늘 마감',
       tag_new: '새로 등록', tag_staff: '직원 확인', tag_auto: '자동 변환', tag_ai: 'AI 판독',
       cs_todo: '답장 필요', cs_doing: '처리중', cs_done: '해결',
-      e_save: '저장', e_cancel: '취소', e_juso: '🔍 행안부에서 찾기', e_paste_ph: '(우편번호) 도로명주소 붙여넣기', e_apply: '적용',
+      e_save: '저장', e_cancel: '취소',
+      e_ai: '🤖 AI 주소 읽기', e_ai_sub: '설정에 OpenAI 키가 있을 때',
+      e_juso: '🔍 행안부에서 찾기', e_paste_ph: '(우편번호) 도로명주소 붙여넣기', e_apply: '적용',
       ed_name: '받는분', ed_addr: '도로명 · 상세주소', ed_zip: '우편번호', ed_phone: '전화', ed_msg: '요청사항',
       arch_title: '📂 날짜별 송장 보관함', arch_n: '건', arch_restore: '↩️ 이 날 복구',
       arch_arm: '한 번 더 누르면 복구', arch_empty: '저장된 송장이 없어요',
@@ -84,7 +86,9 @@
       bar_cj: '📄 ออกใบปะหน้า CJ', bar_close: '🌙 ปิดวันนี้',
       tag_new: 'เพิ่มใหม่', tag_staff: 'พนักงานยืนยัน', tag_auto: 'แปลงอัตโนมัติ', tag_ai: 'อ่านจากรูป',
       cs_todo: 'ต้องตอบ', cs_doing: 'กำลังทำ', cs_done: 'แก้แล้ว',
-      e_save: 'บันทึก', e_cancel: 'ยกเลิก', e_juso: '🔍 ค้นที่อยู่ (juso)', e_paste_ph: 'วาง (รหัสไปรษณีย์) ที่อยู่', e_apply: 'ใช้ค่านี้',
+      e_save: 'บันทึก', e_cancel: 'ยกเลิก',
+      e_ai: '🤖 อ่านที่อยู่ด้วย AI', e_ai_sub: 'ใช้ได้เมื่อมีคีย์ในตั้งค่า',
+      e_juso: '🔍 ค้นที่อยู่ (juso)', e_paste_ph: 'วาง (รหัสไปรษณีย์) ที่อยู่', e_apply: 'ใช้ค่านี้',
       ed_name: 'ผู้รับ', ed_addr: 'ที่อยู่ · รายละเอียด', ed_zip: 'รหัสไปรษณีย์', ed_phone: 'โทร', ed_msg: 'หมายเหตุ',
       arch_title: '📂 คลังใบปะหน้าตามวัน', arch_n: 'รายการ', arch_restore: '↩️ กู้ของวันนี้',
       arch_arm: 'กดอีกครั้งเพื่อกู้', arch_empty: 'ยังไม่มีใบปะหน้าที่บันทึกไว้',
@@ -122,7 +126,9 @@
       bar_cj: '📄 CJ invoice', bar_close: '🌙 Close today',
       tag_new: 'New', tag_staff: 'Staff marked', tag_auto: 'Auto', tag_ai: 'AI read',
       cs_todo: 'Needs reply', cs_doing: 'In progress', cs_done: 'Solved',
-      e_save: 'Save', e_cancel: 'Cancel', e_juso: '🔍 Find on juso', e_paste_ph: 'Paste (ZIP) road address', e_apply: 'Apply',
+      e_save: 'Save', e_cancel: 'Cancel',
+      e_ai: '🤖 Read address (AI)', e_ai_sub: 'needs a key in settings',
+      e_juso: '🔍 Find on juso', e_paste_ph: 'Paste (ZIP) road address', e_apply: 'Apply',
       ed_name: 'Name', ed_addr: 'Address · detail', ed_zip: 'ZIP', ed_phone: 'Phone', ed_msg: 'Message',
       arch_title: '📂 Invoices by date', arch_n: 'items', arch_restore: '↩️ Restore this day',
       arch_arm: 'Tap again to restore', arch_empty: 'No saved invoices yet',
@@ -341,6 +347,19 @@
       return;
     }
     if (act === 'juso') { try { jusoOpen(c); } catch (e) {} return; }
+    if (act === 'ai') {
+      /* ⚙️ 설정에 OpenAI 키가 있을 때만 동작 — 기존 카드의 🤖 버튼을 그대로 불러 쓴다 */
+      delete EDIT[c.id];
+      try {
+        addrFilter = 'all';
+        renderAddr();
+        var ab = document.querySelector('#addrCard .bcard[data-id="' + c.id + '"] .ai-btn');
+        if (ab) { drRefresh(); ab.click(); return; }
+      } catch (e) {}
+      drRefresh();
+      toast(L3('주소 사진이 있어야 AI로 읽을 수 있어요', 'ต้องมีรูปที่อยู่ก่อนให้ AI อ่าน', 'AI needs an address photo'));
+      return;
+    }
     if (act === 'juso-apply') {
       var box = el.closest('.d-ed');
       var inp = box ? box.querySelector('[data-f="juso"]') : null;
@@ -681,6 +700,8 @@
       area('msg', R('ed_msg'), v.msg) +
       '<div class="d-ed-row"><button type="button" class="d-ghost" data-act="juso" data-id="' + drEsc(c.id) + '">' + R('e_juso') + '</button>' +
       '<button type="button" class="d-ghost" data-act="juso-apply" data-id="' + drEsc(c.id) + '">' + R('e_apply') + '</button></div>' +
+      '<div class="d-ed-row"><button type="button" class="d-ghost" data-act="ai" data-id="' + drEsc(c.id) + '">' + R('e_ai') + '</button>' +
+      '<span style="font-size:10px;font-weight:700;color:var(--sub);align-self:center">' + R('e_ai_sub') + '</span></div>' +
       '<label>' + R('e_paste_ph') + '<input type="text" data-f="juso" data-id="' + drEsc(c.id) + '" value="" placeholder="' + drEsc(R('e_paste_ph')) + '" /></label>' +
       '<div class="d-ed-btns"><button type="button" class="save" data-act="edit-save" data-id="' + drEsc(c.id) + '">' + R('e_save') + '</button>' +
       '<button type="button" class="cancel" data-act="edit-cancel" data-id="' + drEsc(c.id) + '">' + R('e_cancel') + '</button></div>' +
@@ -1070,6 +1091,18 @@
         try { localStorage.removeItem('dd_pin_ok'); } catch (e) {}
         location.reload();
       });
+    }
+    /* 사장 전용 관리(전체 삭제 · 복구) — 기존 줄을 설정 안으로 옮긴다 (직원 화면에는 없음) */
+    var mg = document.querySelector('.manage-row');
+    var setCard = document.querySelector('#ddSettings .ddset-card');
+    if (mg && setCard && mg.parentNode !== setCard) {
+      var hd = document.createElement('div');
+      hd.className = 'ddset-sec';
+      hd.textContent = L3('🗑️ 관리 — 전체 삭제 · 복구', '🗑️ จัดการ — ล้างทั้งหมด · กู้คืน', '🗑️ Manage — reset · restore');
+      setCard.appendChild(hd);
+      setCard.appendChild(mg);
+      var foot = setCard.querySelector('.ddset-foot');
+      if (foot) setCard.appendChild(foot);
     }
   }
 

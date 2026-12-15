@@ -219,6 +219,14 @@ with sync_playwright() as p:
                 photo: !!c.querySelector('.d-thumb img')};}"""))
     pg.screenshot(path=os.path.join(SHOTS, 'role_owner_390_top.png'))
 
+    # 사진 크게 보기 (썸네일 → #zoom → ESC)
+    if pg.evaluate("!!document.querySelector('#ddRole .d-ord .d-thumb img')"):
+        pg.locator('#ddRole .d-ord .d-thumb img').first.click()
+        pg.wait_for_timeout(500)
+        print('[owner] 사진 확대 =', pg.evaluate("document.getElementById('zoom').classList.contains('open')"))
+        pg.keyboard.press('Escape')
+        pg.wait_for_timeout(400)
+
     # ✏️ 수정 → 저장
     pg.locator('#ddRole .d-ord .d-acts .mini').first.click()
     pg.wait_for_timeout(300)
@@ -230,6 +238,18 @@ with sync_playwright() as p:
         const ids = JSON.parse(localStorage.getItem('fbcs_new_ids')||'[]');
         const it = JSON.parse(localStorage.getItem('fbcs_item_'+ids[ids.length-1])||'{}');
         return {zip: it.zip, src: it.roadSrc};}"""))
+
+    # 행안부 붙여넣기 → 적용 → 저장
+    pg.locator('#ddRole .d-ord .d-acts .mini').first.click()
+    pg.wait_for_timeout(300)
+    pg.fill('#ddRole .d-ed input[data-f="juso"]', '(03172) 서울특별시 종로구 세종대로 209')
+    pg.locator('#ddRole .d-ed [data-act="juso-apply"]').first.click()
+    pg.wait_for_timeout(600)
+    print('[owner] 행안부 적용 뒤 칸 =', pg.evaluate("""() => ({
+        zip: document.querySelector('#ddRole .d-ed input[data-f=\"zip\"]').value,
+        addr: document.querySelector('#ddRole .d-ed input[data-f=\"address\"]').value})"""))
+    pg.locator('#ddRole .d-ed-btns .save').first.click()
+    pg.wait_for_timeout(700)
 
     # ✅ 확인 → 송장 대상
     pg.locator('#ddRole .d-ord .d-acts .ok').first.click()
