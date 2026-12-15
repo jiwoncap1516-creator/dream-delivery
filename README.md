@@ -187,6 +187,7 @@ _tests/main_flow.py   메인 동선 검증 (첫 화면 = 직원 등록+큰 보�
 _tests/preview_main.py 첫 화면 미리보기 스크린샷
 _tests/lang_check.py  한·태·영 문구 누락 확인
 _tests/export_check.py 새 구조에서 CJ 송장 엑셀(32열) → 오늘 보관함 자동 이동 확인 (로컬)
+_tests/floor_addr.py  태국인 고객이 지번에 층수를 붙인 주소(272-24 층 401 호 → 272-2 + 4층) 인식 확인 (행안부 응답은 가로채서)
 _tests/ai_e2e.py      🤖 OpenAI 보조 판독 검증 (키 저장 위치 · 요청 모양 · 자동 입력 · 배지 · aiRead)
 _tests/cleanup.py     검증에 쓴 테스트 고객 정리
 ```
@@ -194,6 +195,10 @@ _tests/cleanup.py     검증에 쓴 테스트 고객 정리
 - Firebase SDK: `www.gstatic.com/firebasejs/11.6.1` (익명 로그인 → 기기별 자동 인증)
 - 보안 규칙: 이 프로젝트의 `/shops/**` 만 익명 로그인 기기에서 읽기·쓰기 허용, 나머지 경로 차단
 - 페이지를 고칠 때는 `_src/` 를 고치고 `python3 build.py` 로 다시 만듭니다.
+- 주소: 지번 뒤에 층수가 붙은 주소(`272-24 층 401 호` = `272-2` + `4층`, `272-22층 201호` = `272-2` + `2층`)는
+  행안부에 그대로 없어서, 원문 검색이 실패하면 **지번 끝자리를 층수로 떼어낸 후보**로 한 번 더 찾습니다.
+  찾으면 카드에 `🏠 지번 끝자리=층수로 봄 · 272-24 → 272-2 + 4층` 배지가 붙고, 🔍 행안부에서 찾기가 복사하는
+  검색어도 찾을 수 있는 모습(`272-2`)으로 바뀝니다. 정상 지번은 원문이 먼저 맞으므로 건드리지 않습니다.
 - 검증: `python3 _tests/e2e.py` · `python3 _tests/ai_e2e.py`
   (배포본 검사는 `E2E_URL=https://jiwoncap1516-creator.github.io/dream-delivery/ python3 _tests/e2e.py`)
 - 검증 뒤 `python3 _tests/cleanup.py` 로 테스트 고객을 지웁니다.

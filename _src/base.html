@@ -2040,8 +2040,10 @@
     bc_st_noaddr: "❌ 주소가 비었어요 — ✏️ 수정으로 넣어 주세요",
     bc_st_jibun: "🖐 지번 주소 — 도로명없음(따로 접수)",
     bc_st_owner: "✅ 사장이 직접 확인한 주소",
+    bc_floor_note: "🏠 지번 끝자리=층수로 봄 · {a} → {b} + {c}층",
     bc_juso: "행안부에서 찾기",
     bc_juso_copied: "주소를 복사했어요 — 주소정보누리집에 붙여넣어 찾은 뒤, 결과를 아래 칸에 붙여넣으세요",
+    bc_juso_floor: "지번 끝자리를 층수로 보고 {b}(으)로 복사했어요 — 주소정보누리집에서 찾아 결과를 아래 칸에 붙여넣으세요",
     bc_juso_open_only: "주소정보누리집을 열었어요",
     bc_paste_ph: "(우편번호) 도로명주소 붙여넣기",
     bc_paste_go: "적용", bc_paste_done: "주소·우편번호를 넣었어요", bc_paste_fail: "주소나 우편번호를 못 찾았어요",
@@ -2086,8 +2088,10 @@
     bc_st_noaddr: "❌ ที่อยู่ว่าง — กด ✏️ แก้ไข เพื่อใส่",
     bc_st_jibun: "🖐 ที่อยู่แบบที่ดิน — ไม่มีชื่อถนน (แยกยื่น)",
     bc_st_owner: "✅ เจ้าของตรวจที่อยู่เองแล้ว",
+    bc_floor_note: "🏠 ถือว่าเลขท้ายที่ดินคือชั้น · {a} → {b} + ชั้น {c}",
     bc_juso: "ค้นหาใน juso.go.kr",
     bc_juso_copied: "คัดลอกที่อยู่แล้ว — วางใน juso.go.kr แล้วนำผลมาวางในช่องด้านล่าง",
+    bc_juso_floor: "คัดลอกเป็น {b} (ถือว่าเลขท้ายที่ดินคือชั้น) — ค้นใน juso.go.kr แล้วนำผลมาวางด้านล่าง",
     bc_juso_open_only: "เปิดเว็บ juso.go.kr แล้ว",
     bc_paste_ph: "วาง (รหัสไปรษณีย์) ที่อยู่ถนน",
     bc_paste_go: "ใช้", bc_paste_done: "ใส่ที่อยู่และรหัสไปรษณีย์แล้ว", bc_paste_fail: "หาที่อยู่หรือรหัสไปรษณีย์ไม่พบ",
@@ -2132,8 +2136,10 @@
     bc_st_noaddr: "❌ Address is empty — use ✏️ Edit to fill it",
     bc_st_jibun: "🖐 Lot-number address — no street name (apply separately)",
     bc_st_owner: "✅ Address checked by the owner",
+    bc_floor_note: "🏠 Last digit of the lot number read as floor · {a} → {b} + floor {c}",
     bc_juso: "Find in juso.go.kr",
     bc_juso_copied: "Address copied — paste it in juso.go.kr, then paste the result below",
+    bc_juso_floor: "Copied as {b} (last digit read as floor) — find it in juso.go.kr and paste the result below",
     bc_juso_open_only: "Opened the address site",
     bc_paste_ph: "Paste (ZIP) street address",
     bc_paste_go: "Apply", bc_paste_done: "Address and ZIP filled", bc_paste_fail: "Could not find an address or ZIP",
@@ -3304,6 +3310,16 @@
     ov.appendChild(pair);
     var stt = bcStatus(c);
     ov.appendChild(E("div", "bcstat " + stt.cls, stt.txt));
+    /* 태국인 고객이 지번에 층수를 붙여 쓴 건 — 어떻게 읽었는지 배지로 남긴다 */
+    var fc = (c.roadFloor && c.roadFloor.old) ? c.roadFloor : null;
+    if (!fc) {
+      var dc = ddFloorCands(c.raw || c.address || "");
+      if (dc.length && dc[0].kind === "floor") fc = dc[0];
+    }
+    if (fc) {
+      ov.appendChild(E("div", "bcstat ok", t("bc_floor_note")
+        .replace("{a}", fc.old).replace("{b}", fc.neu).replace("{c}", fc.floor)));
+    }
     if (c.msg) ov.appendChild(bcLine(t("f_msg"), c.msg, "msg"));
 
     /* 행안부에서 찾기 + 결과 붙여넣기 (자동 조회가 안 될 때 한 번에) */
@@ -3616,6 +3632,48 @@
     return { name: name, phone: phone, zip: zip, address: address };
   }
 
+  /* 올린 글에서 주소가 시작하는 자리 — 이름·전화 앞부분을 잘라낸다 */
+  function ddAddrStart(a){
+    var m = String(a || "").match(/(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|충북|충남|전라|전북|전남|경상|경북|경남|제주)[가-힣]*(?:특별시|광역시|특별자치시|특별자치도|도)?\s+/);
+    return m ? String(a).slice(m.index) : String(a || "");
+  }
+
+  /* 태국인 고객은 지번 뒤에 층수를 띄어쓰기 없이 붙여 쓴다.
+     '경기도 여주시 홍문동 272-24 층 401 호'  = 272-2 + 4층 401호
+     '경기도 여주시 홍문동 272-22층 201호'    = 272-2 + 2층 201호
+     원문 그대로는 행안부에 없으니, 원문 검색이 빈손일 때만 쓸 후보를 만든다.
+     (정상 지번은 원문이 먼저 맞으므로 건드리지 않는다) */
+  function ddFloorCands(addr){
+    var out = [];
+    var a = ddAddrStart(String(addr || "").replace(/\s+/g, " ")).replace(/\s+/g, " ").trim();
+    if (!a) return out;
+    var m = a.match(/(\d+)-(\d+)\s*층/);
+    if (m) {
+      var head = a.slice(0, m.index).replace(/[\s,]+$/, "");
+      if (!head) return out;
+      var oldJ = m[1] + "-" + m[2];
+      if (m[2].length >= 2) {
+        var neu = m[1] + "-" + m[2].slice(0, -1);
+        out.push({ kw: head + " " + neu, old: oldJ, neu: neu, floor: m[2].slice(-1), kind: "floor" });
+      }
+      out.push({ kw: head + " " + oldJ, old: oldJ, neu: "", floor: "", kind: "strip" });
+      return out;
+    }
+    /* '272-24 4층 401호' 처럼 층이 떨어져 있으면 번지 뒤 상세를 떼어 본다 */
+    var toks = a.replace(/,/g, " ").split(" ");
+    var ni = -1;
+    for (var i = 0; i < toks.length; i++) if (/^\d+(?:-\d+)?$/.test(toks[i])) { ni = i; break; }
+    if (ni < 0 || ni === toks.length - 1) return out;
+    var fm = (toks[ni + 1] || "").match(/^(\d+)\s*층/);
+    var jm = toks[ni].match(/^(\d+)-(\d+)$/);
+    if (fm && jm && jm[2].length >= 2) {
+      var n2 = jm[1] + "-" + jm[2].slice(0, -1);
+      out.push({ kw: toks.slice(0, ni).join(" ") + " " + n2, old: toks[ni], neu: n2, floor: fm[1], kind: "floor" });
+    }
+    out.push({ kw: toks.slice(0, ni + 1).join(" "), old: toks[ni], neu: "", floor: "", kind: "strip" });
+    return out;
+  }
+
   /* 행안부 조회 — 성공하면 [{road, zip, jibun}] (최대 5) */
   function jusoSearch(kw){
     var body = JSON.stringify({
@@ -3662,10 +3720,33 @@
     if (!kw) return Promise.resolve(false);
     if (jusoBlocked()) return Promise.resolve(false);
     return jusoSearch(kw).then(function(list){
-      if (!list || !list.length) return false;
-      var best = list[0];
-      var patch = { address: best.road, zip: best.zip, roadSrc: "juso", roadAt: nowISO(), roadAlts: list.slice(0, 3) };
+      if (list && list.length) return { list: list, cand: null };
+      /* 원문으로 못 찾음 → 지번 끝자리=층수 후보, 번지 뒤 상세 떼기 순서로 */
+      var cands = [], seenKw = {};
+      ddFloorCands(kw).concat(ddFloorCands(c.raw || "")).forEach(function(cd){
+        if (cd && cd.kw && !seenKw[cd.kw]) { seenKw[cd.kw] = 1; cands.push(cd); }
+      });
+      var i = 0;
+      function step(){
+        if (i >= cands.length) return { list: null, cand: null };
+        var cd = cands[i++];
+        return jusoSearch(cd.kw).then(function(l2){
+          if (l2 && l2.length) return { list: l2, cand: cd };
+          return step();
+        }).catch(function(){ return step(); });
+      }
+      return step();
+    }).then(function(res){
+      if (!res || !res.list || !res.list.length) return false;
+      var best = res.list[0];
+      var patch = { address: best.road, zip: best.zip, roadSrc: "juso", roadAt: nowISO(),
+                    roadAlts: res.list.slice(0, 3), roadFloor: null };
       if (!String(c.zip || "").trim()) patch.zip = best.zip;
+      if (res.cand && res.cand.kind === "floor") {
+        patch.roadFloor = { old: res.cand.old, neu: res.cand.neu, floor: res.cand.floor };
+        patch.roadNote = t("bc_floor_note").replace("{a}", res.cand.old)
+          .replace("{b}", res.cand.neu).replace("{c}", res.cand.floor);
+      }
       save(c.id, patch, quiet ? false : undefined);
       return true;
     }).catch(function(){ return false; });
@@ -3694,12 +3775,23 @@
   /* 🔍 행안부에서 찾기 — 주소를 복사해 주고 주소정보누리집 검색을 연다 */
   function jusoOpen(c){
     var kw = String(c.address || "").trim() || parseRawAddress(c.raw || "", c.fb || "").address;
+    /* 지번에 층이 붙은 주소는 그대로 복사하면 검색이 안 된다 — 찾을 수 있는 모습으로 복사 */
+    var cands = ddFloorCands(kw).concat(ddFloorCands(c.raw || ""));
+    var cand = null;
+    for (var ci = 0; ci < cands.length; ci++) {
+      if (cands[ci].kind === "floor") { cand = cands[ci]; break; }
+    }
+    var use = cand ? cand.kw : kw;
     var open = function(){
       try { window.open("https://www.juso.go.kr/svc/search/searchList.do", "_blank", "noopener"); } catch (e) {}
-      toast(kw ? t("bc_juso_copied") : t("bc_juso_open_only"));
+      if (cand) {
+        toast(t("bc_juso_floor").replace("{a}", cand.old).replace("{b}", cand.neu).replace("{c}", cand.floor));
+      } else {
+        toast(use ? t("bc_juso_copied") : t("bc_juso_open_only"));
+      }
     };
-    if (kw && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(kw).then(open).catch(open);
+    if (use && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(use).then(open).catch(open);
     } else open();
   }
 
