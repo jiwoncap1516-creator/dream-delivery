@@ -155,7 +155,7 @@
 index.html            앱 전체 (build.py 가 _src/base.html 에 덧붙여 만든다)
 manifest.webmanifest  PWA 설치 정보 (이름·아이콘·바로가기 ?tab=)
 sw.js                 오프라인 캐시 (앱 껍데기 · 주소 사진 · Firebase SDK)
-icon-192.png / icon-512.png
+icon-180.png / icon-192.png / icon-512.png   (180 은 아이폰 홈 화면 아이콘)
 images/               FB시트 주소 사진 6장 (초기 데이터)
 _src/base.html        피클 미니앱 원본 페이지 (기준)
 _src/cloud.js         ☁️ Firestore 실시간 공유 + 🔒 비밀번호
@@ -175,3 +175,11 @@ _tests/cleanup.py     검증에 쓴 테스트 고객 정리
 - 검증: `python3 _tests/e2e.py` · `python3 _tests/ai_e2e.py`
   (배포본 검사는 `E2E_URL=https://jiwoncap1516-creator.github.io/dream-delivery/ python3 _tests/e2e.py`)
 - 검증 뒤 `python3 _tests/cleanup.py` 로 테스트 고객을 지웁니다.
+
+## 📲 아이폰 홈 화면에 추가 안내 (2026-12-15)
+- 지원님 지시(#14128) — 아이폰에서도 홈 화면에 쉽게 담도록, **아이폰·아이패드 일반 브라우저로 열었을 때만**
+  화면 아래에 `📲 홈 화면에 추가 — ① 아래 공유(□↑) 누르기 → ② '홈 화면에 추가' 선택` 카드가 뜹니다.
+- 카톡·페북·인스타·라인 안에서 열면 `먼저 'Safari로 열기'를 눌러 주세요`로 바뀝니다. 문구는 앱 언어(한국어 · ไทย · English)를 따릅니다.
+- 이미 홈 화면 앱으로 열었거나(`navigator.standalone` · `display-mode: standalone`), ✕로 닫은 기기에서는 다시 뜨지 않습니다.
+- 하단 액션바(송장 대상 탭)가 보이면 그 바로 위로 올라가 가리지 않습니다. 잠금 화면보다 아래(z 40)라 **잠금을 풀면** 보입니다.
+- 예전 안내(⚙️ 설정 → 📲 설치 방법)는 그대로 있고, 애플 규격 아이콘 `icon-180.png`(180×180)를 더했습니다. 서비스 워커 캐시 `dream-delivery-v12`.

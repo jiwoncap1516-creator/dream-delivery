@@ -44,7 +44,8 @@ def main():
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Dream Delivery" />
 <link rel="icon" href="./icon-192.png" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 <style>
 {css}
 </style>
@@ -113,22 +114,29 @@ def main():
     cut = html.index('<script>\n(function(){')
     head_part, app_part = html[:cut], html[cut:]
 
+    # 2026-12-15: 앱 본체 IIFE 가 끝나는 `})();</script>` 까지만 손본다.
+    # 그 뒤(아이폰 홈 화면 추가 안내 배너 등)는 앱 본체가 아니라서 건드리면 안 된다.
+    END_ANCHOR = '})();\n</script>'
+    if END_ANCHOR not in app_part:
+        sys.exit('앱 본체 끝(})();</script>)을 찾지 못했습니다')
+    _end = app_part.index(END_ANCHOR) + len(END_ANCHOR)
+    app_script, tail_part = app_part[:_end], app_part[_end:]
+
     for old, new, label in (
         ('localStorage.setItem(', 'lsSet(', 'lsSet'),
         ('localStorage.removeItem(', 'lsRemove(', 'lsRemove'),
     ):
-        if old not in app_part:
+        if old not in app_script:
             sys.exit('앱 본체에서 %s 를 찾지 못했습니다' % old)
-        app_part = app_part.replace(old, new)
+        app_script = app_script.replace(old, new)
     # 클라우드 계층이 쓰는 원본 API 는 이 파일에 없다 (별도 <script>) — 확인만
-    if 'lsSet(K_ITEM' not in app_part and 'lsSet(' not in app_part:
+    if 'lsSet(K_ITEM' not in app_script and 'lsSet(' not in app_script:
         sys.exit('저장 호출 치환이 적용되지 않았습니다')
 
     # ── 8. 앱 본체 끝(})();) 앞에 덧붙임 코드 삽입 ──────────────────
-    if '})();\n</script>' not in app_part:
-        sys.exit('앱 본체 끝(})();</script>)을 찾지 못했습니다')
-    idx = app_part.rindex('})();')
-    app_part = app_part[:idx] + extra + '\n' + app_part[idx:]
+    idx = app_script.rindex('})();')
+    app_script = app_script[:idx] + extra + '\n' + app_script[idx:]
+    app_part = app_script + tail_part
 
     # ── 9. 클라우드 계층을 앱 본체 앞에 ────────────────────────────
     cloud_block = '<script>\n' + cloud + '\n</script>\n'

@@ -4,11 +4,12 @@
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
    데이터는 기기(localStorage)에도 먼저 저장되고, 공용 저장소(Firebase Firestore)는
    바깥 오리진이라 이 워커가 건드리지 않는다. Firebase SDK(www.gstatic.com)만 따로 캐시한다. */
-const CACHE = 'dream-delivery-v11';   /* v11: 작업순서 탭(CS→입금→송장→사장확인) · AI 테스트 4단계 · 주소·사진·글 통합 입력 */
+const CACHE = 'dream-delivery-v12';   /* v12: 📲 아이폰 홈 화면 추가 안내 배너 · apple-touch-icon 180 */
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './icon-180.png',
   './icon-192.png',
   './icon-512.png',
   './images/sheet_kanchana_addr.png',

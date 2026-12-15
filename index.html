@@ -738,7 +738,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Dream Delivery" />
 <link rel="icon" href="./icon-192.png" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 <style>
 /* ══ Dream Delivery · PC·웹앱 덧붙임 스타일 (앱 본체 색·글꼴 그대로) ══ */
 
@@ -7365,5 +7366,149 @@ button.btn:active { transform: translateY(1px); }
 
 })();
 </script>
+<!-- A2HS:START — 📲 아이폰·아이패드 '홈 화면에 추가' 안내 (2026-12-15) -->
+<style>
+  /* 아이폰·아이패드 일반 브라우저에서만 뜨는 안내 배너. 홈 화면 앱으로 열면 뜨지 않는다.
+     앱 하단 탭·액션바가 보이면 그 바로 위로 올라간다(data-bar). */
+  #a2hs{
+    position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    z-index:40;display:none;align-items:flex-start;gap:9px;
+    max-width:600px;margin:0 auto;padding:10px 11px;border-radius:14px;
+    background:var(--card);color:var(--ink);border:1px solid var(--line);
+    box-shadow:0 10px 26px -12px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.14);
+    font-size:12.5px;line-height:1.5;text-align:left;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  }
+  #a2hs.on{display:flex}
+  #a2hs .a2hs-i{flex:none;font-size:19px;line-height:1.15}
+  #a2hs .a2hs-t{flex:1 1 auto;min-width:0}
+  #a2hs .a2hs-h{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:var(--teal);margin-bottom:1px}
+  #a2hs .a2hs-b{display:block;font-weight:600;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+  #a2hs .a2hs-x{
+    flex:none;width:26px;height:26px;margin:-2px -2px 0 0;border:0;border-radius:50%;
+    background:var(--sunken);color:var(--sub);font-size:12px;font-weight:800;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+</style>
+<div id="a2hs" role="note" data-no-i18n data-bar="#actionbar" hidden>
+  <span class="a2hs-i" aria-hidden="true">📲</span>
+  <span class="a2hs-t"><strong class="a2hs-h" id="a2hsH"></strong><span class="a2hs-b" id="a2hsB"></span></span>
+  <button type="button" class="a2hs-x" id="a2hsX">&#10005;</button>
+</div>
+<script>
+/* 📲 홈 화면에 추가 안내 — 아이폰·아이패드 일반 브라우저에서만.
+   · 이미 홈 화면 앱(standalone)으로 열었으면 숨김 · ✕를 누르면 이 기기에서는 다시 뜨지 않음
+   · 앱의 언어(한국어 · ไทย · English)를 따라가고, 언어를 바꾸면 바로 다시 그린다
+   · 앱 하단 탭·액션바가 보이면 그 위로 올라가 가리지 않는다 */
+(function () {
+  var KEY = 'a2hs_hide_v1';
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  if (!isIOS) return;
+  function isStandalone() {
+    if (navigator.standalone === true) return true;
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+  if (isStandalone()) return;
+  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
+
+  /* 카톡·페북·인스타·라인 등 앱 안 브라우저 — 먼저 Safari로 열어야 홈 화면에 담을 수 있다 */
+  var inApp = new RegExp('KAKAOTALK|FBAN|FBAV|FB_IAB|Instagram|Line/|NAVER\\(|DaumApps|Snapchat|Pinterest|musical_ly|TikTok|Twitter|inapp', 'i').test(ua);
+
+  var TXT = {
+    ko: {
+      h: '홈 화면에 추가',
+      b: inApp ? "먼저 'Safari로 열기'를 눌러 주세요" : "① 아래 공유(□↑) 누르기 → ② '홈 화면에 추가' 선택",
+      x: '닫기'
+    },
+    th: {
+      h: 'เพิ่มไปยังหน้าจอโฮม',
+      b: inApp ? "กรุณากด 'เปิดใน Safari' ก่อนนะครับ" : "กดปุ่มแชร์ (□↑) ด้านล่าง → เลือก 'เพิ่มไปยังหน้าจอโฮม' (Add to Home Screen)",
+      x: 'ปิด'
+    },
+    en: {
+      h: 'Add to Home Screen',
+      b: inApp ? "Please tap 'Open in Safari' first" : "① Tap Share (□↑) at the bottom → ② Choose 'Add to Home Screen'",
+      x: 'Close'
+    }
+  };
+
+  function curLang() {
+    var h = document.documentElement;
+    var a = ((h.getAttribute('data-lang') || h.getAttribute('lang') || '') + '').toLowerCase();
+    return (a === 'th' || a === 'en') ? a : 'ko';
+  }
+
+  var el = null, H = null, B = null, X = null, bar = null;
+  function paint() {
+    if (!el) return;
+    var t = TXT[curLang()] || TXT.ko;
+    if (H.textContent !== t.h) H.textContent = t.h;
+    if (B.textContent !== t.b) B.textContent = t.b;
+    X.setAttribute('aria-label', t.x);
+    X.setAttribute('title', t.x);
+  }
+
+  /* 하단 고정 바가 보이면 그 높이만큼 띄운다(안 보이면 CSS 기본값) */
+  function place() {
+    if (!el) return;
+    var gap = 0;
+    if (bar) {
+      var shown = !bar.hidden;
+      try { shown = shown && window.getComputedStyle(bar).display !== 'none'; } catch (e) {}
+      if (shown) {
+        var r = bar.getBoundingClientRect();
+        if (r.height > 4) gap = Math.round(r.height) + 8;
+      }
+    }
+    el.style.bottom = gap ? (gap + 'px') : '';
+  }
+
+  function bind() {
+    el = document.getElementById('a2hs');
+    if (!el) return;
+    H = document.getElementById('a2hsH');
+    B = document.getElementById('a2hsB');
+    X = document.getElementById('a2hsX');
+    var sel = el.getAttribute('data-bar');
+    bar = sel ? document.querySelector(sel) : null;
+    X.addEventListener('click', function () {
+      el.classList.remove('on');
+      el.hidden = true;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  }
+
+  function start() {
+    bind();
+    if (!el) return;
+    paint();
+    place();
+    el.hidden = false;
+    el.classList.add('on');
+    try {
+      new MutationObserver(paint).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['lang', 'data-lang']
+      });
+    } catch (e) {}
+    window.addEventListener('resize', place);
+    window.addEventListener('orientationchange', place);
+    if (bar) {
+      try {
+        new MutationObserver(place).observe(bar, {
+          attributes: true, attributeFilter: ['hidden', 'style', 'class']
+        });
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<!-- A2HS:END -->
 </body>
 </html>
