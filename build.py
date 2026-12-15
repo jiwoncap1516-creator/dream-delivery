@@ -30,9 +30,11 @@ def once(hay, old, new, label):
 def main():
     html = read('base.html')
     css = read('addon.css')
+    role_css = read('role.css')
     body_add = read('addon-body.html')
     cloud = read('cloud.js')
     extra = read('extra.js')
+    role = read('role.js')
 
     # ── 1. <head>: PWA 메타 · 아이콘 · 덧붙임 스타일 ──────────────────
     head_add = f"""<link rel="manifest" href="./manifest.webmanifest" />
@@ -48,6 +50,9 @@ def main():
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 <style>
 {css}
+</style>
+<style>
+{role_css}
 </style>
 </head>"""
     html = once(html, '</head>', head_add, 'head')
@@ -134,8 +139,9 @@ def main():
         sys.exit('저장 호출 치환이 적용되지 않았습니다')
 
     # ── 8. 앱 본체 끝(})();) 앞에 덧붙임 코드 삽입 ──────────────────
+    #      (extra.js 다음에 role.js — 직원(1515)·사장(3535) 화면이 앱 함수를 그대로 쓴다)
     idx = app_script.rindex('})();')
-    app_script = app_script[:idx] + extra + '\n' + app_script[idx:]
+    app_script = app_script[:idx] + extra + '\n' + role + '\n' + app_script[idx:]
     app_part = app_script + tail_part
 
     # ── 9. 클라우드 계층을 앱 본체 앞에 ────────────────────────────

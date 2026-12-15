@@ -35,12 +35,23 @@
       <span data-i18n="set_install_how">PC 크롬·엣지 — 주소창 오른쪽의 ⊕ 설치 아이콘(또는 ⋯ 메뉴 → 앱 → 이 사이트를 앱으로 설치)을 누르면 바탕화면·작업표시줄에서 한 번에 열립니다. 아이폰(사파리) — 아래 공유 버튼 → 홈 화면에 추가. 안드로이드(크롬) — ⋯ 메뉴 → 앱 설치 / 홈 화면에 추가</span>
     </div>
     <div class="ddset-sec" data-i18n="set_pinsec">🔒 매장 비밀번호 변경</div>
+    <div class="ddset-row"><span>👥 직원용 · พนักงาน · Staff</span><b id="ddRoleNow">-</b></div>
+    <button type="button" class="btn wide" id="ddLockBtn">🔒 잠금 — 비밀번호 다시 넣기 (역할 바꾸기) · ล็อก · Lock</button>
     <div class="ddset-pinrow">
       <input type="password" id="ddPin1" inputmode="numeric" maxlength="4" placeholder="새 4자리" data-i18n-ph="pin_new_ph" aria-label="새 비밀번호" />
       <input type="password" id="ddPin2" inputmode="numeric" maxlength="4" placeholder="한 번 더" data-i18n-ph="pin_new2_ph" aria-label="새 비밀번호 확인" />
     </div>
     <button type="button" class="btn wide" id="ddPinSave" data-i18n="set_pinsave">비밀번호 저장</button>
     <div class="ddmsg" id="ddPinMsg"></div>
+
+    <!-- 👑 사장님 비밀번호 (2026-12-16 · 직원용과 따로) -->
+    <div class="ddset-sec">👑 사장님 비밀번호 <span class="ddopt">เจ้าของ · Owner</span></div>
+    <div class="ddset-pinrow">
+      <input type="password" id="ddOwPin1" inputmode="numeric" maxlength="4" placeholder="새 4자리" aria-label="사장 새 비밀번호" />
+      <input type="password" id="ddOwPin2" inputmode="numeric" maxlength="4" placeholder="한 번 더" aria-label="사장 새 비밀번호 확인" />
+    </div>
+    <button type="button" class="btn wide" id="ddOwPinSave">사장님 비밀번호 저장</button>
+    <div class="ddmsg" id="ddOwPinMsg"></div>
 
     <div class="ddset-sec"><span data-i18n="set_oasec">🤖 OpenAI API 키</span> <span class="ddopt" data-i18n="set_oaopt">보조 기능 · 선택</span></div>
     <div class="ddset-row"><span data-i18n="set_oawhere">저장 위치</span><b data-i18n="set_oalocal">이 브라우저에만 (localStorage)</b></div>

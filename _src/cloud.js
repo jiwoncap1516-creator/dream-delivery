@@ -34,7 +34,7 @@
   var CL = {
     on: false, db: null, fs: null, dev: '', applying: false, state: 'boot',
     q: new Map(), timer: 0, pending: 0, lastAt: 0, booted: false, bootP: null,
-    bootResolve: null, cfgRef: null, pinHash: '', gone: {},
+    bootResolve: null, cfgRef: null, pinHash: '', ownerHash: '', gone: {},
     seen: { items: null, cs: null, daylog: null }, fails: 0, bigWarned: false
   };
 
@@ -349,11 +349,14 @@
         return cfg;
       }).then(function (cfg) {
         CL.pinHash = (cfg && cfg.pinHash) || '';
+        CL.ownerHash = (cfg && cfg.ownerPinHash) || '';
         lsPut('dd_pin_local', CL.pinHash);
+        lsPut('dd_pin_owner_local', CL.ownerHash);
         var ok = lsGet('dd_pin_ok') || '';
-        if (ok && ok !== CL.pinHash) { lsDel('dd_pin_ok'); ok = ''; }
+        var own = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
+        if (ok && ok !== CL.pinHash && !(own && ok === own)) { lsDel('dd_pin_ok'); ok = ''; }
         bootDone();
-        if (ok === CL.pinHash) startSync();
+        if (ok === CL.pinHash || (own && ok === own)) { enterRole(ok === CL.pinHash ? 'staff' : 'owner'); startSync(); }
         else { gateReady(); showGate(false); setCloud('locked'); }
         watchConfig(fsMod);
       });
@@ -363,7 +366,7 @@
       var ok = lsGet('dd_pin_ok') || '';
       bootDone();
       gateReady();
-      if (ok) hideGate();
+      if (ok) { hideGate(); enterRole(lsGet('dd_role') || 'staff'); }
       else showGate(true);
     });
   }
@@ -372,7 +375,12 @@
     if (!CL.cfgRef) return;
     fsMod.onSnapshot(CL.cfgRef, function (snap) {
       if (!snap || !snap.exists()) return;
-      var h = (snap.data() || {}).pinHash;
+      var o = snap.data() || {};
+      if (o.ownerPinHash && o.ownerPinHash !== CL.ownerHash) {
+        CL.ownerHash = o.ownerPinHash;      /* 다른 기기에서 사장 비밀번호를 바꿈 */
+        lsPut('dd_pin_owner_local', CL.ownerHash);
+      }
+      var h = o.pinHash;
       if (!h || h === CL.pinHash) return;
       CL.pinHash = h;                      /* 다른 기기에서 비밀번호를 바꿈 */
       lsPut('dd_pin_local', h);
@@ -431,14 +439,19 @@
     var pad = document.getElementById('pinPad');
     if (pad) pad.classList.add('wait');
     var go = function () {
-      var target = CL.pinHash || lsGet('dd_pin_local') || '';
-      var ready = target ? Promise.resolve(target) : sha256Hex('ddpw:1515').then(function (h) {
-        lsPut('dd_pin_local', h);
-        return h;
-      });
-      ready.then(function (hTarget) {
+      var staffT = CL.pinHash || lsGet('dd_pin_local') || '';
+      var ownerT = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
+      /* 화면·기기에 숫자는 적지 않는다 — 기본값은 앱 안에서만 만든다 */
+      var pStaff = staffT ? Promise.resolve(staffT)
+        : sha256Hex('ddpw:1515').then(function (h) { lsPut('dd_pin_local', h); return h; });
+      var pOwner = ownerT ? Promise.resolve(ownerT)
+        : sha256Hex('ddpw:3535').then(function (h) { lsPut('dd_pin_owner_local', h); return h; });
+      Promise.all([pStaff, pOwner]).then(function (pair) {
         return sha256Hex('ddpw:' + pin).then(function (h) {
-          if (h !== hTarget) {
+          var role = '';
+          if (h === pair[0]) role = 'staff';
+          else if (h === pair[1]) role = 'owner';
+          if (!role) {
             pinBusy = false;
             pinBuf = '';
             paintPin();
@@ -449,12 +462,14 @@
             return;
           }
           lsPut('dd_pin_ok', h);
-          lsPut('dd_pin_local', h);
+          lsPut('dd_role', role);
+          if (role === 'staff') lsPut('dd_pin_local', h); else lsPut('dd_pin_owner_local', h);
           pinBusy = false;
           if (pad) pad.classList.remove('wait');
           hideGate();
           if (CL.db) { if (!CL.on) startSync(); else setCloud('live'); }
           else setCloud('local');
+          enterRole(role);
           refresh();
         });
       }).catch(function () {
@@ -467,19 +482,37 @@
     if (CL.bootP && !CL.booted) CL.bootP.then(go); else go();
   }
 
-  function changePin(a, b, cb) {
+  /* 역할 화면 켜기 — role.js 가 window.DD_ROLE_ENTER 로 받는다 */
+  function enterRole(role) {
+    var r = (role === 'owner') ? 'owner' : 'staff';
+    lsPut('dd_role', r);
+    if (typeof window.DD_ROLE_ENTER === 'function') {
+      try { window.DD_ROLE_ENTER(r); } catch (e) { console.warn('[dd] role enter', e); }
+    }
+  }
+
+  function changePin(a, b, role, cb) {
+    if (typeof role === 'function') { cb = role; role = 'staff'; }
+    var owner = (role === 'owner');
     var fail = function (msg) { if (cb) cb(false, msg); };
     if (!/^\d{4}$/.test(a)) return fail('4자리 숫자로 정해 주세요');
     if (a !== b) return fail('두 번 넣은 비밀번호가 달라요');
     sha256Hex('ddpw:' + a).then(function (h) {
       var done = function () {
-        CL.pinHash = h;
-        lsPut('dd_pin_ok', h);
-        lsPut('dd_pin_local', h);
+        if (owner) {
+          CL.ownerHash = h;
+          lsPut('dd_pin_owner_local', h);
+          if (lsGet('dd_pin_ok') === CL.pinHash && lsGet('dd_role') === 'owner') lsPut('dd_pin_ok', h);
+        } else {
+          CL.pinHash = h;
+          lsPut('dd_pin_local', h);
+          if (lsGet('dd_role') !== 'owner') lsPut('dd_pin_ok', h);
+        }
         if (cb) cb(true, '');
       };
       if (CL.db && CL.cfgRef && CL.fs) {
-        CL.fs.setDoc(CL.cfgRef, { pinHash: h, updatedAt: Date.now() }, { merge: true })
+        var doc = owner ? { ownerPinHash: h, ownerPinAt: Date.now() } : { pinHash: h, updatedAt: Date.now() };
+        CL.fs.setDoc(CL.cfgRef, doc, { merge: true })
           .then(done).catch(function () { done(); });
       } else done();
     }).catch(function () { fail('이 브라우저에서는 비밀번호를 바꿀 수 없어요'); });
@@ -527,6 +560,7 @@
     canInstall: function () { return !!installEvt; },
     isStandalone: isStandalone,
     changePin: changePin,
+    role: function () { return lsGet('dd_role') || 'staff'; },
     state: function () { return CL.state; },
     ready: function () { return CL.on; },
     /* 🤖 AI 테스트 탭 — shops/dream-delivery/{coll}/{id} 문서 하나를 읽어 온다.
