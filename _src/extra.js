@@ -1057,7 +1057,7 @@
       /* ── 4단계 (작업순서 ①CS → ②입금 → ③송장 → ④사장확인) ── */
       si_cs: '💬 CS 확인', si_pay: '💰 입금', si_ship: '📦 송장 대상', si_owner: '👀 사장 확인',
       sc_cs: '사기·이체 전 의심 · 입금 말만 있음 · 주소 문의',
-      sc_pay: '입금 확인 · 킵 대기 · 미입금 {n}명',
+      sc_pay: '입금 확인 · 킵 대기 · 미입금 목록',
       sc_ship: '합배송·보류 · 🖐 도로명없음 {n} · 보드 보류 {h}',
       sc_owner: '장부 미등록·불일치 수동 확인 (예: Chayada Bow)',
       u_items: '건', u_ppl: '명',
@@ -1108,7 +1108,7 @@
       items: 'ตัว', won: 'วอน',
       si_cs: '💬 ตรวจ CS', si_pay: '💰 โอนเงิน', si_ship: '📦 ใบปะหน้า', si_owner: '👀 เจ้าของตรวจ',
       sc_cs: 'สงสัยโกง/สลิปปลอม · บอกว่าจะโอน · ถามที่อยู่',
-      sc_pay: 'โอนแล้ว · รอฝาก · ยังไม่โอน {n} คน',
+      sc_pay: 'โอนแล้ว · รอฝาก · รายการยังไม่โอน',
       sc_ship: 'รวมส่ง·พัก · 🖐 ไม่มีชื่อถนน {n} · พักในบอร์ด {h}',
       sc_owner: 'ไม่มีในบอร์ด/ไม่ตรงกัน ต้องตรวจเอง (เช่น Chayada Bow)',
       u_items: ' รายการ', u_ppl: ' คน',
@@ -1159,7 +1159,7 @@
       items: 'pcs', won: ' KRW',
       si_cs: '💬 CS check', si_pay: '💰 Payment', si_ship: '📦 Ship queue', si_owner: '👀 Owner check',
       sc_cs: 'Fraud/slip doubts · payment promised · address questions',
-      sc_pay: 'Paid · keep waiting · {n} unpaid',
+      sc_pay: 'Paid · keep waiting · unpaid list',
       sc_ship: 'Combined/hold · 🖐 no road name {n} · board holds {h}',
       sc_owner: 'Not in ledger / mismatch — check by hand (e.g. Chayada Bow)',
       u_items: ' items', u_ppl: '',
@@ -1444,7 +1444,7 @@
     }
 
     /* ── ① 💬 CS 확인 ─────────────────────────── */
-    var csOpen = csAll.filter(function (x) { return x.status !== '확인 완료'; });
+    var csOpen = csAll.filter(function (x) { return x.status !== '확인 완료' && x.type !== 'scam_rule'; });
     csOpen.sort(function (a, b) {
       return (/사기|의심/.test(a.category || '') ? 0 : 1) - (/사기|의심/.test(b.category || '') ? 0 : 1);
     });
