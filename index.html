@@ -1375,6 +1375,39 @@ button.btn:active { transform: translateY(1px); }
 .shiptoarch { display: flex; justify-content: flex-end; padding: 2px 0; }
 .shiptoarch .btn { font-size: 11.5px; }
 
+/* ── 2026-12-16 밤 전수 테스트에서 고친 것 ─────────────────────
+   ① 등록 직후 '방금 등록' 한 줄 (연속 등록을 끊지 않음)
+   ② 📷 어디서든 등록 칸으로 (상단 서류를 지나 내려가지 않게)
+   ③ 아래 고정 'CJ 송장 접수' 바가 카드 버튼을 가리지 않게 보드 여백
+   ④ 폰에서 KPI 6칸을 작게 — 등록 칸이 화면 위로 올라오게 */
+.justbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 8px; padding: 8px 10px; border-radius: 10px;
+  background: var(--green-soft); border: 1px solid rgba(23,104,58,.28);
+  font-size: 12px; font-weight: 800; color: var(--green); line-height: 1.4;
+}
+.justbar .jn { flex: 1 1 180px; min-width: 0; }
+.justbar .jb { font-size: 11px; padding: 6px 9px; flex: 0 0 auto; }
+.addjump {
+  position: fixed; right: 10px; z-index: 31;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 11px 14px; border-radius: 999px;
+  background: var(--teal, #0d6b60); color: #fff; border: 1px solid rgba(255,255,255,.35);
+  font-size: 12.5px; font-weight: 900; letter-spacing: -.2px;
+  box-shadow: 0 10px 26px -12px rgba(0,0,0,.7), var(--shadow);
+  cursor: pointer;
+}
+.addjump[hidden] { display: none; }
+#pane-main.hasnext { padding-bottom: 78px; }
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .kpi { padding: 6px 7px 5px; }
+  .kpi-l { font-size: 9.5px; }
+  .kpi-l .th { font-size: 8.5px; }
+  .kpi-v { font-size: 16px; margin-top: 1px; }
+}
+
 </style>
 </head>
 <body>
@@ -1554,6 +1587,7 @@ button.btn:active { transform: translateY(1px); }
         <div class="intake-s" data-i18n="add_summary_sub">페이스북 아이디만 넣고, 고객이 준 주소 글 + 사진을 붙여넣으면 끝 (등록하면 바로 주소 변환)</div>
       </div>
       <div class="body">
+        <div class="justbar" id="addJust" hidden></div>
         <!-- 2026-12-15 지원님 지시(#14023 "텍스트도 같이 넣게 하나로 크게 합쳐줘"):
              주소 사진 붙여넣기 칸과 주소 글 칸을 하나의 큰 입력 박스로 합침.
              · 사진을 붙여넣기(Ctrl+V)·드래그·파일 선택 → 주소 사진으로 첨부(주소 자동 판독 연동)
@@ -1751,6 +1785,7 @@ button.btn:active { transform: translateY(1px); }
   </div>
 </div>
 
+<button type="button" class="addjump" id="addJump" hidden>📷 <span data-i18n="quick_add">주소 사진 등록</span></button>
 <div class="zoom" id="zoom">
   <img id="zoomImg" alt="" />
   <div class="zcap" id="zoomCap"></div>
@@ -3481,6 +3516,25 @@ button.btn:active { transform: translateY(1px); }
   Object.assign(I18N.ko, { ship_hint: "사장 확인에서 ✅ 확인을 누른 건이 입금 여부와 상관없이 바로 여기 모입니다. 합배송 보류(📦) 건만 빠집니다." });
   Object.assign(I18N.th, { ship_hint: "รายการที่กด ✅ ตรวจแล้วในหน้าตรวจของเจ้าของจะมารวมที่นี่ทันที ไม่ต้องรอการโอน · เฉพาะรายการพักรวมส่ง (📦) ที่ไม่มา" });
   Object.assign(I18N.en, { ship_hint: "Anything you ✅ confirm in the owner board is collected here right away, paid or not. Only combined-hold (📦) items stay out." });
+  /* 2026-12-16 밤 테스트 — 연속 등록 피드백 · 사진 준비 진행률 · 등록 칸 바로가기 */
+  Object.assign(I18N.ko, {
+    just_added: "✅ 방금 등록 — {n} · 다음 고객을 바로 올려 주세요",
+    just_added_btn: "카드 보기",
+    quick_add: "주소 사진 등록",
+    photo_ready: "사진 준비 중 {a}/{b}…"
+  });
+  Object.assign(I18N.th, {
+    just_added: "✅ เพิ่มแล้ว — {n} · อัปโหลดลูกค้าถัดไปได้เลย",
+    just_added_btn: "ดูการ์ด",
+    quick_add: "ลงรูปที่อยู่",
+    photo_ready: "กำลังเตรียมรูป {a}/{b}…"
+  });
+  Object.assign(I18N.en, {
+    just_added: "✅ Just added — {n} · add the next customer right away",
+    just_added_btn: "View card",
+    quick_add: "Add address photo",
+    photo_ready: "Preparing photos {a}/{b}…"
+  });
 
   Object.assign(I18N.ko, { add_tab_hint: "직원은 위에서 주소·사진만 올려 주세요. 검수·확인은 아래 큰 보드에서 합니다." });
   Object.assign(I18N.th, { add_tab_hint: "พนักงานอัปโหลดแค่ที่อยู่ · รูปด้านบน ส่วนการตรวจเป็นหน้าที่เจ้าของที่บอร์ดใหญ่ด้านล่าง" });
@@ -3738,6 +3792,15 @@ button.btn:active { transform: translateY(1px); }
     $("zoomCap").textContent = cap || "";
     $("zoom").classList.add("open");
   }
+  /* 2026-12-16 밤 테스트에서 발견 — ESC 로도 확대 사진이 닫히게 */
+  document.addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape" && ev.key !== "Esc") return;
+    var z = $("zoom");
+    if (z && z.classList.contains("open")) {
+      z.classList.remove("open");
+      $("zoomImg").removeAttribute("src");
+    }
+  });
   $("zoom").addEventListener("click", function(){ $("zoom").classList.remove("open"); $("zoomImg").removeAttribute("src"); });
   $("zoomClose").addEventListener("click", function(ev){ ev.stopPropagation(); $("zoom").classList.remove("open"); });
 
@@ -4541,6 +4604,9 @@ button.btn:active { transform: translateY(1px); }
     var n = all().filter(function(c){ return !!c.approved && !c.hold; }).length;
     el.textContent = "";
     el.hidden = !n;
+    /* 아래 고정 바가 카드 버튼을 가리지 않게 보드에 여백을 준다 */
+    var paneMain = $("pane-main");
+    if (paneMain) paneMain.classList.toggle("hasnext", !!n);
     if (!n) return;
     var b = E("button", "btn primary wide nextbtn", t("next_ship").replace("{n}", n));
     b.type = "button";
@@ -4606,7 +4672,7 @@ button.btn:active { transform: translateY(1px); }
     if (origs.length) {
       var ow = E("div", "bcorigimg");
       var im = document.createElement("img");
-      im.src = origs[0].src;
+      im.src = thumbOf(c, origs[0].src);
       im.alt = t("bc_orig") + " 1";
       im.loading = "lazy";
       im.addEventListener("click", function(){ openZoom(origs[0].src, t("bc_orig") + " · " + t("tap_zoom2")); });
@@ -4692,6 +4758,20 @@ button.btn:active { transform: translateY(1px); }
         setTab("ship");
         window.scrollTo(0, 0);
         toast(t("toast_approved_ship"));
+      } else {
+        /* 2026-12-16 밤 테스트 — 20~30건을 한 번에 확인할 때 다음 카드로 이어지게 */
+        setTimeout(function(){
+          var cards = document.querySelectorAll("#addrCard .bcard");
+          for (var i = 0; i < cards.length; i++) {
+            var rr = cards[i].getBoundingClientRect();
+            if (rr.bottom > 120) {
+              if (rr.top < 60 || rr.top > window.innerHeight * 0.6) {
+                try { cards[i].scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+              }
+              break;
+            }
+          }
+        }, 90);
       }
     });
     var ed = E("button", "btn bcact edit" + (cardOpen[c.id] ? " on" : ""), cardOpen[c.id] ? t("bc_edit_close") : t("bc_edit"));
@@ -4863,6 +4943,7 @@ button.btn:active { transform: translateY(1px); }
       return;
     }
     list.forEach(function(c, i){ box.appendChild(bigCard(c, i)); });
+    if (window.__ddAddJumpUpd) window.__ddAddJumpUpd();
   }
 
   /* ── 📮 주소 자동 정리 + 행안부 도로명주소 조회 ─────────────────────
@@ -5133,26 +5214,67 @@ button.btn:active { transform: translateY(1px); }
   /* ── 수동 추가 ───────────────────────────── */
   var pendingPhotos = [];
   var MAX_PHOTOS = 6;
-  function resizeImage(file){
+  /* 2026-12-16 밤 테스트 최적화 — 사진 줄이기
+     · 긴 변 기준 900px(카드·확대용) + 360px(목록 썸네일)을 한 번에 만든다.
+       썸네일을 카드에 먼저 쓰면 아이폰에서 20~30건을 내릴 때 메모리·그리기 부담이 줄어든다.
+     · createImageBitmap 이 있으면 그쪽(빠르고 EXIF 회전도 처리), 없으면 Image+canvas. */
+  var PHOTO_MAX = 900, THUMB_MAX = 420;
+  function drawScaled(src, maxSide, quality){
+    var iw = src.width || src.naturalWidth, ih = src.height || src.naturalHeight;
+    if (!iw || !ih) return "";
+    var sc = Math.min(1, maxSide / Math.max(iw, ih));
+    var cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(iw * sc));
+    cv.height = Math.max(1, Math.round(ih * sc));
+    var ctx = cv.getContext("2d");
+    try { ctx.imageSmoothingQuality = "high"; } catch (e) {}
+    ctx.drawImage(src, 0, 0, cv.width, cv.height);
+    return cv.toDataURL("image/jpeg", quality);
+  }
+  function readImage(file){
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function(){
+        return readImageFallback(file);
+      });
+    }
+    return readImageFallback(file);
+  }
+  function readImageFallback(file){
     return new Promise(function(resolve){
       var r = new FileReader();
       r.onload = function(e){
         var img = new Image();
-        img.onload = function(){
-          var maxW = 900;
-          var sc = Math.min(1, maxW / img.width);
-          var cv = document.createElement("canvas");
-          cv.width = Math.round(img.width * sc);
-          cv.height = Math.round(img.height * sc);
-          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-          resolve(cv.toDataURL("image/jpeg", 0.75));
-        };
+        img.onload = function(){ resolve(img); };
         img.onerror = function(){ resolve(null); };
         img.src = e.target.result;
       };
       r.onerror = function(){ resolve(null); };
       r.readAsDataURL(file);
     });
+  }
+  function resizeImage(file){
+    return readImage(file).then(function(img){
+      if (!img) return null;
+      var full = drawScaled(img, PHOTO_MAX, 0.75);
+      if (img.close) { try { img.close(); } catch (e) {} }
+      return full || null;
+    });
+  }
+  function resizePhoto(file){
+    return readImage(file).then(function(img){
+      if (!img) return null;
+      var full = drawScaled(img, PHOTO_MAX, 0.75);
+      var thumb = full ? drawScaled(img, THUMB_MAX, 0.62) : "";
+      if (img.close) { try { img.close(); } catch (e) {} }
+      return full ? { full: full, thumb: thumb || full } : null;
+    });
+  }
+  /* 카드에 쓸 작은 사진 (없으면 원본) */
+  function thumbOf(c, src){
+    var imgs = (c && Array.isArray(c.addrImgs)) ? c.addrImgs : [];
+    var th = (c && Array.isArray(c.addrThumbs)) ? c.addrThumbs : [];
+    var i = imgs.indexOf(src);
+    return (i >= 0 && th[i]) ? th[i] : src;
   }
   function renderPending(){
     $("addPhotoCnt").textContent = photoCnt(pendingPhotos.length);
@@ -5161,7 +5283,7 @@ button.btn:active { transform: translateY(1px); }
     pendingPhotos.forEach(function(p, idx){
       var wrap = E("div", "shot pv");
       var im = document.createElement("img");
-      im.src = p.src;
+      im.src = p.thumb || p.src;
       im.style.cssText = "width:68px;height:68px;object-fit:cover;border-radius:9px;border:1px solid var(--line);";
       im.addEventListener("click", function(){ openZoom(p.src, (p.kind === "addr" ? t("tag_addr") : t("tag_slip")) + " · " + t("tap_zoom")); });
       wrap.appendChild(im);
@@ -5179,18 +5301,37 @@ button.btn:active { transform: translateY(1px); }
       pv.appendChild(wrap);
     });
   }
+  /* 2026-12-16 밤 테스트 최적화 — 여러 장(고해상도)을 붙여도 화면이 멈추지 않게
+     · 두 장씩만 동시에 줄이고, 진행 상황을 사진 칸에 보여 준다(사진 준비 중 2/5…).
+     · 끝난 사진부터 차례로 미리보기에 붙는다. */
   function addFiles(files, kind){
     var arr = Array.prototype.slice.call(files || []);
     if (!arr.length) return;
     var room = MAX_PHOTOS - pendingPhotos.length;
     if (room <= 0) { toast(t("photo_max")); return; }
     if (arr.length > room) { arr = arr.slice(0, room); toast(t("photo_max")); }
-    Promise.all(arr.map(resizeImage)).then(function(list){
-      var n = 0;
-      list.forEach(function(src){ if (src) { pendingPhotos.push({ kind: kind, src: src }); n++; } });
-      renderPending();
-      if (n) pasteStat(kind, n);
-    });
+    var out = [], i = 0, running = 0, done = 0, okN = 0;
+    var cnt = $("addPhotoCnt");
+    function label(){ if (cnt) cnt.textContent = t("photo_ready").replace("{a}", done).replace("{b}", arr.length); }
+    label();
+    function pump(){
+      while (running < 2 && i < arr.length) {
+        (function(idx){
+          running++;
+          resizePhoto(arr[idx]).then(function(got){
+            running--; done++;
+            if (got) { out[idx] = got; okN++; }
+            label();
+            if (done < arr.length) { pump(); return; }
+            out.forEach(function(g){ if (g) pendingPhotos.push({ kind: kind, src: g.full, thumb: g.thumb }); });
+            renderPending();
+            if (cnt) cnt.textContent = photoCnt(pendingPhotos.length);
+            if (okN) pasteStat(kind, okN);
+          });
+        })(i++);
+      }
+    }
+    pump();
   }
   $("addSlipPhotos").addEventListener("change", function(ev){
     addFiles(ev.target.files, "slip");
@@ -5307,9 +5448,9 @@ button.btn:active { transform: translateY(1px); }
     var raw = $("addRaw").value.trim();
     if (!fb && !raw && !pendingPhotos.length) { toast(t("toast_empty")); return; }
     var id = "m_" + Date.now();
-    var addrImgs = [], slipPhotos = [];
+    var addrImgs = [], addrThumbs = [], slipPhotos = [];
     pendingPhotos.forEach(function(p){
-      if (p.kind === "addr") addrImgs.push(p.src);
+      if (p.kind === "addr") { addrImgs.push(p.src); addrThumbs.push(p.thumb || ""); }
       else slipPhotos.push({ kind: p.kind, src: p.src });
     });
     /* 2026-12-15 #14712 — 등록하는 그 순간 글에서 받는분·전화·우편번호·주소를 뽑아 둔다.
@@ -5322,7 +5463,7 @@ button.btn:active { transform: translateY(1px); }
       roadSrc: pa.address ? "parse" : "", roadAt: nowISO(),
       amount: null, paid: null, approved: false, hold: false,
       csNeed: false, cs: "todo", note: "",
-      photos: slipPhotos, addrImgs: addrImgs, boxCount: 1, addedAt: nowISO()
+      photos: slipPhotos, addrImgs: addrImgs, addrThumbs: addrThumbs, boxCount: 1, addedAt: nowISO()
     };
     try { lsSet(K_ITEM + id, JSON.stringify(item)); }
     catch (e2) { toast(t("toast_storage")); return; }
@@ -5338,18 +5479,71 @@ button.btn:active { transform: translateY(1px); }
     delete cardOpen[id];
     renderAll();
     toast(t("toast_added_board"));
+    /* 2026-12-16 밤 테스트 — 등록 뒤 카드로 끌고 내려가지 않는다.
+       직원은 다음 고객을 바로 이어 올리므로, 입력 칸에 '방금 등록' 한 줄만 남기고
+       그 자리에서 다음 사진·글을 붙여넣을 수 있게 한다. (카드 보기는 버튼으로) */
+    showJustAdded(item);
     /* 바로 행안부 도로명주소 조회 — 되면 카드의 도로명·우편번호가 채워진다 */
     jusoFill(item).then(function(got){
-      if (got) { renderAll(); toast(t("bc_convert_one_ok")); }
+      if (got) { renderAll(); toast(t("bc_convert_one_ok")); showJustAdded(item); }
     });
-    setTimeout(function(){
-      var el = null, cards = document.querySelectorAll("#addrCard .bcard");
-      for (var i = 0; i < cards.length; i++) {
-        if (cards[i].getAttribute("data-id") === id) { el = cards[i]; break; }
-      }
-      if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }
-    }, 260);
   });
+
+  /* 📷 어디서든 한 번에 등록 칸으로 — 직원이 상단 서류를 지나 내려가지 않게 (2026-12-16 밤) */
+  (function(){
+    var b = $("addJump");
+    if (!b) return;
+    b.addEventListener("click", function(){
+      if (tab !== "main") setTab("main");
+      var box = $("addBox");
+      if (box) { try { box.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }
+      setTimeout(function(){
+        var r = $("addRaw");
+        if (r) { try { r.focus({ preventScroll: true }); } catch (e) {} }
+      }, 380);
+    });
+    function upd(){
+      var show = (tab === "main");
+      if (show) {
+        var box = $("addBox");
+        if (box) {
+          var r = box.getBoundingClientRect();
+          show = (r.bottom < 60 || r.top > window.innerHeight - 60);
+        }
+      }
+      b.hidden = !show;
+    }
+    window.__ddAddJumpUpd = upd;
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  })();
+
+  /* '방금 등록' 한 줄 — 연속 등록을 끊지 않는 피드백 */
+  function showJustAdded(item){
+    var el = $("addJust");
+    if (!el) return;
+    el.textContent = "";
+    el.hidden = false;
+    var nm = String(item.name || item.fb || "").trim() || t("no_name");
+    el.appendChild(E("span", "jn", t("just_added").replace("{n}", nm)));
+    var b = E("button", "btn ghost jb", t("just_added_btn"));
+    b.type = "button";
+    b.addEventListener("click", function(){ jumpToAddr(item.id); });
+    el.appendChild(b);
+    var box = $("addBox");
+    if (box) {
+      var r = box.getBoundingClientRect();
+      /* 등록 칸이 화면 밖으로 밀려 있을 때만 다시 붙여 준다 (제자리면 그대로) */
+      if (r.top < -4 || r.top > window.innerHeight * 0.5) {
+        try { box.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+      }
+    }
+    setTimeout(function(){
+      var fb = $("addFb");
+      if (fb) { try { fb.focus({ preventScroll: true }); } catch (e) {} }
+    }, 120);
+  }
 
   /* ── 탭3: 송장 ───────────────────────────── */
   function boxCount(c){
