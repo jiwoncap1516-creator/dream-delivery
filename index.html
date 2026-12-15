@@ -6857,8 +6857,8 @@ button.btn:active { transform: translateY(1px); }
         var el = E('div', 'aics');
         var h = E('b', null, (x.name || x.fb || '-') + (x.at ? ' · ' + x.at : ''));
         el.appendChild(h);
-        if (x.category) el.appendChild(E('span', 'cat', '  ' + x.category));
-        if (x.status) el.appendChild(E('span', 'bad', '  ' + x.status));
+        if (x.category) el.appendChild(E('span', 'cat', ' · ' + x.category));
+        if (x.status) el.appendChild(E('span', 'bad', ' · ' + x.status));
         var txt = (x.detail || x.text || '');
         if (txt) {
           el.appendChild(document.createElement('br'));
