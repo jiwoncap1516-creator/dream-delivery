@@ -186,6 +186,7 @@ _tests/e2e.py         PC 1280 + 폰 390 두 브라우저로 검증 (19개 검사
 _tests/main_flow.py   메인 동선 검증 (첫 화면 = 직원 등록+큰 보드 · 등록 카드 · ✅ → 송장 접수 · 서브 탭 · 콘솔 오류)
 _tests/preview_main.py 첫 화면 미리보기 스크린샷
 _tests/lang_check.py  한·태·영 문구 누락 확인
+_tests/export_check.py 새 구조에서 CJ 송장 엑셀(32열) → 오늘 보관함 자동 이동 확인 (로컬)
 _tests/ai_e2e.py      🤖 OpenAI 보조 판독 검증 (키 저장 위치 · 요청 모양 · 자동 입력 · 배지 · aiRead)
 _tests/cleanup.py     검증에 쓴 테스트 고객 정리
 ```
