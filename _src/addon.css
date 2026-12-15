@@ -427,3 +427,207 @@ button.btn:active { transform: translateY(1px); }
   .wrap { max-width: 1120px; }
   .sign .title { font-size: 22px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-15 지원님 지시(#14712) — 메인 동선
+     ① 📝 직원 등록 · 👀 사장 확인(큰 비교 보드)  →  ② 📦 CJ 송장 접수
+     나머지(💬 CS · 💰 입금 · 📂 보관함)는 작은 서브 줄로 뒤에.
+   카드 하나에 [원본: 아이디·글·사진] 과 [변환: 도로명·우편번호·전화] 를 나란히 크게.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 탭: 큰 2단계 + 서브 줄 ───────────────────────────────── */
+.tabs.tabs-flow {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px;
+  background: var(--sunken); border: 1px solid var(--line); border-radius: 16px;
+}
+.tabs.tabs-flow button { border: none; }
+.tabs.tabs-flow .tstep {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 10px 9px; border-radius: 12px; text-align: left;
+  background: var(--card); border: 1px solid var(--line); color: var(--sub);
+}
+.tabs.tabs-flow .tstep .stpn {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 11px; font-weight: 900;
+  background: var(--sunken); color: var(--sub);
+}
+.tabs.tabs-flow .tstep .stptx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tabs.tabs-flow .tstep .stpt { font-size: 12.5px; font-weight: 900; letter-spacing: -.4px; line-height: 1.25; }
+.tabs.tabs-flow .tstep .th { font-size: 9px; font-weight: 700; opacity: .8; line-height: 1.2; }
+.tabs.tabs-flow .tstep.active {
+  background: var(--card); color: var(--teal);
+  border-color: var(--teal); box-shadow: var(--shadow), inset 0 -3px 0 var(--teal);
+}
+.tabs.tabs-flow .tstep.active .stpn { background: var(--teal); color: #fff; }
+.tabs.tabs-flow .tsubs {
+  grid-column: 1 / -1; display: grid; grid-template-columns: auto repeat(3, 1fr);
+  gap: 5px; align-items: center;
+}
+.tabs.tabs-flow .tsub-lb {
+  font-size: 9px; font-weight: 800; letter-spacing: .3px; color: var(--sub);
+  opacity: .75; padding: 0 3px; text-transform: uppercase;
+}
+.tabs.tabs-flow .tsub {
+  font-size: 11px; font-weight: 800; padding: 7px 4px; border-radius: 9px;
+  background: transparent; border: 1px solid var(--line); color: var(--sub);
+}
+.tabs.tabs-flow .tsub.active {
+  background: var(--ink); border-color: var(--ink); color: var(--card);
+}
+@media (max-width: 420px) {
+  .tabs.tabs-flow .tstep { padding: 9px 7px; gap: 6px; }
+  .tabs.tabs-flow .tstep .stpt { font-size: 11.5px; }
+}
+
+/* ── 3단계 안내 줄 ───────────────────────────────────────── */
+.flowline {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  font-size: 11px; font-weight: 800; color: var(--sub); padding: 1px 2px 0;
+}
+.flowline .fl {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px;
+}
+.flowline .fl.on { border-color: var(--teal); color: var(--teal); }
+.flowline b {
+  font-family: var(--mono); font-size: 9.5px; width: 15px; height: 15px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--sunken); color: var(--sub);
+}
+.flowline .fl.on b { background: var(--teal); color: #fff; }
+.flowline .fl-ar { opacity: .45; }
+
+/* ── 직원 등록 박스는 더 크고 편하게 ─────────────────────── */
+.intake.mainbig { border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); }
+.intake.mainbig .intake-t { font-size: 14px; display: flex; align-items: center; gap: 7px; }
+.intake.mainbig .intake-s { font-size: 11px; }
+.intake.mainbig .bp-ta { min-height: 108px; font-size: 14.5px; }
+.intake.mainbig #addBtn { font-size: 15px; font-weight: 900; padding: 15px 12px; }
+.stepn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--teal); color: #fff; font-family: var(--mono);
+  font-size: 11px; font-weight: 900;
+}
+
+/* ── 사장 확인 큰 보드 ───────────────────────────────────── */
+.boardhead { display: flex; flex-direction: column; gap: 3px; padding: 4px 2px 0; }
+.bh-t {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 15px; font-weight: 900; letter-spacing: -.4px; color: var(--ink);
+}
+.bh-s { font-size: 11px; font-weight: 800; color: var(--sub); }
+.bigboard { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 900px) { .bigboard { grid-template-columns: 1fr 1fr; } }
+.bigboard .boardempty {
+  grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 14px;
+  padding: 24px 14px; text-align: center; font-size: 12.5px; font-weight: 700;
+  color: var(--sub); background: var(--card);
+}
+.chip.chipconv { margin-left: auto; border-style: dashed; font-weight: 800; }
+
+.bcard { padding: 0; gap: 0; display: block; overflow: hidden; }
+.bch {
+  display: flex; align-items: center; gap: 8px; padding: 8px 11px;
+  border-bottom: 1px solid var(--line); background: var(--sunken);
+}
+.bcs {
+  font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 3px 9px;
+  border: 1px solid var(--line); background: var(--card); color: var(--sub); white-space: nowrap;
+}
+.bcs.wait { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+.bcs.ready { background: var(--green-soft); color: var(--green); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.bcs.hold { background: var(--teal-soft); color: var(--teal); border-color: color-mix(in srgb, var(--teal) 30%, transparent); }
+.bcs.cs { background: var(--red-soft); color: var(--red); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+.bch .bcn { margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--sub); }
+.bch .bcid { font-family: var(--mono); font-size: 9.5px; color: var(--sub); opacity: .7; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.bcgrid { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .bcgrid { grid-template-columns: 1fr 1fr; }
+  .bcorig { border-right: 1px solid var(--line); }
+}
+.bcorig, .bcov { padding: 10px 11px 11px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.bcorig { background: color-mix(in srgb, var(--sunken) 55%, var(--card)); }
+.bct { font-size: 10px; font-weight: 900; letter-spacing: .4px; color: var(--sub); }
+.bcfb { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.bcfb .bcl {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 900; color: #fff;
+  background: #1877f2; border-radius: 5px; padding: 1px 5px;
+}
+.bcfb b { font-size: 16px; font-weight: 900; letter-spacing: -.4px; word-break: break-all; line-height: 1.25; }
+.bcth { font-size: 11px; font-weight: 800; color: var(--teal); }
+.bcraw {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 9px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap;
+  word-break: break-word; max-height: 170px; overflow: auto; color: var(--ink);
+}
+.bcraw.th { font-size: 12px; }
+.bcraw.sub { opacity: .8; max-height: 110px; }
+.bcraw.empty { font-size: 11.5px; font-weight: 700; color: var(--sub); }
+.bcorigimg { position: relative; }
+.bcorigimg img {
+  display: block; width: 100%; max-height: 380px; object-fit: contain;
+  background: #101418; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in;
+}
+.bcorigimg .bmore {
+  position: absolute; right: 7px; bottom: 7px; font-size: 10px; font-weight: 800;
+  background: rgba(0,0,0,.62); color: #fff; border-radius: 999px; padding: 2px 8px;
+}
+.bcnophoto {
+  font-size: 11px; font-weight: 700; color: var(--sub);
+  border: 1px dashed var(--line); border-radius: 10px; padding: 14px 10px; text-align: center;
+}
+.bcrow { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.bcrow .l { font-size: 9.5px; font-weight: 900; letter-spacing: .3px; color: var(--sub); }
+.bcrow .v { font-size: 14px; font-weight: 800; line-height: 1.35; word-break: break-all; color: var(--ink); }
+.bcrow.addr .v { font-size: 16.5px; letter-spacing: -.3px; }
+.bcrow.big .v { font-size: 17px; letter-spacing: -.4px; }
+.bcrow.msg .v { font-size: 12px; font-weight: 700; color: var(--sub); }
+.bcrow .v.mono { font-family: var(--mono); }
+.bcpair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bccell {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  background: var(--sunken); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px;
+}
+.bccell .l { font-size: 9px; font-weight: 900; color: var(--sub); }
+.bccell .v { font-size: 15px; font-weight: 900; font-family: var(--mono); letter-spacing: -.3px; }
+.bcstat { font-size: 11.5px; font-weight: 800; border-radius: 9px; padding: 6px 9px; line-height: 1.45; }
+.bcstat.ok { background: var(--green-soft); color: var(--green); }
+.bcstat.wait { background: var(--sunken); color: var(--sub); }
+.bcstat.jibun { background: var(--amber-soft); color: var(--amber); }
+.bcstat.bad { background: var(--red-soft); color: var(--red); }
+.bcjuso { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.bcjuso .btn { font-size: 11px; padding: 7px 9px; }
+.bcpaste {
+  flex: 1 1 140px; min-width: 0; font-size: 12px; padding: 8px 9px;
+}
+.bcacts {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 6px;
+  padding: 9px 11px 11px; border-top: 1px solid var(--line); background: var(--card);
+}
+.bcact { font-size: 12.5px; font-weight: 900; padding: 13px 8px; min-height: 48px; line-height: 1.25; }
+.bcact.ok { font-size: 13.5px; }
+.bcact.edit.on { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+@media (max-width: 430px) {
+  .bcacts { grid-template-columns: 1fr 1fr; }
+  .bcacts .ok { grid-column: 1 / -1; }
+}
+.bcedit { padding: 0 11px 11px; border-top: 1px dashed var(--line); }
+.bcedit .addrform { margin-top: 9px; }
+.bcedit .editbtns { padding-top: 9px; }
+.bcedit .hint { padding: 6px 1px 0; }
+
+/* ── 보드 아래 다음 단계 버튼 ─────────────────────────────── */
+.nextstep {
+  position: sticky; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); z-index: 6;
+  padding: 8px 0 2px;
+  background: linear-gradient(180deg, transparent, var(--paper) 45%);
+}
+.nextstep .nextbtn {
+  font-size: 14.5px; font-weight: 900; padding: 15px 10px;
+  box-shadow: 0 8px 24px -12px rgba(0,0,0,.6), var(--shadow);
+}
+.shiptoarch { display: flex; justify-content: flex-end; padding: 2px 0; }
+.shiptoarch .btn { font-size: 11.5px; }

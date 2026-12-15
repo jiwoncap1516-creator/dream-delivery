@@ -739,9 +739,11 @@
       });
   }
 
-  /* 지금 사장 확인 카드의 고객 */
-  function cardCustomer() {
-    var idEl = document.querySelector('#addrCard .ticket .t-id');
+  /* 사장 확인 카드의 고객 — 카드를 주면 그 카드의 고객(2026-12-15: 큰 보드는 카드가 여러 장) */
+  function cardCustomer(cardEl) {
+    var idEl = cardEl
+      ? cardEl.querySelector('.t-id')
+      : document.querySelector('#addrCard .ticket .t-id');
     if (!idEl) return null;
     var id = String(idEl.textContent || '').trim();
     var list = all();
@@ -786,7 +788,7 @@
   }
 
   function aiRun(btn) {
-    var cur = cardCustomer();
+    var cur = cardCustomer(btn && btn.closest ? btn.closest('.ticket') : null);
     if (!cur) return;
     var key = oaKey();
     if (!key) {
@@ -856,34 +858,37 @@
     });
   }
 
-  /* 카드가 그려질 때마다 🤖 버튼·배지를 끼워 넣는다 */
+  /* 카드가 그려질 때마다 🤖 버튼·배지를 카드마다 끼워 넣는다
+     (2026-12-15: 사장 확인이 1명씩 페이저 → 커다란 비교 보드(카드 여러 장)로 바뀌어서,
+      첫 카드만이 아니라 보드의 모든 카드에 붙인다) */
   var __ddRenderAddr = renderAddr;
   renderAddr = function () {
     __ddRenderAddr();
-    var card = document.querySelector('#addrCard .ticket');
-    if (!card) return;
-    var cur = cardCustomer();
-    if (!cur) return;
-    var form = card.querySelector('.addrform');
-    var bar = E('div', 'aibar');
-    var btn = E('button', 'btn ai-btn', cur.aiRead ? t('ai_btn_again') : t('ai_btn'));
-    btn.type = 'button';
-    btn.addEventListener('click', function () { aiRun(btn); });
-    bar.appendChild(btn);
-    var hasAddrPhoto = false;
-    try { hasAddrPhoto = photoList(cur).some(function (pi) { return pi.kind === 'addr'; }); } catch (e) {}
-    if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', t('ai_no_photo')));
-    else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', t('ai_no_key')));
-    if (form && form.parentNode) form.parentNode.insertBefore(bar, form);
-    else card.appendChild(bar);
-    if (cur.aiRead) {
-      var badge = E('div', 'aibadge', AI_BADGE);
-      if (cur.aiRead.at) {
-        var d = new Date(cur.aiRead.at);
-        badge.appendChild(E('span', 'aibadge-t', ' · ' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())));
+    var cards = document.querySelectorAll('#addrCard .ticket');
+    Array.prototype.forEach.call(cards, function (card) {
+      if (card.querySelector('.aibar')) return;
+      var cur = cardCustomer(card);
+      if (!cur) return;
+      var bar = E('div', 'aibar');
+      var btn = E('button', 'btn ai-btn', cur.aiRead ? t('ai_btn_again') : t('ai_btn'));
+      btn.type = 'button';
+      btn.addEventListener('click', function () { aiRun(btn); });
+      bar.appendChild(btn);
+      var hasAddrPhoto = false;
+      try { hasAddrPhoto = photoList(cur).some(function (pi) { return pi.kind === 'addr'; }); } catch (e) {}
+      if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', t('ai_no_photo')));
+      else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', t('ai_no_key')));
+      var host = card.querySelector('.bcov') || card;
+      host.appendChild(bar);
+      if (cur.aiRead) {
+        var badge = E('div', 'aibadge', AI_BADGE);
+        if (cur.aiRead.at) {
+          var d = new Date(cur.aiRead.at);
+          badge.appendChild(E('span', 'aibadge-t', ' · ' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())));
+        }
+        host.appendChild(badge);
       }
-      bar.parentNode.insertBefore(badge, bar.nextSibling);
-    }
+    });
   };
 
   /* ── 5. 화면 연결 ─────────────────────────────────────── */
@@ -1782,7 +1787,7 @@
     try {
       var sp = new URLSearchParams(location.search);
       var q = sp.get('tab');
-      if (q && ['owner', 'add', 'ship', 'pay', 'cs'].indexOf(q) >= 0) setTab(q);
+      if (q && ['main', 'owner', 'add', 'ship', 'pay', 'cs', 'arch'].indexOf(q) >= 0) setTab(q);
       var md = sp.get('mode');
       if (md === 'ai') setMode('ai', true);
     } catch (e) {}

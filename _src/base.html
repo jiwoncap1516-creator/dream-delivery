@@ -777,13 +777,30 @@
   <div class="modebody" id="mode-work">
   <div class="kpis" id="kpis"></div>
 
-  <nav class="tabs" id="tabs">
-    <!-- 2026-12-15 지원님 지시(#13954): 작업 순서대로 — ① CS 확인 → ② 입금 → ③ 송장 대상 → ④ 사장 확인 -->
-    <button type="button" data-tab="cs"><span data-i18n="tab_cs">💬 CS · 확인</span><span class="th">ตรวจ CS</span></button>
-    <button type="button" data-tab="pay"><span data-i18n="tab_pay">💰 입금 · 주문</span><span class="th">โอน · ออเดอร์</span></button>
-    <button type="button" data-tab="ship"><span data-i18n="tab_ship">📦 송장 대상</span><span class="th">ใบปะหน้า · รวมส่ง</span></button>
-    <button type="button" class="t-owner" data-tab="owner"><span data-i18n="tab_owner">👀 사장 확인</span><span class="th">เจ้าของตรวจ</span></button>
-    <button type="button" class="aux" data-tab="add"><span data-i18n="tab_add">➕ 직원 등록</span><span class="th">พนักงานกรอก</span></button>
+  <!-- 2026-12-15 지원님 지시(#14712 "직원이 페북에서 주소 올리고 → 내가 확인 → 송장 접수, 나머지는 서브"):
+       메인 동선 ① 📝 직원 등록 · 👀 사장 확인  →  ② 📦 CJ 송장 접수
+       나머지(💬 CS · 💰 입금 · 📂 보관함)는 아래 서브 줄로 작게 뒤에. -->
+  <nav class="tabs tabs-flow" id="tabs" aria-label="Work flow / ขั้นตอน / 작업 순서">
+    <button type="button" class="tstep tstep1 active" data-tab="main">
+      <span class="stpn" aria-hidden="true">1</span>
+      <span class="stptx">
+        <span class="stpt" data-i18n="tab_main">📝 직원 등록 · 👀 사장 확인</span>
+        <span class="th" data-i18n="tab_main_th">พนักงานกรอก · เจ้าของตรวจ</span>
+      </span>
+    </button>
+    <button type="button" class="tstep tstep2" data-tab="ship">
+      <span class="stpn" aria-hidden="true">2</span>
+      <span class="stptx">
+        <span class="stpt" data-i18n="tab_ship2">📦 CJ 송장 접수</span>
+        <span class="th" data-i18n="tab_ship2_th">รับใบปะหน้า</span>
+      </span>
+    </button>
+    <div class="tsubs">
+      <span class="tsub-lb" data-i18n="tab_sub_lb">서브</span>
+      <button type="button" class="tsub" data-tab="cs"><span data-i18n="tab_cs_sub">💬 CS</span></button>
+      <button type="button" class="tsub" data-tab="pay"><span data-i18n="tab_pay_sub">💰 입금</span></button>
+      <button type="button" class="tsub" data-tab="arch"><span data-i18n="tab_arch">📂 보관함</span></button>
+    </div>
   </nav>
 
   <div class="manage-row">
@@ -797,27 +814,24 @@
     </span>
   </div>
 
-  <!-- 1번 탭 (기본 열림): 👀 사장 확인 — 입력란 없이 필터·페이저·고객칩·검수 카드 -->
-  <section class="pane" id="pane-owner">
-    <div class="chips" id="addrFilter"></div>
-    <div class="pager" id="addrPager">
-      <button type="button" id="addrPrev" data-i18n="prev">◀ 이전</button>
-      <div class="mid">
-        <div class="who" id="addrWho">-</div>
-        <div class="pos" id="addrPos">-</div>
-      </div>
-      <button type="button" id="addrNext" data-i18n="next">다음 ▶</button>
+  <!-- 1번 탭 (기본 열림) · 2026-12-15 지원님 지시(#14712):
+       "직원이 고객 페북에서 편하게 택배정보를 올리는 것 → 내가 확인 → 송장 접수, 이게 가장 메인"
+       ① 📝 직원 등록 — 페이스북 아이디 + 고객이 준 주소 글 + 주소 사진을 한 칸에 (등록 즉시 주소 변환 시도)
+       ② 👀 사장 확인 — 커다란 비교 보드: 원본(아이디·글·사진) ↔ 변환 주소(도로명·우편번호·전화)를 나란히
+          버튼: ✅ 확인(송장 접수로) / ✏️ 수정 / 📦 합배송 보류 -->
+  <section class="pane" id="pane-main">
+    <div class="flowline" aria-hidden="true">
+      <span class="fl on"><b>1</b><span data-i18n="step_reg">📝 직원 등록</span></span>
+      <span class="fl-ar">→</span>
+      <span class="fl"><b>2</b><span data-i18n="step_own">👀 사장 확인</span></span>
+      <span class="fl-ar">→</span>
+      <span class="fl"><b>3</b><span data-i18n="step_ship">📦 CJ 송장</span></span>
     </div>
-    <div class="chips" id="addrChips"></div>
-    <div class="list" id="addrCard"></div>
-  </section>
 
-  <!-- 2번 탭: ➕ 직원 등록 (직원 입력 전용) -->
-  <section class="pane" id="pane-add" hidden>
-    <div class="intake" id="addBox">
+    <div class="intake mainbig" id="addBox">
       <div class="intake-h">
-        <div class="intake-t" data-i18n="add_summary">➕ 주소·사진 올리기</div>
-        <div class="intake-s" data-i18n="add_summary_sub">페이스북 아이디 + 주소 글 + 사진</div>
+        <div class="intake-t"><span class="stepn">1</span><span data-i18n="add_summary">📝 직원 등록 — 주소 사진 · 글 올리기</span></div>
+        <div class="intake-s" data-i18n="add_summary_sub">페이스북 아이디만 넣고, 고객이 준 주소 글 + 사진을 붙여넣으면 끝 (등록하면 바로 주소 변환)</div>
       </div>
       <div class="body">
         <!-- 2026-12-15 지원님 지시(#14023 "텍스트도 같이 넣게 하나로 크게 합쳐줘"):
@@ -861,14 +875,17 @@
         <button type="button" class="btn primary wide" id="addBtn" data-i18n="btn_add_customer">보드에 추가</button>
       </div>
     </div>
-    <div class="hint" data-i18n="add_tab_hint">직원은 여기서 주소·사진만 올려 주세요. 검수·승인은 사장 확인 탭에서 합니다.</div>
-    <div class="howto">
-      <span class="st" data-i18n="step1">① 주소·사진 올리기</span>
-      <span class="ar">→</span>
-      <span class="st" data-i18n="step2">② 1명씩 검수·수정</span>
-      <span class="ar">→</span>
-      <span class="st" data-i18n="step3">③ 승인 → CJ 송장</span>
+
+    <div class="hint" data-i18n="add_tab_hint">직원은 위에서 주소·사진만 올려 주세요. 검수·확인은 아래 큰 보드에서 합니다.</div>
+
+    <!-- ② 사장 확인 — 커다란 비교 보드 -->
+    <div class="boardhead" id="boardHead">
+      <div class="bh-t"><span class="stepn">2</span><span data-i18n="board_title">👀 사장 확인 — 원본과 변환 주소를 나란히</span></div>
+      <div class="bh-s" id="boardSub"></div>
     </div>
+    <div class="chips" id="addrFilter"></div>
+    <div class="list bigboard" id="addrCard"></div>
+    <div class="nextstep" id="nextStep" hidden></div>
   </section>
 
   <!-- 3번 탭: CJ 송장 · 발송 -->
@@ -876,42 +893,11 @@
     <!-- 상단: 🌙 오늘 송장 마감 저장 · 🧹 새 작업 시작 · ↩️ 복구 · 날짜 칩 -->
     <div class="shiptools" id="shipTools"></div>
     <div class="sumline" id="shipSum"></div>
-    <div class="hint" id="shipHint"><span data-i18n="ship_hint">사장 확인에서 승인만 되면 입금 여부와 상관없이 여기 모입니다. 합배송 보류 건만 빠집니다.</span> <span class="th" style="opacity:.85">/ อนุมัติแล้วก็รวมที่นี่ ไม่ต้องรอโอน</span></div>
+    <div class="hint" id="shipHint"><span data-i18n="ship_hint">사장 확인에서 ✅ 확인을 누른 건이 입금 여부와 상관없이 바로 여기 모입니다. 합배송 보류(📦) 건만 빠집니다.</span> <span class="th" style="opacity:.85">/ อนุมัติแล้วก็รวมที่นี่ ไม่ต้องรอโอน</span></div>
     <div class="list two" id="shipList"></div>
 
-    <!-- 📂 날짜별 송장 보관함 — 날짜·기간 검색 · 상세 ▾ · 이 날 복구 -->
-    <details class="cjarbox" id="cjDayBox" open>
-      <summary>
-        <span class="sumw">
-          <span class="sum-t"><span data-i18n="arch_title">📂 날짜별 송장 보관함</span><span class="cnt" id="cjDayCnt"></span></span>
-          <span class="sum-s" id="cjDaySub"></span>
-        </span>
-        <span class="fold"><span class="dn">▾ <span data-i18n="cs_in_open">열기</span></span><span class="up">▴ <span data-i18n="cs_in_close">접기</span></span></span>
-      </summary>
-      <div class="body">
-        <!-- 📅 날짜 · 기간 검색 (시작일 ~ 종료일) -->
-        <div class="asearch">
-          <span class="as-lb" data-i18n="arch_search_lb">📅 날짜 · 기간 검색</span>
-          <input type="date" id="cjFrom" class="as-date" data-i18n-aria="arch_from" aria-label="시작일" />
-          <span class="as-tilde">~</span>
-          <input type="date" id="cjTo" class="as-date" data-i18n-aria="arch_to" aria-label="종료일" />
-          <span class="as-btns">
-            <button type="button" class="btn primary" id="cjGoBtn" data-i18n="arch_go">조회</button>
-            <button type="button" class="btn" id="cjClearBtn" data-i18n="arch_clear">초기화</button>
-          </span>
-        </div>
-        <div class="anote" id="cjNote" hidden></div>
-        <div class="adays" id="cjDays"></div>
-        <div class="cjarch-empty" id="cjDaysEmpty" hidden data-i18n="arch_empty">이 기간에 저장된 송장이 없어요</div>
+    <div class="shiptoarch" id="shipToArch"></div>
 
-        <!-- 💾 예전 방식으로 저장한 송장 내역 (fbcs_cj_archives) — 그대로 보관 -->
-        <details class="aset" id="cjArchOld">
-          <summary><span data-i18n="arch_old">💾 예전 저장 내역</span><span class="cnt" id="cjArchCnt"></span></summary>
-          <div class="body" id="cjArch"></div>
-        </details>
-        <div class="cjarch-tip" data-i18n="arch_tip">마감한 날짜는 지우지 않는 한 계속 남아요 · '이 날 복구'는 그날 송장을 다시 올리고 다른 날 건은 건드리지 않아요.</div>
-      </div>
-    </details>
   </section>
 
   <!-- 4번 탭: 입금 · 주문 -->
@@ -963,6 +949,44 @@
     <div class="hint" data-i18n="cs_hint">CS는 배송·입금과 따로 봐요. 직원은 위에서 접수하고, 사장은 카드를 눌러 🟡 처리중 → ✅ 문제 해결로 넘기면 돼요.</div>
     <div class="list two" id="csList"></div>
   </section>
+  <!-- 5번 탭(서브): 📂 보관함 — 날짜별 송장 보관함 -->
+  <section class="pane" id="pane-arch" hidden>
+    <div class="hint" data-i18n="arch_tab_hint">날짜별로 남긴 송장을 보고, 그날 송장만 다시 꺼낼 수 있어요. 지우기 전에는 계속 남습니다.</div>
+    <!-- 📂 날짜별 송장 보관함 — 날짜·기간 검색 · 상세 ▾ · 이 날 복구 -->
+    <details class="cjarbox" id="cjDayBox" open>
+      <summary>
+        <span class="sumw">
+          <span class="sum-t"><span data-i18n="arch_title">📂 날짜별 송장 보관함</span><span class="cnt" id="cjDayCnt"></span></span>
+          <span class="sum-s" id="cjDaySub"></span>
+        </span>
+        <span class="fold"><span class="dn">▾ <span data-i18n="cs_in_open">열기</span></span><span class="up">▴ <span data-i18n="cs_in_close">접기</span></span></span>
+      </summary>
+      <div class="body">
+        <!-- 📅 날짜 · 기간 검색 (시작일 ~ 종료일) -->
+        <div class="asearch">
+          <span class="as-lb" data-i18n="arch_search_lb">📅 날짜 · 기간 검색</span>
+          <input type="date" id="cjFrom" class="as-date" data-i18n-aria="arch_from" aria-label="시작일" />
+          <span class="as-tilde">~</span>
+          <input type="date" id="cjTo" class="as-date" data-i18n-aria="arch_to" aria-label="종료일" />
+          <span class="as-btns">
+            <button type="button" class="btn primary" id="cjGoBtn" data-i18n="arch_go">조회</button>
+            <button type="button" class="btn" id="cjClearBtn" data-i18n="arch_clear">초기화</button>
+          </span>
+        </div>
+        <div class="anote" id="cjNote" hidden></div>
+        <div class="adays" id="cjDays"></div>
+        <div class="cjarch-empty" id="cjDaysEmpty" hidden data-i18n="arch_empty">이 기간에 저장된 송장이 없어요</div>
+
+        <!-- 💾 예전 방식으로 저장한 송장 내역 (fbcs_cj_archives) — 그대로 보관 -->
+        <details class="aset" id="cjArchOld">
+          <summary><span data-i18n="arch_old">💾 예전 저장 내역</span><span class="cnt" id="cjArchCnt"></span></summary>
+          <div class="body" id="cjArch"></div>
+        </details>
+        <div class="cjarch-tip" data-i18n="arch_tip">마감한 날짜는 지우지 않는 한 계속 남아요 · '이 날 복구'는 그날 송장을 다시 올리고 다른 날 건은 건드리지 않아요.</div>
+      </div>
+    </details>
+  </section>
+
   </div><!-- /#mode-work -->
 
   <!-- ── 🤖 AI 테스트 (읽기 전용 — 직원 보드 자료는 그대로 두고 비교만) ── -->
@@ -1983,6 +2007,155 @@
     ai_btn: "🤖 Read address (AI)", ai_btn_again: "🤖 Read again (AI)", ai_no_photo: "An address photo is needed to read", ai_no_key: "⚙️ Add an OpenAI key in Settings to use this"
   });
 
+  /* 2026-12-15 지원님 지시(#14712) — 메인 동선: ① 직원 등록 · 👀 사장 확인(큰 보드) → ② 📦 CJ 송장 접수
+     나머지(CS · 입금 · 보관함)는 서브 탭. 새로 생긴 문구 세 언어. */
+  Object.assign(I18N.ko, {
+    tab_main: "📝 직원 등록 · 👀 사장 확인",
+    tab_main_th: "พนักงานกรอก · เจ้าของตรวจ",
+    tab_ship2: "📦 CJ 송장 접수",
+    tab_ship2_th: "รับใบปะหน้า",
+    tab_sub_lb: "서브",
+    tab_cs_sub: "💬 CS",
+    tab_pay_sub: "💰 입금",
+    tab_arch: "📂 보관함",
+    step_reg: "📝 직원 등록", step_own: "👀 사장 확인", step_ship: "📦 CJ 송장",
+    add_summary: "📝 직원 등록 — 주소 사진 · 글 올리기",
+    add_summary_sub: "페이스북 아이디만 넣고, 고객이 준 주소 글 + 사진을 붙여넣으면 끝 (등록하면 바로 주소 변환)",
+    mode_work_s: "직원 등록 · 사장 확인 · CJ 송장 접수 · (서브) CS · 입금 · 보관함",
+    board_title: "👀 사장 확인 — 원본과 변환 주소를 나란히",
+    board_sub: "확인 대기 {w}명 · 송장 접수 {a}명 · 합배송 보류 {h}명",
+    board_empty: "확인할 건이 없어요 — 직원이 위에 주소를 올리면 여기에 크게 쌓입니다",
+    board_empty_f: "이 목록에는 지금 건이 없어요",
+    bc_orig: "📷 직원이 올린 원본",
+    bc_conv: "✅ 송장에 들어갈 주소",
+    bc_no_raw: "올린 글이 없어요 (사진만)",
+    bc_no_photo: "주소 사진 없음",
+    bc_more_photo: "장 더",
+    bc_ok: "✅ 확인됨", bc_wait: "⏳ 확인 대기", bc_hold: "📦 합배송 보류",
+    bc_check: "✅ 확인 (송장 접수로)",
+    bc_edit: "✏️ 수정", bc_edit_close: "✏️ 접기", bc_holdbtn: "📦 합배송 보류",
+    bc_save: "💾 저장", bc_useraw: "📋 올린 글에서 다시 뽑기", bc_useraw_done: "올린 글에서 다시 채웠어요",
+    bc_st_ok: "✅ 행안부 확인 · 우편번호 {z}",
+    bc_st_wait: "⏳ 행안부 확인 전 — 원본과 대조해 주세요",
+    bc_st_noaddr: "❌ 주소가 비었어요 — ✏️ 수정으로 넣어 주세요",
+    bc_st_jibun: "🖐 지번 주소 — 도로명없음(따로 접수)",
+    bc_st_owner: "✅ 사장이 직접 확인한 주소",
+    bc_juso: "행안부에서 찾기",
+    bc_juso_copied: "주소를 복사했어요 — 주소정보누리집에 붙여넣어 찾은 뒤, 결과를 아래 칸에 붙여넣으세요",
+    bc_juso_open_only: "주소정보누리집을 열었어요",
+    bc_paste_ph: "(우편번호) 도로명주소 붙여넣기",
+    bc_paste_go: "적용", bc_paste_done: "주소·우편번호를 넣었어요", bc_paste_fail: "주소나 우편번호를 못 찾았어요",
+    bc_convert_all: "주소 변환", bc_convert_none: "변환할 건이 없어요",
+    bc_convert_go: "{n}건 주소를 확인합니다…",
+    bc_convert_done: "행안부에서 {n}건 주소를 채웠어요",
+    bc_convert_blocked: "행안부 자동 조회가 이 브라우저에서 막혀 있어요 — 카드의 🔍 행안부에서 찾기로 확인해 주세요",
+    bc_convert_one_ok: "✅ 행안부에서 도로명·우편번호를 채웠어요",
+    next_ship: "📦 CJ 송장 접수 · 확인 {n}건",
+    toast_added_board: "📝 등록 완료 — 아래 큰 보드에서 원본과 비교해 확인하세요",
+    toast_approved_ship: "✅ 확인 — 📦 CJ 송장 접수로 넘어갔어요",
+    arch_tab_hint: "날짜별로 남긴 송장을 보고, 그날 송장만 다시 꺼낼 수 있어요. 지우기 전에는 계속 남습니다."
+  });
+  Object.assign(I18N.th, {
+    tab_main: "📝 พนักงานกรอก · 👀 เจ้าของตรวจ",
+    tab_main_th: "กรอกที่อยู่ · ตรวจ · ใบปะหน้า",
+    tab_ship2: "📦 รับใบปะหน้า CJ",
+    tab_ship2_th: "พิมพ์ใบปะหน้า",
+    tab_sub_lb: "เมนูเสริม",
+    tab_cs_sub: "💬 CS",
+    tab_pay_sub: "💰 โอนเงิน",
+    tab_arch: "📂 คลัง",
+    step_reg: "📝 พนักงานกรอก", step_own: "👀 เจ้าของตรวจ", step_ship: "📦 ใบปะหน้า",
+    add_summary: "📝 พนักงานกรอก — ส่งรูป · ข้อความที่อยู่",
+    add_summary_sub: "ใส่แค่ชื่อ Facebook แล้ววางข้อความที่อยู่ + รูปที่ลูกค้าให้ (ระบบแปลงที่อยู่ให้ทันที)",
+    mode_work_s: "พนักงานกรอก · เจ้าของตรวจ · รับใบปะหน้า · (เสริม) CS · โอน · คลัง",
+    board_title: "👀 เจ้าของตรวจ — เทียบต้นฉบับกับที่อยู่ที่แปลงแล้ว",
+    board_sub: "รอตรวจ {w} · รอใบปะหน้า {a} · พักรวมส่ง {h}",
+    board_empty: "ยังไม่มีรายการให้ตรวจ — พนักงานกรอกที่อยู่ด้านบนแล้วจะมาแสดงที่นี่",
+    board_empty_f: "ไม่มีรายการในหมวดนี้",
+    bc_orig: "📷 ต้นฉบับที่พนักงานส่งมา",
+    bc_conv: "✅ ที่อยู่ที่จะพิมพ์ในใบปะหน้า",
+    bc_no_raw: "ไม่มีข้อความ (มีแต่รูป)",
+    bc_no_photo: "ไม่มีรูปที่อยู่",
+    bc_more_photo: "รูป",
+    bc_ok: "✅ ตรวจแล้ว", bc_wait: "⏳ รอตรวจ", bc_hold: "📦 พักรวมส่ง",
+    bc_check: "✅ ตรวจแล้ว (ไปรับใบปะหน้า)",
+    bc_edit: "✏️ แก้ไข", bc_edit_close: "✏️ ย่อ", bc_holdbtn: "📦 พักรวมส่ง",
+    bc_save: "💾 บันทึก", bc_useraw: "📋 ดึงจากข้อความอีกครั้ง", bc_useraw_done: "ดึงจากข้อความแล้ว",
+    bc_st_ok: "✅ ตรวจกับที่อยู่ราชการแล้ว · รหัสไปรษณีย์ {z}",
+    bc_st_wait: "⏳ ยังไม่ได้ตรวจที่อยู่ — เทียบกับต้นฉบับ",
+    bc_st_noaddr: "❌ ที่อยู่ว่าง — กด ✏️ แก้ไข เพื่อใส่",
+    bc_st_jibun: "🖐 ที่อยู่แบบที่ดิน — ไม่มีชื่อถนน (แยกยื่น)",
+    bc_st_owner: "✅ เจ้าของตรวจที่อยู่เองแล้ว",
+    bc_juso: "ค้นหาใน juso.go.kr",
+    bc_juso_copied: "คัดลอกที่อยู่แล้ว — วางใน juso.go.kr แล้วนำผลมาวางในช่องด้านล่าง",
+    bc_juso_open_only: "เปิดเว็บ juso.go.kr แล้ว",
+    bc_paste_ph: "วาง (รหัสไปรษณีย์) ที่อยู่ถนน",
+    bc_paste_go: "ใช้", bc_paste_done: "ใส่ที่อยู่และรหัสไปรษณีย์แล้ว", bc_paste_fail: "หาที่อยู่หรือรหัสไปรษณีย์ไม่พบ",
+    bc_convert_all: "แปลงที่อยู่", bc_convert_none: "ไม่มีรายการให้แปลง",
+    bc_convert_go: "กำลังตรวจ {n} รายการ…",
+    bc_convert_done: "เติมที่อยู่ให้ {n} รายการแล้ว",
+    bc_convert_blocked: "เบราว์เซอร์นี้บล็อกการค้นหาอัตโนมัติ — ใช้ปุ่ม 🔍 ค้นหาใน juso.go.kr",
+    bc_convert_one_ok: "✅ เติมชื่อถนนและรหัสไปรษณีย์แล้ว",
+    next_ship: "📦 รับใบปะหน้า · ตรวจแล้ว {n}",
+    toast_added_board: "📝 บันทึกแล้ว — เทียบต้นฉบับในบอร์ดใหญ่ด้านล่าง",
+    toast_approved_ship: "✅ ตรวจแล้ว — ไปที่ 📦 รับใบปะหน้า",
+    arch_tab_hint: "ดูใบปะหน้าที่เก็บตามวัน และดึงใบของวันนั้นกลับมาได้ ของเดิมไม่หายจนกว่าจะลบ"
+  });
+  Object.assign(I18N.en, {
+    tab_main: "📝 Staff entry · 👀 Owner check",
+    tab_main_th: "Staff entry · owner check",
+    tab_ship2: "📦 CJ labels",
+    tab_ship2_th: "Print labels",
+    tab_sub_lb: "More",
+    tab_cs_sub: "💬 CS",
+    tab_pay_sub: "💰 Payment",
+    tab_arch: "📂 Archive",
+    step_reg: "📝 Staff entry", step_own: "👀 Owner check", step_ship: "📦 CJ labels",
+    add_summary: "📝 Staff entry — address photo & text",
+    add_summary_sub: "Type the Facebook ID, paste the customer's address text + photo — it converts the address right away",
+    mode_work_s: "Staff entry · owner check · CJ labels · (more) CS · payment · archive",
+    board_title: "👀 Owner check — original beside the converted address",
+    board_sub: "{w} waiting · {a} for labels · {h} on hold",
+    board_empty: "Nothing to check — when staff post an address above it shows up here, large",
+    board_empty_f: "Nothing in this list right now",
+    bc_orig: "📷 What staff posted",
+    bc_conv: "✅ Address for the label",
+    bc_no_raw: "No text posted (photo only)",
+    bc_no_photo: "No address photo",
+    bc_more_photo: "more",
+    bc_ok: "✅ Checked", bc_wait: "⏳ Waiting", bc_hold: "📦 Combined hold",
+    bc_check: "✅ Confirm (to labels)",
+    bc_edit: "✏️ Edit", bc_edit_close: "✏️ Close", bc_holdbtn: "📦 Combined hold",
+    bc_save: "💾 Save", bc_useraw: "📋 Re-read from the post", bc_useraw_done: "Filled again from the post",
+    bc_st_ok: "✅ Verified with the address registry · ZIP {z}",
+    bc_st_wait: "⏳ Not verified yet — compare with the original",
+    bc_st_noaddr: "❌ Address is empty — use ✏️ Edit to fill it",
+    bc_st_jibun: "🖐 Lot-number address — no street name (apply separately)",
+    bc_st_owner: "✅ Address checked by the owner",
+    bc_juso: "Find in juso.go.kr",
+    bc_juso_copied: "Address copied — paste it in juso.go.kr, then paste the result below",
+    bc_juso_open_only: "Opened the address site",
+    bc_paste_ph: "Paste (ZIP) street address",
+    bc_paste_go: "Apply", bc_paste_done: "Address and ZIP filled", bc_paste_fail: "Could not find an address or ZIP",
+    bc_convert_all: "Convert address", bc_convert_none: "Nothing to convert",
+    bc_convert_go: "Checking {n} addresses…",
+    bc_convert_done: "Filled {n} addresses from the registry",
+    bc_convert_blocked: "Automatic lookup is blocked in this browser — use 🔍 in the card",
+    bc_convert_one_ok: "✅ Street name and ZIP filled from the registry",
+    next_ship: "📦 CJ labels · {n} confirmed",
+    toast_added_board: "📝 Added — compare it in the big board below",
+    toast_approved_ship: "✅ Confirmed — moved to 📦 CJ labels",
+    arch_tab_hint: "See labels kept by date and bring back one day's labels. Nothing is removed until you delete it."
+  });
+
+  Object.assign(I18N.ko, { ship_hint: "사장 확인에서 ✅ 확인을 누른 건이 입금 여부와 상관없이 바로 여기 모입니다. 합배송 보류(📦) 건만 빠집니다." });
+  Object.assign(I18N.th, { ship_hint: "รายการที่กด ✅ ตรวจแล้วในหน้าตรวจของเจ้าของจะมารวมที่นี่ทันที ไม่ต้องรอการโอน · เฉพาะรายการพักรวมส่ง (📦) ที่ไม่มา" });
+  Object.assign(I18N.en, { ship_hint: "Anything you ✅ confirm in the owner board is collected here right away, paid or not. Only combined-hold (📦) items stay out." });
+
+  Object.assign(I18N.ko, { add_tab_hint: "직원은 위에서 주소·사진만 올려 주세요. 검수·확인은 아래 큰 보드에서 합니다." });
+  Object.assign(I18N.th, { add_tab_hint: "พนักงานอัปโหลดแค่ที่อยู่ · รูปด้านบน ส่วนการตรวจเป็นหน้าที่เจ้าของที่บอร์ดใหญ่ด้านล่าง" });
+  Object.assign(I18N.en, { add_tab_hint: "Staff just post the address and photo above — checking happens on the big board below." });
+
   var LANG = "ko";
   try { var _sl = sessionStorage.getItem("fbcs_lang"); if (_sl === "th" || _sl === "en") LANG = _sl; } catch (e) {}
   /* 세 언어 (한국어 · ไทย · English) */
@@ -2354,11 +2527,11 @@
     box.textContent = "";
     /* 2026-12-15 지원님 지시(#13954): KPI 도 작업 순서대로 — CS → 입금 → 송장 → (합배송·보류) → 사장 확인 → 전체 */
     [
-      { cls:"k-cs", k:"kpi_cs", th:"ต้องตอบ", v:csOpen },
-      { cls:"k-wait", k:"kpi_pay", th:"ยังไม่โอน", v:unpaid },
+      { cls:"k-owner", k:"kpi_wait", th:"รอเจ้าของตรวจ", v:waitOwner },
       { cls:"k-ready", k:"kpi_ready", th:"รอใบปะหน้า", v:ready },
       { cls:"k-hold", k:"kpi_hold", th:"พักรวมส่ง", v:hold },
-      { cls:"k-owner", k:"kpi_wait", th:"รอเจ้าของตรวจ", v:waitOwner },
+      { cls:"k-cs", k:"kpi_cs", th:"ต้องตอบ", v:csOpen },
+      { cls:"k-wait", k:"kpi_pay", th:"ยังไม่โอน", v:unpaid },
       { cls:"", k:"kpi_all", th:"ลูกค้าทั้งหมด", v:list.length }
     ].forEach(function(k){
       var d = E("div", "kpi " + k.cls);
@@ -2370,22 +2543,30 @@
     });
   }
 
-  /* ── 탭 전환 (작업 순서: ① 💬 CS 확인 → ② 💰 입금·주문 → ③ 📦 송장 대상 → ④ 👀 사장 확인 · ➕ 직원 등록은 보조) ── */
-  var TABS = ["cs", "pay", "ship", "owner", "add"];
-  var tab = "cs";
+  /* ── 탭 전환 · 2026-12-15 #14712 ───────────────────────────────
+     메인 동선 ① 📝 직원 등록 · 👀 사장 확인(main) → ② 📦 CJ 송장 접수(ship)
+     서브: 💬 CS(cs) · 💰 입금(pay) · 📂 보관함(arch)
+     (예전 tab=owner · add 로 들어오는 링크는 main 으로 받는다) */
+  var TABS = ["main", "ship", "cs", "pay", "arch"];
+  var TAB_ALIAS = { "owner": "main", "add": "main" };
+  var tab = "main";
   function setTab(t){
-    if (TABS.indexOf(t) === -1) t = "cs";
+    if (TAB_ALIAS[t]) t = TAB_ALIAS[t];
+    if (TABS.indexOf(t) === -1) t = "main";
     tab = t;
     TABS.forEach(function(k){
-      $("pane-" + k).hidden = (k !== t);
+      var p = $("pane-" + k);
+      if (p) p.hidden = (k !== t);
     });
-    Array.prototype.forEach.call($("tabs").children, function(b){
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button[data-tab]"), function(b){
       b.classList.toggle("active", b.dataset.tab === t);
     });
-    $("actionbar").hidden = (t !== "ship");
+    var ab = $("actionbar");
+    if (ab) ab.hidden = (t !== "ship");
     /* 다른 탭에 갔다 오면 저장본 보기 → 지금 작업으로 (헷갈리지 않게) */
     if (t !== "ship") { viewDate = null; newPending = false; pickOpen = false; }
     if (t === "ship") renderShip();
+    if (t === "arch") { renderCjArch(); renderCjDays(); }
   }
   $("tabs").addEventListener("click", function(ev){
     var b = ev.target.closest("button[data-tab]");
@@ -2946,15 +3127,21 @@
     });
   }
 
-  /* ── 탭1: 주소 등록 · 검수 ───────────────── */
-  var addrIdx = 0;
-  var addrFilter = "all";
+  /* ── 1단계 ② 👀 사장 확인 — 커다란 비교 보드 ──────────────────────
+     2026-12-15 지원님 지시(#14712):
+       "고객이 준 주소 텍스트 + 사진을 커다란 보드에 넣고 페북 아이디만 넣은 걸
+        내가 원본하고 확인할 수 있게 해줘 — 직원 등록 → 내가 확인 → 송장 접수, 이게 제일 메인"
+     · 카드 하나 = 고객 한 명. 왼쪽 원본(아이디·글·사진) / 오른쪽 변환(도로명·우편번호·전화)을 나란히.
+     · 버튼은 크게 셋만: ✅ 확인(송장 접수로) · ✏️ 수정 · 📦 합배송 보류 */
+  var DEF_PHONE = "010-2269-6064";
+  var DEF_MSG = "외국인사진필수";
+  var cardOpen = {};                 /* ✏️ 수정을 펼친 고객 id */
+  var addrFilter = "review";
   var ADDR_FILTERS = [
-    { id:"all", k:"a_all" },
-    { id:"review", k:"a_review" },
-    { id:"sheet", k:"a_sheet" },
-    { id:"noaddr", k:"a_noaddr" },
-    { id:"hold", k:"a_hold" }
+    { id: "review", k: "a_review" },
+    { id: "all", k: "a_all" },
+    { id: "hold", k: "a_hold" },
+    { id: "noaddr", k: "a_noaddr" }
   ];
   function matchAddr(c, f){
     if (f === "all") return true;
@@ -2965,16 +3152,19 @@
     return true;
   }
   function addrList(){ return all().filter(function(c){ return matchAddr(c, addrFilter); }); }
+  function boardPending(){ return all().filter(function(c){ return !c.approved && !c.hold; }); }
+
   function jumpToAddr(id){
     addrFilter = "all";
-    var list = addrList();
-    var i = list.findIndex(function(c){ return c.id === id; });
-    addrIdx = i >= 0 ? i : 0;
-    setTab("owner");
+    cardOpen[id] = true;
+    setTab("main");
     renderAddr();
-    var p = $("addrPager");
-    if (p && p.scrollIntoView) {
-      try { p.scrollIntoView({ block: "start", behavior: "smooth" }); return; } catch (e) {}
+    var el = null, cards = document.querySelectorAll("#addrCard .bcard");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-id") === id) { el = cards[i]; break; }
+    }
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ block: "start", behavior: "smooth" }); return; } catch (e) {}
     }
     window.scrollTo(0, 0);
   }
@@ -2982,6 +3172,7 @@
   function renderAddrFilterRow(){
     var list = all();
     var box = $("addrFilter");
+    if (!box) return;
     box.textContent = "";
     ADDR_FILTERS.forEach(function(f){
       var n = list.filter(function(c){ return matchAddr(c, f.id); }).length;
@@ -2989,324 +3180,539 @@
       b.type = "button";
       b.appendChild(E("span", null, t(f.k)));
       b.appendChild(E("span", "n", n));
-      b.addEventListener("click", function(){ addrFilter = f.id; addrIdx = 0; renderAddr(); });
+      b.addEventListener("click", function(){ addrFilter = f.id; renderAddr(); });
       box.appendChild(b);
     });
+    /* 한 번에 주소 변환 (원본 주소로 행안부 조회) */
+    var conv = E("button", "chip chipconv", "🔄 " + t("bc_convert_all"));
+    conv.type = "button";
+    conv.addEventListener("click", function(){
+      var pend = addrList();
+      if (!pend.length) { toast(t("bc_convert_none")); return; }
+      toast(t("bc_convert_go").replace("{n}", pend.length));
+      convertMany(pend);
+    });
+    box.appendChild(conv);
   }
 
-  function renderAddr(){
-    renderAddrFilterRow();
-    var list = addrList();
-    if (addrIdx >= list.length) addrIdx = Math.max(0, list.length - 1);
-    if (addrIdx < 0) addrIdx = 0;
-    var cur = list[addrIdx] || null;
+  function renderBoardHead(){
+    var sub = $("boardSub");
+    if (!sub) return;
+    var w = boardPending().length;
+    var a = all().filter(function(c){ return !!c.approved && !c.hold; }).length;
+    var h = all().filter(function(c){ return !!c.hold; }).length;
+    sub.textContent = t("board_sub").replace("{w}", w).replace("{a}", a).replace("{h}", h);
+  }
 
-    $("addrWho").textContent = cur ? (cur.fb || t("no_name")) : "-";
-    $("addrPos").textContent = cur ? ((addrIdx + 1) + " / " + list.length + " · " + t("pos_approved") + " " +
-      all().filter(function(c){ return c.approved && !c.hold; }).length + " · " + t("pos_hold") + " " +
-      all().filter(function(c){ return !!c.hold; }).length + " / " + all().length) : "-";
+  /* 보드 아래: 확인한 건은 송장 접수 탭으로 모인다 */
+  function renderNextStep(){
+    var el = $("nextStep");
+    if (!el) return;
+    var n = all().filter(function(c){ return !!c.approved && !c.hold; }).length;
+    el.textContent = "";
+    el.hidden = !n;
+    if (!n) return;
+    var b = E("button", "btn primary wide nextbtn", t("next_ship").replace("{n}", n));
+    b.type = "button";
+    b.addEventListener("click", function(){ setTab("ship"); window.scrollTo(0, 0); });
+    el.appendChild(b);
+  }
 
-    // 고객 칩
-    var chips = $("addrChips");
-    chips.textContent = "";
-    list.forEach(function(c, i){
-      var st = addrState(c);
-      var b = E("button", "cchip" + (i === addrIdx ? " cur" : ""));
-      b.type = "button";
-      b.appendChild(E("span", "d " + st));
-      b.appendChild(E("span", "nm", (c.name || c.fb || c.id)));
-      b.addEventListener("click", function(){ addrIdx = i; renderAddr(); });
-      chips.appendChild(b);
-    });
+  /* 변환 상태 한 줄 */
+  function bcStatus(c){
+    if (c.roadSrc === "juso") return { cls: "ok", txt: t("bc_st_ok").replace("{z}", c.zip || "-") };
+    if (!hasAddr(c)) return { cls: "bad", txt: t("bc_st_noaddr") };
+    if (!ddHasRoad(c.address)) return { cls: "jibun", txt: t("bc_st_jibun") };
+    if (c.roadSrc === "owner") return { cls: "ok", txt: t("bc_st_owner") };
+    return { cls: "wait", txt: t("bc_st_wait") };
+  }
 
-    var box = $("addrCard");
-    box.textContent = "";
-    if (!cur) {
-      box.appendChild(E("div", "empty", t("addr_empty")));
-      return;
+  /* 카드 안 값 한 줄 (라벨 + 크게) */
+  function bcLine(label, value, cls, mono){
+    var r = E("div", "bcrow" + (cls ? " " + cls : ""));
+    r.appendChild(E("span", "l", label));
+    r.appendChild(E("span", "v" + (mono ? " mono" : ""), value || "—"));
+    return r;
+  }
+
+  function bigCard(c, i){
+    var st = addrState(c);
+    var card = E("article", "ticket bcard s-" + st);
+    card.setAttribute("data-id", c.id);
+
+    /* ── 머리: 상태 · 번호 · 아이디 ── */
+    var hd = E("div", "bch");
+    var badge = E("span", "bcs " + st,
+      st === "ready" ? t("bc_ok") : (st === "hold" ? t("bc_hold") : t("bc_wait")));
+    hd.appendChild(badge);
+    hd.appendChild(E("span", "bcn", String(i + 1)));
+    hd.appendChild(E("span", "t-id bcid", c.id));
+    card.appendChild(hd);
+
+    /* ── 몸: 원본 ↔ 변환 나란히 ── */
+    var grid = E("div", "bcgrid");
+
+    /* 왼쪽: 직원이 올린 원본 */
+    var og = E("div", "bcorig");
+    og.appendChild(E("div", "bct", t("bc_orig")));
+    var fbw = E("div", "bcfb");
+    fbw.appendChild(E("span", "bcl", "FB"));
+    fbw.appendChild(E("b", null, c.fb || t("no_name")));
+    og.appendChild(fbw);
+    if (c.tt) og.appendChild(E("div", "bcth", t("lbl_tt") + c.tt));
+
+    var rawTxt = (c.sheetRaw || c.raw || "").trim();
+    if (rawTxt) {
+      og.appendChild(E("div", "bcraw" + (/[\u0E00-\u0E7F]/.test(rawTxt) ? " th" : ""), rawTxt));
+    } else {
+      og.appendChild(E("div", "bcraw empty", t("bc_no_raw")));
+    }
+    if (c.sheetRaw && c.raw && c.raw.trim() && String(c.raw).trim() !== String(c.sheetRaw).trim()) {
+      og.appendChild(E("div", "bcraw sub" + (/[\u0E00-\u0E7F]/.test(c.raw) ? " th" : ""), c.raw));
     }
 
-    var card = E("div", "ticket s-" + addrState(cur));
-    var head = E("div", "t-heada");
-    var nmEl = E("div", "t-name", cur.fb || t("no_name"));
-    if (cur.tt) nmEl.appendChild(E("span", "ko", t("lbl_tt") + cur.tt));
-    head.appendChild(nmEl);
-    head.appendChild(E("div", "t-id", cur.id));
-    card.appendChild(head);
-    card.appendChild(statusBadges(cur));
-
-    var pr = E("div", "payrow");
-    pr.appendChild(stampOf(cur));
-    pr.appendChild(payControl(cur));
-    card.appendChild(pr);
-
-    // ── CS는 배송·입금과 별개: 이 칸을 누르면 다음 단계로 진행 ──
-    var csr = E("div", "payrow");
-    csr.appendChild(E("div", "eyebrow", t("cs_status")));
-    csr.appendChild(csControl(cur));
-    card.appendChild(csr);
-
-    // ── 원본 사진: 카드 안에서 크게 (붙여넣은 addrImgs 우선, 없으면 photos의 주소 사진) ──
-    var origs = photoList(cur).filter(function(pi){ return pi.kind === "addr"; }).map(function(pi){ return pi.src; });
+    var origs = [];
+    try { origs = photoList(c).filter(function(pi){ return pi.kind === "addr"; }); } catch (e) { origs = []; }
     if (origs.length) {
-      card.appendChild(E("div", "eyebrow", t("lbl_orig_photo")));
-      var ow = E("div", "origwrap");
-      origs.forEach(function(src, i){
-        var ob = E("div", "origbig");
-        var im = document.createElement("img");
-        im.src = src;
-        im.alt = t("lbl_orig_photo") + " " + (i + 1);
-        im.loading = "lazy";
-        im.addEventListener("click", function(){ openZoom(src, t("lbl_orig_photo") + " · " + t("tap_zoom2")); });
-        ob.appendChild(im);
-        ob.appendChild(E("div", "origmore", (origs.length > 1 ? ((i + 1) + " / " + origs.length + " · ") : "") + t("tap_zoom2")));
-        ow.appendChild(ob);
+      var ow = E("div", "bcorigimg");
+      var im = document.createElement("img");
+      im.src = origs[0].src;
+      im.alt = t("bc_orig") + " 1";
+      im.loading = "lazy";
+      im.addEventListener("click", function(){ openZoom(origs[0].src, t("bc_orig") + " · " + t("tap_zoom2")); });
+      ow.appendChild(im);
+      if (origs.length > 1) ow.appendChild(E("span", "bmore", "+" + (origs.length - 1) + " " + t("bc_more_photo")));
+      og.appendChild(ow);
+    } else {
+      og.appendChild(E("div", "bcnophoto", t("bc_no_photo")));
+    }
+    grid.appendChild(og);
+
+    /* 오른쪽: 송장에 들어갈 변환 값 */
+    var ov = E("div", "bcov");
+    ov.appendChild(E("div", "bct", t("bc_conv")));
+    ov.appendChild(bcLine(t("f_name"), (c.name || c.fb || ""), "big"));
+    ov.appendChild(bcLine(t("f_addr"), (c.address || ""), "addr"));
+    var pair = E("div", "bcpair");
+    var p1 = E("div", "bccell");
+    p1.appendChild(E("span", "l", t("f_zip")));
+    p1.appendChild(E("span", "v mono", c.zip || "—"));
+    var p2 = E("div", "bccell");
+    p2.appendChild(E("span", "l", t("f_phone")));
+    p2.appendChild(E("span", "v mono", (c.phone || DEF_PHONE)));
+    pair.appendChild(p1); pair.appendChild(p2);
+    ov.appendChild(pair);
+    var stt = bcStatus(c);
+    ov.appendChild(E("div", "bcstat " + stt.cls, stt.txt));
+    if (c.msg) ov.appendChild(bcLine(t("f_msg"), c.msg, "msg"));
+
+    /* 행안부에서 찾기 + 결과 붙여넣기 (자동 조회가 안 될 때 한 번에) */
+    var jrow = E("div", "bcjuso");
+    var jb = E("button", "btn ghost", "🔍 " + t("bc_juso"));
+    jb.type = "button";
+    jb.addEventListener("click", function(){ jusoOpen(c); });
+    jrow.appendChild(jb);
+    var pin = E("input", "in bcpaste");
+    pin.type = "text";
+    pin.placeholder = t("bc_paste_ph");
+    pin.setAttribute("autocomplete", "off");
+    pin.setAttribute("spellcheck", "false");
+    var pgo = E("button", "btn ghost", t("bc_paste_go"));
+    pgo.type = "button";
+    pgo.addEventListener("click", function(){
+      var got = parseJusoPaste(pin.value);
+      if (!got) { toast(t("bc_paste_fail")); return; }
+      save(c.id, {
+        address: got.addr || c.address,
+        zip: got.zip || c.zip,
+        roadSrc: "owner", roadAt: nowISO()
       });
-      card.appendChild(ow);
-    }
+      toast(t("bc_paste_done"));
+    });
+    pin.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); pgo.click(); } });
+    jrow.appendChild(pin);
+    jrow.appendChild(pgo);
+    ov.appendChild(jrow);
+    grid.appendChild(ov);
+    card.appendChild(grid);
 
-    // ── FB시트 원본 글 (시트에 적힌 그대로) ──
-    if (cur.sheetRaw) {
-      card.appendChild(E("div", "eyebrow", t("lbl_sheet")));
-      var sraw = E("div", "raw" + (/[\u0E00-\u0E7F]/.test(cur.sheetRaw) ? " th" : ""), cur.sheetRaw);
-      sraw.style.maxHeight = "150px";
-      card.appendChild(sraw);
-    }
+    /* ── 큰 버튼 셋 ── */
+    var acts = E("div", "bcacts");
+    var ok = E("button", "btn good bcact ok", t("bc_check"));
+    ok.type = "button";
+    ok.addEventListener("click", function(){
+      var patch = { approved: true, hold: false, addrAt: nowISO() };
+      if (!String(c.phone || "").trim()) patch.phone = DEF_PHONE;
+      if (!String(c.msg || "").trim()) patch.msg = DEF_MSG;
+      if (!String(c.name || "").trim()) patch.name = c.fb || "";
+      save(c.id, patch);
+      delete cardOpen[c.id];
+      toast(t("toast_approved"));
+      if (!boardPending().length) {
+        setTab("ship");
+        window.scrollTo(0, 0);
+        toast(t("toast_approved_ship"));
+      }
+    });
+    var ed = E("button", "btn bcact edit" + (cardOpen[c.id] ? " on" : ""), cardOpen[c.id] ? t("bc_edit_close") : t("bc_edit"));
+    ed.type = "button";
+    ed.addEventListener("click", function(){
+      cardOpen[c.id] = !cardOpen[c.id];
+      renderAddr();
+    });
+    var hb = E("button", "btn warn bcact hold", c.hold ? t("btn_unhold") : t("bc_holdbtn"));
+    hb.type = "button";
+    hb.addEventListener("click", function(){
+      var on = !c.hold;
+      var patch = on ? { hold: true, approved: false } : { hold: false };
+      if (!String(c.phone || "").trim()) patch.phone = DEF_PHONE;
+      if (!String(c.msg || "").trim()) patch.msg = DEF_MSG;
+      save(c.id, patch);
+      delete cardOpen[c.id];
+      toast(on ? t("toast_hold") : t("toast_unhold"));
+    });
+    acts.appendChild(ok);
+    acts.appendChild(ed);
+    acts.appendChild(hb);
+    card.appendChild(acts);
 
-    if (cur.raw) {
-      card.appendChild(E("div", "eyebrow", t("lbl_orig")));
-      card.appendChild(E("div", "raw" + (/[\u0E00-\u0E7F]/.test(cur.raw) ? " th" : ""), cur.raw));
-    }
+    /* ── ✏️ 수정: 펼치면 직접 고친다 ── */
+    if (cardOpen[c.id]) card.appendChild(bigEditor(c));
 
-    // ── 판독 결과 (원본 바로 아래에서 한 줄씩 대조하며 수정) ──
-    card.appendChild(E("div", "eyebrow", t("lbl_parsed")));
+    return card;
+  }
 
-    // 지금 상태를 카드 맨 위에 한 줄로 — 승인됐으면 여기서 바로 되돌리기 가능
-    var afst = E("div", "afstat " + (cur.approved ? "ok" : "wait"),
-      cur.approved ? ("✅ " + t("af_approved")) : ("⏳ " + t("af_wait")));
-    card.appendChild(afst);
-
-    var cmp = E("div", "addrform");
-    var autoTAs = [];
-    function afRow(label, node, sub){
+  function bigEditor(c){
+    var box = E("div", "bcedit");
+    var form = E("div", "addrform");
+    function row(label, node, sub){
       var r = E("div", "afrow");
       var cl = E("div", "cl", label);
       if (sub) cl.appendChild(E("span", "sub", sub));
       r.appendChild(cl);
-      var cv = E("div", "cv");
-      cv.appendChild(node);
-      r.appendChild(cv);
-      cmp.appendChild(r);
-      return r;
+      var cv = E("div", "cv"); cv.appendChild(node); r.appendChild(cv);
+      form.appendChild(r);
     }
-    function mkInput(value, ph2, mono){
-      var inp = E("input", "in" + (mono ? " mono" : ""));
-      inp.type = "text";
-      inp.value = value || "";
-      inp.placeholder = ph2 || "";
-      inp.setAttribute("autocomplete", "off");
-      inp.setAttribute("autocapitalize", "off");
-      inp.setAttribute("spellcheck", "false");
-      return inp;
+    function inp(value, ph, mono){
+      var i2 = E("input", "in" + (mono ? " mono" : ""));
+      i2.type = "text"; i2.value = value || ""; i2.placeholder = ph || "";
+      i2.setAttribute("autocomplete", "off");
+      i2.setAttribute("autocapitalize", "off");
+      i2.setAttribute("spellcheck", "false");
+      return i2;
     }
-    function estLines(txt, per){
-      var s = String(txt === null || txt === undefined ? "" : txt);
-      var n = 0;
-      s.split("\n").forEach(function(seg){ n += Math.max(1, Math.ceil(seg.length / per)); });
-      return n;
-    }
-    function autosize(ta, minH){
-      var mh = minH || 78;
-      if (ta.scrollHeight && ta.scrollHeight > 12) {
-        ta.style.height = Math.max(mh, ta.scrollHeight + 2) + "px";
-      } else {
-        /* 숨겨진 탭에서 그릴 때는 scrollHeight가 0 → 글자 수로 줄 수를 어림해 넉넉히 */
-        ta.style.height = Math.max(mh, estLines(ta.value, 17) * 23 + 20) + "px";
-      }
-    }
-    function mkArea(value, ph2, minH){
-      var ta = E("textarea", "in" + (minH && minH < 70 ? " sm" : ""));
-      ta.rows = 3;
-      ta.value = value || "";
-      ta.placeholder = ph2 || "";
-      ta.setAttribute("autocomplete", "off");
-      ta.setAttribute("spellcheck", "false");
-      ta.addEventListener("input", function(){ autosize(ta, minH); });
-      autoTAs.push({ el: ta, min: minH || 78 });
+    function area(value, ph, minH){
+      var ta = E("textarea", "in");
+      ta.rows = 2; ta.value = value || ""; ta.placeholder = ph || "";
+      ta.style.minHeight = (minH || 64) + "px";
+      ta.addEventListener("input", function(){
+        ta.style.height = "auto";
+        ta.style.height = Math.max(minH || 64, ta.scrollHeight + 2) + "px";
+      });
       return ta;
     }
-
-    var fName = mkInput(cur.name, t("ph_name"));
-    afRow(t("f_name"), fName);
-
-    // 전화 · 우편번호는 나란히 (좁은 폰에서도 15px로 끝까지 보임)
-    var fPhone = mkInput(cur.phone, t("ph_phone"), true);
-    var fZip = mkInput(cur.zip, t("ph_zip"), true);
-    var pr = E("div", "afrow");
-    var prg = E("div", "pair");
-    var pc1 = E("div", "cell");
-    pc1.appendChild(E("div", "cl", t("f_phone")));
-    var pc1v = E("div", "cv"); pc1v.appendChild(fPhone); pc1.appendChild(pc1v);
-    var pc2 = E("div", "cell");
-    pc2.appendChild(E("div", "cl", t("f_zip")));
-    var pc2v = E("div", "cv"); pc2v.appendChild(fZip); pc2.appendChild(pc2v);
-    prg.appendChild(pc1); prg.appendChild(pc2);
-    pr.appendChild(prg);
-    cmp.appendChild(pr);
-
-    // 도로명주소 + 상세주소: 여러 줄 textarea라 길어도 전부 한눈에
-    var fAddr = mkArea(cur.address, t("ph_addr"), 78);
-    afRow(t("f_addr"), fAddr, t("f_addr_sub"));
-
-    var fMsg = mkArea(cur.msg, t("ph_msg"), 46);
-    afRow(t("f_msg"), fMsg);
-
-    // 📦 송장 수 (boxCount) — 셀러 정산 보드에서 옮겨온 기능
+    var fFb = inp(c.fb, t("ph_fb"));
+    row(t("f_fb"), fFb);
+    var fName = inp(c.name, t("ph_name"));
+    row(t("f_name"), fName);
+    var fPhone = inp(c.phone, t("ph_phone"), true);
+    var fZip = inp(c.zip, t("ph_zip"), true);
+    var pr = E("div", "pair");
+    var c1 = E("div", "cell");
+    c1.appendChild(E("div", "cl", t("f_phone")));
+    var c1v = E("div", "cv"); c1v.appendChild(fPhone); c1.appendChild(c1v);
+    var c2 = E("div", "cell");
+    c2.appendChild(E("div", "cl", t("f_zip")));
+    var c2v = E("div", "cv"); c2v.appendChild(fZip); c2.appendChild(c2v);
+    pr.appendChild(c1); pr.appendChild(c2);
+    var prow = E("div", "afrow"); prow.appendChild(pr); form.appendChild(prow);
+    var fAddr = area(c.address, t("ph_addr"), 72);
+    row(t("f_addr"), fAddr, t("f_addr_sub"));
+    var fMsg = area(c.msg, t("ph_msg"), 46);
+    row(t("f_msg"), fMsg);
+    /* 박스 수 */
     var bx = E("div", "boxin");
-    var bm = E("button", "bstep", "−");
-    bm.type = "button";
-    var bn = E("input", "bnum");
-    bn.type = "number"; bn.min = "1"; bn.max = "99"; bn.step = "1";
-    bn.value = String(boxCount(cur));
-    var bp = E("button", "bstep", "＋");
-    bp.type = "button";
-    function setBoxCount(v){
-      var n = Math.max(1, Math.min(99, Math.round(Number(v) || 1)));
-      bn.value = String(n);
-      cur.boxCount = n;
-      save(cur.id, { boxCount: n }, false);
+    var bm = E("button", "bstep", "−"); bm.type = "button";
+    var bn = E("input", "bnum"); bn.type = "number"; bn.min = "1"; bn.max = "99"; bn.step = "1";
+    bn.value = String(boxCount(c));
+    var bp = E("button", "bstep", "＋"); bp.type = "button";
+    function setBox(v){
+      var n2 = Math.max(1, Math.min(99, Math.round(Number(v) || 1)));
+      bn.value = String(n2);
+      c.boxCount = n2;
+      save(c.id, { boxCount: n2 }, false);
     }
-    bm.addEventListener("click", function(){ setBoxCount(boxCount(cur) - 1); });
-    bp.addEventListener("click", function(){ setBoxCount(boxCount(cur) + 1); });
-    bn.addEventListener("change", function(){ setBoxCount(bn.value); });
+    bm.addEventListener("click", function(){ setBox(boxCount(c) - 1); });
+    bp.addEventListener("click", function(){ setBox(boxCount(c) + 1); });
+    bn.addEventListener("change", function(){ setBox(bn.value); });
     bx.appendChild(bm); bx.appendChild(bn); bx.appendChild(bp);
-    afRow(t("box_label"), bx);
+    row(t("box_label"), bx);
+    box.appendChild(form);
 
-    card.appendChild(cmp);
-
-    // 남는 입금·송장 캡처(슬립) 썸네일
-    var slipOnly = photoList(cur).filter(function(pi){ return pi.kind !== "addr"; });
-    var ph = photoRow(slipOnly, t("photo_cap2"));
-    if (ph) card.appendChild(ph);
-
-    card.appendChild(E("div", "hint", t("cmp_hint")));
-
-    function collect(){
-      return {
+    var btns = E("div", "rowbtn editbtns");
+    var keep = E("button", "btn primary", t("bc_save"));
+    keep.type = "button";
+    keep.addEventListener("click", function(){
+      save(c.id, {
+        fb: fFb.value.trim(),
         name: fName.value.trim(),
-        phone: fPhone.value.trim() || "010-2269-6064",
+        phone: fPhone.value.trim() || DEF_PHONE,
         zip: fZip.value.trim(),
         address: fAddr.value.trim(),
-        msg: fMsg.value.trim() || "외국인사진필수"
-      };
+        msg: fMsg.value.trim() || DEF_MSG,
+        roadSrc: "owner", roadAt: nowISO()
+      });
+      cardOpen[c.id] = false;
+      toast(t("toast_saved"));
+    });
+    var close = E("button", "btn", t("bc_edit_close"));
+    close.type = "button";
+    close.addEventListener("click", function(){ cardOpen[c.id] = false; renderAddr(); });
+    var useRaw = E("button", "btn ghost", t("bc_useraw"));
+    useRaw.type = "button";
+    useRaw.addEventListener("click", function(){
+      var p2 = parseRawAddress(c.raw || "", c.fb || "");
+      fName.value = fName.value || p2.name || "";
+      fPhone.value = p2.phone || fPhone.value;
+      fZip.value = p2.zip || fZip.value;
+      fAddr.value = p2.address || fAddr.value;
+      toast(t("bc_useraw_done"));
+    });
+    btns.appendChild(keep);
+    btns.appendChild(useRaw);
+    btns.appendChild(close);
+    if (c.approved) {
+      var un = E("button", "btn warn", t("btn_unapprove"));
+      un.type = "button";
+      un.addEventListener("click", function(){
+        save(c.id, { approved: false });
+        toast(t("toast_unapproved"));
+      });
+      btns.appendChild(un);
     }
-    function autoFill(){
-      if (!fPhone.value.trim()) fPhone.value = "010-2269-6064";
-      if (!fMsg.value.trim()) fMsg.value = "외국인사진필수";
-    }
-    /* 승인/보류로 지금 고객이 필터에서 빠져도 다음 고객을 건너뛰지 않게 */
-    function nextIdAfter(){
-      var lst = addrList();
-      var pos = lst.findIndex(function(c){ return c.id === cur.id; });
-      if (pos < 0) pos = addrIdx;
-      for (var i = pos + 1; i < lst.length; i++) {
-        if (lst[i].id !== cur.id) return lst[i].id;
-      }
-      return null;
-    }
-    function goNext(nid){
-      var lst = addrList();
-      if (nid) {
-        var ni = lst.findIndex(function(c){ return c.id === nid; });
-        if (ni >= 0) { addrIdx = ni; renderAddr(); return; }
-      }
-      if (addrIdx >= lst.length) addrIdx = Math.max(0, lst.length - 1);
-      renderAddr();
-    }
-
-    var btns = E("div", "rowbtn");
-    var delBtn = E("button", "btn ghost", t("btn_delete"));
-    delBtn.type = "button";
-    delBtn.addEventListener("click", function(){
-      pushBackup([cur]);
+    var del = E("button", "btn ghost", t("btn_delete"));
+    del.type = "button";
+    del.addEventListener("click", function(){
+      pushBackup([c]);
       var hid = hiddenList();
-      if (hid.indexOf(cur.id) === -1) hid.push(cur.id);
+      if (hid.indexOf(c.id) === -1) hid.push(c.id);
       localStorage.setItem(K_HIDDEN, JSON.stringify(hid));
       var mids = readJSON(K_NEWIDS, []);
-      localStorage.setItem(K_NEWIDS, JSON.stringify((Array.isArray(mids) ? mids : []).filter(function(i){ return i !== cur.id; })));
-      if (addrIdx > 0) addrIdx--;
+      localStorage.setItem(K_NEWIDS, JSON.stringify((Array.isArray(mids) ? mids : []).filter(function(x){ return x !== c.id; })));
+      delete cardOpen[c.id];
       renderAll();
       refreshManage();
       toast(t("msg_deleted"));
     });
-    var ok = E("button", "btn good wide", t("btn_approve"));
-    ok.type = "button";
-    ok.addEventListener("click", function(){
-      autoFill();
-      var p = collect();
-      p.approved = true; p.hold = false;
-      var nid = nextIdAfter();
-      save(cur.id, p);
-      toast(t("toast_approved"));
-      goNext(nid);
-    });
-    // 이미 승인된 건도 여기서 바로 승인 취소(재검수)
-    var unap = null;
-    if (cur.approved) {
-      unap = E("button", "btn warn wide", t("btn_unapprove"));
-      unap.type = "button";
-      unap.addEventListener("click", function(){
-        autoFill();
-        var p = collect();
-        p.approved = false;
-        save(cur.id, p);
-        toast(t("toast_unapproved"));
-      });
-    }
-    var hold = E("button", "btn warn wide", cur.hold ? t("btn_unhold") : t("btn_hold"));
-    hold.type = "button";
-    hold.addEventListener("click", function(){
-      autoFill();
-      var p = collect();
-      var on = !cur.hold;
-      p.hold = on;
-      if (on) p.approved = false;
-      var nid = nextIdAfter();
-      save(cur.id, p);
-      toast(on ? t("toast_hold") : t("toast_unhold"));
-      goNext(nid);
-    });
-    var only = E("button", "btn ghost", t("btn_save_only"));
-    only.type = "button";
-    only.addEventListener("click", function(){
-      save(cur.id, collect());
-      toast(t("toast_saved"));
-    });
-    if (unap) btns.appendChild(unap);
-    btns.appendChild(ok);
-    btns.appendChild(hold);
-    btns.appendChild(only);
-    btns.appendChild(delBtn);
-    card.appendChild(btns);
-
-    box.appendChild(card);
-
-    // 카드가 화면(DOM)에 붙은 뒤 주소 칸 높이를 내용 길이에 맞춤
-    autoTAs.forEach(function(o){ autosize(o.el, o.min); });
+    btns.appendChild(del);
+    box.appendChild(btns);
+    box.appendChild(E("div", "hint", t("cmp_hint")));
+    return box;
   }
 
-  $("addrPrev").addEventListener("click", function(){
-    var n = addrList().length;
-    if (!n) return;
-    addrIdx = (addrIdx - 1 + n) % n;
-    renderAddr();
-  });
-  $("addrNext").addEventListener("click", function(){
-    var n = addrList().length;
-    if (!n) return;
-    addrIdx = (addrIdx + 1) % n;
-    renderAddr();
-  });
+  function renderAddr(){
+    renderAddrFilterRow();
+    renderBoardHead();
+    renderNextStep();
+    var box = $("addrCard");
+    if (!box) return;
+    box.textContent = "";
+    var list = addrList();
+    if (!list.length) {
+      box.appendChild(E("div", "boardempty", t(addrFilter === "review" ? "board_empty" : "board_empty_f")));
+      return;
+    }
+    list.forEach(function(c, i){ box.appendChild(bigCard(c, i)); });
+  }
+
+  /* ── 📮 주소 자동 정리 + 행안부 도로명주소 조회 ─────────────────────
+     직원이 페북에서 복사해 온 글에서 받는분·전화·우편번호·주소를 뽑고(parseRawAddress),
+     행안부 주소정보누리집 검색(solrKeywordSearch)으로 도로명주소·5자리 우편번호를 맞춘다.
+     · 이 API는 브라우저에서 막혀 있을 때가 있어(CORS preflight 거절) 6시간 동안은 다시 시도하지 않고,
+       카드의 🔍 행안부에서 찾기 → 결과 붙여넣기 한 번으로 끝낼 수 있게 해 둔다.
+     · 주소를 지어내지 않는다 — 못 찾으면 "행안부 확인 전"으로 남기고 사장이 원본과 대조한다. */
+  var JUSO_URL = "https://www.juso.go.kr/api/solr/solrKeywordSearch";
+  var JUSO_BLOCK_KEY = "dd_juso_block_at";
+  function jusoBlocked(){
+    try {
+      var t0 = Number(localStorage.getItem(JUSO_BLOCK_KEY) || 0) || 0;
+      return !!t0 && (Date.now() - t0) < 6 * 3600 * 1000;
+    } catch (e) { return false; }
+  }
+  function jusoMarkBlocked(){
+    try { localStorage.setItem(JUSO_BLOCK_KEY, String(Date.now())); } catch (e) {}
+  }
+  function jusoUnblock(){
+    try { localStorage.removeItem(JUSO_BLOCK_KEY); } catch (e) {}
+  }
+
+  function ddPhoneOf(txt){
+    var m = /(01[016789])[\s.\-]?(\d{3,4})[\s.\-]?(\d{4})/.exec(String(txt || ""));
+    return m ? (m[1] + "-" + m[2] + "-" + m[3]) : "";
+  }
+  function ddZipOf(txt){
+    var s = String(txt || "").replace(/(01[016789])[\s.\-]?\d{3,4}[\s.\-]?\d{4}/g, " ");
+    var m = /(?:^|[^0-9])(\d{5})(?:[^0-9]|$)/.exec(s);
+    return m ? m[1] : "";
+  }
+  /* 도로명주소인가 (로·길·대로 + 건물번호) — extra.js 의 ROAD_RE 와 같은 규칙.
+     앱이 처음 그려질 때는 extra.js 의 변수가 아직 없어서 여기서 따로 판단한다. */
+  function ddHasRoad(addr){
+    return /[가-힣0-9]+(?:대로|로|길)\s*\d/.test(String(addr || ""));
+  }
+  /* 주소처럼 생긴 줄 고르기 — 도로명(로·길·대로 + 번지) > 지번(동·리 + 번지) > 나머지 */
+  function ddAddrOf(text, zip, phone){
+    var lines = String(text || "").split(/\r?\n/)
+      .map(function(s){ return s.replace(/\s+/g, " ").trim(); })
+      .filter(function(s){ return !!s; });
+    var cands = [];
+    lines.forEach(function(ln, i){
+      var s = ln;
+      s = s.replace(/(01[016789])[\s.\-]?\d{3,4}[\s.\-]?\d{4}/g, " ");
+      if (phone) s = s.split(phone).join(" ");
+      var hasZip = false;
+      if (zip && s.indexOf(zip) >= 0) { hasZip = true; s = s.split(zip).join(" "); }
+      s = s.replace(/^[\s(\[]*(우편번호|우편|zip)?[\s:：]*/i, "")
+           .replace(/[\s)\]]+$/, "")
+           .replace(/\s+/g, " ")
+           .trim();
+      if (!s || s.length < 4) return;
+      var score = 0;
+      if (/(로|길|대로|번길)\s*\d/.test(s)) score += 6;          /* 도로명 + 건물번호 */
+      if (/(동|읍|면|리)\s*\d+(-\d+)?/.test(s)) score += 4;      /* 지번 */
+      if (/(특별시|광역시|특별자치시|도)\s/.test(s)) score += 2;  /* 시·도로 시작 */
+      if (/(시|군|구)\s/.test(s)) score += 1;
+      if (/[가-힣]/.test(s)) score += 2;
+      if (hasZip) score += 1;
+      if (s.length > 60) score -= 3;
+      if (cands.length === 0) score += 1;                        /* 비슷하면 먼저 나온 줄 */
+      cands.push({ s: s, score: score, i: i });
+    });
+    cands.sort(function(a, b){ return b.score - a.score || a.i - b.i; });
+    return cands.length ? cands[0].s : "";
+  }
+  function ddNameOf(text, fb, phone, addr){
+    var lines = String(text || "").split(/\r?\n/)
+      .map(function(s){ return s.replace(/\s+/g, " ").trim(); })
+      .filter(function(s){ return !!s; });
+    for (var i = 0; i < lines.length; i++) {
+      var s = lines[i];
+      if (phone && s.replace(/[^0-9]/g, "").indexOf(phone.replace(/[^0-9]/g, "")) >= 0) continue;
+      if (addr && addr && s.indexOf(addr) >= 0) continue;
+      if (/^\d{5}$/.test(s)) continue;
+      if (/외국인사진|사진필수|부탁|감사|주소|송장|요청|배송|수령/.test(s)) continue;
+      if (s.length > 24) continue;
+      return s;
+    }
+    return "";
+  }
+  /* 붙여넣은 글 → 받는분·전화·우편번호·주소 */
+  function parseRawAddress(text, fb){
+    var s = String(text || "");
+    var phone = ddPhoneOf(s);
+    var zip = ddZipOf(s);
+    var address = ddAddrOf(s, zip, phone);
+    var name = ddNameOf(s, fb, phone, address);
+    return { name: name, phone: phone, zip: zip, address: address };
+  }
+
+  /* 행안부 조회 — 성공하면 [{road, zip, jibun}] (최대 5) */
+  function jusoSearch(kw){
+    var body = JSON.stringify({
+      keyword: String(kw || "").replace(/\s+/g, " ").trim(),
+      strSearchType: "HSTRY", strFirstSort: "none",
+      strAblYn: "N", strAotYn: "N", strSynnYn: null, strHstryYn: "Y",
+      reqFrom: "RN_SEARCH_KOR_WEB", checkMoblieYn: "N", strFunctionName: "Y",
+      pageable: { page: 0, size: 5 }
+    });
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var tm = setTimeout(function(){ if (ctl) { try { ctl.abort(); } catch (e) {} } }, 5000);
+    return fetch(JUSO_URL, {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      headers: { "Content-Type": "application/json" },
+      body: body,
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){
+      clearTimeout(tm);
+      if (!r.ok) throw new Error("juso " + r.status);
+      return r.json();
+    }).then(function(j){
+      var c = (j && j.results && j.results.content) || [];
+      var out = [];
+      c.forEach(function(it){
+        var road = String(it.rdNm || it.schKorRoadNm || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+        var zip = String(it.zipCl || "").trim();
+        if (!road || !zip) return;
+        out.push({ road: road, zip: zip, jibun: String(it.lndnSnTrim || it.schKorJibunNm || "").trim() });
+      });
+      return out;
+    }).catch(function(e){
+      clearTimeout(tm);
+      jusoMarkBlocked();
+      throw e;
+    });
+  }
+
+  /* 한 고객 주소 변환 — 성공하면 저장(도로명·우편번호) */
+  function jusoFill(c, quiet){
+    if (!c) return Promise.resolve(false);
+    var kw = String(c.address || "").trim() || parseRawAddress(c.raw || "", c.fb || "").address;
+    if (!kw) return Promise.resolve(false);
+    if (jusoBlocked()) return Promise.resolve(false);
+    return jusoSearch(kw).then(function(list){
+      if (!list || !list.length) return false;
+      var best = list[0];
+      var patch = { address: best.road, zip: best.zip, roadSrc: "juso", roadAt: nowISO(), roadAlts: list.slice(0, 3) };
+      if (!String(c.zip || "").trim()) patch.zip = best.zip;
+      save(c.id, patch, quiet ? false : undefined);
+      return true;
+    }).catch(function(){ return false; });
+  }
+
+  /* 여러 건 한 번에 — 0.3초 간격 (행안부에 부담 주지 않게) */
+  function convertMany(list){
+    var arr = (list || []).slice(0, 40);
+    var okN = 0, i = 0;
+    function step(){
+      if (i >= arr.length) {
+        if (okN) { renderAll(); toast(t("bc_convert_done").replace("{n}", okN)); }
+        else toast(t("bc_convert_blocked"));
+        return;
+      }
+      var c = arr[i++];
+      jusoFill(c, true).then(function(got){
+        if (got) okN++;
+        if (okN && jusoBlocked()) { renderAll(); toast(t("bc_convert_blocked")); return; }
+        setTimeout(step, 300);
+      });
+    }
+    step();
+  }
+
+  /* 🔍 행안부에서 찾기 — 주소를 복사해 주고 주소정보누리집 검색을 연다 */
+  function jusoOpen(c){
+    var kw = String(c.address || "").trim() || parseRawAddress(c.raw || "", c.fb || "").address;
+    var open = function(){
+      try { window.open("https://www.juso.go.kr/svc/search/searchList.do", "_blank", "noopener"); } catch (e) {}
+      toast(kw ? t("bc_juso_copied") : t("bc_juso_open_only"));
+    };
+    if (kw && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(kw).then(open).catch(open);
+    } else open();
+  }
+
+  /* 행안부 결과 붙여넣기 — "(우편번호) 도로명주소" 또는 도로명주소 + 우편번호 아무 순서 */
+  function parseJusoPaste(txt){
+    var s = String(txt || "").replace(/\s+/g, " ").trim();
+    if (!s) return null;
+    var zip = ddZipOf(s.replace(/[()]/g, " ")) || "";
+    var road = s.replace(/[()]/g, " ").replace(/(^|\s)\d{5}(\s|$)/g, " ")
+      .replace(/\s+/g, " ").trim();
+    if (!road && !zip) return null;
+    return { zip: zip, addr: road };
+  }
 
   /* ── 수동 추가 ───────────────────────────── */
   var pendingPhotos = [];
@@ -3490,12 +3896,17 @@
       if (p.kind === "addr") addrImgs.push(p.src);
       else slipPhotos.push({ kind: p.kind, src: p.src });
     });
+    /* 2026-12-15 #14712 — 등록하는 그 순간 글에서 받는분·전화·우편번호·주소를 뽑아 둔다.
+       (직원은 페북 아이디만 넣고 글·사진만 붙여넣으면 되고, 주소 칸은 비워 두지 않는다) */
+    var pa = parseRawAddress(raw, fb);
     var item = {
-      id: id, kind: "manual", fb: fb, name: "", phone: "010-2269-6064",
-      zip: "", address: "", msg: "외국인사진필수", raw: raw,
+      id: id, kind: "manual", fb: fb, name: pa.name || "",
+      phone: pa.phone || DEF_PHONE, zip: pa.zip || "", address: pa.address || "",
+      msg: DEF_MSG, raw: raw, jibun: pa.address || "",
+      roadSrc: pa.address ? "parse" : "", roadAt: nowISO(),
       amount: null, paid: null, approved: false, hold: false,
       csNeed: false, cs: "todo", note: "",
-      photos: slipPhotos, addrImgs: addrImgs, boxCount: 1
+      photos: slipPhotos, addrImgs: addrImgs, boxCount: 1, addedAt: nowISO()
     };
     try { localStorage.setItem(K_ITEM + id, JSON.stringify(item)); }
     catch (e2) { toast(t("toast_storage")); return; }
@@ -3507,12 +3918,21 @@
     renderPending();
     $("pasteStat").hidden = true;
     $("pasteBox").innerHTML = "";
-    addrFilter = "all";
-    var nlist = addrList();
-    var ni = nlist.findIndex(function(c){ return c.id === id; });
-    addrIdx = ni >= 0 ? ni : 0;
+    addrFilter = "review";
+    delete cardOpen[id];
     renderAll();
-    toast(t("toast_added_owner"));
+    toast(t("toast_added_board"));
+    /* 바로 행안부 도로명주소 조회 — 되면 카드의 도로명·우편번호가 채워진다 */
+    jusoFill(item).then(function(got){
+      if (got) { renderAll(); toast(t("bc_convert_one_ok")); }
+    });
+    setTimeout(function(){
+      var el = null, cards = document.querySelectorAll("#addrCard .bcard");
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute("data-id") === id) { el = cards[i]; break; }
+      }
+      if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }
+    }, 260);
   });
 
   /* ── 탭3: 송장 ───────────────────────────── */
@@ -3985,6 +4405,15 @@
   }
 
   /* ── 날짜 칩 줄: 오늘 (진행중) · 오늘 마감 ✓ · 지난 날짜 · 📅 날짜 ── */
+  /* 날짜별 저장본 보기 — 어느 탭에서 눌러도 송장 접수 탭으로 옮겨 보여 준다 */
+  function openDayView(d){
+    viewDate = d;
+    newPending = false;
+    pickOpen = false;
+    setTab("ship");
+    renderShip();
+    window.scrollTo(0, 0);
+  }
   function renderChips(today, tRec){
     var row = E("div", "dl-row");
     var chips = E("div", "dl-chips");
@@ -4005,13 +4434,7 @@
       var b = E("button", "dl-chip" + (viewDate === d ? " on" : ""), lb);
       b.type = "button";
       b.title = d + " · " + r.items.length + (LANG === "th" ? " ราย" : (LANG === "en" ? " items" : "건"));
-      b.addEventListener("click", function(){
-        viewDate = d;
-        newPending = false;
-        pickOpen = false;
-        renderShip();
-        window.scrollTo(0, 0);
-      });
+      b.addEventListener("click", function(){ openDayView(d); });
       chips.appendChild(b);
     });
 
@@ -4037,8 +4460,8 @@
       var d = inp.value;
       pickOpen = false;
       if (!d) { renderShipTools(); return; }
-      if (getDaylog(d)) { viewDate = d; newPending = false; }
-      else toast(t("dl_none_day").replace("{d}", d));
+      if (getDaylog(d)) { openDayView(d); return; }
+      toast(t("dl_none_day").replace("{d}", d));
       renderShip();
     });
     row.appendChild(inp);
@@ -4217,12 +4640,7 @@
       var acts = E("div", "aday-acts");
       var vb = E("button", "btn", t("arch_view_day"));
       vb.type = "button";
-      vb.addEventListener("click", function(){
-        viewDate = d;
-        newPending = false;
-        renderShip();
-        window.scrollTo(0, 0);
-      });
+      vb.addEventListener("click", function(){ openDayView(d); });
       acts.appendChild(vb);
 
       var armed = (dayArm === d);
@@ -4396,6 +4814,16 @@
     renderCjArch();
     renderCjDays();
 
+    /* 📂 보관함 탭으로 가는 바로가기 (날짜별 송장 보관함은 서브 탭으로 옮겼다) */
+    var sa = $("shipToArch");
+    if (sa) {
+      sa.textContent = "";
+      var ab2 = E("button", "btn ghost", t("arch_title"));
+      ab2.type = "button";
+      ab2.addEventListener("click", function(){ setTab("arch"); window.scrollTo(0, 0); });
+      sa.appendChild(ab2);
+    }
+
     var lb = $("shipList");
     lb.textContent = "";
     if (!cases) {
@@ -4421,6 +4849,7 @@
     renderCsList();
     renderCsPending();
     if (tab === "ship") renderShip();
+    if (tab === "arch") { renderCjArch(); renderCjDays(); }
   }
 
   // 헤더 날짜 (언어에 맞춰 요일 표기)
@@ -4441,8 +4870,8 @@
   applyI18n();
   renderDate();
   renderPending();
-  // 열자마자 첫 단계(💬 CS 확인) — 작업 순서 ①CS → ②입금 → ③송장 → ④사장 확인 (이전 탭은 기억하지 않음)
-  setTab("cs");
+  // 열자마자 메인 동선 첫 단계 — ① 직원 등록 · ② 사장 확인 (이전 탭은 기억하지 않음)
+  setTab("main");
   renderAll();
   refreshManage();
 
