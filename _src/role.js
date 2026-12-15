@@ -411,7 +411,17 @@
       drRefresh();
       return;
     }
-    if (act === 'cj') { try { exportCj(); } catch (e) { console.warn(e); } return; }
+    if (act === 'cj') {
+      /* 예전 데이터(ownerAt 없이 approved=true)로 남은 건도 내보내는 순간 사장 확인 표시를 남긴다
+         — 다음에 또 사장 확인 목록에 되살아나지 않게 */
+      try {
+        shipList().forEach(function (c) {
+          if (c.ownerAt === undefined) save(c.id, { ownerAt: nowISO() }, false);
+        });
+      } catch (e) {}
+      try { exportCj(); } catch (e) { console.warn(e); }
+      return;
+    }
     if (act === 'close-day') {
       var n = 0;
       try { n = saveDaylog(); } catch (e) { n = 0; }
