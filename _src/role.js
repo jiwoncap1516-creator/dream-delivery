@@ -386,19 +386,24 @@
     } catch (e) {}
     try { window.open(url, '_blank'); } catch (e2) {}
   }
-  function drFbPage() {
+  /* 드림 페이지(ดรีมห้องเสื้อ)의 메타 비즈니스 스위트 asset_id —
+     ⚙️ 설정에 페이지 번호를 넣지 않아도 이 페이지 인박스로 간다(2026-12-16 확인 #16805). */
+  var DR_FB_ASSET = '314307355090791';
+  function drFbPageCfg() {                 /* 설정에 넣어 둔 페이지 번호만 */
     var v = '';
     try { v = localStorage.getItem('fbcs_fbpage') || ''; } catch (e) {}
-    v = String(v).replace(/[^0-9]/g, '');
-    return v;
+    return String(v).replace(/[^0-9]/g, '');
+  }
+  function drFbPage() {                    /* 실제로 쓰는 페이지 번호 — 없으면 기본 드림 페이지 */
+    return drFbPageCfg() || DR_FB_ASSET;
   }
   function drFbUrl(c) {
     var page = drFbPage();
     var tid = String((c && (c.threadId || c.thread)) || '').replace(/[^0-9A-Za-z_.:-]/g, '');
-    var base = 'https://business.facebook.com/latest/inbox/messenger';
-    if (tid && page) return base + '/all?asset_id=' + page + '&selected_item_id=' + encodeURIComponent(tid);
-    if (page) return base + '/all?asset_id=' + page;
-    return base;
+    /* 메타 비즈니스 스위트 수신함 — 페이지 채팅이 실제로 열리는 주소 */
+    var url = 'https://business.facebook.com/latest/inbox/all?asset_id=' + page;
+    if (tid) url += '&selected_item_id=' + encodeURIComponent(tid);
+    return url;
   }
   function drPickleText(c, rp) {
     var name = String(c.fb || c.name || '').trim() || R('no_name');
@@ -490,7 +495,7 @@
     }
     if (act === 'fb') {                   /* 💬 페북 채팅 열기 — 앱 화면은 그대로 두고 새 창 */
       drOpenUrl(drFbUrl(c));
-      if (String(c.threadId || c.thread || '') === '' && !drFbPage()) toast(R('fb_none'));
+      if (String(c.threadId || c.thread || '') === '' && !drFbPageCfg()) toast(R('fb_none'));
       else toast(R('fb_open'));
       return;
     }
@@ -1364,11 +1369,13 @@
     if (fpIn && fpIn.getAttribute('data-wired') !== '1') {
       fpIn.setAttribute('data-wired', '1');
     }
-    var fpCur = drFbPage();
+    var fpCur = drFbPageCfg();
     if (fpIn && document.activeElement !== fpIn) fpIn.value = fpCur;
     var fpState = $('ddFbPageState');
     if (fpState) {
-      fpState.textContent = fpCur ? fpCur : L3('아직 없음', 'ยังไม่มี', 'Not set');
+      fpState.textContent = fpCur
+        ? fpCur
+        : drFbPage() + L3(' (기본 드림 페이지)', ' (เพจหลัก)', ' (default page)');
     }
     var fpSave = $('ddFbPageSave');
     if (fpSave && fpSave.getAttribute('data-wired') !== '1') {
@@ -1380,6 +1387,8 @@
           else localStorage.setItem('fbcs_fbpage', v);
         } catch (e) {}
         if ($('ddFbPage')) $('ddFbPage').value = v;
+        var stEl = $('ddFbPageState');
+        if (stEl) stEl.textContent = v || (drFbPage() + L3(' (기본 드림 페이지)', ' (เพจหลัก)', ' (default page)'));
         var m = $('ddFbPageMsg');
         if (m) {
           m.className = 'ddmsg ok';
@@ -1387,7 +1396,7 @@
             ? L3('✅ 저장했어요 — 💬 페북 채팅 열기가 이 페이지 인박스로 갑니다',
               '✅ บันทึกแล้ว — ปุ่มเปิดแชทจะไปที่กล่องข้อความเพจนี้',
               '✅ Saved — the chat button opens this page inbox')
-            : L3('지웠어요 — 페이지 인박스로 엽니다', 'ลบแล้ว — เปิดกล่องข้อความเพจ', 'Cleared — opens the page inbox');
+            : L3('지웠어요 — 기본 드림 페이지 인박스로 엽니다', 'ลบแล้ว — เปิดกล่องข้อความเพจหลัก', 'Cleared — opens the default page inbox');
         }
       });
     }
