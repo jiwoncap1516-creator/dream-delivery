@@ -95,8 +95,13 @@ LAST_CARD = [None]
 def open_card(pg, fb):
     """CS 타일 → 그 페북 ID 카드만 펼치기 (다른 카드는 접는다)"""
     if not pg.evaluate("!!document.querySelector('#ddRole .d-list.show[data-board=cs]')"):
-        pg.click('#ddRole .d-tile[data-board="cs"]')
-        pg.wait_for_timeout(350)
+        # v20: 💬 CS 확인 타일 = 큰 팝업 → '답장 대기' 칩이 기존 CS 손님 목록을 연다
+        if not pg.evaluate("!!document.getElementById('dRScrim')"):
+            pg.click('#ddRole .d-tile[data-board="cs"]')
+            pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
+            pg.wait_for_timeout(300)
+        pg.click('#dRScrim .r-cnt.cs')
+        pg.wait_for_timeout(450)
     heads = pg.locator('#ddRole .d-list.show .d-who')
     n = heads.count()
     for i in range(n):

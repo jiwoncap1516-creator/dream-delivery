@@ -173,8 +173,12 @@ with sync_playwright() as p:
     pg.wait_for_selector('#ddRole:not([hidden])', timeout=20000)
     pg.wait_for_timeout(900)
     print('[staff cs] CS 타일 =', pg.evaluate("document.querySelector('#ddRole .d-tile[data-board=cs] .tn').textContent"))
+    # v20: 💬 CS 확인 타일 = 큰 팝업 → '답장 대기' 칩이 기존 CS 손님 목록을 연다
     pg.click('#ddRole .d-tile[data-board=cs]')
-    pg.wait_for_timeout(350)
+    pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
+    pg.wait_for_timeout(300)
+    pg.click('#dRScrim .r-cnt.cs')
+    pg.wait_for_timeout(450)
     pg.locator('#ddRole .d-list.show .d-who-head').first.click()   # v17: 카드는 눌러야 펼침
     pg.wait_for_timeout(300)
     print('[staff cs] 카드 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'),

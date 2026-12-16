@@ -64,7 +64,48 @@
       empty_pay: '입금 확인할 건이 없어요', lock: '잠금 (비밀번호 다시 넣기)', gear: '설정',
       day_n: '일째', back: '← 돌아가기', no_name: '(이름 없음)', no_addr: '주소 없음',
       amount_ph: '금액', photo_n: '장', src_photo: '주소 사진', big_photo: '크게 보기',
-      box_n: '박스', q_more: '더 보기'
+      box_n: '박스', q_more: '더 보기',
+      /* 🚨 반송 · 교환 · 오배송 · 수거 — 💬 CS 확인 큰 팝업 (2026-12-16 v20) */
+      r_title: '🚨 반송 · 교환 · 오배송 · 수거',
+      r_sub: '반송·교환·오배송·수거 <b>{n}건</b> · 오늘도 그대로',
+      r_keep: '<b>해결됨</b> 누르기 전까지 <b>매일</b> 그대로 남아요 · 경과일 <b>D+</b> 표시',
+      r_all: '전체', r_hot: '중요', r_old: '{d}부터', r_reply_wait: '답장 대기',
+      r_sec_hot: '중요 · 먼저 처리', r_sec_norm: '보통',
+      r_sec_hot_r: '매일 위에 고정', r_sec_norm_r: '해결되면 사라져요',
+      r_return: '반송', r_change: '교환', r_wrong: '오배송', r_pickup: '수거·배송확인',
+      r_return_s: '주소오타·부재 → 재발송', r_change_s: '사이즈·색 교환',
+      r_wrong_s: '다른 집·분실', r_pickup_s: '기사 미수거·지연',
+      r_reg_open: '＋ 새로 등록 · 사진 · 메모', r_reg_type: '유형은 위에서 고른 걸로',
+      r_reg_fb: '＋ 페북 이름', r_reg_memo: '메모 1줄 — 예: 3번 박스 · 기사님 안 오심',
+      r_reg_photo: '사진', r_reg_add: '등록',
+      r_fb: '💬 페북 채팅', r_resend: '📦 재발송 송장 넣기', r_resend_done: '📦 재발송 송장 넣음',
+      r_done: '✅ 해결됨', r_note: '해결됨 누르기 전까지 매일 이 자리에 남아요',
+      r_claim: '택배사 클레임', r_claim_ph: '예: CJ 1588-1255 수거 재독촉',
+      r_claim_ok: '클레임 메모를 저장했어요',
+      r_day: '일째',
+      r_empty: '아직 등록된 반송·교환·오배송·수거 건이 없어요',
+      r_empty_f: '이 유형은 지금 없어요',
+      r_reg_need: '사진이나 페북 이름, 메모를 넣어 주세요',
+      r_reg_ok: '✅ 반송 보드에 등록했어요',
+      r_done_ok: '✅ 해결됨으로 옮겼어요',
+      r_undo_ok: '↩️ 다시 목록으로 되돌렸어요',
+      r_resend_ok: '📦 재발송 송장 대상에 넣었어요 — 👀 사장 확인에서 검수해요',
+      r_resend_already: '이미 재발송 송장에 넣은 건이에요',
+      r_help: '📖 문제 해결법 · CJ 반품/배송 조회 보기',
+      r_help_cj_t: 'CJ 배송 · 반품 조회',
+      r_help_cj_p: '송장번호를 복사해 CJ대한통운 조회에서 바로 확인해요.',
+      r_help_ret_t: '반송 처리',
+      r_help_ret_p: '새 주소를 고객에게 다시 확인 → 받는분·연락처 고친 뒤 재발송 송장을 넣어요.',
+      r_help_pick_t: '기사 미수거',
+      r_help_pick_p: '수거요청 D+2 가 넘으면 CJ 고객센터 1588-1255 로 수거 재독촉 전화를 넣어요.',
+      r_help_wrong_t: '오배송 · 교환',
+      r_help_wrong_p: '고객 사진을 먼저 확보 → 회수 접수 → 재발송 또는 택배사 보상(클레임)으로 마감해요.',
+      r_help_claim_b: '💰 클레임 메모에 남기기',
+      r_done_list: '✅ 해결됨 {n}건', r_undo: '↩️ 되돌리기',
+      r_st_return: '반송도착|재확인중|재발송 대기|완료',
+      r_st_change: '교환접수|상품도착|재발송',
+      r_st_wrong: '오배송확인|회수접수|재발송',
+      r_st_pickup: '수거요청|수거완료|재발송'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -112,7 +153,47 @@
       empty_pay: 'ไม่มีรายการให้ตรวจการโอน', lock: 'ล็อก (ใส่รหัสใหม่)', gear: 'ตั้งค่า',
       day_n: 'วัน', back: '← ย้อนกลับ', no_name: '(ไม่มีชื่อ)', no_addr: 'ไม่มีที่อยู่',
       amount_ph: 'จำนวนเงิน', photo_n: 'รูป', src_photo: 'รูปที่อยู่', big_photo: 'ดูใหญ่',
-      box_n: 'กล่อง', q_more: 'ดูเพิ่ม'
+      box_n: 'กล่อง', q_more: 'ดูเพิ่ม',
+      r_title: '🚨 ตีกลับ · เปลี่ยน · ส่งผิด · รับคืน',
+      r_sub: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน <b>{n} รายการ</b> · วันนี้ก็ยังอยู่',
+      r_keep: 'กด <b>แก้เสร็จแล้ว</b> ถึงจะหาย · ค้างไว้ <b>ทุกวัน</b> · แสดง <b>D+</b>',
+      r_all: 'ทั้งหมด', r_hot: 'สำคัญ', r_old: 'ตั้งแต่ {d}', r_reply_wait: 'รอตอบ',
+      r_sec_hot: 'สำคัญ · ทำก่อน', r_sec_norm: 'ปกติ',
+      r_sec_hot_r: 'ขึ้นบนทุกวัน', r_sec_norm_r: 'หายเมื่อแก้เสร็จ',
+      r_return: 'ตีกลับ', r_change: 'เปลี่ยนสินค้า', r_wrong: 'ส่งผิด', r_pickup: 'รับคืน·เช็คส่ง',
+      r_return_s: 'ที่อยู่ผิด → ส่งใหม่', r_change_s: 'เปลี่ยนไซซ์/สี',
+      r_wrong_s: 'ส่งผิดบ้าน/หาย', r_pickup_s: 'คนขับไม่มารับ',
+      r_reg_open: '＋ ลงรายการใหม่ · รูป · โน้ต', r_reg_type: 'ใช้ประเภทที่เลือกด้านบน',
+      r_reg_fb: '＋ ชื่อ Facebook', r_reg_memo: 'โน้ต 1 บรรทัด — เช่น กล่อง 3 · คนขับไม่มา',
+      r_reg_photo: 'รูป', r_reg_add: 'ลง',
+      r_fb: '💬 เปิดแชท Facebook', r_resend: '📦 ออกใบปะหน้าส่งใหม่', r_resend_done: '📦 ส่งใบปะหน้าใหม่แล้ว',
+      r_done: '✅ แก้เสร็จแล้ว', r_note: 'อยู่ตรงนี้ทุกวันจนกว่าจะกดแก้เสร็จแล้ว',
+      r_claim: 'เคลมขนส่ง', r_claim_ph: 'เช่น โทรตาม CJ 1588-1255',
+      r_claim_ok: 'บันทึกโน้ตเคลมแล้ว',
+      r_day: 'วัน',
+      r_empty: 'ยังไม่มีรายการตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
+      r_empty_f: 'ตอนนี้ไม่มีรายการประเภทนี้',
+      r_reg_need: 'ใส่รูป ชื่อ Facebook หรือโน้ตก่อน',
+      r_reg_ok: '✅ ลงบอร์ดตีกลับแล้ว',
+      r_done_ok: '✅ ย้ายไปแก้เสร็จแล้ว',
+      r_undo_ok: '↩️ ย้ายกลับเข้ารายการ',
+      r_resend_ok: '📦 เข้าใบปะหน้าส่งใหม่แล้ว — เจ้าของตรวจอีกรอบ',
+      r_resend_already: 'รายการนี้เข้าใบปะหน้าแล้ว',
+      r_help: '📖 วิธีแก้ปัญหา · เช็คพัสดุ CJ ตีกลับ',
+      r_help_cj_t: 'เช็คพัสดุ CJ',
+      r_help_cj_p: 'คัดลอกเลขพัสดุ แล้วเปิดเช็คที่เว็บ CJ ได้เลย',
+      r_help_ret_t: 'งานตีกลับ',
+      r_help_ret_p: 'ถามที่อยู่ใหม่กับลูกค้า → แก้ชื่อ/เบอร์ แล้วออกใบปะหน้าส่งใหม่',
+      r_help_pick_t: 'คนขับไม่มารับ',
+      r_help_pick_p: 'ถ้าขอรับคืนเกิน D+2 ให้โทรตาม CJ 1588-1255',
+      r_help_wrong_t: 'ส่งผิด · เปลี่ยนสินค้า',
+      r_help_wrong_p: 'ขอรูปจากลูกค้าก่อน → รับคืน → ส่งใหม่ หรือเคลมกับขนส่ง',
+      r_help_claim_b: '💰 จดเคลมขนส่ง',
+      r_done_list: '✅ แก้เสร็จแล้ว {n} รายการ', r_undo: '↩️ ย้อนกลับ',
+      r_st_return: 'ตีกลับถึง|ตรวจใหม่|รอส่งใหม่|เสร็จ',
+      r_st_change: 'รับเปลี่ยน|สินค้าถึง|ส่งใหม่',
+      r_st_wrong: 'ตรวจส่งผิด|รับคืน|ส่งใหม่',
+      r_st_pickup: 'ขอรับคืน|รับคืนแล้ว|ส่งใหม่'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -160,7 +241,47 @@
       empty_pay: 'No payment to check', lock: 'Lock (enter PIN again)', gear: 'Settings',
       day_n: 'days', back: '← Back', no_name: '(no name)', no_addr: 'No address',
       amount_ph: 'Amount', photo_n: 'photos', src_photo: 'address photo', big_photo: 'View large',
-      box_n: 'boxes', q_more: 'more'
+      box_n: 'boxes', q_more: 'more',
+      r_title: '🚨 Returns · Exchange · Wrong delivery · Pickup',
+      r_sub: '<b>{n}</b> return / exchange / wrong / pickup items · still here today',
+      r_keep: 'Stays <b>every day</b> until you press <b>Solved</b> · days shown as <b>D+</b>',
+      r_all: 'All', r_hot: 'Important', r_old: 'since {d}', r_reply_wait: 'Waiting reply',
+      r_sec_hot: 'Important · do first', r_sec_norm: 'Normal',
+      r_sec_hot_r: 'pinned on top daily', r_sec_norm_r: 'gone when solved',
+      r_return: 'Return', r_change: 'Exchange', r_wrong: 'Wrong delivery', r_pickup: 'Pickup · delivery check',
+      r_return_s: 'Bad address → resend', r_change_s: 'Size or colour swap',
+      r_wrong_s: 'Other house · lost', r_pickup_s: 'Driver no-show · delay',
+      r_reg_open: '＋ New item · photo · note', r_reg_type: 'uses the type picked above',
+      r_reg_fb: '＋ Facebook name', r_reg_memo: 'One-line note — e.g. box 3 · driver didn’t come',
+      r_reg_photo: 'Photo', r_reg_add: 'Add',
+      r_fb: '💬 FB chat', r_resend: '📦 Add resend invoice', r_resend_done: '📦 Resend invoice added',
+      r_done: '✅ Solved', r_note: 'Stays here every day until you press Solved',
+      r_claim: 'Carrier claim', r_claim_ph: 'e.g. call CJ 1588-1255 for pickup',
+      r_claim_ok: 'Claim note saved',
+      r_day: 'days',
+      r_empty: 'No returns, exchanges, wrong deliveries or pickups yet',
+      r_empty_f: 'Nothing of this type right now',
+      r_reg_need: 'Add a photo, a Facebook name or a note',
+      r_reg_ok: '✅ Added to the return board',
+      r_done_ok: '✅ Moved to solved',
+      r_undo_ok: '↩️ Put back in the list',
+      r_resend_ok: '📦 Sent to the resend invoice list — the owner still checks it',
+      r_resend_already: 'Already on the resend invoice list',
+      r_help: '📖 How to fix · CJ tracking',
+      r_help_cj_t: 'CJ delivery · return tracking',
+      r_help_cj_p: 'Copy the tracking number and check it on the CJ site.',
+      r_help_ret_t: 'Return handling',
+      r_help_ret_p: 'Ask the customer for the new address → fix name and phone → add the resend invoice.',
+      r_help_pick_t: 'Driver no-show',
+      r_help_pick_p: 'If pickup is past D+2, call CJ 1588-1255 to chase it.',
+      r_help_wrong_t: 'Wrong delivery · exchange',
+      r_help_wrong_p: 'Get the customer photo first → collect → resend or close with a carrier claim.',
+      r_help_claim_b: '💰 Note it in the claim box',
+      r_done_list: '✅ Solved {n}', r_undo: '↩️ Undo',
+      r_st_return: 'Returned|Rechecking|Ready to resend|Done',
+      r_st_change: 'Requested|Item arrived|Resend',
+      r_st_wrong: 'Checking|Collected|Resend',
+      r_st_pickup: 'Pickup asked|Picked up|Resend'
     }
   };
   function R(k) {
@@ -442,6 +563,42 @@
   /* ── 동작 (data-act) ──────────────────────────────────── */
   function drAct(act, id, el) {
     var c = id ? drFind(id) : null;
+    /* ── 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (v20) ───────────── */
+    if (act === 'rcs') {                 /* 💬 CS 확인 타일 → 큰 팝업 열기/닫기 */
+      RPOP = !RPOP; RHELP = false; RDONE = false;
+      if (RPOP) { STAB = ''; OTAB = ''; OPEN = {}; }   /* 뒤에는 클린 첫 화면 */
+      drRefresh();
+      return;
+    }
+    if (act === 'rclose') { rCloseSheet(); return; }
+    if (act === 'rfilt') {               /* 전체 / 중요 / 12/14부터 / 유형 */
+      var rf = el.getAttribute('data-filt') || '';
+      RFILT = (RFILT === rf) ? '' : rf;
+      if (RKINDS.indexOf(RFILT) >= 0) RTYPE = RFILT;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'rregopen') {            /* 빠른 등록 접기/펼치기 */
+      RREG = !RREG;
+      drSheetPaint();
+      if (RREG) setTimeout(function () {
+        var b0 = $('dRFb');
+        if (b0) { try { b0.focus({ preventScroll: true }); } catch (e) {} }
+      }, 60);
+      return;
+    }
+    if (act === 'rpick') { var rf2 = $('dRFile'); if (rf2) rf2.click(); return; }
+    if (act === 'rclear') { rPend = []; rPaintPend(); return; }
+    if (act === 'radd') { rAddItem(); return; }
+    if (act === 'rhelp') { RHELP = !RHELP; drSheetPaint(); return; }
+    if (act === 'rdone-list') { RDONE = !RDONE; drSheetPaint(); return; }
+    if (act === 'rreply') {              /* 💬 답장 대기 — 기존 CS 손님 목록 */
+      RPOP = false; RHELP = false;
+      if (ROLE === 'staff') STAB = 'cs'; else OTAB = 'cs';
+      OPEN = {};
+      drRefresh();
+      return;
+    }
     if (act === 'tab') {                 /* 직원 보드 — 한 번 더 누르면 접힘 */
       var b = el.getAttribute('data-board');
       STAB = (STAB === b) ? '' : b;
@@ -473,6 +630,38 @@
       bclose: 1
     };
     if (!c && !NOID[act]) { return; }
+
+    /* ── 🚨 반송 팝업 카드 안 (id 가 있는 동작) ──────────────── */
+    if (act === 'rstage') {              /* 단계 막대 — 한 번 누르면 그 단계로, 지금 단계면 다음으로 */
+      var si = Number(el.getAttribute('data-i'));
+      var steps = rSteps(c.rkind);
+      if (!isFinite(si)) return;
+      si = Math.max(0, Math.min(steps.length - 1, Math.round(si)));
+      if (si === rStage(c) && si < steps.length - 1) si = si + 1;
+      drSave(c.id, { rstage: si });
+      toast('🔄 ' + steps[si]);
+      return;
+    }
+    if (act === 'rdone') {               /* ✅ 해결됨 — doneAt 기록 → 목록에서 내려간다 */
+      drSave(c.id, {
+        doneAt: nowISO(), csDoneAt: nowISO(), cs: 'done',
+        rstage: rSteps(c.rkind).length - 1
+      });
+      toast(R('r_done_ok'));
+      return;
+    }
+    if (act === 'rundone') {             /* ↩️ 되돌리기 — 다시 매일 목록으로 */
+      drSave(c.id, { doneAt: null, csDoneAt: null, cs: 'todo' });
+      toast(R('r_undo_ok'));
+      return;
+    }
+    if (act === 'rfb') {                 /* 💬 페북 채팅 */
+      drOpenUrl(drFbUrl(c));
+      if (String(c.threadId || c.thread || '') === '' && !drFbPageCfg()) toast(R('fb_none'));
+      else toast(R('fb_open'));
+      return;
+    }
+    if (act === 'rresend') { rResend(c); return; }
 
     if (act === 'copy') {                 /* 📋 추천 답장 복사 (화면에서 고친 문구 우선) */
       var card = el.closest ? el.closest('.d-who') : null;
@@ -674,6 +863,375 @@
     }
   }
 
+  /* ═══════════════════════════════════════════════════════════════════════
+     🚨 반송 · 교환 · 오배송 · 수거 — 💬 CS 확인 큰 팝업 (2026-12-16 v20)
+     ───────────────────────────────────────────────────────────────────────
+     · 지원님이 승인한 시안(`_tests/return_preview/`) 그대로: 94% 너비 · 91vh 시트.
+     · 자료는 기존 CS 문서(`fbcs_cs_*`)에 필드만 더한다 (새 저장 키를 만들지 않는다):
+         rkind   'return' | 'change' | 'wrong' | 'pickup'  (반송·교환·오배송·수거)
+         since   접수일 'YYYY-MM-DD' — D+ 경과일 계산 기준
+         rstage  지금 단계 (단계 막대 한 탭으로 바뀜)
+         doneAt  해결됨 시각 — **없으면 매일 그대로 남는다**
+         claim   택배사 클레임 메모(사장) · resendId 재발송 송장으로 복제한 고객 id
+       `kind` 는 사진 갈래(photoInfo)가 이미 쓰고 있어 건드리지 않는다.
+     · 해결됨(doneAt) 이 없는 건은 🌙 오늘 마감 · 📄 송장 엑셀 · 🧹 새 작업 어느 것도
+       지우지 않는다(그 셋은 송장 대상 고객만 본다) — 날짜가 바뀌어도 그대로 남는다.
+     ═══════════════════════════════════════════════════════════════════════ */
+  var RKINDS = ['return', 'change', 'wrong', 'pickup'];
+  var RKIND_ICON = { return: '🔄', change: '🔁', wrong: '⚠️', pickup: '🚚' };
+  var RPOP = false;             /* 큰 팝업 열림 */
+  var RFILT = '';               /* '' 전체 | hot 중요 | old D+2 이상 | 유형 */
+  var RTYPE = 'return';         /* 새로 등록할 유형 (마지막으로 고른 유형) */
+  var RREG = false;             /* 빠른 등록 펼침 */
+  var RHELP = false;            /* 하단 해결법 펼침 */
+  var RDONE = false;            /* 해결됨 목록 펼침 */
+  var rPend = [];               /* 등록할 사진 */
+
+  function rAll() { return csRecords().filter(function (c) { return RKINDS.indexOf(c.rkind) >= 0; }); }
+  function rOpenList() { return rAll().filter(function (c) { return !c.doneAt; }); }
+  function rDoneList() { return rAll().filter(function (c) { return !!c.doneAt; }); }
+  function rSince(c) {          /* 접수일 — since 가 없던 건은 접수 시각으로 */
+    var s = String(c.since || '').slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      var d = new Date(s + 'T00:00:00');
+      if (!isNaN(d.getTime())) return s;
+    }
+    var d2 = new Date(c.csAt || c.addedAt || '');
+    return isNaN(d2.getTime()) ? todayStr() : dateStr(d2);
+  }
+  function rAge(c) {            /* D+ 경과일 (날짜 기준 — 당일이면 0) */
+    var t0 = parseDate(rSince(c)).getTime();
+    if (isNaN(t0)) return 0;
+    var n = new Date();
+    var t1 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+    return Math.max(0, Math.round((t1 - t0) / 86400000));
+  }
+  /* 중요 판정: 오배송(분실·다른 집)이거나 D+2 이상 — 시안의 자동 판정 규칙 */
+  function rHot(c) { return c.rkind === 'wrong' || rAge(c) >= 2; }
+  function rHotN() { return rOpenList().filter(rHot).length; }
+  function rSteps(kind) {
+    var k = RKINDS.indexOf(kind) >= 0 ? kind : 'return';
+    return String(R('r_st_' + k)).split('|');
+  }
+  function rStage(c) {
+    var n = rSteps(c.rkind).length;
+    var i = Number(c.rstage);
+    if (!isFinite(i) || i < 0) i = 0;
+    return Math.min(n - 1, Math.round(i));
+  }
+  function rSort(list) {
+    return list.slice().sort(function (a, b) {
+      var ha = rHot(a) ? 1 : 0, hb = rHot(b) ? 1 : 0;
+      if (ha !== hb) return hb - ha;
+      return rAge(b) - rAge(a);
+    });
+  }
+  function rFilt() {
+    var list = rOpenList();
+    if (RFILT === 'hot') list = list.filter(rHot);
+    else if (RFILT === 'old') list = list.filter(function (c) { return rAge(c) >= 2; });
+    else if (RKINDS.indexOf(RFILT) >= 0) list = list.filter(function (c) { return c.rkind === RFILT; });
+    return rSort(list);
+  }
+  function rOldSince() {        /* '12/14부터' 칩에 쓸 가장 오래된 접수일 */
+    var old = rOpenList().filter(function (c) { return rAge(c) >= 2; });
+    if (!old.length) return '';
+    old.sort(function (a, b) { return rAge(b) - rAge(a); });
+    return mmdd(rSince(old[0]));
+  }
+  function rKindLabel(k) { return RKIND_ICON[k] + ' ' + R('r_' + k); }
+
+  /* 새 CS 문서 — 이 기기(localStorage) + 클라우드(fbcs_cs_*) */
+  function rPut(id, rec) {
+    try { lsSet(K_CS_ITEM + id, JSON.stringify(rec)); }
+    catch (e) { toast(L3('저장하지 못했어요 — 기기 공간을 확인해 주세요', 'บันทึกไม่ได้ — ตรวจที่ว่างในเครื่อง', 'Could not save — check device storage')); return false; }
+    var ids = readJSON(K_CS_IDS, []);
+    if (!Array.isArray(ids)) ids = [];
+    if (ids.indexOf(id) < 0) {
+      ids.push(id);
+      try { lsSet(K_CS_IDS, JSON.stringify(ids)); } catch (e2) {}
+    }
+    renderAll();
+    return true;
+  }
+
+  /* ── 등록 ─────────────────────────────────────────────── */
+  function rAddItem() {
+    var fb = ($('dRFb') && $('dRFb').value || '').trim();
+    var memo = ($('dRMemo') && $('dRMemo').value || '').trim();
+    if (!fb && !memo && !rPend.length) { toast(R('r_reg_need')); return; }
+    var kind = (RKINDS.indexOf(RFILT) >= 0) ? RFILT : RTYPE;
+    var id = 'cs_' + Date.now();
+    var rec = {
+      id: id, kind: 'cs', fb: fb, name: '', issue: memo, note: '',
+      photos: rPend.map(function (p) { return { kind: 'cs', src: p.src }; }),
+      csNeed: true, cs: 'todo', csAt: nowISO(), csDoneAt: null,
+      rkind: kind, since: todayStr(), rstage: 0, doneAt: null, claim: ''
+    };
+    if (!rPut(id, rec)) return;
+    RTYPE = kind;
+    rPend = [];
+    if ($('dRFb')) $('dRFb').value = '';
+    if ($('dRMemo')) $('dRMemo').value = '';
+    rPaintPend();
+    toast(R('r_reg_ok'));
+  }
+  function rAddPhotos(files) {
+    var arr = Array.prototype.slice.call(files || []).filter(function (f) { return f && /^image\//.test(f.type || ''); });
+    if (!arr.length) return;
+    var room = 4 - rPend.length;
+    if (room <= 0) { toast(L3('사진은 4장까지', 'สูงสุด 4 รูป', 'Up to 4 photos')); return; }
+    if (arr.length > room) arr = arr.slice(0, room);
+    var left = arr.length;
+    arr.forEach(function (f) {
+      resizePhoto(f).then(function (got) {
+        if (got) rPend.push({ src: got.full, thumb: got.thumb });
+        if (--left <= 0) rPaintPend();
+      }).catch(function () { if (--left <= 0) rPaintPend(); });
+    });
+  }
+  function rPaintPend() {
+    var box = $('dRShots');
+    if (!box) return;
+    box.innerHTML = rPend.map(function (p) {
+      return '<img src="' + drEsc(p.thumb || p.src) + '" alt="" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
+    }).join('') + (rPend.length ? '<button type="button" class="r-clear" data-act="rclear">✕ ' +
+      L3('비우기', 'ล้าง', 'Clear') + '</button>' : '');
+  }
+
+  /* 📦 재발송 송장 넣기 (사장) — 이 고객을 👀 사장 확인/송장 대상 목록에 복제 */
+  function rResend(c) {
+    if (c.resendId) { toast(R('r_resend_already')); return; }
+    var id = 're' + Date.now().toString(36);
+    var photos = drPhotos(c).map(function (p) { return { kind: 'addr', src: p.src }; });
+    var rec = {
+      id: id, manual: true, kind: 'addr',
+      fb: String(c.fb || ''), name: String(c.name || c.fb || ''),
+      phone: String(c.phone || DEF_PHONE), address: String(c.address || ''),
+      zip: String(c.zip || ''), msg: String(c.msg || DEF_MSG),
+      photos: photos, approved: false, hold: false, ownerAt: null,
+      addedAt: nowISO(), resendOf: c.id, resendKind: c.rkind
+    };
+    try { lsSet(K_ITEM + id, JSON.stringify(rec)); }
+    catch (e) { toast(L3('저장하지 못했어요 — 기기 공간을 확인해 주세요', 'บันทึกไม่ได้ — ตรวจที่ว่างในเครื่อง', 'Could not save — check device storage')); return; }
+    var ids = readJSON(K_NEWIDS, []);
+    if (!Array.isArray(ids)) ids = [];
+    if (ids.indexOf(id) < 0) {
+      ids.push(id);
+      try { lsSet(K_NEWIDS, JSON.stringify(ids)); } catch (e2) {}
+    }
+    drSave(c.id, { resendId: id, resendAt: nowISO() });
+    toast(R('r_resend_ok'));
+  }
+
+  /* ── 그리기 ─────────────────────────────────────────────── */
+  function rCloseSheet() {
+    RPOP = false; RHELP = false; RDONE = false;
+    drSheetPaint();
+    drRefresh();
+  }
+  function drSheetPaint() {
+    var root = $('ddRole');
+    if (!root) return;
+    var cur = $('dRScrim');
+    if (!RPOP) {
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      try { document.body.classList.remove('dd-sheet-on'); } catch (e) {}
+      return;
+    }
+    if (!cur || cur.parentNode !== root) { drSheetOpen(); return; }
+    /* 머리·칩·목록만 다시 그린다 — 등록 칸에 치던 글자는 남긴다 */
+    var sub = $('dRSub'); if (sub) sub.innerHTML = R('r_sub').replace('{n}', rOpenList().length);
+    var cnt = $('dRCounts'); if (cnt) cnt.innerHTML = rCounts();
+    var fl = $('dRFilters'); if (fl) fl.innerHTML = rFilters();
+    var ls = $('dRList'); if (ls) ls.innerHTML = rList();
+    var ty = $('dRType'); if (ty) ty.textContent = rKindLabel(RTYPE);
+    var hp = $('dRHelp'); if (hp) hp.className = 'r-help' + (RHELP ? ' open' : '');
+    var rg = $('dRRegBox'); if (rg) rg.className = 'r-reg' + (RREG ? ' open' : '');
+  }
+  function drSheetOpen() {
+    var root = $('ddRole');
+    if (!root) return;
+    var old = $('dRScrim');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = document.createElement('div');
+    wrap.className = 'd-scrim';
+    wrap.id = 'dRScrim';
+    wrap.innerHTML =
+      '<section class="d-sheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('r_title')) + '">' +
+        '<div class="r-h">' +
+          '<div class="r-top"><div class="r-t">' +
+            '<span class="r-title">' + R('r_title') + '</span>' +
+            '<span class="r-sub" id="dRSub"></span>' +
+          '</div><button type="button" class="r-x" data-act="rclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
+          '<div class="r-keep">' + R('r_keep') + '</div>' +
+          '<div class="r-counts" id="dRCounts"></div>' +
+        '</div>' +
+        '<div class="r-b">' +
+          '<div class="r-filters" id="dRFilters"></div>' +
+          '<div class="r-reg" id="dRRegBox">' +
+            '<button type="button" class="r-reg-h" data-act="rregopen">' +
+              '<span>' + R('r_reg_open') + '</span><em id="dRType"></em></button>' +
+            '<div class="r-reg-b">' +
+              '<div class="r-reg-row">' +
+                '<button type="button" class="r-shot" data-act="rpick">📷<i>' + R('r_reg_photo') + '</i></button>' +
+                '<label class="r-f2"><span>' + R('r_reg_fb') + '</span>' +
+                '<input id="dRFb" type="text" autocomplete="off" spellcheck="false" /></label>' +
+              '</div>' +
+              '<div class="r-reg-row">' +
+                '<input id="dRMemo" class="r-memo" type="text" autocomplete="off" placeholder="' + drEsc(R('r_reg_memo')) + '" />' +
+                '<button type="button" class="r-add" data-act="radd">' + R('r_reg_add') + '</button>' +
+              '</div>' +
+              '<div class="r-shots" id="dRShots"></div>' +
+              '<input type="file" id="dRFile" accept="image/*" multiple style="display:none" />' +
+            '</div>' +
+          '</div>' +
+          '<div id="dRList"></div>' +
+        '</div>' +
+        rHelpHtml() +
+      '</section>';
+    root.appendChild(wrap);
+    try { document.body.classList.add('dd-sheet-on'); } catch (e) {}
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) rCloseSheet(); });
+    var file = $('dRFile');
+    if (file) file.addEventListener('change', function () { rAddPhotos(file.files); file.value = ''; });
+    var sh = wrap.querySelector('.d-sheet');
+    if (sh) sh.addEventListener('change', function (ev) {
+      var tg = ev.target;
+      var cid = tg && tg.getAttribute ? tg.getAttribute('data-claim') : null;
+      if (cid) {
+        drSave(cid, { claim: String(tg.value || '').trim() });
+        toast(R('r_claim_ok'));
+      }
+    });
+    drSheetPaint();
+    rPaintPend();
+  }
+
+  function rCounts() {
+    var list = rOpenList();
+    var oldN = list.filter(function (c) { return rAge(c) >= 2; }).length;
+    var oldD = rOldSince();
+    var h = '<button type="button" class="r-cnt' + (RFILT === '' ? ' on' : '') + '" data-act="rfilt" data-filt="">' +
+      '<b>' + list.length + '</b>' + R('r_all') + '</button>';
+    h += '<button type="button" class="r-cnt hot' + (RFILT === 'hot' ? ' on' : '') + '" data-act="rfilt" data-filt="hot">' +
+      '<i></i><b>' + list.filter(rHot).length + '</b>' + R('r_hot') + '</button>';
+    if (oldN) {
+      h += '<button type="button" class="r-cnt' + (RFILT === 'old' ? ' on' : '') + '" data-act="rfilt" data-filt="old">' +
+        '<b>' + oldN + '</b>' + R('r_old').replace('{d}', oldD) + '</button>';
+    }
+    h += '<button type="button" class="r-cnt cs" data-act="rreply">💬 ' + R('r_reply_wait') + ' <b>' + drCs().length + '</b></button>';
+    return h;
+  }
+  function rFilters() {
+    var list = rOpenList();
+    return RKINDS.map(function (k) {
+      var n = list.filter(function (c) { return c.rkind === k; }).length;
+      return '<button type="button" class="r-ft' + (RFILT === k ? ' on' : '') + '" data-act="rfilt" data-filt="' + k + '">' +
+        '<span class="r-ftr"><span class="fi">' + RKIND_ICON[k] + '</span>' +
+        '<span class="fl">' + R('r_' + k) + '</span><span class="fn">' + n + '</span></span>' +
+        '<span class="fs">' + R('r_' + k + '_s') + '</span></button>';
+    }).join('');
+  }
+  function rList() {
+    var list = rFilt();
+    var h = '';
+    var hot = list.filter(rHot);
+    var norm = list.filter(function (c) { return !rHot(c); });
+    if (hot.length) {
+      h += '<div class="r-sec"><b><i></i>' + R('r_sec_hot') + '</b><em>' + hot.length + '</em>' +
+        '<span>' + R('r_sec_hot_r') + '</span></div>';
+      hot.forEach(function (c) { h += rCard(c); });
+    }
+    if (norm.length) {
+      h += '<div class="r-sec"><b>' + R('r_sec_norm') + '</b><em>' + norm.length + '</em>' +
+        '<span>' + R('r_sec_norm_r') + '</span></div>';
+      norm.forEach(function (c) { h += rCard(c); });
+    }
+    if (!list.length) h += '<div class="r-empty">' + (RFILT ? R('r_empty_f') : R('r_empty')) + '</div>';
+    var done = rDoneList();
+    if (done.length) {
+      h += '<div class="r-dbox"><button type="button" class="r-dh" data-act="rdone-list">' +
+        R('r_done_list').replace('{n}', done.length) + '<span class="ar">' + (RDONE ? '▴' : '▾') + '</span></button>';
+      if (RDONE) {
+        h += '<div class="r-dlist">';
+        done.slice().sort(function (a, b) { return String(b.doneAt).localeCompare(String(a.doneAt)); }).forEach(function (c) {
+          h += '<article class="r-card d"><div class="r-ctop"><span class="r-type">' + drEsc(rKindLabel(c.rkind)) + '</span>' +
+            '<span class="r-dplus">D+' + rAge(c) + '<small>' + R('r_day') + '</small></span></div>' +
+            '<div class="r-name">' + drEsc(String(c.fb || c.name || '').trim() || R('no_name')) + '</div>' +
+            (String(c.issue || '').trim() ? '<div class="r-meta">' + drEsc(String(c.issue).trim()) + '</div>' : '') +
+            '<button type="button" class="r-undo" data-act="rundone" data-id="' + drEsc(c.id) + '">' + R('r_undo') + '</button></article>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+  function rCard(c) {
+    var owner = (ROLE === 'owner');
+    var hot = rHot(c);
+    var steps = rSteps(c.rkind);
+    var st = rStage(c);
+    var name = String(c.fb || c.name || '').trim() || R('no_name');
+    var memo = String(c.issue || c.raw || '').trim();
+    var ph = drPhotos(c);
+    var h = '<article class="r-card' + (hot ? ' hot' : '') + '" data-id="' + drEsc(c.id) + '">';
+    h += '<div class="r-ctop">' +
+      (hot ? '<span class="r-flag"><i></i>' + R('r_hot') + '</span>' : '') +
+      '<span class="r-type' + (c.rkind === 'change' ? ' g' : '') + '">' + drEsc(rKindLabel(c.rkind)) + '</span>' +
+      '<span class="r-dplus">D+' + rAge(c) + '<small>' + R('r_day') + '</small></span></div>';
+    h += '<div class="r-name">' + drEsc(name) + '</div>';
+    h += '<div class="r-meta">' + drEsc(mmdd(rSince(c)) + ' · ' + (memo || R('r_' + c.rkind))) + '</div>';
+    if (ph.length) {
+      h += '<div class="r-shots2">';
+      ph.slice(0, 3).forEach(function (p) {
+        h += '<img src="' + drEsc(thumbOf(c, p.src)) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
+      });
+      if (ph.length > 3) h += '<span class="more">+' + (ph.length - 3) + '</span>';
+      h += '</div>';
+    }
+    h += '<div class="r-steps">' + steps.map(function (s, i) {
+      return '<button type="button" class="' + (i === st ? 'on' : (i === st + 1 ? 'next' : 'dim')) + '" ' +
+        'data-act="rstage" data-id="' + drEsc(c.id) + '" data-i="' + i + '">' + drEsc(s) + '</button>';
+    }).join('') + '</div>';
+    if (owner) {
+      h += '<label class="r-claim"><span>💰 ' + R('r_claim') + '</span>' +
+        '<input type="text" data-claim="' + drEsc(c.id) + '" value="' + drEsc(String(c.claim || '')) + '" placeholder="' + drEsc(R('r_claim_ph')) + '" /></label>';
+    }
+    h += '<div class="r-acts' + (owner ? '' : ' one') + '">' +
+      '<button type="button" class="r-fb" data-act="rfb" data-id="' + drEsc(c.id) + '">' + R('r_fb') + '</button>' +
+      (owner ? '<button type="button" class="r-ship' + (c.resendId ? ' done' : '') + '" data-act="rresend" data-id="' + drEsc(c.id) + '">' +
+        (c.resendId ? R('r_resend_done') : R('r_resend')) + '</button>' : '') +
+      '</div>';
+    h += '<button type="button" class="r-done" data-act="rdone" data-id="' + drEsc(c.id) + '">' + R('r_done') + '</button>';
+    h += '<div class="r-cnote">' + R('r_note') + '</div>';
+    h += '</article>';
+    return h;
+  }
+  function rHelpHtml() {
+    function item(icon, ttl, txt, link) {
+      return '<div class="r-hi"><span class="hn">' + icon + '</span><div class="hc"><b>' + ttl + '</b><p>' + txt + '</p>' + link + '</div></div>';
+    }
+    return '<div class="r-help" id="dRHelp">' +
+      '<button type="button" class="r-help-h" data-act="rhelp"><span>' + R('r_help') + '</span><span class="ar">▾</span></button>' +
+      '<div class="r-help-b">' +
+        item('📦', R('r_help_cj_t'), R('r_help_cj_p'),
+          '<a class="mini" href="https://trace.cjlogistics.com/" target="_blank" rel="noopener noreferrer">trace.cjlogistics.com ↗</a>') +
+        item('🔄', R('r_help_ret_t'), R('r_help_ret_p'), '<span class="mini">' + R('r_resend') + '</span>') +
+        item('🚚', R('r_help_pick_t'), R('r_help_pick_p'), '<a class="mini warn" href="tel:15881255">☎️ 1588-1255</a>') +
+        item('⚠️', R('r_help_wrong_t'), R('r_help_wrong_p'), '<span class="mini warn">' + R('r_help_claim_b') + '</span>') +
+      '</div></div>';
+  }
+
+  /* Esc 로 큰 팝업 닫기 (확대 사진이 열려 있으면 사진이 먼저 닫힌다) */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
+    var z = $('zoom');
+    if (z && z.classList.contains('open')) return;
+    if (RPOP) rCloseSheet();
+  });
+
   /* ── 머리 ─────────────────────────────────────────────── */
   function drHead() {
     var owner = ROLE === 'owner';
@@ -701,11 +1259,17 @@
       '<div id="dStaffLists"></div>' + drInputBox();
   }
 
-  /* 3개 큰 보드 타일 (직원 d-act=tab · 사장 d-act=otab) */
+  /* 3개 큰 보드 타일 (직원 d-act=tab · 사장 d-act=otab)
+     · 💬 CS 확인 만 큰 팝업(data-act=rcs)을 연다 (v20) — 모서리에 ● 중요 N 코랄 배지 */
   function drTileBtns(act, cur) {
     var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
-    var h = '';
-    [['cs', '💬', 'b_cs'], ['keep', '📦', 'b_keep'], ['ship', '🚚', 'b_ship']].forEach(function (b) {
+    var hot = rHotN();
+    var h = '<button type="button" class="d-tile' + (RPOP ? ' on' : '') + '" data-act="rcs" data-board="cs" ' +
+      'aria-expanded="' + (RPOP ? 'true' : 'false') + '">' +
+      '<span class="tic">💬</span><span class="tn">' + n.cs + '</span>' +
+      '<span class="tl">' + R('b_cs') + '</span>' +
+      (hot ? '<span class="d-tflag"><i></i>' + drEsc(R('r_hot')) + ' ' + hot + '</span>' : '') + '</button>';
+    [['keep', '📦', 'b_keep'], ['ship', '🚚', 'b_ship']].forEach(function (b) {
       h += '<button type="button" class="d-tile' + (cur === b[0] ? ' on' : '') + '" data-act="' + act +
         '" data-board="' + b[0] + '" aria-expanded="' + (cur === b[0] ? 'true' : 'false') + '">' +
         '<span class="tic">' + b[1] + '</span><span class="tn">' + n[b[0]] + '</span>' +
@@ -891,7 +1455,7 @@
       else tiles.innerHTML = '';
     }
     if (hint) {
-      hint.hidden = !showBoards || !!OTAB;
+      hint.hidden = !showBoards || !!OTAB || RPOP;
       hint.textContent = R('hint_owner');
     }
     if (lists) {
@@ -1138,15 +1702,27 @@
       var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
       Array.prototype.forEach.call(root.querySelectorAll('.d-tile'), function (b) {
         var k = b.getAttribute('data-board');
-        b.classList.toggle('on', k === STAB);
-        b.setAttribute('aria-expanded', k === STAB ? 'true' : 'false');
+        var on = (k === 'cs') ? (RPOP || STAB === 'cs') : (k === STAB);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
         var tn = b.querySelector('.tn');
         if (tn && n[k] !== undefined) tn.textContent = String(n[k]);
         var tl = b.querySelector('.tl');
         if (tl) tl.textContent = R('b_' + k);
+        /* 💬 CS 확인 모서리의 ● 중요 N 코랄 배지 (v20) */
+        if (k === 'cs') {
+          var fl = b.querySelector('.d-tflag');
+          var hc = rHotN();
+          if (hc) {
+            if (!fl) { fl = document.createElement('span'); fl.className = 'd-tflag'; b.appendChild(fl); }
+            fl.innerHTML = '<i></i>' + drEsc(R('r_hot')) + ' ' + hc;
+          } else if (fl && fl.parentNode) {
+            fl.parentNode.removeChild(fl);
+          }
+        }
       });
       var hint = root.querySelector('.d-hint');
-      if (hint) { hint.hidden = !!STAB; hint.textContent = R('hint_staff'); }
+      if (hint) { hint.hidden = !!(STAB || RPOP); hint.textContent = R('hint_staff'); }
       var lh = $('dStaffLists');
       if (lh) lh.innerHTML = drStaffLists();
     } else {
@@ -1173,6 +1749,8 @@
     /* 아래 바 */
     var old = root.querySelector('.d-bar');
     if (old) old.outerHTML = drBar();
+    /* 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (열려 있으면 내용만 맞춘다) */
+    drSheetPaint();
   }
 
   /* ── AI 테스트: 기존 화면(#mode-ai)을 그대로 담아 쓴다 ────────── */
@@ -1356,6 +1934,8 @@
     OTAB = '';
     PICKL = {};
     OPEN = {};
+    RPOP = false; RREG = false; RHELP = false; RDONE = false;
+    RFILT = ''; RTYPE = 'return';
     built = '';
     drBuild();
   }

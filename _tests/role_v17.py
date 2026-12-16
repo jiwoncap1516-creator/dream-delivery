@@ -80,6 +80,16 @@ def mkctx(br, w, h):
     return ctx
 
 
+def open_cs_list(pg):
+    """v20: 💬 CS 확인 타일 → 큰 팝업 → '답장 대기' 칩 → 기존 CS 손님 목록."""
+    if not pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#ddRole .d-tile[data-board="cs"]')
+        pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
+        pg.wait_for_timeout(300)
+    pg.click('#dRScrim .r-cnt.cs')
+    pg.wait_for_timeout(450)
+
+
 def unlock(pg, pin, seed=False):
     pg.goto('http://127.0.0.1:%d/' % PORT, wait_until='domcontentloaded')
     pg.wait_for_selector('#pinGate.on', timeout=20000)
@@ -120,26 +130,22 @@ with sync_playwright() as p:
     pg.screenshot(path=os.path.join(SHOTS, 'v17_staff_390_clean.png'))
 
     # 타일 → 목록 / 같은 타일 다시 → 접힘
-    pg.click('#ddRole .d-tile[data-board="cs"]')
-    pg.wait_for_timeout(350)
-    print('[staff] CS 타일 열기 =', pg.evaluate("!!document.querySelector('#ddRole .d-list.show[data-board=cs]')"),
-          '| 타일 on =', pg.evaluate("document.querySelector('.d-tile[data-board=cs]').classList.contains('on')"),
+    open_cs_list(pg)
+    print('[staff] CS 타일(팝업→답장 대기) 열기 =', pg.evaluate("!!document.querySelector('#ddRole .d-list.show[data-board=cs]')"),
           '| 안내 숨김 =', pg.evaluate("document.querySelector('#ddRole .d-hint').hidden"))
-    pg.click('#ddRole .d-tile[data-board="cs"]')
+    pg.click('#ddRole .d-list.show .x')
     pg.wait_for_timeout(300)
-    print('[staff] 같은 타일 다시 → 접힘 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"),
+    print('[staff] 목록 ✕ → 접힘 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"),
           '| 안내 보임 =', pg.is_visible('#ddRole .d-hint'))
 
     # 목록 ✕ 로 닫기
-    pg.click('#ddRole .d-tile[data-board="cs"]')
-    pg.wait_for_timeout(300)
+    open_cs_list(pg)
     pg.click('#ddRole .d-list.show .x')
     pg.wait_for_timeout(300)
     print('[staff] ✕ 닫기 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"))
 
     # 카드 펼침 — 추천 답장
-    pg.click('#ddRole .d-tile[data-board="cs"]')
-    pg.wait_for_timeout(300)
+    open_cs_list(pg)
     pg.locator('#ddRole .d-list.show .d-who-head').first.click()
     pg.wait_for_timeout(350)
     print('[staff] 카드 펼침 =', pg.evaluate("!!document.querySelector('#ddRole .d-who.open .d-who-body')"))
@@ -222,8 +228,7 @@ with sync_playwright() as p:
           '| 검수 보드 =', pg.eval_on_selector_all('#ddRole .d-ord', 'e => e.length'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_owner_390_clean.png'))
 
-    pg.click('#ddRole .d-tile[data-board="cs"]')
-    pg.wait_for_timeout(350)
+    open_cs_list(pg)
     pg.locator('#ddRole .d-list.show .d-who-head').first.click()
     pg.wait_for_timeout(350)
     print('[owner] 추천 답장 =', pg.inner_text('#ddRole .d-who.open .d-reply-th'))

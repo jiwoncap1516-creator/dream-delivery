@@ -1935,6 +1935,305 @@ body.dd-role-on > .addjump{display:none !important;}
   #ddRole .d-pkl{height:44px;font-size:12px;}
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   🚨 반송 · 교환 · 오배송 · 수거 — 💬 CS 확인 큰 팝업 (v20)
+   지원님이 승인한 시안(_tests/return_preview · 94% 너비 · 91vh)의 색·여백·글자 크기 그대로.
+   클래스는 `r-` 로 시작하고 모두 #ddRole .d-scrim / .d-sheet 안에서만 산다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole .d-tile .d-tflag{
+  position:absolute;top:7px;right:6px;display:inline-flex;align-items:center;gap:3px;
+  padding:1px 5px 2px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:-.3px;
+  color:#fff;background:linear-gradient(150deg,#D0604A,#B33B27);
+  box-shadow:0 3px 6px -3px rgba(169,59,41,.85);white-space:nowrap;
+}
+#ddRole .d-tile .d-tflag i{width:4px;height:4px;border-radius:50%;background:#FFE2D8;flex:0 0 auto;}
+#ddRole .d-tile.on .d-tflag{background:#FFF6F2;color:#B33B27;}
+#ddRole .d-tile.on .d-tflag i{background:#B33B27;}
+
+body.dd-sheet-on{overflow:hidden;}
+
+#ddRole .d-scrim{
+  position:fixed;inset:0;z-index:60;background:rgba(30,23,14,.45);
+  -webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);
+  display:flex;align-items:flex-end;justify-content:center;
+  --coral:#C2503A;--coral-soft:#FCEDE7;--fb:#1877F2;--fb-d:#166FE5;
+}
+#ddRole .d-sheet{
+  width:94%;max-width:560px;height:91vh;height:91dvh;margin-bottom:9px;
+  background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+  box-shadow:0 30px 70px -24px rgba(30,20,6,.55), inset 0 1px 0 rgba(255,255,255,.7);
+  animation:dSheetUp .22s ease-out;
+}
+@keyframes dSheetUp{from{transform:translateY(18px);opacity:.4;}to{transform:none;opacity:1;}}
+#ddRole .d-sheet button{font-family:var(--dsans);cursor:pointer;}
+
+/* 머리 */
+#ddRole .r-h{
+  flex:0 0 auto;padding:12px 15px 10px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFAF0,var(--card));
+}
+#ddRole .r-top{display:flex;align-items:flex-start;gap:8px;}
+#ddRole .r-t{min-width:0;flex:1;}
+#ddRole .r-title{
+  display:block;font-family:var(--ddisp);font-weight:400;font-size:16px;line-height:1.2;
+  letter-spacing:-.2px;color:var(--ink);
+}
+#ddRole .r-sub{margin-top:4px;display:block;font-size:11px;font-weight:800;color:var(--sub);}
+#ddRole .r-sub b{color:var(--teal);}
+#ddRole .r-x{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--sub);font-size:13px;font-weight:800;line-height:1;
+  display:grid;place-items:center;box-shadow:var(--dshadow);padding:0;
+}
+#ddRole .r-keep{
+  margin-top:8px;display:block;padding:7px 10px;border-radius:11px;
+  background:var(--coral-soft);border:1px solid rgba(194,80,58,.24);
+  font-size:10.5px;font-weight:800;color:#8E3223;line-height:1.45;letter-spacing:-.2px;
+  word-break:keep-all;
+}
+#ddRole .r-keep b{font-weight:800;color:#B33B27;}
+#ddRole .r-counts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;}
+#ddRole .r-cnt{
+  display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;color:var(--sub);background:rgba(255,253,249,.9);
+  border:1px solid var(--line);font-family:var(--dsans);
+}
+#ddRole .r-cnt b{font-family:var(--ddisp);font-size:14px;font-weight:400;color:var(--teal);line-height:1;}
+#ddRole .r-cnt i{width:6px;height:6px;border-radius:50%;background:var(--coral);flex:0 0 auto;}
+#ddRole .r-cnt.hot{background:var(--coral-soft);border-color:rgba(194,80,58,.28);color:#8E3223;}
+#ddRole .r-cnt.hot b{color:#B33B27;}
+#ddRole .r-cnt.cs{background:var(--teal-soft);border-color:rgba(12,106,95,.2);color:var(--teal-d);}
+#ddRole .r-cnt.cs b{color:var(--teal-d);}
+#ddRole .r-cnt.on{border-color:transparent;background:linear-gradient(158deg,#13796C,var(--teal-d));color:#FFF8E9;}
+#ddRole .r-cnt.on b{color:#FFF8E9;}
+#ddRole .r-cnt.on i{background:#FFE2D8;}
+
+/* 본문(스크롤) */
+#ddRole .r-b{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:10px 15px 14px;display:flex;flex-direction:column;gap:9px;}
+#ddRole .r-b::-webkit-scrollbar{width:0;}
+
+/* 유형 4개 — 필터 겸 새 등록 유형 */
+#ddRole .r-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+#ddRole .r-ft{
+  display:flex;flex-direction:column;gap:3px;padding:9px 10px 10px;border-radius:15px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--dshadow);text-align:left;
+  font-family:var(--dsans);
+}
+#ddRole .r-ftr{display:flex;align-items:center;gap:5px;}
+#ddRole .r-ft .fi{font-size:14px;line-height:1;}
+#ddRole .r-ft .fl{font-size:11.5px;font-weight:800;letter-spacing:-.3px;color:#5E5342;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .r-ft .fn{margin-left:auto;font-family:var(--ddisp);font-size:17px;line-height:1;color:var(--teal);}
+#ddRole .r-ft .fs{font-size:9px;font-weight:800;color:var(--sub);letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .r-ft.on{
+  background:linear-gradient(158deg,#13796C,var(--teal-d));border-color:transparent;
+  box-shadow:0 12px 22px -16px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.18);
+}
+#ddRole .r-ft.on .fl{color:#FFF8E9;}
+#ddRole .r-ft.on .fn{color:#FFF8E9;}
+#ddRole .r-ft.on .fs{color:rgba(255,248,233,.8);}
+
+/* 빠른 등록 (접힘 / 펼침) */
+#ddRole .r-reg{border:1.5px dashed #CDBA97;background:#FCF7ED;border-radius:15px;padding:8px;
+  display:flex;flex-direction:column;gap:6px;}
+#ddRole .r-reg-h{
+  display:flex;align-items:center;gap:6px;width:100%;height:24px;padding:0 3px;border:0;background:transparent;
+  font-size:11px;font-weight:800;color:#7A6A50;letter-spacing:-.2px;text-align:left;white-space:nowrap;
+}
+#ddRole .r-reg-h em{
+  font-style:normal;margin-left:auto;font-size:9px;font-weight:800;color:var(--teal);
+  background:var(--teal-soft);border-radius:999px;padding:2px 7px;white-space:nowrap;
+}
+#ddRole .r-reg-b{display:none;flex-direction:column;gap:6px;}
+#ddRole .r-reg.open .r-reg-b{display:flex;}
+#ddRole .r-reg-row{display:flex;gap:6px;align-items:stretch;}
+#ddRole .r-shot{
+  flex:0 0 46px;height:44px;border-radius:11px;border:1px dashed #C9B590;background:#FFFDF9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  font-size:14px;color:#A28F72;padding:0;
+}
+#ddRole .r-shot i{font-style:normal;font-size:8px;font-weight:800;letter-spacing:-.2px;}
+#ddRole .r-f2{
+  flex:1;min-width:0;height:44px;padding:3px 10px;border-radius:10px;background:var(--card);
+  border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:1px;
+}
+#ddRole .r-f2 span{font-size:8.5px;font-weight:800;color:var(--sub);letter-spacing:.2px;white-space:nowrap;overflow:hidden;}
+#ddRole .r-f2 input{
+  border:0;background:transparent;outline:none;padding:0;width:100%;
+  font-family:var(--dsans);font-size:12.5px;font-weight:700;color:var(--ink);
+}
+#ddRole .r-memo{
+  flex:1;min-width:0;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  padding:0 10px;font-family:var(--dsans);font-size:11.5px;font-weight:700;color:var(--ink);outline:none;
+}
+#ddRole .r-memo::placeholder{color:#A3937C;font-weight:700;}
+#ddRole .r-add{
+  flex:0 0 64px;height:36px;border:0;border-radius:10px;color:#FFF8E9;
+  font-size:12px;font-weight:800;background:linear-gradient(158deg,#13796C,var(--teal-d));
+  box-shadow:0 10px 18px -14px rgba(8,78,71,.95);
+}
+#ddRole .r-shots{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+#ddRole .r-shots:empty{display:none;}
+#ddRole .r-shots img{width:52px;height:52px;object-fit:cover;border-radius:9px;border:1px solid var(--line);}
+#ddRole .r-clear{
+  height:26px;border-radius:999px;border:1px solid rgba(12,106,95,.2);background:var(--teal-soft);
+  color:var(--teal-d);font-size:10px;font-weight:800;padding:0 9px;
+}
+
+/* 목록 머리 */
+#ddRole .r-sec{display:flex;align-items:center;gap:6px;padding:2px 2px 0;}
+#ddRole .r-sec b{font-size:12.5px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;}
+#ddRole .r-sec b i{width:7px;height:7px;border-radius:50%;background:var(--coral);flex:0 0 auto;}
+#ddRole .r-sec em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--coral);}
+#ddRole .r-sec span{margin-left:auto;font-size:10px;font-weight:800;color:var(--sub);}
+#ddRole .r-empty{
+  padding:18px 12px;border-radius:15px;border:1px dashed #CDBA97;background:#FCF7ED;
+  text-align:center;font-size:11.5px;font-weight:800;color:#7A6A50;line-height:1.5;
+}
+
+/* 카드 */
+#ddRole .r-card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:11px 11px 11px 13px;box-shadow:var(--dshadow);display:flex;flex-direction:column;gap:6px;
+}
+#ddRole .r-card.hot{
+  border-color:rgba(194,80,58,.34);background:linear-gradient(180deg,#FFF7F3,var(--card) 62%);
+  box-shadow:0 10px 24px -20px rgba(169,59,41,.75);
+}
+#ddRole .r-card.hot::before{
+  content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;
+  background:linear-gradient(#D0604A,#B33B27);
+}
+#ddRole .r-card.d{opacity:.92;background:#FBF7EF;}
+#ddRole .r-ctop{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+#ddRole .r-flag{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#D0604A,#B33B27);
+  letter-spacing:-.2px;box-shadow:0 4px 8px -6px rgba(169,59,41,.9);
+}
+#ddRole .r-flag i{width:5px;height:5px;border-radius:50%;background:#FFE2D8;flex:0 0 auto;}
+#ddRole .r-type{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:800;background:var(--teal-soft);color:var(--teal);letter-spacing:-.2px;
+}
+#ddRole .r-type.g{background:var(--gold-soft);color:#7E5C15;}
+#ddRole .r-dplus{margin-left:auto;font-family:var(--ddisp);font-size:19px;line-height:1;color:var(--coral);}
+#ddRole .r-dplus small{font-family:var(--dsans);font-size:8px;font-weight:800;color:var(--sub);margin-left:2px;letter-spacing:-.2px;}
+#ddRole .r-name{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;letter-spacing:-.2px;}
+#ddRole .r-meta{font-size:11px;font-weight:700;color:#6E6250;line-height:1.4;letter-spacing:-.1px;word-break:break-word;}
+#ddRole .r-shots2{display:flex;align-items:center;gap:6px;}
+#ddRole .r-shots2 img{width:46px;height:35px;object-fit:cover;border-radius:8px;border:1px solid #E1D3BA;}
+#ddRole .r-shots2 .more{font-size:9.5px;font-weight:800;color:var(--sub);}
+
+/* 상태 단계 막대 — 한 탭 전환 */
+#ddRole .r-steps{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card);}
+#ddRole .r-steps button{
+  flex:1 1 0;min-width:0;border:0;border-left:1px solid var(--line);background:transparent;
+  text-align:center;padding:6px 2px 7px;font-size:9.5px;font-weight:800;color:#8A7A60;letter-spacing:-.35px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#ddRole .r-steps button:first-child{border-left:0;}
+#ddRole .r-steps button.on{
+  background:linear-gradient(158deg,#13796C,var(--teal-d));color:#FFF8E9;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+#ddRole .r-steps button.next{background:rgba(12,106,95,.07);color:var(--teal-d);}
+#ddRole .r-steps button.dim{color:#8A7A60;}
+
+/* 택배사 클레임 메모 (사장) */
+#ddRole .r-claim{display:flex;flex-direction:column;gap:3px;padding:6px 9px;border-radius:10px;
+  background:var(--gold-soft);border:1px dashed rgba(174,133,43,.4);}
+#ddRole .r-claim span{font-size:9.5px;font-weight:800;color:#7E5C15;letter-spacing:-.2px;}
+#ddRole .r-claim input{
+  border:0;background:transparent;outline:none;padding:0;width:100%;
+  font-family:var(--dsans);font-size:10.5px;font-weight:800;color:#6B4F12;letter-spacing:-.2px;
+}
+#ddRole .r-claim input::placeholder{color:#A98C4E;font-weight:700;}
+
+/* 버튼 */
+#ddRole .r-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:1px;}
+#ddRole .r-acts.one{grid-template-columns:1fr;}
+#ddRole .r-acts button{
+  height:41px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:-.3px;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;padding:0 6px;
+}
+#ddRole .r-fb{
+  border:0;color:#fff;background:linear-gradient(158deg,#2E8BF7,var(--fb-d));
+  box-shadow:0 10px 18px -14px rgba(22,111,229,.95), inset 0 1px 0 rgba(255,255,255,.24);
+}
+#ddRole .r-ship{background:var(--card);border:1.5px solid rgba(12,106,95,.4);color:var(--teal-d);}
+#ddRole .r-ship.done{background:var(--teal-soft);border-color:rgba(12,106,95,.2);color:var(--teal-d);opacity:.85;}
+#ddRole .r-done{
+  margin-top:1px;height:45px;border:0;border-radius:13px;color:#fff;font-size:14px;font-weight:800;
+  letter-spacing:-.2px;display:flex;align-items:center;justify-content:center;gap:5px;
+  background:linear-gradient(158deg,#2E9E6B,#187A4D);
+  box-shadow:0 12px 20px -14px rgba(24,122,77,.95), inset 0 1px 0 rgba(255,255,255,.2);
+}
+#ddRole .r-cnote{text-align:center;font-size:9.5px;font-weight:800;color:#A28F72;letter-spacing:-.2px;}
+
+/* 해결됨 목록 */
+#ddRole .r-dbox{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:7px;}
+#ddRole .r-dh{
+  display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+  border-radius:11px;height:36px;padding:0 11px;font-size:11px;font-weight:800;color:#6E6250;
+  box-shadow:var(--dshadow);
+}
+#ddRole .r-dh .ar{margin-left:auto;font-size:10px;color:var(--sub);}
+#ddRole .r-dlist{display:flex;flex-direction:column;gap:7px;}
+#ddRole .r-undo{
+  align-self:flex-start;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(12,106,95,.25);
+  background:var(--teal-soft);color:var(--teal-d);font-size:10.5px;font-weight:800;
+}
+
+/* ── 하단 접힘 해결법 (평소엔 한 줄, 누르면 시트 위로) ────────────── */
+#ddRole .r-help{
+  flex:0 0 auto;border-top:1px solid var(--line);background:linear-gradient(0deg,#FFF9EE,var(--card));
+  z-index:5;
+}
+#ddRole .r-help-h{
+  position:relative;width:100%;display:flex;align-items:center;gap:7px;padding:12px 15px;border:0;
+  background:transparent;font-size:11.5px;font-weight:800;color:#6E6250;letter-spacing:-.2px;text-align:left;
+}
+#ddRole .r-help-h .ar{margin-left:auto;font-size:10px;color:var(--sub);transition:transform .15s;}
+#ddRole .r-help-b{display:none;padding:0 15px 14px;flex-direction:column;gap:7px;}
+#ddRole .r-help.open{
+  position:absolute;left:0;right:0;bottom:0;max-height:84%;
+  border-radius:24px 24px 22px 22px;border-top:1px solid var(--line);
+  background:linear-gradient(0deg,#FFFBF2,var(--card));
+  box-shadow:0 -18px 40px -22px rgba(40,28,10,.45);display:flex;flex-direction:column;
+}
+#ddRole .r-help.open .r-help-h{padding:14px 15px 10px;border-bottom:1px dashed rgba(231,219,197,.9);}
+#ddRole .r-help.open .r-help-h::before{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);top:6px;
+  width:36px;height:3px;border-radius:3px;background:#E1D3BA;
+}
+#ddRole .r-help.open .r-help-b{display:flex;overflow:auto;}
+#ddRole .r-help.open .r-help-h .ar{transform:rotate(180deg);}
+#ddRole .r-hi{display:flex;gap:8px;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);}
+#ddRole .r-hi .hn{flex:0 0 auto;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal-d);font-size:10px;font-weight:800;}
+#ddRole .r-hi .hc b{display:block;font-size:11px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px;}
+#ddRole .r-hi .hc p{margin:0;font-size:10px;font-weight:700;color:#6E6250;line-height:1.45;letter-spacing:-.2px;}
+#ddRole .r-hi .hc .mini{
+  display:inline-flex;align-items:center;gap:3px;margin-top:5px;padding:3px 8px;border-radius:999px;
+  font-size:9.5px;font-weight:800;background:var(--teal-soft);color:var(--teal-d);
+  border:1px solid rgba(12,106,95,.18);text-decoration:none;
+}
+#ddRole .r-hi .hc .mini.warn{background:var(--coral-soft);color:#8E3223;border-color:rgba(194,80,58,.25);}
+
+@media screen and (max-width:360px){
+  #ddRole .r-h{padding:10px 11px 8px;}
+  #ddRole .r-title{font-size:14.5px;}
+  #ddRole .r-b{padding:9px 11px 12px;}
+  #ddRole .r-ft{padding:8px 8px 9px;}
+  #ddRole .r-ft .fl{font-size:10.5px;}
+  #ddRole .r-ft .fs{font-size:8px;}
+  #ddRole .r-steps button{font-size:8.5px;padding:6px 1px;}
+  #ddRole .r-acts button{height:39px;font-size:11px;}
+  #ddRole .r-done{height:42px;font-size:12.5px;}
+  #ddRole .r-cnote{font-size:8.5px;}
+}
+
 </style>
 </head>
 <body>
@@ -8968,7 +9267,48 @@ body.dd-role-on > .addjump{display:none !important;}
       empty_pay: '입금 확인할 건이 없어요', lock: '잠금 (비밀번호 다시 넣기)', gear: '설정',
       day_n: '일째', back: '← 돌아가기', no_name: '(이름 없음)', no_addr: '주소 없음',
       amount_ph: '금액', photo_n: '장', src_photo: '주소 사진', big_photo: '크게 보기',
-      box_n: '박스', q_more: '더 보기'
+      box_n: '박스', q_more: '더 보기',
+      /* 🚨 반송 · 교환 · 오배송 · 수거 — 💬 CS 확인 큰 팝업 (2026-12-16 v20) */
+      r_title: '🚨 반송 · 교환 · 오배송 · 수거',
+      r_sub: '반송·교환·오배송·수거 <b>{n}건</b> · 오늘도 그대로',
+      r_keep: '<b>해결됨</b> 누르기 전까지 <b>매일</b> 그대로 남아요 · 경과일 <b>D+</b> 표시',
+      r_all: '전체', r_hot: '중요', r_old: '{d}부터', r_reply_wait: '답장 대기',
+      r_sec_hot: '중요 · 먼저 처리', r_sec_norm: '보통',
+      r_sec_hot_r: '매일 위에 고정', r_sec_norm_r: '해결되면 사라져요',
+      r_return: '반송', r_change: '교환', r_wrong: '오배송', r_pickup: '수거·배송확인',
+      r_return_s: '주소오타·부재 → 재발송', r_change_s: '사이즈·색 교환',
+      r_wrong_s: '다른 집·분실', r_pickup_s: '기사 미수거·지연',
+      r_reg_open: '＋ 새로 등록 · 사진 · 메모', r_reg_type: '유형은 위에서 고른 걸로',
+      r_reg_fb: '＋ 페북 이름', r_reg_memo: '메모 1줄 — 예: 3번 박스 · 기사님 안 오심',
+      r_reg_photo: '사진', r_reg_add: '등록',
+      r_fb: '💬 페북 채팅', r_resend: '📦 재발송 송장 넣기', r_resend_done: '📦 재발송 송장 넣음',
+      r_done: '✅ 해결됨', r_note: '해결됨 누르기 전까지 매일 이 자리에 남아요',
+      r_claim: '택배사 클레임', r_claim_ph: '예: CJ 1588-1255 수거 재독촉',
+      r_claim_ok: '클레임 메모를 저장했어요',
+      r_day: '일째',
+      r_empty: '아직 등록된 반송·교환·오배송·수거 건이 없어요',
+      r_empty_f: '이 유형은 지금 없어요',
+      r_reg_need: '사진이나 페북 이름, 메모를 넣어 주세요',
+      r_reg_ok: '✅ 반송 보드에 등록했어요',
+      r_done_ok: '✅ 해결됨으로 옮겼어요',
+      r_undo_ok: '↩️ 다시 목록으로 되돌렸어요',
+      r_resend_ok: '📦 재발송 송장 대상에 넣었어요 — 👀 사장 확인에서 검수해요',
+      r_resend_already: '이미 재발송 송장에 넣은 건이에요',
+      r_help: '📖 문제 해결법 · CJ 반품/배송 조회 보기',
+      r_help_cj_t: 'CJ 배송 · 반품 조회',
+      r_help_cj_p: '송장번호를 복사해 CJ대한통운 조회에서 바로 확인해요.',
+      r_help_ret_t: '반송 처리',
+      r_help_ret_p: '새 주소를 고객에게 다시 확인 → 받는분·연락처 고친 뒤 재발송 송장을 넣어요.',
+      r_help_pick_t: '기사 미수거',
+      r_help_pick_p: '수거요청 D+2 가 넘으면 CJ 고객센터 1588-1255 로 수거 재독촉 전화를 넣어요.',
+      r_help_wrong_t: '오배송 · 교환',
+      r_help_wrong_p: '고객 사진을 먼저 확보 → 회수 접수 → 재발송 또는 택배사 보상(클레임)으로 마감해요.',
+      r_help_claim_b: '💰 클레임 메모에 남기기',
+      r_done_list: '✅ 해결됨 {n}건', r_undo: '↩️ 되돌리기',
+      r_st_return: '반송도착|재확인중|재발송 대기|완료',
+      r_st_change: '교환접수|상품도착|재발송',
+      r_st_wrong: '오배송확인|회수접수|재발송',
+      r_st_pickup: '수거요청|수거완료|재발송'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -9016,7 +9356,47 @@ body.dd-role-on > .addjump{display:none !important;}
       empty_pay: 'ไม่มีรายการให้ตรวจการโอน', lock: 'ล็อก (ใส่รหัสใหม่)', gear: 'ตั้งค่า',
       day_n: 'วัน', back: '← ย้อนกลับ', no_name: '(ไม่มีชื่อ)', no_addr: 'ไม่มีที่อยู่',
       amount_ph: 'จำนวนเงิน', photo_n: 'รูป', src_photo: 'รูปที่อยู่', big_photo: 'ดูใหญ่',
-      box_n: 'กล่อง', q_more: 'ดูเพิ่ม'
+      box_n: 'กล่อง', q_more: 'ดูเพิ่ม',
+      r_title: '🚨 ตีกลับ · เปลี่ยน · ส่งผิด · รับคืน',
+      r_sub: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน <b>{n} รายการ</b> · วันนี้ก็ยังอยู่',
+      r_keep: 'กด <b>แก้เสร็จแล้ว</b> ถึงจะหาย · ค้างไว้ <b>ทุกวัน</b> · แสดง <b>D+</b>',
+      r_all: 'ทั้งหมด', r_hot: 'สำคัญ', r_old: 'ตั้งแต่ {d}', r_reply_wait: 'รอตอบ',
+      r_sec_hot: 'สำคัญ · ทำก่อน', r_sec_norm: 'ปกติ',
+      r_sec_hot_r: 'ขึ้นบนทุกวัน', r_sec_norm_r: 'หายเมื่อแก้เสร็จ',
+      r_return: 'ตีกลับ', r_change: 'เปลี่ยนสินค้า', r_wrong: 'ส่งผิด', r_pickup: 'รับคืน·เช็คส่ง',
+      r_return_s: 'ที่อยู่ผิด → ส่งใหม่', r_change_s: 'เปลี่ยนไซซ์/สี',
+      r_wrong_s: 'ส่งผิดบ้าน/หาย', r_pickup_s: 'คนขับไม่มารับ',
+      r_reg_open: '＋ ลงรายการใหม่ · รูป · โน้ต', r_reg_type: 'ใช้ประเภทที่เลือกด้านบน',
+      r_reg_fb: '＋ ชื่อ Facebook', r_reg_memo: 'โน้ต 1 บรรทัด — เช่น กล่อง 3 · คนขับไม่มา',
+      r_reg_photo: 'รูป', r_reg_add: 'ลง',
+      r_fb: '💬 เปิดแชท Facebook', r_resend: '📦 ออกใบปะหน้าส่งใหม่', r_resend_done: '📦 ส่งใบปะหน้าใหม่แล้ว',
+      r_done: '✅ แก้เสร็จแล้ว', r_note: 'อยู่ตรงนี้ทุกวันจนกว่าจะกดแก้เสร็จแล้ว',
+      r_claim: 'เคลมขนส่ง', r_claim_ph: 'เช่น โทรตาม CJ 1588-1255',
+      r_claim_ok: 'บันทึกโน้ตเคลมแล้ว',
+      r_day: 'วัน',
+      r_empty: 'ยังไม่มีรายการตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
+      r_empty_f: 'ตอนนี้ไม่มีรายการประเภทนี้',
+      r_reg_need: 'ใส่รูป ชื่อ Facebook หรือโน้ตก่อน',
+      r_reg_ok: '✅ ลงบอร์ดตีกลับแล้ว',
+      r_done_ok: '✅ ย้ายไปแก้เสร็จแล้ว',
+      r_undo_ok: '↩️ ย้ายกลับเข้ารายการ',
+      r_resend_ok: '📦 เข้าใบปะหน้าส่งใหม่แล้ว — เจ้าของตรวจอีกรอบ',
+      r_resend_already: 'รายการนี้เข้าใบปะหน้าแล้ว',
+      r_help: '📖 วิธีแก้ปัญหา · เช็คพัสดุ CJ ตีกลับ',
+      r_help_cj_t: 'เช็คพัสดุ CJ',
+      r_help_cj_p: 'คัดลอกเลขพัสดุ แล้วเปิดเช็คที่เว็บ CJ ได้เลย',
+      r_help_ret_t: 'งานตีกลับ',
+      r_help_ret_p: 'ถามที่อยู่ใหม่กับลูกค้า → แก้ชื่อ/เบอร์ แล้วออกใบปะหน้าส่งใหม่',
+      r_help_pick_t: 'คนขับไม่มารับ',
+      r_help_pick_p: 'ถ้าขอรับคืนเกิน D+2 ให้โทรตาม CJ 1588-1255',
+      r_help_wrong_t: 'ส่งผิด · เปลี่ยนสินค้า',
+      r_help_wrong_p: 'ขอรูปจากลูกค้าก่อน → รับคืน → ส่งใหม่ หรือเคลมกับขนส่ง',
+      r_help_claim_b: '💰 จดเคลมขนส่ง',
+      r_done_list: '✅ แก้เสร็จแล้ว {n} รายการ', r_undo: '↩️ ย้อนกลับ',
+      r_st_return: 'ตีกลับถึง|ตรวจใหม่|รอส่งใหม่|เสร็จ',
+      r_st_change: 'รับเปลี่ยน|สินค้าถึง|ส่งใหม่',
+      r_st_wrong: 'ตรวจส่งผิด|รับคืน|ส่งใหม่',
+      r_st_pickup: 'ขอรับคืน|รับคืนแล้ว|ส่งใหม่'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -9064,7 +9444,47 @@ body.dd-role-on > .addjump{display:none !important;}
       empty_pay: 'No payment to check', lock: 'Lock (enter PIN again)', gear: 'Settings',
       day_n: 'days', back: '← Back', no_name: '(no name)', no_addr: 'No address',
       amount_ph: 'Amount', photo_n: 'photos', src_photo: 'address photo', big_photo: 'View large',
-      box_n: 'boxes', q_more: 'more'
+      box_n: 'boxes', q_more: 'more',
+      r_title: '🚨 Returns · Exchange · Wrong delivery · Pickup',
+      r_sub: '<b>{n}</b> return / exchange / wrong / pickup items · still here today',
+      r_keep: 'Stays <b>every day</b> until you press <b>Solved</b> · days shown as <b>D+</b>',
+      r_all: 'All', r_hot: 'Important', r_old: 'since {d}', r_reply_wait: 'Waiting reply',
+      r_sec_hot: 'Important · do first', r_sec_norm: 'Normal',
+      r_sec_hot_r: 'pinned on top daily', r_sec_norm_r: 'gone when solved',
+      r_return: 'Return', r_change: 'Exchange', r_wrong: 'Wrong delivery', r_pickup: 'Pickup · delivery check',
+      r_return_s: 'Bad address → resend', r_change_s: 'Size or colour swap',
+      r_wrong_s: 'Other house · lost', r_pickup_s: 'Driver no-show · delay',
+      r_reg_open: '＋ New item · photo · note', r_reg_type: 'uses the type picked above',
+      r_reg_fb: '＋ Facebook name', r_reg_memo: 'One-line note — e.g. box 3 · driver didn’t come',
+      r_reg_photo: 'Photo', r_reg_add: 'Add',
+      r_fb: '💬 FB chat', r_resend: '📦 Add resend invoice', r_resend_done: '📦 Resend invoice added',
+      r_done: '✅ Solved', r_note: 'Stays here every day until you press Solved',
+      r_claim: 'Carrier claim', r_claim_ph: 'e.g. call CJ 1588-1255 for pickup',
+      r_claim_ok: 'Claim note saved',
+      r_day: 'days',
+      r_empty: 'No returns, exchanges, wrong deliveries or pickups yet',
+      r_empty_f: 'Nothing of this type right now',
+      r_reg_need: 'Add a photo, a Facebook name or a note',
+      r_reg_ok: '✅ Added to the return board',
+      r_done_ok: '✅ Moved to solved',
+      r_undo_ok: '↩️ Put back in the list',
+      r_resend_ok: '📦 Sent to the resend invoice list — the owner still checks it',
+      r_resend_already: 'Already on the resend invoice list',
+      r_help: '📖 How to fix · CJ tracking',
+      r_help_cj_t: 'CJ delivery · return tracking',
+      r_help_cj_p: 'Copy the tracking number and check it on the CJ site.',
+      r_help_ret_t: 'Return handling',
+      r_help_ret_p: 'Ask the customer for the new address → fix name and phone → add the resend invoice.',
+      r_help_pick_t: 'Driver no-show',
+      r_help_pick_p: 'If pickup is past D+2, call CJ 1588-1255 to chase it.',
+      r_help_wrong_t: 'Wrong delivery · exchange',
+      r_help_wrong_p: 'Get the customer photo first → collect → resend or close with a carrier claim.',
+      r_help_claim_b: '💰 Note it in the claim box',
+      r_done_list: '✅ Solved {n}', r_undo: '↩️ Undo',
+      r_st_return: 'Returned|Rechecking|Ready to resend|Done',
+      r_st_change: 'Requested|Item arrived|Resend',
+      r_st_wrong: 'Checking|Collected|Resend',
+      r_st_pickup: 'Pickup asked|Picked up|Resend'
     }
   };
   function R(k) {
@@ -9346,6 +9766,42 @@ body.dd-role-on > .addjump{display:none !important;}
   /* ── 동작 (data-act) ──────────────────────────────────── */
   function drAct(act, id, el) {
     var c = id ? drFind(id) : null;
+    /* ── 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (v20) ───────────── */
+    if (act === 'rcs') {                 /* 💬 CS 확인 타일 → 큰 팝업 열기/닫기 */
+      RPOP = !RPOP; RHELP = false; RDONE = false;
+      if (RPOP) { STAB = ''; OTAB = ''; OPEN = {}; }   /* 뒤에는 클린 첫 화면 */
+      drRefresh();
+      return;
+    }
+    if (act === 'rclose') { rCloseSheet(); return; }
+    if (act === 'rfilt') {               /* 전체 / 중요 / 12/14부터 / 유형 */
+      var rf = el.getAttribute('data-filt') || '';
+      RFILT = (RFILT === rf) ? '' : rf;
+      if (RKINDS.indexOf(RFILT) >= 0) RTYPE = RFILT;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'rregopen') {            /* 빠른 등록 접기/펼치기 */
+      RREG = !RREG;
+      drSheetPaint();
+      if (RREG) setTimeout(function () {
+        var b0 = $('dRFb');
+        if (b0) { try { b0.focus({ preventScroll: true }); } catch (e) {} }
+      }, 60);
+      return;
+    }
+    if (act === 'rpick') { var rf2 = $('dRFile'); if (rf2) rf2.click(); return; }
+    if (act === 'rclear') { rPend = []; rPaintPend(); return; }
+    if (act === 'radd') { rAddItem(); return; }
+    if (act === 'rhelp') { RHELP = !RHELP; drSheetPaint(); return; }
+    if (act === 'rdone-list') { RDONE = !RDONE; drSheetPaint(); return; }
+    if (act === 'rreply') {              /* 💬 답장 대기 — 기존 CS 손님 목록 */
+      RPOP = false; RHELP = false;
+      if (ROLE === 'staff') STAB = 'cs'; else OTAB = 'cs';
+      OPEN = {};
+      drRefresh();
+      return;
+    }
     if (act === 'tab') {                 /* 직원 보드 — 한 번 더 누르면 접힘 */
       var b = el.getAttribute('data-board');
       STAB = (STAB === b) ? '' : b;
@@ -9377,6 +9833,38 @@ body.dd-role-on > .addjump{display:none !important;}
       bclose: 1
     };
     if (!c && !NOID[act]) { return; }
+
+    /* ── 🚨 반송 팝업 카드 안 (id 가 있는 동작) ──────────────── */
+    if (act === 'rstage') {              /* 단계 막대 — 한 번 누르면 그 단계로, 지금 단계면 다음으로 */
+      var si = Number(el.getAttribute('data-i'));
+      var steps = rSteps(c.rkind);
+      if (!isFinite(si)) return;
+      si = Math.max(0, Math.min(steps.length - 1, Math.round(si)));
+      if (si === rStage(c) && si < steps.length - 1) si = si + 1;
+      drSave(c.id, { rstage: si });
+      toast('🔄 ' + steps[si]);
+      return;
+    }
+    if (act === 'rdone') {               /* ✅ 해결됨 — doneAt 기록 → 목록에서 내려간다 */
+      drSave(c.id, {
+        doneAt: nowISO(), csDoneAt: nowISO(), cs: 'done',
+        rstage: rSteps(c.rkind).length - 1
+      });
+      toast(R('r_done_ok'));
+      return;
+    }
+    if (act === 'rundone') {             /* ↩️ 되돌리기 — 다시 매일 목록으로 */
+      drSave(c.id, { doneAt: null, csDoneAt: null, cs: 'todo' });
+      toast(R('r_undo_ok'));
+      return;
+    }
+    if (act === 'rfb') {                 /* 💬 페북 채팅 */
+      drOpenUrl(drFbUrl(c));
+      if (String(c.threadId || c.thread || '') === '' && !drFbPageCfg()) toast(R('fb_none'));
+      else toast(R('fb_open'));
+      return;
+    }
+    if (act === 'rresend') { rResend(c); return; }
 
     if (act === 'copy') {                 /* 📋 추천 답장 복사 (화면에서 고친 문구 우선) */
       var card = el.closest ? el.closest('.d-who') : null;
@@ -9578,6 +10066,375 @@ body.dd-role-on > .addjump{display:none !important;}
     }
   }
 
+  /* ═══════════════════════════════════════════════════════════════════════
+     🚨 반송 · 교환 · 오배송 · 수거 — 💬 CS 확인 큰 팝업 (2026-12-16 v20)
+     ───────────────────────────────────────────────────────────────────────
+     · 지원님이 승인한 시안(`_tests/return_preview/`) 그대로: 94% 너비 · 91vh 시트.
+     · 자료는 기존 CS 문서(`fbcs_cs_*`)에 필드만 더한다 (새 저장 키를 만들지 않는다):
+         rkind   'return' | 'change' | 'wrong' | 'pickup'  (반송·교환·오배송·수거)
+         since   접수일 'YYYY-MM-DD' — D+ 경과일 계산 기준
+         rstage  지금 단계 (단계 막대 한 탭으로 바뀜)
+         doneAt  해결됨 시각 — **없으면 매일 그대로 남는다**
+         claim   택배사 클레임 메모(사장) · resendId 재발송 송장으로 복제한 고객 id
+       `kind` 는 사진 갈래(photoInfo)가 이미 쓰고 있어 건드리지 않는다.
+     · 해결됨(doneAt) 이 없는 건은 🌙 오늘 마감 · 📄 송장 엑셀 · 🧹 새 작업 어느 것도
+       지우지 않는다(그 셋은 송장 대상 고객만 본다) — 날짜가 바뀌어도 그대로 남는다.
+     ═══════════════════════════════════════════════════════════════════════ */
+  var RKINDS = ['return', 'change', 'wrong', 'pickup'];
+  var RKIND_ICON = { return: '🔄', change: '🔁', wrong: '⚠️', pickup: '🚚' };
+  var RPOP = false;             /* 큰 팝업 열림 */
+  var RFILT = '';               /* '' 전체 | hot 중요 | old D+2 이상 | 유형 */
+  var RTYPE = 'return';         /* 새로 등록할 유형 (마지막으로 고른 유형) */
+  var RREG = false;             /* 빠른 등록 펼침 */
+  var RHELP = false;            /* 하단 해결법 펼침 */
+  var RDONE = false;            /* 해결됨 목록 펼침 */
+  var rPend = [];               /* 등록할 사진 */
+
+  function rAll() { return csRecords().filter(function (c) { return RKINDS.indexOf(c.rkind) >= 0; }); }
+  function rOpenList() { return rAll().filter(function (c) { return !c.doneAt; }); }
+  function rDoneList() { return rAll().filter(function (c) { return !!c.doneAt; }); }
+  function rSince(c) {          /* 접수일 — since 가 없던 건은 접수 시각으로 */
+    var s = String(c.since || '').slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      var d = new Date(s + 'T00:00:00');
+      if (!isNaN(d.getTime())) return s;
+    }
+    var d2 = new Date(c.csAt || c.addedAt || '');
+    return isNaN(d2.getTime()) ? todayStr() : dateStr(d2);
+  }
+  function rAge(c) {            /* D+ 경과일 (날짜 기준 — 당일이면 0) */
+    var t0 = parseDate(rSince(c)).getTime();
+    if (isNaN(t0)) return 0;
+    var n = new Date();
+    var t1 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+    return Math.max(0, Math.round((t1 - t0) / 86400000));
+  }
+  /* 중요 판정: 오배송(분실·다른 집)이거나 D+2 이상 — 시안의 자동 판정 규칙 */
+  function rHot(c) { return c.rkind === 'wrong' || rAge(c) >= 2; }
+  function rHotN() { return rOpenList().filter(rHot).length; }
+  function rSteps(kind) {
+    var k = RKINDS.indexOf(kind) >= 0 ? kind : 'return';
+    return String(R('r_st_' + k)).split('|');
+  }
+  function rStage(c) {
+    var n = rSteps(c.rkind).length;
+    var i = Number(c.rstage);
+    if (!isFinite(i) || i < 0) i = 0;
+    return Math.min(n - 1, Math.round(i));
+  }
+  function rSort(list) {
+    return list.slice().sort(function (a, b) {
+      var ha = rHot(a) ? 1 : 0, hb = rHot(b) ? 1 : 0;
+      if (ha !== hb) return hb - ha;
+      return rAge(b) - rAge(a);
+    });
+  }
+  function rFilt() {
+    var list = rOpenList();
+    if (RFILT === 'hot') list = list.filter(rHot);
+    else if (RFILT === 'old') list = list.filter(function (c) { return rAge(c) >= 2; });
+    else if (RKINDS.indexOf(RFILT) >= 0) list = list.filter(function (c) { return c.rkind === RFILT; });
+    return rSort(list);
+  }
+  function rOldSince() {        /* '12/14부터' 칩에 쓸 가장 오래된 접수일 */
+    var old = rOpenList().filter(function (c) { return rAge(c) >= 2; });
+    if (!old.length) return '';
+    old.sort(function (a, b) { return rAge(b) - rAge(a); });
+    return mmdd(rSince(old[0]));
+  }
+  function rKindLabel(k) { return RKIND_ICON[k] + ' ' + R('r_' + k); }
+
+  /* 새 CS 문서 — 이 기기(localStorage) + 클라우드(fbcs_cs_*) */
+  function rPut(id, rec) {
+    try { lsSet(K_CS_ITEM + id, JSON.stringify(rec)); }
+    catch (e) { toast(L3('저장하지 못했어요 — 기기 공간을 확인해 주세요', 'บันทึกไม่ได้ — ตรวจที่ว่างในเครื่อง', 'Could not save — check device storage')); return false; }
+    var ids = readJSON(K_CS_IDS, []);
+    if (!Array.isArray(ids)) ids = [];
+    if (ids.indexOf(id) < 0) {
+      ids.push(id);
+      try { lsSet(K_CS_IDS, JSON.stringify(ids)); } catch (e2) {}
+    }
+    renderAll();
+    return true;
+  }
+
+  /* ── 등록 ─────────────────────────────────────────────── */
+  function rAddItem() {
+    var fb = ($('dRFb') && $('dRFb').value || '').trim();
+    var memo = ($('dRMemo') && $('dRMemo').value || '').trim();
+    if (!fb && !memo && !rPend.length) { toast(R('r_reg_need')); return; }
+    var kind = (RKINDS.indexOf(RFILT) >= 0) ? RFILT : RTYPE;
+    var id = 'cs_' + Date.now();
+    var rec = {
+      id: id, kind: 'cs', fb: fb, name: '', issue: memo, note: '',
+      photos: rPend.map(function (p) { return { kind: 'cs', src: p.src }; }),
+      csNeed: true, cs: 'todo', csAt: nowISO(), csDoneAt: null,
+      rkind: kind, since: todayStr(), rstage: 0, doneAt: null, claim: ''
+    };
+    if (!rPut(id, rec)) return;
+    RTYPE = kind;
+    rPend = [];
+    if ($('dRFb')) $('dRFb').value = '';
+    if ($('dRMemo')) $('dRMemo').value = '';
+    rPaintPend();
+    toast(R('r_reg_ok'));
+  }
+  function rAddPhotos(files) {
+    var arr = Array.prototype.slice.call(files || []).filter(function (f) { return f && /^image\//.test(f.type || ''); });
+    if (!arr.length) return;
+    var room = 4 - rPend.length;
+    if (room <= 0) { toast(L3('사진은 4장까지', 'สูงสุด 4 รูป', 'Up to 4 photos')); return; }
+    if (arr.length > room) arr = arr.slice(0, room);
+    var left = arr.length;
+    arr.forEach(function (f) {
+      resizePhoto(f).then(function (got) {
+        if (got) rPend.push({ src: got.full, thumb: got.thumb });
+        if (--left <= 0) rPaintPend();
+      }).catch(function () { if (--left <= 0) rPaintPend(); });
+    });
+  }
+  function rPaintPend() {
+    var box = $('dRShots');
+    if (!box) return;
+    box.innerHTML = rPend.map(function (p) {
+      return '<img src="' + drEsc(p.thumb || p.src) + '" alt="" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
+    }).join('') + (rPend.length ? '<button type="button" class="r-clear" data-act="rclear">✕ ' +
+      L3('비우기', 'ล้าง', 'Clear') + '</button>' : '');
+  }
+
+  /* 📦 재발송 송장 넣기 (사장) — 이 고객을 👀 사장 확인/송장 대상 목록에 복제 */
+  function rResend(c) {
+    if (c.resendId) { toast(R('r_resend_already')); return; }
+    var id = 're' + Date.now().toString(36);
+    var photos = drPhotos(c).map(function (p) { return { kind: 'addr', src: p.src }; });
+    var rec = {
+      id: id, manual: true, kind: 'addr',
+      fb: String(c.fb || ''), name: String(c.name || c.fb || ''),
+      phone: String(c.phone || DEF_PHONE), address: String(c.address || ''),
+      zip: String(c.zip || ''), msg: String(c.msg || DEF_MSG),
+      photos: photos, approved: false, hold: false, ownerAt: null,
+      addedAt: nowISO(), resendOf: c.id, resendKind: c.rkind
+    };
+    try { lsSet(K_ITEM + id, JSON.stringify(rec)); }
+    catch (e) { toast(L3('저장하지 못했어요 — 기기 공간을 확인해 주세요', 'บันทึกไม่ได้ — ตรวจที่ว่างในเครื่อง', 'Could not save — check device storage')); return; }
+    var ids = readJSON(K_NEWIDS, []);
+    if (!Array.isArray(ids)) ids = [];
+    if (ids.indexOf(id) < 0) {
+      ids.push(id);
+      try { lsSet(K_NEWIDS, JSON.stringify(ids)); } catch (e2) {}
+    }
+    drSave(c.id, { resendId: id, resendAt: nowISO() });
+    toast(R('r_resend_ok'));
+  }
+
+  /* ── 그리기 ─────────────────────────────────────────────── */
+  function rCloseSheet() {
+    RPOP = false; RHELP = false; RDONE = false;
+    drSheetPaint();
+    drRefresh();
+  }
+  function drSheetPaint() {
+    var root = $('ddRole');
+    if (!root) return;
+    var cur = $('dRScrim');
+    if (!RPOP) {
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      try { document.body.classList.remove('dd-sheet-on'); } catch (e) {}
+      return;
+    }
+    if (!cur || cur.parentNode !== root) { drSheetOpen(); return; }
+    /* 머리·칩·목록만 다시 그린다 — 등록 칸에 치던 글자는 남긴다 */
+    var sub = $('dRSub'); if (sub) sub.innerHTML = R('r_sub').replace('{n}', rOpenList().length);
+    var cnt = $('dRCounts'); if (cnt) cnt.innerHTML = rCounts();
+    var fl = $('dRFilters'); if (fl) fl.innerHTML = rFilters();
+    var ls = $('dRList'); if (ls) ls.innerHTML = rList();
+    var ty = $('dRType'); if (ty) ty.textContent = rKindLabel(RTYPE);
+    var hp = $('dRHelp'); if (hp) hp.className = 'r-help' + (RHELP ? ' open' : '');
+    var rg = $('dRRegBox'); if (rg) rg.className = 'r-reg' + (RREG ? ' open' : '');
+  }
+  function drSheetOpen() {
+    var root = $('ddRole');
+    if (!root) return;
+    var old = $('dRScrim');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = document.createElement('div');
+    wrap.className = 'd-scrim';
+    wrap.id = 'dRScrim';
+    wrap.innerHTML =
+      '<section class="d-sheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('r_title')) + '">' +
+        '<div class="r-h">' +
+          '<div class="r-top"><div class="r-t">' +
+            '<span class="r-title">' + R('r_title') + '</span>' +
+            '<span class="r-sub" id="dRSub"></span>' +
+          '</div><button type="button" class="r-x" data-act="rclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
+          '<div class="r-keep">' + R('r_keep') + '</div>' +
+          '<div class="r-counts" id="dRCounts"></div>' +
+        '</div>' +
+        '<div class="r-b">' +
+          '<div class="r-filters" id="dRFilters"></div>' +
+          '<div class="r-reg" id="dRRegBox">' +
+            '<button type="button" class="r-reg-h" data-act="rregopen">' +
+              '<span>' + R('r_reg_open') + '</span><em id="dRType"></em></button>' +
+            '<div class="r-reg-b">' +
+              '<div class="r-reg-row">' +
+                '<button type="button" class="r-shot" data-act="rpick">📷<i>' + R('r_reg_photo') + '</i></button>' +
+                '<label class="r-f2"><span>' + R('r_reg_fb') + '</span>' +
+                '<input id="dRFb" type="text" autocomplete="off" spellcheck="false" /></label>' +
+              '</div>' +
+              '<div class="r-reg-row">' +
+                '<input id="dRMemo" class="r-memo" type="text" autocomplete="off" placeholder="' + drEsc(R('r_reg_memo')) + '" />' +
+                '<button type="button" class="r-add" data-act="radd">' + R('r_reg_add') + '</button>' +
+              '</div>' +
+              '<div class="r-shots" id="dRShots"></div>' +
+              '<input type="file" id="dRFile" accept="image/*" multiple style="display:none" />' +
+            '</div>' +
+          '</div>' +
+          '<div id="dRList"></div>' +
+        '</div>' +
+        rHelpHtml() +
+      '</section>';
+    root.appendChild(wrap);
+    try { document.body.classList.add('dd-sheet-on'); } catch (e) {}
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) rCloseSheet(); });
+    var file = $('dRFile');
+    if (file) file.addEventListener('change', function () { rAddPhotos(file.files); file.value = ''; });
+    var sh = wrap.querySelector('.d-sheet');
+    if (sh) sh.addEventListener('change', function (ev) {
+      var tg = ev.target;
+      var cid = tg && tg.getAttribute ? tg.getAttribute('data-claim') : null;
+      if (cid) {
+        drSave(cid, { claim: String(tg.value || '').trim() });
+        toast(R('r_claim_ok'));
+      }
+    });
+    drSheetPaint();
+    rPaintPend();
+  }
+
+  function rCounts() {
+    var list = rOpenList();
+    var oldN = list.filter(function (c) { return rAge(c) >= 2; }).length;
+    var oldD = rOldSince();
+    var h = '<button type="button" class="r-cnt' + (RFILT === '' ? ' on' : '') + '" data-act="rfilt" data-filt="">' +
+      '<b>' + list.length + '</b>' + R('r_all') + '</button>';
+    h += '<button type="button" class="r-cnt hot' + (RFILT === 'hot' ? ' on' : '') + '" data-act="rfilt" data-filt="hot">' +
+      '<i></i><b>' + list.filter(rHot).length + '</b>' + R('r_hot') + '</button>';
+    if (oldN) {
+      h += '<button type="button" class="r-cnt' + (RFILT === 'old' ? ' on' : '') + '" data-act="rfilt" data-filt="old">' +
+        '<b>' + oldN + '</b>' + R('r_old').replace('{d}', oldD) + '</button>';
+    }
+    h += '<button type="button" class="r-cnt cs" data-act="rreply">💬 ' + R('r_reply_wait') + ' <b>' + drCs().length + '</b></button>';
+    return h;
+  }
+  function rFilters() {
+    var list = rOpenList();
+    return RKINDS.map(function (k) {
+      var n = list.filter(function (c) { return c.rkind === k; }).length;
+      return '<button type="button" class="r-ft' + (RFILT === k ? ' on' : '') + '" data-act="rfilt" data-filt="' + k + '">' +
+        '<span class="r-ftr"><span class="fi">' + RKIND_ICON[k] + '</span>' +
+        '<span class="fl">' + R('r_' + k) + '</span><span class="fn">' + n + '</span></span>' +
+        '<span class="fs">' + R('r_' + k + '_s') + '</span></button>';
+    }).join('');
+  }
+  function rList() {
+    var list = rFilt();
+    var h = '';
+    var hot = list.filter(rHot);
+    var norm = list.filter(function (c) { return !rHot(c); });
+    if (hot.length) {
+      h += '<div class="r-sec"><b><i></i>' + R('r_sec_hot') + '</b><em>' + hot.length + '</em>' +
+        '<span>' + R('r_sec_hot_r') + '</span></div>';
+      hot.forEach(function (c) { h += rCard(c); });
+    }
+    if (norm.length) {
+      h += '<div class="r-sec"><b>' + R('r_sec_norm') + '</b><em>' + norm.length + '</em>' +
+        '<span>' + R('r_sec_norm_r') + '</span></div>';
+      norm.forEach(function (c) { h += rCard(c); });
+    }
+    if (!list.length) h += '<div class="r-empty">' + (RFILT ? R('r_empty_f') : R('r_empty')) + '</div>';
+    var done = rDoneList();
+    if (done.length) {
+      h += '<div class="r-dbox"><button type="button" class="r-dh" data-act="rdone-list">' +
+        R('r_done_list').replace('{n}', done.length) + '<span class="ar">' + (RDONE ? '▴' : '▾') + '</span></button>';
+      if (RDONE) {
+        h += '<div class="r-dlist">';
+        done.slice().sort(function (a, b) { return String(b.doneAt).localeCompare(String(a.doneAt)); }).forEach(function (c) {
+          h += '<article class="r-card d"><div class="r-ctop"><span class="r-type">' + drEsc(rKindLabel(c.rkind)) + '</span>' +
+            '<span class="r-dplus">D+' + rAge(c) + '<small>' + R('r_day') + '</small></span></div>' +
+            '<div class="r-name">' + drEsc(String(c.fb || c.name || '').trim() || R('no_name')) + '</div>' +
+            (String(c.issue || '').trim() ? '<div class="r-meta">' + drEsc(String(c.issue).trim()) + '</div>' : '') +
+            '<button type="button" class="r-undo" data-act="rundone" data-id="' + drEsc(c.id) + '">' + R('r_undo') + '</button></article>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+  function rCard(c) {
+    var owner = (ROLE === 'owner');
+    var hot = rHot(c);
+    var steps = rSteps(c.rkind);
+    var st = rStage(c);
+    var name = String(c.fb || c.name || '').trim() || R('no_name');
+    var memo = String(c.issue || c.raw || '').trim();
+    var ph = drPhotos(c);
+    var h = '<article class="r-card' + (hot ? ' hot' : '') + '" data-id="' + drEsc(c.id) + '">';
+    h += '<div class="r-ctop">' +
+      (hot ? '<span class="r-flag"><i></i>' + R('r_hot') + '</span>' : '') +
+      '<span class="r-type' + (c.rkind === 'change' ? ' g' : '') + '">' + drEsc(rKindLabel(c.rkind)) + '</span>' +
+      '<span class="r-dplus">D+' + rAge(c) + '<small>' + R('r_day') + '</small></span></div>';
+    h += '<div class="r-name">' + drEsc(name) + '</div>';
+    h += '<div class="r-meta">' + drEsc(mmdd(rSince(c)) + ' · ' + (memo || R('r_' + c.rkind))) + '</div>';
+    if (ph.length) {
+      h += '<div class="r-shots2">';
+      ph.slice(0, 3).forEach(function (p) {
+        h += '<img src="' + drEsc(thumbOf(c, p.src)) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
+      });
+      if (ph.length > 3) h += '<span class="more">+' + (ph.length - 3) + '</span>';
+      h += '</div>';
+    }
+    h += '<div class="r-steps">' + steps.map(function (s, i) {
+      return '<button type="button" class="' + (i === st ? 'on' : (i === st + 1 ? 'next' : 'dim')) + '" ' +
+        'data-act="rstage" data-id="' + drEsc(c.id) + '" data-i="' + i + '">' + drEsc(s) + '</button>';
+    }).join('') + '</div>';
+    if (owner) {
+      h += '<label class="r-claim"><span>💰 ' + R('r_claim') + '</span>' +
+        '<input type="text" data-claim="' + drEsc(c.id) + '" value="' + drEsc(String(c.claim || '')) + '" placeholder="' + drEsc(R('r_claim_ph')) + '" /></label>';
+    }
+    h += '<div class="r-acts' + (owner ? '' : ' one') + '">' +
+      '<button type="button" class="r-fb" data-act="rfb" data-id="' + drEsc(c.id) + '">' + R('r_fb') + '</button>' +
+      (owner ? '<button type="button" class="r-ship' + (c.resendId ? ' done' : '') + '" data-act="rresend" data-id="' + drEsc(c.id) + '">' +
+        (c.resendId ? R('r_resend_done') : R('r_resend')) + '</button>' : '') +
+      '</div>';
+    h += '<button type="button" class="r-done" data-act="rdone" data-id="' + drEsc(c.id) + '">' + R('r_done') + '</button>';
+    h += '<div class="r-cnote">' + R('r_note') + '</div>';
+    h += '</article>';
+    return h;
+  }
+  function rHelpHtml() {
+    function item(icon, ttl, txt, link) {
+      return '<div class="r-hi"><span class="hn">' + icon + '</span><div class="hc"><b>' + ttl + '</b><p>' + txt + '</p>' + link + '</div></div>';
+    }
+    return '<div class="r-help" id="dRHelp">' +
+      '<button type="button" class="r-help-h" data-act="rhelp"><span>' + R('r_help') + '</span><span class="ar">▾</span></button>' +
+      '<div class="r-help-b">' +
+        item('📦', R('r_help_cj_t'), R('r_help_cj_p'),
+          '<a class="mini" href="https://trace.cjlogistics.com/" target="_blank" rel="noopener noreferrer">trace.cjlogistics.com ↗</a>') +
+        item('🔄', R('r_help_ret_t'), R('r_help_ret_p'), '<span class="mini">' + R('r_resend') + '</span>') +
+        item('🚚', R('r_help_pick_t'), R('r_help_pick_p'), '<a class="mini warn" href="tel:15881255">☎️ 1588-1255</a>') +
+        item('⚠️', R('r_help_wrong_t'), R('r_help_wrong_p'), '<span class="mini warn">' + R('r_help_claim_b') + '</span>') +
+      '</div></div>';
+  }
+
+  /* Esc 로 큰 팝업 닫기 (확대 사진이 열려 있으면 사진이 먼저 닫힌다) */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
+    var z = $('zoom');
+    if (z && z.classList.contains('open')) return;
+    if (RPOP) rCloseSheet();
+  });
+
   /* ── 머리 ─────────────────────────────────────────────── */
   function drHead() {
     var owner = ROLE === 'owner';
@@ -9605,11 +10462,17 @@ body.dd-role-on > .addjump{display:none !important;}
       '<div id="dStaffLists"></div>' + drInputBox();
   }
 
-  /* 3개 큰 보드 타일 (직원 d-act=tab · 사장 d-act=otab) */
+  /* 3개 큰 보드 타일 (직원 d-act=tab · 사장 d-act=otab)
+     · 💬 CS 확인 만 큰 팝업(data-act=rcs)을 연다 (v20) — 모서리에 ● 중요 N 코랄 배지 */
   function drTileBtns(act, cur) {
     var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
-    var h = '';
-    [['cs', '💬', 'b_cs'], ['keep', '📦', 'b_keep'], ['ship', '🚚', 'b_ship']].forEach(function (b) {
+    var hot = rHotN();
+    var h = '<button type="button" class="d-tile' + (RPOP ? ' on' : '') + '" data-act="rcs" data-board="cs" ' +
+      'aria-expanded="' + (RPOP ? 'true' : 'false') + '">' +
+      '<span class="tic">💬</span><span class="tn">' + n.cs + '</span>' +
+      '<span class="tl">' + R('b_cs') + '</span>' +
+      (hot ? '<span class="d-tflag"><i></i>' + drEsc(R('r_hot')) + ' ' + hot + '</span>' : '') + '</button>';
+    [['keep', '📦', 'b_keep'], ['ship', '🚚', 'b_ship']].forEach(function (b) {
       h += '<button type="button" class="d-tile' + (cur === b[0] ? ' on' : '') + '" data-act="' + act +
         '" data-board="' + b[0] + '" aria-expanded="' + (cur === b[0] ? 'true' : 'false') + '">' +
         '<span class="tic">' + b[1] + '</span><span class="tn">' + n[b[0]] + '</span>' +
@@ -9795,7 +10658,7 @@ body.dd-role-on > .addjump{display:none !important;}
       else tiles.innerHTML = '';
     }
     if (hint) {
-      hint.hidden = !showBoards || !!OTAB;
+      hint.hidden = !showBoards || !!OTAB || RPOP;
       hint.textContent = R('hint_owner');
     }
     if (lists) {
@@ -10042,15 +10905,27 @@ body.dd-role-on > .addjump{display:none !important;}
       var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
       Array.prototype.forEach.call(root.querySelectorAll('.d-tile'), function (b) {
         var k = b.getAttribute('data-board');
-        b.classList.toggle('on', k === STAB);
-        b.setAttribute('aria-expanded', k === STAB ? 'true' : 'false');
+        var on = (k === 'cs') ? (RPOP || STAB === 'cs') : (k === STAB);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
         var tn = b.querySelector('.tn');
         if (tn && n[k] !== undefined) tn.textContent = String(n[k]);
         var tl = b.querySelector('.tl');
         if (tl) tl.textContent = R('b_' + k);
+        /* 💬 CS 확인 모서리의 ● 중요 N 코랄 배지 (v20) */
+        if (k === 'cs') {
+          var fl = b.querySelector('.d-tflag');
+          var hc = rHotN();
+          if (hc) {
+            if (!fl) { fl = document.createElement('span'); fl.className = 'd-tflag'; b.appendChild(fl); }
+            fl.innerHTML = '<i></i>' + drEsc(R('r_hot')) + ' ' + hc;
+          } else if (fl && fl.parentNode) {
+            fl.parentNode.removeChild(fl);
+          }
+        }
       });
       var hint = root.querySelector('.d-hint');
-      if (hint) { hint.hidden = !!STAB; hint.textContent = R('hint_staff'); }
+      if (hint) { hint.hidden = !!(STAB || RPOP); hint.textContent = R('hint_staff'); }
       var lh = $('dStaffLists');
       if (lh) lh.innerHTML = drStaffLists();
     } else {
@@ -10077,6 +10952,8 @@ body.dd-role-on > .addjump{display:none !important;}
     /* 아래 바 */
     var old = root.querySelector('.d-bar');
     if (old) old.outerHTML = drBar();
+    /* 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (열려 있으면 내용만 맞춘다) */
+    drSheetPaint();
   }
 
   /* ── AI 테스트: 기존 화면(#mode-ai)을 그대로 담아 쓴다 ────────── */
@@ -10260,6 +11137,8 @@ body.dd-role-on > .addjump{display:none !important;}
     OTAB = '';
     PICKL = {};
     OPEN = {};
+    RPOP = false; RREG = false; RHELP = false; RDONE = false;
+    RFILT = ''; RTYPE = 'return';
     built = '';
     drBuild();
   }
