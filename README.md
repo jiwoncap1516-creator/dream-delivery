@@ -183,11 +183,29 @@
   사진이 읽히는지 확인해 주세요. 브라우저에서 `Failed to fetch`가 뜨면 OpenAI가 브라우저 직접 호출을
   막는 것이므로, 그때는 중계 서버나 피클 경유 방식으로 바꿔야 합니다.
 
-### CJ 송장 이름 규칙 (`cjName`)
+### CJ 송장 이름 규칙 (`cjName`) — 2026-12-16 지원님 지시로 새로 정리 (sw v19)
 
-- 한 글자 이름은 뒤에 `님`을 붙여 두 글자로 — `넨` → `넨님`
-- 이름이 태국어면 페이스북 영문 앞이름으로 — `ลูบี่` → `Noyna`
-- 이름이 비면 페이스북 이름, 그것도 없으면 `고객님`
+지원님 요청: "태국어가 이름이 길면 페이스북 앞부분 5글자 정도로 대체, 태국어 이름은 최대 3자만 입력,
+이름이 하나면 무조건 님 붙이는 거 — 이게 자동으로 안 돼?"
+
+| 이름(`받는분`) | 송장에 들어가는 이름 |
+| --- | --- |
+| 태국어 (예: `จันทรพร`) + 페북 있음 | 페북 앞이름 **영문/한글 5글자** — `Jantraporn Masosot` → `Jantr` · `Jiffy Onnum` → `Jiffy` · `Waraphon Ice` → `Warap` · `Natthawadee Patty` → `Natth` · `N Nuchjaree Nuch` → `Nuchj`(한 글자 낱자는 건너뛰고 다음 단어) |
+| 태국어 + 페북도 태국어뿐 (`สุวิตรา เฮืองฮุง`) | 태국어 공백 빼고 **3글자** — `สุวิต` (소리표시는 떼어 놓지 않는다) |
+| 태국어 + 페북 없음 | 그 이름 3글자까지 |
+| 이름이 비었을 때 | 페북 앞 5글자, 페북도 비면 `고객님` |
+| 한 글자 (`넨` · `수` · `A`) | 뒤에 `님` — `넨님` · `수님` · `A님` |
+| 보통 이름 (`라리타` · `아이스` · `심나은` · `Somboon` · `Nok`) | 그대로 (5글자로 줄이지 않는다) |
+| 이름이 페북 전체 이름을 그대로 복사한 경우 | 페북 쪽 표기로 앞이름만 — `Somboon Karuram` → `Somboon` |
+
+- 태국어가 남는 이름은 **어느 경로로 오든 3글자까지**로 잘립니다.
+- `cjName` 한 곳만 고쳤기 때문에 CJ 엑셀 · 엑셀/CSV 명단 미리보기 · AI 테스트 탭이 모두 같은 규칙입니다.
+- **아침 출고 스캔**(`work/morning-dispatch/build_dispatch.py` 의 `cj_name`)도 같은 규칙으로 맞췄습니다.
+  두 곳이 같은 답을 내는지는 같은 표로 검사합니다 — `_tests/cj_name_cases.json` · `_tests/cj_name_unit.py`.
+- 검증: `python3 _tests/cj_name_unit.py` (26건 × 앱 JS · 빌드된 index.html · 아침 스캔 Python 3곳 모두 같은 답),
+  `python3 _tests/cj_name_e2e.py` (Firebase 막고 사장 3535 → 📄 CJ 송장 접수 → 엑셀 22열 확인:
+  `Jiffy` · `Jantr` · `넨님` · `라리타` · `สุวิต` · `고객님`), `role_v17.py` · `fb_url_v18.py` · `role_split.py` 회귀 통과.
+  ※ 이 환경에서는 Chromium 실행에 `LD_LIBRARY_PATH=/workspace/.local/chromedeps/usr/lib/x86_64-linux-gnu` 가 필요합니다.
 
 ### 송장 파일
 
@@ -277,6 +295,9 @@ build.py              index.html 빌드 (python3 build.py)
 _tests/role_split.py  직원·사장 화면 점검 (Firebase 막고 이 기기만 · Playwright · 한/태/영 · 390/320px)
 _tests/role_v17.py    v17 점검 — 접힘 첫 화면 · 추천 답장/복사/페북 채팅 · 사장 한국어 뜻·피클 답변 시키기
 _tests/fb_url_v18.py  💬 페북 채팅 주소 점검 (v18) — 기본 asset_id 314307355090791 · threadId 직행 · 설정값/지우기 · 새 기기
+_tests/cj_name_cases.json  CJ 받는분성명 규칙 표 (앱 · 아침 스캔이 같은 답을 내는지)
+_tests/cj_name_unit.py  이름 규칙 단위 검사 — 앱 JS · 빌드된 index.html · 아침 출고 스캔(Python) 3곳 같은 답 (sw v19)
+_tests/cj_name_e2e.py   이름 규칙이 실제 송장 엑셀 22열까지 그대로 들어가는지 (Firebase 막고 · 사장 3535)
 _tests/migrate.py     피클 미니앱 저장값 → Firestore 이관 (1회)
 _tests/e2e.py         PC 1280 + 폰 390 두 브라우저로 검증 (19개 검사 · 2026-12-13 데이터 기준이라 지금은 참고용)
 _tests/main_flow.py   메인 동선 검증 (첫 화면 = 직원 등록+큰 보드 · 등록 카드 · ✅ → 송장 접수 · 서브 탭 · 콘솔 오류)
