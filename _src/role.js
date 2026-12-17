@@ -50,6 +50,7 @@
       p_src: '📄 고객이 보낸 원본', p_dst: '✅ 송장에 들어갈 주소',
       f_name: '받는분', f_addr: '도로명', f_zip: '우편번호', f_phone: '전화', f_msg: '요청사항',
       a_ok: '✅ 확인 — 송장으로 보내기', a_edit: '✏️ 수정', a_hold: '📦 합배송 보류',
+      a_del: '🗑️ 삭제', del_arm: '한 번 더 누르면 지워요',
       s_cs: '💬 CS', s_pay: '💰 입금', s_arch: '📂 보관함',
       bar_cj: '📄 CJ 송장 접수', bar_close: '🌙 오늘 마감',
       tag_new: '새로 등록', tag_staff: '직원 확인', tag_auto: '자동 변환', tag_ai: 'AI 판독',
@@ -131,11 +132,13 @@
       sel_note: '체크한 {n}건만 송장 엑셀로 나가요',
       xsel: '📥 선택한 {n}건 CJ 송장 엑셀 만들기',
       xsel_none: '송장으로 보낼 손님을 먼저 체크해 주세요',
-      xsel_gate: '사장 확인 전 {n}건은 빠지고 {m}건만 나가요',
-      xsel_wait: '사장 확인을 거친 건만 송장으로 나가요 — 선택한 {n}건은 사장 확인 뒤에 나갑니다',
+      xsel_arch: '내려받으면 그 건은 오늘 보관함으로 넘어가요',
+      xsel_wait: '사장님/피클 검수 완료된 건만 뽑을 수 있어요',
+      xsel_gate: '검수 완료 {m}건만 나가고 검수 전 {n}건은 빠져요',
       xsel_done: '📄 {n}건 CJ 송장 엑셀을 만들었어요',
       own_ok: '✅ 사장 확인',
-      own_wait: '⏳ 사장 확인 전',
+      own_pkl: '✅ 피클 검수',
+      own_wait: '⏳ 검수 전',
       ai_done: '✅ AI 분석 완료',
       chk_done: '✅ 검수 완료',
       w_prov: "⚠️ 시·도 누락 — '{p}'로 채움",
@@ -181,6 +184,7 @@
       p_src: '📄 ต้นฉบับจากลูกค้า', p_dst: '✅ ที่อยู่สำหรับใบปะหน้า',
       f_name: 'ผู้รับ', f_addr: 'ที่อยู่', f_zip: 'รหัสไปรษณีย์', f_phone: 'โทร', f_msg: 'หมายเหตุ',
       a_ok: '✅ ยืนยัน — ส่งเข้าใบปะหน้า', a_edit: '✏️ แก้ไข', a_hold: '📦 พักรวมส่ง',
+      a_del: '🗑️ ลบ', del_arm: 'กดอีกครั้งเพื่อลบ',
       s_cs: '💬 CS', s_pay: '💰 โอน', s_arch: '📂 คลัง',
       bar_cj: '📄 ออกใบปะหน้า CJ', bar_close: '🌙 ปิดวันนี้',
       tag_new: 'เพิ่มใหม่', tag_staff: 'พนักงานยืนยัน', tag_auto: 'แปลงอัตโนมัติ', tag_ai: 'อ่านจากรูป',
@@ -261,11 +265,13 @@
       sel_note: 'เฉพาะ {n} รายการที่เลือกจะออกเป็นไฟล์ Excel',
       xsel: '📥 สร้าง Excel ใบปะหน้า CJ {n} รายการที่เลือก',
       xsel_none: 'เลือกช่องลูกค้าที่จะออกใบปะหน้าก่อน',
-      xsel_gate: 'ยังไม่ตรวจโดยเจ้าของ {n} รายการ จะออกเฉพาะ {m} รายการ',
-      xsel_wait: 'เฉพาะรายการที่เจ้าของตรวจแล้วจึงออกใบปะหน้าได้ — ที่เลือก {n} รายการจะออกหลังเจ้าของตรวจ',
+      xsel_arch: 'เมื่อดาวน์โหลดแล้ว รายการนั้นจะย้ายไปคลังของวันนี้',
+      xsel_wait: 'เฉพาะรายการที่เจ้าของหรือ Pickle ตรวจแล้วเท่านั้นที่สั่งได้',
+      xsel_gate: 'ออกเฉพาะ {m} รายการที่ตรวจแล้ว — อีก {n} รายการที่ยังไม่ตรวจจะถูกตัดออก',
       xsel_done: '📄 สร้าง Excel ใบปะหน้า CJ {n} รายการแล้ว',
       own_ok: '✅ เจ้าของตรวจแล้ว',
-      own_wait: '⏳ รอเจ้าของตรวจ',
+      own_pkl: '✅ Pickle ตรวจแล้ว',
+      own_wait: '⏳ ยังไม่ตรวจ',
       ai_done: '✅ AI วิเคราะห์เสร็จ',
       chk_done: '✅ ตรวจแล้ว',
       w_prov: "⚠️ ไม่มีจังหวัด — เติม '{p}' ให้",
@@ -311,6 +317,7 @@
       p_src: '📄 What the customer sent', p_dst: '✅ Address for the invoice',
       f_name: 'Name', f_addr: 'Address', f_zip: 'ZIP', f_phone: 'Phone', f_msg: 'Message',
       a_ok: '✅ Confirm — send to invoice', a_edit: '✏️ Edit', a_hold: '📦 Combine-hold',
+      a_del: '🗑️ Delete', del_arm: 'Tap again to delete',
       s_cs: '💬 CS', s_pay: '💰 Payment', s_arch: '📂 Archive',
       bar_cj: '📄 CJ invoice', bar_close: '🌙 Close today',
       tag_new: 'New', tag_staff: 'Staff marked', tag_auto: 'Auto', tag_ai: 'AI read',
@@ -391,11 +398,13 @@
       sel_note: 'Only the {n} checked items go into the Excel file',
       xsel: '📥 Make CJ invoice Excel for the {n} selected',
       xsel_none: 'Check the customers to invoice first',
-      xsel_gate: '{n} not yet checked by the owner are left out — only {m} go out',
-      xsel_wait: 'Only owner-checked items can be invoiced — the {n} selected will go out after the owner check',
+      xsel_arch: 'Downloaded items move to today’s archive',
+      xsel_wait: 'Only items checked by the owner or Pickle can be printed',
+      xsel_gate: 'Only the {m} checked items go out — the {n} not yet checked are left out',
       xsel_done: '📄 Made the CJ invoice Excel for {n}',
       own_ok: '✅ Owner checked',
-      own_wait: '⏳ Before owner check',
+      own_pkl: '✅ Pickle checked',
+      own_wait: '⏳ Not checked yet',
       ai_done: '✅ AI analysed',
       chk_done: '✅ Checked',
       w_prov: "⚠️ No province — filled '{p}'",
@@ -433,6 +442,7 @@
   var drSlip = [];               /* 입금 캡처 */
   var Q = { cs: '', keep: '', ship: '', rev: '', arch: '' };   /* 🔍 목록 검색어 (v21) */
   var SEL = {};                 /* 🚚 발송 요청 — 체크한 고객 id (v21) */
+  var DEL = {};                 /* 🗑️ 삭제 — 한 번 더 누르기를 기다리는 고객 id (v22) */
   var RTAB = 'all';             /* 💬 CS 확인 탭: reply | ret | all (v21) */
   var ARPOP = false;            /* 📁 주소 보관함 열림 (v21) */
   var ui = {};                   /* 자주 쓰는 요소 */
@@ -451,13 +461,21 @@
   /* ── 데이터 갈래 ──────────────────────────────────────── */
   /* 사장 확인을 마친 건인가 — ownerAt 이 있으면 그 시각, 예전 데이터는 approved 로 본다 */
   function drOwnerOk(c) { return !!c.ownerAt || (c.approved === true && c.ownerAt === undefined); }
+  /* 🔎 검수를 마친 건인가 — 사장(ownerAt/approved) 또는 피클(pickleChecked)이 검수한 건만
+     직원 화면에서 송장으로 뽑을 수 있다 (v22 · 지원님 규칙: "검수는 나나 피클을 통해서만"). */
+  function drChecked(c) { return drOwnerOk(c) || c.pickleChecked === true; }
   function drShip() { return all().filter(function (c) { return !!c.approved && !c.hold && drOwnerOk(c); }); }
   function drReview() { return all().filter(function (c) { return !c.hold && !drOwnerOk(c); }); }
   function drKeep() { return all().filter(function (c) { return !!c.hold; }); }
-  /* 직원의 🚚 발송 요청 = 아직 사장 확인 전이고, 아직 송장으로 안 나간 건.
-     (송장 엑셀로 나간 건은 approved=false 로 돌아오지만 drLive 가 걸러 준다) */
+  /* 🚚 발송 요청 = 오늘 보드에 남아 있는 건
+     · 아직 직원이 '송장 대상'으로 안 넘긴 건(사장 확인 전) + ✓ 검수를 마친 건(사장/피클).
+     · 직원이 '✅ 송장 대상'을 누른 건은 예전처럼 사장 확인으로 넘어간다(여기서 내려감).
+     v22 — 검수 완료된 건도 목록에 남겨 두어, 직원이 그 건만 골라 송장으로 뽑을 수 있게 했다.
+     송장 엑셀로 나간 건은 ownerAt 이 찍혀 drLive 가 걸러 준다. */
   function drStaffShip() {
-    return all().filter(function (c) { return !c.hold && !c.approved && drLive(c); });
+    return all().filter(function (c) {
+      return !c.hold && drLive(c) && (!c.approved || drChecked(c));
+    });
   }
 
   /* ── 🔍 찾기 (페북 닉네임 · 이름 · 전화 · 주소) — v21 ─────────────
@@ -479,14 +497,16 @@
       'aria-label="' + drEsc(R('q_ph')) + '" /></label>';
   }
 
-  /* ── 🚚 발송 요청 체크 (v21) — 체크한 건만 CJ 송장 엑셀로 ──────────
-     사장 확인을 거치지 않은 건은 사장 화면에서만 나간다(직원 화면은 사장이 확인한 건만).
+  /* ── 🚚 발송 요청 체크 (v21 → v22) — 체크한 건만 CJ 송장 엑셀로 ───────
+     v22(2026-12-17 지원님 정정) — 목록 열람·체크는 누구나,
+       사장(3535): 고른 그대로 내려받는다 = 그 선택이 그대로 검수 완료(ownerAt).
+       직원(1515): **사장/피클 검수 완료된 건만** 내려받는다 (미검수 건은 잠금).
      화면은 지금 그대로이고, 여기서는 체크한 id 만 들고 있는다(저장하지 않음). */
   function drSelList() { return drStaffShip().filter(function (c) { return !!SEL[c.id]; }); }
   function drSelExportable() {
     var sel = drSelList();
-    if (ROLE === 'owner') return sel;                 /* 사장이 고르고 내려받는 것이 곷 사장 확인 */
-    return sel.filter(drOwnerOk);                     /* 직원은 사장이 확인한 건만 */
+    if (ROLE === 'owner') return sel;      /* 사장이 고르고 내려받는 것이 그대로 검수 완료 */
+    return sel.filter(drChecked);          /* 직원은 검수 완료된 건만 (v22) */
   }
   function drCs() {
     return csRecords().filter(function (c) { return c.cs !== 'done'; });
@@ -787,9 +807,10 @@
     if (c.aiRead) h += '<span class="d-badge ok">' + drEsc(R('ai_done')) + '</span>';
     else if (c.ai2 && c.ai2.at) h += '<span class="d-badge ok">' + drEsc(R('chk_done')) + '</span>';
     if (kind === 'ship') {
-      /* 사장이 확인한 건만 ✅ 표시. 아직인 건은 직원 화면에서만 ⏳ 로 알려 준다
-         (사장 화면은 목록 자체가 '확인할 건'이라 같은 표시가 열다섯 줄 붙으면 잡음만 된다) */
+      /* v22 — 검수를 마친 건(사장 ownerAt · 피클 pickleChecked)은 ✅, 아직인 건은 직원 화면에서만 ⏳.
+         검수 완료된 건은 직원도 그대로 송장으로 뽑을 수 있다. */
       if (drOwnerOk(c)) h += '<span class="d-badge own">' + drEsc(R('own_ok')) + '</span>';
+      else if (c.pickleChecked === true) h += '<span class="d-badge own">' + drEsc(R('own_pkl')) + '</span>';
       else if (ROLE === 'staff') h += '<span class="d-badge wait">' + drEsc(R('own_wait')) + '</span>';
     }
     return h ? '<div class="d-badges">' + h + '</div>' : '';
@@ -1038,16 +1059,17 @@
     }
     if (act === 'xsel') {
       var send = drSelExportable();
-      if (!send.length) { toast(R('xsel_none')); return; }
-      /* 사장 화면에서 고른 건은 그 선택이 곷 사장 확인 — 송장으로 넘기며 확인 시각을 남긴다 */
-      if (ROLE === 'owner') {
-        send.forEach(function (x) {
-          var d = drDefaults(x);
-          d.approved = true; d.hold = false;
-          if (!drOwnerOk(x)) d.ownerAt = nowISO();
-          try { drSave(x.id, d); } catch (e) {}
-        });
-      }
+      if (!send.length) { toast(R('xsel_wait')); return; }
+      /* 내려받는 건은 그 순간 검수·송장 완료로 기록한다 (보관함으로 넘기고 보드에서 내린다)
+         · 사장(3535): 고른 건 전부 — ownerAt 이 없으면 지금 시각으로.
+         · 직원(1515): 검수 완료된 건만 — 직원이 낸 건은 staffShipAt 도 함께 남긴다. */
+      send.forEach(function (x) {
+        var d = drDefaults(x);
+        d.approved = true; d.hold = false;
+        if (!drOwnerOk(x)) d.ownerAt = nowISO();
+        if (ROLE === 'staff' && !x.staffShipAt) d.staffShipAt = nowISO();
+        try { drSave(x.id, d); } catch (e) {}
+      });
       var ids = send.map(function (x) { return x.id; });
       try { exportCj(send); } catch (e) { console.warn(e); }
       ids.forEach(function (i) { delete SEL[i]; });
@@ -1191,6 +1213,28 @@
       toast(L3('📦 합배송 보류로 옮겼어요', '📦 พักรวมส่งแล้ว', '📦 Moved to combine-hold'));
       return;
     }
+    if (act === 'del-item') {          /* 🗑️ 삭제 (v22) — 한 번 더 누를 때만. 문서는 지우지 않고 숨김 목록에 넣는다 */
+      if (!DEL[c.id]) {
+        DEL[c.id] = 1;
+        drRefresh();
+        setTimeout(function () { if (DEL[c.id]) { delete DEL[c.id]; try { drRefresh(); } catch (e) {} } }, 4000);
+        toast(R('del_arm'));
+        return;
+      }
+      delete DEL[c.id];
+      try { pushBackup([c]); } catch (e) {}          /* ↩️ 복구(설정)로 되살릴 수 있게 백업 */
+      var hid = [];
+      try { hid = JSON.parse(localStorage.getItem('fbcs_hidden') || '[]'); } catch (e) { hid = []; }
+      if (!Array.isArray(hid)) hid = [];
+      if (hid.indexOf(c.id) < 0) hid.push(c.id);
+      localStorage.setItem('fbcs_hidden', JSON.stringify(hid));
+      delete SEL[c.id]; delete OPEN[c.id]; delete EDIT[c.id];
+      try { toast(L3('🗑️ 목록에서 지웠어요 — 필요하면 ⚙️ 설정의 ↩️ 복구로 되살릴 수 있어요',
+        '🗑️ ลบออกจากรายการแล้ว — กู้คืนได้ที่ ⚙️ ตั้งค่า ↩️',
+        '🗑️ Removed from the list — restore it in ⚙️ Settings ↩️')); } catch (e) {}
+      try { renderAll(); } catch (e) { drRefresh(); }
+      return;
+    }
     if (act === 'owner-ok') {
       var d1 = drDefaults(c);
       d1.approved = true; d1.hold = false; d1.ownerAt = nowISO(); d1.addrAt = nowISO();
@@ -1209,11 +1253,11 @@
     if (act === 'edit-cancel') { delete EDIT[c.id]; drRefresh(); return; }
     if (act === 'edit-save') {
       var v = EDIT[c.id] || {};
+      delete EDIT[c.id];        /* 먼저 닫고 저장 — 다시 그릴 때 수정 칸이 남지 않게 (v22) */
       drSave(c.id, {
         name: v.name || '', address: v.address || '', zip: v.zip || '', phone: v.phone || '',
         msg: v.msg || '', roadSrc: 'owner', roadAt: nowISO(), ai2: null
       });
-      delete EDIT[c.id];
       toast(L3('저장했어요', 'บันทึกแล้ว', 'Saved'));
       return;
     }
@@ -1883,14 +1927,14 @@
       'role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + drEsc(String(c.fb || c.name || '')) + '">' +
       (on ? '✓' : '') + '</button>';
   }
-  /* 아래 큰 버튼 — 체크한 건만 CJ 송장 엑셀 */
+  /* 아래 큰 버튼 — 체크한 건만 CJ 송장 엑셀 (v22: 직원은 검수 완료된 건만) */
   function drXbar() {
     var sel = drSelList().length;
     var ok = drSelExportable().length;
     var note = !sel ? R('xsel_none')
-      : (ok === 0 ? R('xsel_wait').replace('{n}', sel)
+      : (ok === 0 ? R('xsel_wait')
         : (ok < sel ? R('xsel_gate').replace('{n}', sel - ok).replace('{m}', ok)
-          : R('sel_note').replace('{n}', ok)));
+          : R('xsel_arch')));
     return '<div class="d-xbar">' +
       '<button type="button" class="d-xsel" data-act="xsel"' + (ok ? '' : ' disabled') + '>' +
       drEsc(R('xsel').replace('{n}', sel)) + '</button>' +
@@ -2078,7 +2122,16 @@
         h += '<button type="button" class="pri" data-act="ship-ok" data-id="' + drEsc(c.id) + '">' + R('btn_ship_ok') + '</button>' +
           '<button type="button" class="sec" data-act="hold" data-id="' + drEsc(c.id) + '">' + R('btn_hold') + '</button>';
       }
-      h += '</div></div>';
+      h += '</div>';
+      /* ✏️ 수정 · 🗑️ 삭제 — 송장 뽑기 전에 잘못된 주소·중복 카드를 그 자리에서 고친다 (v22) */
+      if (kind === 'ship') {
+        h += '<div class="d-edits">' +
+          '<button type="button" class="d-ghost" data-act="edit" data-id="' + drEsc(c.id) + '">' + R('a_edit') + '</button>' +
+          '<button type="button" class="d-ghost del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
+          (DEL[c.id] ? R('del_arm') : R('a_del')) + '</button></div>';
+        if (EDIT[c.id]) h += drEditor(c);
+      }
+      h += '</div>';
     }
     h += '</article>';
     return h;
@@ -2220,6 +2273,9 @@
       '<button type="button" class="ok" data-act="owner-ok" data-id="' + drEsc(c.id) + '">' + R('a_ok') + '</button>' +
       '<button type="button" class="mini" data-act="edit" data-id="' + drEsc(c.id) + '">' + R('a_edit') + '</button>' +
       '<button type="button" class="mini" data-act="hold" data-id="' + drEsc(c.id) + '">' + R('a_hold') + '</button>' +
+      /* v22 — 검수 중에도 잘못 들어온 카드(중복·오배송)를 그 자리에서 지운다 */
+      '<button type="button" class="mini wide del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
+      (DEL[c.id] ? R('del_arm') : R('a_del')) + '</button>' +
       '</div>';
 
     if (EDIT[c.id]) h += drEditor(c);

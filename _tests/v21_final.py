@@ -13,6 +13,8 @@
  5. 🤖 1차 GPT 자동 분석(보드에 추가/송장으로) + 2차 검수 배지 5종
  6. 한국어/태국어/영어 — 태국어 화면에 한국어 0글자 (사전 키 누락 0)
  7. 390px · 320px 가로 넘침 0 · 콘솔 오류 0
+ 8. v22 — 직원(1515)은 **사장/피클 검수 완료된 건만** 선택 송장으로 내려받는다(검수 전만 고르면 잠금 · 섞이면 빠짐)
+ 9. v22 — 발송 요청·사장 확인 카드의 ✏️ 수정 · 🗑️ 삭제
 """
 import http.server
 import json
@@ -279,9 +281,10 @@ with sync_playwright() as p:
     ok('하나 해제 → 3/4', pg.inner_text('#dLbody_ship .d-selcnt').startswith('3/4'))
     xl = pg.inner_text('#dLbody_ship .d-xsel')
     ok('버튼 = 선택한 3건 CJ 송장 엑셀 만들기', '선택한 3건' in xl, xl)
-    ok('직원 화면 — 사장 확인 전이라 내려받기는 잠김',
+    ok('v22 — 검수 전 건만 골랐을 때는 내려받기 잠김(disabled)',
        pg.get_attribute('#dLbody_ship .d-xsel', 'disabled') is not None)
-    ok('이유 안내', '사장 확인' in pg.inner_text('#dLbody_ship .d-xnote'))
+    ok('v22 — 잠금 안내 = 사장님/피클 검수 완료된 건만',
+       '피클' in pg.inner_text('#dLbody_ship .d-xnote'), pg.inner_text('#dLbody_ship .d-xnote'))
 
     print('\n[4] 🔍 목록 검색 — 페북 닉네임 · 이름 · 전화')
     pg.fill('#ddRole .d-list[data-board="ship"] .d-qrow input', 'sunisa')
@@ -349,7 +352,7 @@ with sync_playwright() as p:
     txt = pg.inner_text('#dLbody_ship')
     ok('중복 의심 배지 (기존 Sunisa와 같은 번호)', '중복 의심' in txt, txt.replace('\n', '|')[:200])
     ok('사진 흐림·주소 불명확 배지', '사진 흐림' in txt)
-    ok('사장 확인 전 표시', '사장 확인 전' in txt)
+    ok('검수 전 표시', '검수 전' in txt)
 
     # 긴 이름·띄어쓰기 없는 주소 — 카드가 화면 밖으로 밀리지 않는지 (실제 자료에 흔함)
     pg.fill('#dFb', 'Suparat Krangklang Verylongname')
@@ -526,8 +529,18 @@ with sync_playwright() as p:
     pg.wait_for_timeout(350)
     ok('지우면 원래대로', pg.eval_on_selector_all('#dLbody_rev .d-ord', 'e => e.length') == total_rev)
 
+    ok('사장 확인 카드에 ✏️ 수정 · 🗑️ 삭제 (v22)',
+       pg.is_visible('#dLbody_rev .d-ord [data-act="edit"]') and
+       pg.is_visible('#dLbody_rev .d-ord [data-act="del-item"]'))
     pg.click('#ddRole .d-tile[data-board="ship"]')
     pg.wait_for_timeout(450)
+    pg.locator('#dLbody_ship .d-who .d-who-head').first.click()      # 카드 펼치기
+    pg.wait_for_timeout(350)
+    ok('사장 발송 요청 카드도 ✏️ 수정 · 🗑️ 삭제',
+       pg.is_visible('#dLbody_ship .d-who.open [data-act="edit"]') and
+       pg.is_visible('#dLbody_ship .d-who.open [data-act="del-item"]'))
+    pg.locator('#dLbody_ship .d-who.open .d-who-head').first.click()  # 다시 접기
+    pg.wait_for_timeout(300)
     n_ship = pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length')
     ok('발송 요청 카드 있음 (%d)' % n_ship, n_ship >= 3)
     pg.click('#dLbody_ship .d-selall')
@@ -589,6 +602,138 @@ with sync_playwright() as p:
     ok('320px CS 탭 가로 넘침 0', ox['sw'] <= 320 and not ox['bad'], ox)
     ok('320px 탭 3개 그대로', pg.eval_on_selector_all('#dRScrim .r-tab', 'e => e.length') == 3)
     pg.screenshot(path=os.path.join(SHOTS, 'v21_cs_320.png'))
+    ctx.close()
+
+    # ══════════════════════════════════════════════════════════
+    # 6) v22 — 검수 완료된 건만 직원도 송장으로 뽑는다 + ✏️ 수정 · 🗑️ 삭제
+    # ══════════════════════════════════════════════════════════
+    print('\n[13] v22 — 직원(1515): 검수 완료된 건만 내려받기 · 카드 수정/삭제')
+    ctx = mkctx(br, 390, 844)
+    pg = ctx.new_page()
+    pg.on('pageerror', lambda e: errs.append('pageerror(v22): %s' % e))
+
+    def onconsole3(m):
+        if m.type != 'error':
+            return
+        if 'ERR_FAILED' in m.text or 'ERR_ABORTED' in m.text:
+            return
+        errs.append('console(v22): %s' % m.text)
+    pg.on('console', onconsole3)
+    unlock(pg, '1515')
+
+    # 검수 상태를 만들어 둔다 — v21a = 사장 검수(ownerAt) · v21b = 피클 검수(pickleChecked)
+    pg.evaluate("""() => {
+      const now = new Date().toISOString();
+      const a = JSON.parse(localStorage.getItem('fbcs_item_v21a') || '{}');
+      a.approved = true; a.ownerAt = now;
+      localStorage.setItem('fbcs_item_v21a', JSON.stringify(a));
+      const b = JSON.parse(localStorage.getItem('fbcs_item_v21b') || '{}');
+      b.approved = false; b.ownerAt = null; b.pickleChecked = true;
+      localStorage.setItem('fbcs_item_v21b', JSON.stringify(b));
+    }""")
+    pg.reload(wait_until='domcontentloaded')
+    pg.wait_for_selector('#ddRole:not([hidden])', timeout=20000)
+    pg.wait_for_timeout(900)
+    pg.click('#ddRole .d-tile[data-board="ship"]')
+    pg.wait_for_timeout(500)
+    n2 = pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length')
+    ok('v22 — 검수 완료 건도 발송 요청 목록에 남는다 (4건)', n2 == 4, n2)
+    txt2 = pg.inner_text('#dLbody_ship')
+    ok('사장 검수 배지 (v21a)', '사장 확인' in txt2, txt2.replace('\n', '|')[:220])
+    ok('피클 검수 배지 (v21b)', '피클 검수' in txt2)
+    ok('검수 전 배지 (v21c·v21d)', '검수 전' in txt2)
+
+    print('  ① 검수 전 건만 체크 → 직원 화면 잠금')
+    pg.click('#dLbody_ship .d-chk[data-id="v21c"]')
+    pg.wait_for_timeout(200)
+    pg.click('#dLbody_ship .d-chk[data-id="v21d"]')
+    pg.wait_for_timeout(300)
+    ok('2/4 선택', pg.inner_text('#dLbody_ship .d-selcnt').startswith('2/4'),
+       pg.inner_text('#dLbody_ship .d-selcnt'))
+    ok('버튼 문구는 그대로 (선택한 2건)', '선택한 2건' in pg.inner_text('#dLbody_ship .d-xsel'))
+    ok('검수 전만 골랐으면 잠김 (disabled)',
+       pg.get_attribute('#dLbody_ship .d-xsel', 'disabled') is not None)
+    note3 = pg.inner_text('#dLbody_ship .d-xnote')
+    ok('안내 = 사장님/피클 검수 완료된 건만 (%s)' % note3.strip(), '피클' in note3 and '검수' in note3, note3)
+
+    print('  ② 검수 완료 + 검수 전 섞어 체크 → 검수 완료된 건만 나간다')
+    pg.click('#dLbody_ship .d-chk[data-id="v21a"]')
+    pg.wait_for_timeout(200)
+    pg.click('#dLbody_ship .d-chk[data-id="v21b"]')
+    pg.wait_for_timeout(300)
+    ok('4/4 선택', pg.inner_text('#dLbody_ship .d-selcnt').startswith('4/4'))
+    ok('섞였을 때는 버튼 활성', pg.get_attribute('#dLbody_ship .d-xsel', 'disabled') is None)
+    note4 = pg.inner_text('#dLbody_ship .d-xnote')
+    ok('안내 = 검수 완료 2건만 나가고 2건은 빠짐 (%s)' % note4.strip(),
+       '2' in note4 and ('빠' in note4 or '제외' in note4), note4)
+    with pg.expect_download(timeout=25000) as dl2:
+        pg.click('#dLbody_ship .d-xsel')
+    d2 = dl2.value
+    path2 = os.path.join(dl_dir, 'staff_' + d2.suggested_filename)
+    d2.save_as(path2)
+    rows2, xml2 = xlsx_rows(path2)
+    ok('엑셀 = 검수 완료 2건 + 머리글 (%d줄)' % rows2, rows2 == 3, rows2)
+    ok('파일 이름 THAICJ…xlsx', d2.suggested_filename.startswith('THAICJ'), d2.suggested_filename)
+    ok('사장 검수 건(Sunis = Sunisa Jh 앞 5글자) 들어감', 'Sunis' in xml2)
+    ok('피클 검수 건(Ploy) 들어감', 'Ploy' in xml2)
+    ok('검수 전 건(Mit · Aui) 빠짐', 'Mit' not in xml2 and 'Aui' not in xml2)
+    pg.wait_for_timeout(900)
+    left = pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length')
+    ok('내려받은 2건은 목록에서 빠짐 (검수 전 2건 남음, %d)' % left, left == 2, left)
+    st2 = pg.evaluate("""() => {
+      const tm = (() => { const d = new Date(); const p = n => ('0' + n).slice(-2);
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
+      const out = {today: tm, day: null, items: {}};
+      const rec = JSON.parse(localStorage.getItem('fbcs_daylog_' + tm) || 'null');
+      out.day = rec ? rec.items.length : 0;
+      ['v21a', 'v21b', 'v21c', 'v21d'].forEach(id => {
+        const c = JSON.parse(localStorage.getItem('fbcs_item_' + id) || 'null');
+        out.items[id] = c ? {approved: c.approved, ownerAt: !!c.ownerAt, staff: !!c.staffShipAt} : null;
+      });
+      return out;
+    }""")
+    ok('오늘 보관함에 2건이 넘어감 (%s)' % st2['day'], st2['day'] == 2, st2)
+    ship2 = [k for k, v in st2['items'].items() if v and v['ownerAt'] and v['staff']]
+    ok('직원이 낸 2건 — ownerAt + staffShipAt 기록 (%s)' % ','.join(sorted(ship2)), len(ship2) == 2, st2['items'])
+    stay2 = [k for k, v in st2['items'].items() if v and not v['ownerAt'] and v['approved'] is False]
+    ok('검수 전 2건은 손대지 않음 (ownerAt 없음)', len(stay2) == 2, st2['items'])
+
+    print('  ③ ✏️ 수정 — 카드에서 주소를 바로 고친다')
+    pg.click('#dLbody_ship .d-who[data-id="v21c"] .d-who-head')
+    pg.wait_for_timeout(300)
+    ok('카드에 ✏️ 수정 버튼', pg.is_visible('#dLbody_ship .d-who[data-id="v21c"] [data-act="edit"]'))
+    ok('카드에 🗑️ 삭제 버튼', pg.is_visible('#dLbody_ship .d-who[data-id="v21c"] [data-act="del-item"]'))
+    pg.click('#dLbody_ship .d-who[data-id="v21c"] [data-act="edit"]')
+    pg.wait_for_timeout(350)
+    ok('수정 칸이 열림', pg.is_visible('#dLbody_ship .d-who[data-id="v21c"] .d-ed'))
+    pg.fill('#dLbody_ship .d-ed input[data-f="address"][data-id="v21c"]', '경기도 화성시 동탄대로 470 3층')
+    pg.wait_for_timeout(200)
+    pg.click('#dLbody_ship .d-who[data-id="v21c"] [data-act="edit-save"]')
+    pg.wait_for_timeout(700)
+    got2 = pg.evaluate("JSON.parse(localStorage.getItem('fbcs_item_v21c') || '{}').address || ''")
+    ok('수정한 주소가 저장됨 (%s)' % got2, '동탄대로 470 3층' in got2, got2)
+    ok('수정 칸이 닫힘', pg.evaluate("document.querySelectorAll('#dLbody_ship .d-ed').length === 0"))
+
+    print('  ④ 🗑️ 삭제 — 한 번 더 눌러야 지워진다')
+    pg.click('#dLbody_ship .d-who[data-id="v21d"] .d-who-head')
+    pg.wait_for_timeout(300)
+    ok('처음엔 목록 2건', pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length') == 2)
+    pg.click('#dLbody_ship .d-who[data-id="v21d"] [data-act="del-item"]')
+    pg.wait_for_timeout(350)
+    ok('한 번 누르면 확인 문구', '한 번 더' in pg.inner_text('#dLbody_ship .d-who[data-id="v21d"] [data-act="del-item"]'),
+       pg.inner_text('#dLbody_ship .d-who[data-id="v21d"] [data-act="del-item"]'))
+    ok('아직 지워지지 않음 (2건)', pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length') == 2)
+    pg.click('#dLbody_ship .d-who[data-id="v21d"] [data-act="del-item"]')
+    pg.wait_for_timeout(800)
+    ok('두 번째 누르면 목록에서 사라짐 (1건)', pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length') == 1,
+       pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length'))
+    hid2 = pg.evaluate("JSON.parse(localStorage.getItem('fbcs_hidden') || '[]')")
+    ok('fbcs_hidden 에 v21d 기록 (문서는 그대로)', 'v21d' in hid2, hid2)
+    ok('고객 문서는 남아 있음', pg.evaluate("!!localStorage.getItem('fbcs_item_v21d')"))
+    pg.screenshot(path=os.path.join(SHOTS, 'v22_staff_ship_after_export.png'), full_page=True)
+    ox = over_x(pg)
+    ok('v22 직원 화면 가로 넘침 0', ox['sw'] <= 390 and not ox['bad'], ox)
+    ctx.close()
     ctx.close()
     br.close()
 
