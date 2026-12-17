@@ -107,7 +107,7 @@
       r_st_wrong: '오배송확인|회수접수|재발송',
       r_st_pickup: '수거요청|수거완료|재발송',
       /* ── v21 (2026-12-17): 검색 · 📁 주소 보관함 · 💬 CS 통합 탭 · 🚚 선택 송장 · AI 배지 ── */
-      q_ph: '🔍 페북 닉네임 · 이름 · 전화',
+      q_ph: '페북 닉네임 · 이름 · 전화',
       q_none: '찾는 손님이 없어요',
       arch_btn: '📁 주소 보관함',
       arch_t: '📁 주소 보관함',
@@ -237,7 +237,7 @@
       r_st_wrong: 'ตรวจส่งผิด|รับคืน|ส่งใหม่',
       r_st_pickup: 'ขอรับคืน|รับคืนแล้ว|ส่งใหม่',
       /* ── v21 (2026-12-17) ── */
-      q_ph: '🔍 ชื่อ Facebook · ชื่อ · เบอร์โทร',
+      q_ph: 'ชื่อ Facebook · ชื่อ · เบอร์โทร',
       q_none: 'ไม่พบลูกค้าที่ค้นหา',
       arch_btn: '📁 คลังที่อยู่',
       arch_t: '📁 คลังที่อยู่',
@@ -367,7 +367,7 @@
       r_st_wrong: 'Checking|Collected|Resend',
       r_st_pickup: 'Pickup asked|Picked up|Resend',
       /* ── v21 (2026-12-17) ── */
-      q_ph: '🔍 FB name · name · phone',
+      q_ph: 'FB name · name · phone',
       q_none: 'No customer found',
       arch_btn: '📁 Address archive',
       arch_t: '📁 Address archive',
