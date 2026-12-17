@@ -177,14 +177,18 @@ with sync_playwright() as p:
     pg.click('#ddRole .d-tile[data-board=cs]')
     pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
     pg.wait_for_timeout(300)
-    pg.click('#dRScrim .r-cnt.cs')
+    # v21: 💬 CS 확인 팝업의 '답장 대기' 탭이 기존 CS 손님 목록이다
+    pg.click('#dRScrim .r-tab[data-tab="reply"]')
     pg.wait_for_timeout(450)
-    pg.locator('#ddRole .d-list.show .d-who-head').first.click()   # v17: 카드는 눌러야 펼침
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()   # v17: 카드는 눌러야 펼침
     pg.wait_for_timeout(300)
-    print('[staff cs] 카드 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'),
-          '| 버튼 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
+    print('[staff cs] 카드 =', pg.eval_on_selector_all('#dRScrim #dRReply .d-who', 'e => e.length'),
+          '| 버튼 =', pg.eval_on_selector_all('#dRScrim #dRReply .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
     pg.screenshot(path=os.path.join(SHOTS, 'role_staff_390_cs.png'))
-    pg.locator('#ddRole .d-list.show .d-wacts .pri').first.click()   # ✅ 답장 완료
+    pg.locator('#dRScrim #dRReply .d-wacts .pri').first.click()   # ✅ 답장 완료
+    pg.wait_for_timeout(500)
+    pg.click('#dRScrim .r-x')                                    # 팝업 닫기 (v21)
+    pg.wait_for_timeout(300)
     pg.wait_for_timeout(700)
     print('[staff cs] 답장 완료 뒤 타일 =', pg.evaluate("document.querySelector('#ddRole .d-tile[data-board=cs] .tn').textContent"))
 

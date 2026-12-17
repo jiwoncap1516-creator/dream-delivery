@@ -146,13 +146,21 @@ with sync_playwright() as p:
     ok('팝업 폭 94%% (%.1f / %.1f)' % (box['width'], vw * 0.94), abs(box['width'] - vw * 0.94) < 4)
     ok('팝업 높이 ~91vh (%.1f / %.1f)' % (box['height'], vh * 0.91), abs(box['height'] - vh * 0.91) < 8)
     ok('타일 on 표시', pg.evaluate("document.querySelector('.d-tile[data-board=cs]').classList.contains('on')"))
-    ok('제목', '반송' in pg.inner_text('#dRScrim .r-title') and '수거' in pg.inner_text('#dRScrim .r-title'))
+    ok('제목 (v21 = 💬 CS 확인)', 'CS 확인' in pg.inner_text('#dRScrim .r-title'))
+    tabs21 = pg.eval_on_selector_all('#dRScrim .r-tab', 'e => e.map(x => x.innerText.replace(/\\n/g," "))')
+    ok('탭 3개 (답장·반송·전체)', len(tabs21) == 3 and '반송' in tabs21[1])
+    print('    탭 =', tabs21)
+    pg.click('#dRScrim .r-tab[data-tab="ret"]')     # v21: 반송 탭에서 아래 검사를 한다
+    pg.wait_for_timeout(350)
     ok('매일 안내', '매일' in pg.inner_text('#dRScrim .r-keep'))
     print('    머리 줄 =', pg.inner_text('#dRScrim .r-sub'))
     print('    칩 =', pg.eval_on_selector_all('#dRScrim .r-cnt', 'e => e.map(x => x.innerText.replace(/\\n/g," "))'))
     ok('전체 5', '5' in pg.inner_text('#dRScrim .r-cnt:first-child'))
     ok('중요 3', '3' in pg.inner_text('#dRScrim .r-cnt.hot'))
-    ok('D+2 칩', pg.eval_on_selector_all('#dRScrim .r-cnt', 'e => e.map(x => x.innerText)')[2].count('12/11') == 1)
+    import datetime
+    old5 = (datetime.date.today() - datetime.timedelta(days=5))
+    ok('D+2 칩 (%d/%d)' % (old5.month, old5.day),
+       pg.eval_on_selector_all('#dRScrim .r-cnt', 'e => e.map(x => x.innerText)')[2].count('%d/%d' % (old5.month, old5.day)) == 1)
     print('    유형 필터 =', pg.eval_on_selector_all('#dRScrim .r-ft', 'e => e.map(x => x.innerText.replace(/\\n/g," "))'))
     ok('유형 4개', pg.eval_on_selector_all('#dRScrim .r-ft', 'e => e.length') == 4)
     ok('중요 카드 상단 고정', pg.evaluate(
@@ -261,11 +269,12 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     ok('다시 열림', pg.evaluate("!!document.getElementById('dRScrim')"))
 
-    # ── 💬 답장 대기 칩 → 기존 CS 목록 ──
-    pg.click('#dRScrim .r-cnt.cs')
+    # ── 💬 답장 대기 탭 → 기존 CS 목록 (v21: 팝업 안 탭) ──
+    pg.click('#dRScrim .r-tab[data-tab="reply"]')
     pg.wait_for_timeout(450)
-    ok('팝업 닫히고 CS 목록', pg.evaluate("!document.getElementById('dRScrim') && !!document.querySelector('#ddRole .d-list.show[data-board=cs]')"))
-    print('    CS 목록 카드 =', pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'))
+    ok('답장 대기 탭으로 전환', pg.evaluate(
+        "!!document.querySelector('#dRScrim .r-tab[data-tab=reply].on') && document.getElementById('dRTools').hidden"))
+    print('    CS 목록 카드 =', pg.eval_on_selector_all('#dRScrim #dRReply .d-who', 'e => e.length'))
 
     # ── 새로 열어도 그대로 (매일 유지) ──
     pg.reload(wait_until='domcontentloaded')
@@ -297,7 +306,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     ok('태국어로 다시 열림', pg.evaluate("!!document.getElementById('dRScrim')"))
     th_t = pg.inner_text('#dRScrim .r-title')
-    ok('태국어 제목 %s' % th_t, 'ตีกลับ' in th_t)
+    ok('태국어 제목 %s' % th_t, 'ตรวจ CS' in th_t)
     ok('태국어 중요 배지', 'สำคัญ' in pg.inner_text('#dRScrim .r-cnt.hot'))
     ok('태국어 타일 배지', 'สำคัญ' in pg.inner_text('#ddRole .d-tile[data-board="cs"]'))
     ok('태국어 해결됨 버튼', 'แก้เสร็จแล้ว' in pg.inner_text('#dRScrim .r-done'))
@@ -391,7 +400,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(800)
     pg.click('#ddRole .d-tile[data-board="cs"]')
     pg.wait_for_timeout(500)
-    ok('영어 제목', 'Returns' in pg.inner_text('#dRScrim .r-title'))
+    ok('영어 제목', 'CS check' in pg.inner_text('#dRScrim .r-title'))
     ok('영어 해결됨', 'Solved' in pg.inner_text('#dRScrim .r-done'))
     pg.keyboard.press('Escape')
     pg.wait_for_timeout(300)
@@ -419,7 +428,10 @@ with sync_playwright() as p:
     pg2.click('#ddRole .d-tile[data-board="cs"]')
     pg2.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
     pg2.wait_for_timeout(350)
-    ok('빈 안내 문구', '아직 등록된' in pg2.inner_text('#dRScrim .r-empty'))
+    ok('빈 안내 문구', '아직 등록된' in pg2.inner_text('#dRScrim'))
+    pg2.click('#dRScrim .r-tab[data-tab="ret"]')
+    pg2.wait_for_timeout(350)
+    ok('빈 반송 안내', '아직 등록된' in pg2.inner_text('#dRScrim #dRList .r-empty'))
     ok('해결됨 줄 없음', pg2.evaluate("!document.querySelector('#dRScrim .r-dh')"))
     pg2.screenshot(path=os.path.join(SHOTS, 'v20_staff_390_empty.png'))
     ctx2.close()

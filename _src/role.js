@@ -105,7 +105,49 @@
       r_st_return: '반송도착|재확인중|재발송 대기|완료',
       r_st_change: '교환접수|상품도착|재발송',
       r_st_wrong: '오배송확인|회수접수|재발송',
-      r_st_pickup: '수거요청|수거완료|재발송'
+      r_st_pickup: '수거요청|수거완료|재발송',
+      /* ── v21 (2026-12-17): 검색 · 📁 주소 보관함 · 💬 CS 통합 탭 · 🚚 선택 송장 · AI 배지 ── */
+      q_ph: '🔍 페북 닉네임 · 이름 · 전화',
+      q_none: '찾는 손님이 없어요',
+      arch_btn: '📁 주소 보관함',
+      arch_t: '📁 주소 보관함',
+      arch_s: '지난 발송 주소를 기억만 해 둬요 · 오늘 목록에는 다시 안 올라와요',
+      arch_today: '오늘',
+      arch_memo: '기억용',
+      arch_empty: '아직 보관한 주소가 없어요',
+      cs_t_reply: '답장 대기',
+      cs_t_ret: '반송·교환·오배송·수거',
+      cs_t_all: '전체',
+      cs_title: '💬 CS 확인',
+      cs_sub: '답장 대기 <b>{a}</b> · 반송·교환·오배송·수거 <b>{b}</b> · 오늘도 그대로',
+      cs_hint: '탭 한 번으로 바꿔요 — 답장·반송·교환·오배송·수거를 한 화면에서 끝내요',
+      cs_sec_reply: '답장 대기',
+      ship_t: '오늘 저장한 송장',
+      ship_sub: 'AI 판독 {a} · 새로 등록 {b}',
+      ship_warn: '⚠️ 확인 필요 {n}',
+      ship_n: '{n}건',
+      sel_all: '전체 선택',
+      sel_cnt: '{a}/{b} 선택',
+      sel_note: '체크한 {n}건만 송장 엑셀로 나가요',
+      xsel: '📥 선택한 {n}건 CJ 송장 엑셀 만들기',
+      xsel_none: '송장으로 보낼 손님을 먼저 체크해 주세요',
+      xsel_gate: '사장 확인 전 {n}건은 빠지고 {m}건만 나가요',
+      xsel_wait: '사장 확인을 거친 건만 송장으로 나가요 — 선택한 {n}건은 사장 확인 뒤에 나갑니다',
+      xsel_done: '📄 {n}건 CJ 송장 엑셀을 만들었어요',
+      own_ok: '✅ 사장 확인',
+      own_wait: '⏳ 사장 확인 전',
+      ai_done: '✅ AI 분석 완료',
+      chk_done: '✅ 검수 완료',
+      w_prov: "⚠️ 시·도 누락 — '{p}'로 채움",
+      w_typo: '⚠️ 오타 보정 · {a} → {b}',
+      w_dup: '⚠️ 중복 의심 · 기존 {n}와 같은 번호',
+      w_dup2: '⚠️ 중복 의심 · 같은 주소',
+      w_photo: '⚠️ 사진 흐림 · 주소 불명확',
+      w_addr: '⚠️ 주소 불명확 — 사진·글 확인',
+      w_need: '확인 필요',
+      ai_run: '🤖 AI 1차 분석 중…',
+      ai_ok: '🤖 AI 1차 분석 완료 — 카드 배지를 확인해 주세요',
+      ai_skip: '키가 없어 AI 분석은 건너뛰고 검사만 했어요'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -193,7 +235,49 @@
       r_st_return: 'ตีกลับถึง|ตรวจใหม่|รอส่งใหม่|เสร็จ',
       r_st_change: 'รับเปลี่ยน|สินค้าถึง|ส่งใหม่',
       r_st_wrong: 'ตรวจส่งผิด|รับคืน|ส่งใหม่',
-      r_st_pickup: 'ขอรับคืน|รับคืนแล้ว|ส่งใหม่'
+      r_st_pickup: 'ขอรับคืน|รับคืนแล้ว|ส่งใหม่',
+      /* ── v21 (2026-12-17) ── */
+      q_ph: '🔍 ชื่อ Facebook · ชื่อ · เบอร์โทร',
+      q_none: 'ไม่พบลูกค้าที่ค้นหา',
+      arch_btn: '📁 คลังที่อยู่',
+      arch_t: '📁 คลังที่อยู่',
+      arch_s: 'เก็บที่อยู่ที่เคยส่งไว้เป็นความจำ · ไม่ขึ้นซ้ำในรายการวันนี้',
+      arch_today: 'วันนี้',
+      arch_memo: 'ความจำ',
+      arch_empty: 'ยังไม่มีที่อยู่ที่เก็บไว้',
+      cs_t_reply: 'รอตอบ',
+      cs_t_ret: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
+      cs_t_all: 'ทั้งหมด',
+      cs_title: '💬 ตรวจ CS',
+      cs_sub: 'รอตอบ <b>{a}</b> · ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน <b>{b}</b> · วันนี้ก็ยังอยู่',
+      cs_hint: 'แตะแท็บเดียวเพื่อสลับ — จบได้ในหน้าเดียว',
+      cs_sec_reply: 'รอตอบ',
+      ship_t: 'ใบปะหน้าเก็บวันนี้',
+      ship_sub: 'AI อ่าน {a} · เพิ่มใหม่ {b}',
+      ship_warn: '⚠️ ต้องตรวจ {n}',
+      ship_n: '{n} รายการ',
+      sel_all: 'เลือกทั้งหมด',
+      sel_cnt: 'เลือก {a}/{b}',
+      sel_note: 'เฉพาะ {n} รายการที่เลือกจะออกเป็นไฟล์ Excel',
+      xsel: '📥 สร้าง Excel ใบปะหน้า CJ {n} รายการที่เลือก',
+      xsel_none: 'เลือกช่องลูกค้าที่จะออกใบปะหน้าก่อน',
+      xsel_gate: 'ยังไม่ตรวจโดยเจ้าของ {n} รายการ จะออกเฉพาะ {m} รายการ',
+      xsel_wait: 'เฉพาะรายการที่เจ้าของตรวจแล้วจึงออกใบปะหน้าได้ — ที่เลือก {n} รายการจะออกหลังเจ้าของตรวจ',
+      xsel_done: '📄 สร้าง Excel ใบปะหน้า CJ {n} รายการแล้ว',
+      own_ok: '✅ เจ้าของตรวจแล้ว',
+      own_wait: '⏳ รอเจ้าของตรวจ',
+      ai_done: '✅ AI วิเคราะห์เสร็จ',
+      chk_done: '✅ ตรวจแล้ว',
+      w_prov: "⚠️ ไม่มีจังหวัด — เติม '{p}' ให้",
+      w_typo: '⚠️ แก้คำผิด · {a} → {b}',
+      w_dup: '⚠️ อาจซ้ำ · เบอร์เดียวกับ {n}',
+      w_dup2: '⚠️ อาจซ้ำ · ที่อยู่เดียวกัน',
+      w_photo: '⚠️ รูปไม่ชัด · ที่อยู่ไม่ชัดเจน',
+      w_addr: '⚠️ ที่อยู่ไม่ชัดเจน — ตรวจรูป/ข้อความ',
+      w_need: 'ต้องตรวจ',
+      ai_run: '🤖 AI กำลังวิเคราะห์รอบแรก…',
+      ai_ok: '🤖 AI วิเคราะห์รอบแรกเสร็จ — ดู badge ที่การ์ด',
+      ai_skip: 'ไม่มีคีย์ AI จึงข้ามการวิเคราะห์และตรวจให้เฉพาะที่ทำได้'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -281,7 +365,49 @@
       r_st_return: 'Returned|Rechecking|Ready to resend|Done',
       r_st_change: 'Requested|Item arrived|Resend',
       r_st_wrong: 'Checking|Collected|Resend',
-      r_st_pickup: 'Pickup asked|Picked up|Resend'
+      r_st_pickup: 'Pickup asked|Picked up|Resend',
+      /* ── v21 (2026-12-17) ── */
+      q_ph: '🔍 FB name · name · phone',
+      q_none: 'No customer found',
+      arch_btn: '📁 Address archive',
+      arch_t: '📁 Address archive',
+      arch_s: 'Past shipped addresses are kept as memory · they do not come back to today’s list',
+      arch_today: 'Today',
+      arch_memo: 'memory',
+      arch_empty: 'No archived address yet',
+      cs_t_reply: 'Waiting reply',
+      cs_t_ret: 'Return · exchange · wrong · pickup',
+      cs_t_all: 'All',
+      cs_title: '💬 CS check',
+      cs_sub: 'Waiting reply <b>{a}</b> · return·exchange·wrong·pickup <b>{b}</b> · still here today',
+      cs_hint: 'Switch with one tap — reply and return·exchange·wrong·pickup in one screen',
+      cs_sec_reply: 'Waiting reply',
+      ship_t: 'Invoices saved today',
+      ship_sub: 'AI read {a} · new {b}',
+      ship_warn: '⚠️ needs a check {n}',
+      ship_n: '{n}',
+      sel_all: 'Select all',
+      sel_cnt: '{a}/{b} selected',
+      sel_note: 'Only the {n} checked items go into the Excel file',
+      xsel: '📥 Make CJ invoice Excel for the {n} selected',
+      xsel_none: 'Check the customers to invoice first',
+      xsel_gate: '{n} not yet checked by the owner are left out — only {m} go out',
+      xsel_wait: 'Only owner-checked items can be invoiced — the {n} selected will go out after the owner check',
+      xsel_done: '📄 Made the CJ invoice Excel for {n}',
+      own_ok: '✅ Owner checked',
+      own_wait: '⏳ Before owner check',
+      ai_done: '✅ AI analysed',
+      chk_done: '✅ Checked',
+      w_prov: "⚠️ No province — filled '{p}'",
+      w_typo: '⚠️ Typo fixed · {a} → {b}',
+      w_dup: '⚠️ Possible duplicate · same number as {n}',
+      w_dup2: '⚠️ Possible duplicate · same address',
+      w_photo: '⚠️ Blurry photo · address unclear',
+      w_addr: '⚠️ Address unclear — check photo or text',
+      w_need: 'needs a check',
+      ai_run: '🤖 AI first pass running…',
+      ai_ok: '🤖 AI first pass done — check the card badges',
+      ai_skip: 'No AI key — skipped the AI pass and checked what can be checked'
     }
   };
   function R(k) {
@@ -305,6 +431,10 @@
   var ARMT = null;
   var drPend = [];               /* 주소 사진 (이 화면에서 만든 것) */
   var drSlip = [];               /* 입금 캡처 */
+  var Q = { cs: '', keep: '', ship: '', rev: '', arch: '' };   /* 🔍 목록 검색어 (v21) */
+  var SEL = {};                 /* 🚚 발송 요청 — 체크한 고객 id (v21) */
+  var RTAB = 'all';             /* 💬 CS 확인 탭: reply | ret | all (v21) */
+  var ARPOP = false;            /* 📁 주소 보관함 열림 (v21) */
   var ui = {};                   /* 자주 쓰는 요소 */
   var aiNode = null, aiParent = null, cloudBar = null;
   var built = '';
@@ -324,9 +454,52 @@
   function drShip() { return all().filter(function (c) { return !!c.approved && !c.hold && drOwnerOk(c); }); }
   function drReview() { return all().filter(function (c) { return !c.hold && !drOwnerOk(c); }); }
   function drKeep() { return all().filter(function (c) { return !!c.hold; }); }
-  function drStaffShip() { return all().filter(function (c) { return !c.hold && !c.approved; }); }
+  /* 직원의 🚚 발송 요청 = 아직 사장 확인 전이고, 아직 송장으로 안 나간 건.
+     (송장 엑셀로 나간 건은 approved=false 로 돌아오지만 drLive 가 걸러 준다) */
+  function drStaffShip() {
+    return all().filter(function (c) { return !c.hold && !c.approved && drLive(c); });
+  }
+
+  /* ── 🔍 찾기 (페북 닉네임 · 이름 · 전화 · 주소) — v21 ─────────────
+     직원이 번호 일부만 알아도, 페북 닉네임만 알아도 바로 걸리게 한다.
+     공백·하이픈·괄호를 지우고 비교한다 (010-1234-5678 → 01012345678). */
+  function drFlat(s) {
+    return String(s === null || s === undefined ? '' : s).toLowerCase().replace(/[\s\-().]/g, '');
+  }
+  function drHit(c, q) {
+    var n = drFlat(q);
+    if (!n) return true;
+    return drFlat([c.fb, c.name, c.phone, c.address, c.issue, c.raw].join(' ')).indexOf(n) >= 0;
+  }
+  function drHitList(list, q) { return q ? list.filter(function (c) { return drHit(c, q); }) : list; }
+  function drQInput(kind) {
+    return '<label class="d-qrow"><span class="qi">🔍</span>' +
+      '<input type="text" data-q="' + kind + '" autocomplete="off" spellcheck="false" ' +
+      'value="' + drEsc(Q[kind] || '') + '" placeholder="' + drEsc(R('q_ph')) + '" ' +
+      'aria-label="' + drEsc(R('q_ph')) + '" /></label>';
+  }
+
+  /* ── 🚚 발송 요청 체크 (v21) — 체크한 건만 CJ 송장 엑셀로 ──────────
+     사장 확인을 거치지 않은 건은 사장 화면에서만 나간다(직원 화면은 사장이 확인한 건만).
+     화면은 지금 그대로이고, 여기서는 체크한 id 만 들고 있는다(저장하지 않음). */
+  function drSelList() { return drStaffShip().filter(function (c) { return !!SEL[c.id]; }); }
+  function drSelExportable() {
+    var sel = drSelList();
+    if (ROLE === 'owner') return sel;                 /* 사장이 고르고 내려받는 것이 곷 사장 확인 */
+    return sel.filter(drOwnerOk);                     /* 직원은 사장이 확인한 건만 */
+  }
   function drCs() {
     return csRecords().filter(function (c) { return c.cs !== 'done'; });
+  }
+  /* 💬 CS 확인 통합(v21) — 답장 대기(반송 유형이 아닌 CS)만 따로 센다.
+     반송·교환·오배송·수거는 rkind 로 갈래가 나뉘고 `해결됨(doneAt)` 전까지 매일 남는다. */
+  function drReplyCs() {
+    return drCs().filter(function (c) { return !c.rkind; });
+  }
+  function drCsN() {
+    var n = drReplyCs().length;
+    try { n += rOpenList().length; } catch (e) {}
+    return n;
   }
   /* 아직 송장으로 나가지 않은 건 (보관함으로 넘어간 건은 빼고) */
   function drLive(c) { return !(drOwnerOk(c) && !c.approved); }
@@ -382,6 +555,244 @@
     if (c.roadSrc === 'parse' || c.roadSrc === '') return L3('글에서 읽음', 'อ่านจากข้อความ', 'Read from text');
     return '—';
   }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     🤖 1차 GPT 자동 분석 + 2차 2중 검수 (v21 · 2026-12-17)
+     ───────────────────────────────────────────────────────────────────
+     · 1차: 직원이 `보드에 추가` · `송장으로 보내기` 를 누를 때, 아직 판독(aiRead)이
+       없고 주소 사진이 있으면 GPT Vision(gpt-4o-mini)으로 이름·전화·우편번호·주소를 읽는다.
+       → 키가 없거나 사진이 없으면 부과금 없이 건너뜀다(2차 검수는 그대로 돕니다).
+     · 2차: 기기 안에서만 도는 검수 — 시·도 자동 보완 · 시·군·구 오타 보정 힌트 ·
+       전화·주소 중복 의심 · 사진 흐림/주소 불명확. 결과는 고객 문서에 ai2 로 남간다.
+     · 카드에는 ✅/⚠️ 배지로만 보여 준다 — 임의로 건을 빼거나 지우지 않는다
+       (승인·송장은 지금처럼 사람이 사장 확인에서 한다).
+     · 기존 고객 문서에 필드(ai2)만 더한다 — 새 저장 키는 만들지 않는다.
+     ═══════════════════════════════════════════════════════════════════ */
+  var DR_PROV = {};              /* '순천시' → '전라남도' — 한 곳에만 있는 이름만 */
+  var DR_CITIES = [];            /* 알려진 시·군·구 (오타 보정 대조군) */
+  (function () {
+    var SRC = [
+      '서울특별시:종로구,중구,용산구,성동구,광진구,동대문구,중랑구,성북구,강북구,도봉구,노원구,은평구,서대문구,마포구,양천구,강서구,구로구,금천구,영등포구,동작구,관악구,서초구,강남구,송파구,강동구',
+      '부산광역시:중구,서구,동구,영도구,부산진구,동래구,남구,북구,해운대구,사하구,금정구,강서구,연제구,수영구,사상구,기장군',
+      '대구광역시:중구,동구,서구,남구,북구,수성구,달서구,달성군,군위군',
+      '인천광역시:중구,동구,미추홀구,연수구,남동구,부평구,계양구,서구,강화군,옹진군',
+      '광주광역시:동구,서구,남구,북구,광산구',
+      '대전광역시:동구,중구,서구,유성구,대덕구',
+      '울산광역시:중구,남구,동구,북구,울주군',
+      '세종특별자치시:',
+      '경기도:수원시,성남시,의정부시,안양시,부천시,광명시,평택시,동두천시,안산시,고양시,과천시,구리시,남양주시,오산시,시흥시,군포시,의왕시,하남시,용인시,파주시,이천시,안성시,김포시,화성시,광주시,양주시,포천시,여주시,연천군,가평군,양평군',
+      '강원특별자치도:춘천시,원주시,강릉시,동해시,태백시,속초시,삼척시,홍천군,횡성군,영월군,평창군,정선군,철원군,화천군,양구군,인제군,고성군,양양군',
+      '충청북도:청주시,충주시,제천시,보은군,옥천군,영동군,증평군,진천군,괴산군,음성군,단양군',
+      '충청남도:천안시,공주시,보령시,아산시,서산시,논산시,계룡시,당진시,금산군,부여군,서천군,청양군,홍성군,예산군,태안군',
+      '전북특별자치도:전주시,군산시,익산시,정읍시,남원시,김제시,완주군,진안군,무주군,장수군,임실군,순창군,고창군,부안군',
+      '전라남도:목포시,여수시,순천시,나주시,광양시,담양군,곡성군,구례군,고흥군,보성군,화순군,장흥군,강진군,해남군,영암군,무안군,함평군,영광군,장성군,완도군,진도군,신안군',
+      '경상북도:포항시,경주시,김천시,안동시,구미시,영주시,영천시,상주시,문경시,경산시,의성군,청송군,영양군,영덕군,청도군,고령군,성주군,칠곡군,예천군,봉화군,울진군,울릉군',
+      '경상남도:창원시,진주시,통영시,사천시,김해시,밀양시,거제시,양산시,의령군,함안군,창녕군,고성군,남해군,하동군,산청군,함양군,거창군,합천군',
+      '제주특별자치도:제주시,서귀포시'
+    ];
+    var seen = {};
+    SRC.forEach(function (row) {
+      var cut = row.indexOf(':');
+      var prov = row.slice(0, cut);
+      var names = row.slice(cut + 1).split(',').filter(Boolean);
+      names.forEach(function (nm) {
+        DR_CITIES.push(nm);
+        if (!seen[nm]) seen[nm] = [];
+        seen[nm].push(prov);
+      });
+    });
+    Object.keys(seen).forEach(function (nm) {
+      if (seen[nm].length === 1) DR_PROV[nm] = seen[nm][0];
+    });
+  })();
+  var DR_PROV_WORDS = ['서울특별시', '서울시', '서울', '부산광역시', '부산시', '부산', '대구광역시', '대구', '인천광역시', '인천',
+    '광주광역시', '광주', '대전광역시', '대전', '울산광역시', '울산', '세종특별자치시', '세종',
+    '경기도', '경기', '강원특별자치도', '강원도', '강원', '충청북도', '충북', '충청남도', '충남',
+    '전북특별자치도', '전라북도', '전북', '전라남도', '전남', '경상북도', '경북', '경상남도', '경남',
+    '제주특별자치도', '제주도', '제주'];
+
+  /* '.' 한 글자만 다른가 (순전시 → 순천시) */
+  function drNear1(a, b) {
+    if (a === b) return false;
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0;
+    while (i < a.length && i < b.length && a.charAt(i) === b.charAt(i)) i++;
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+    if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+    return a.slice(i) === b.slice(i + 1);
+  }
+  function drHasProv(s) {
+    var t = String(s || '').trim();
+    for (var i = 0; i < DR_PROV_WORDS.length; i++) {
+      if (t.indexOf(DR_PROV_WORDS[i]) === 0) return true;
+    }
+    return false;
+  }
+  /* 사진이 흔들렸는가 — 작은 회색 그림의 라플라시안 분산 (낮으면 흔들림) */
+  function drBlurScore(src) {
+    return new Promise(function (resolve) {
+      try {
+        var im = new Image();
+        im.onload = function () {
+          try {
+            var w = 64, h = 64;
+            var cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            var cx = cv.getContext('2d');
+            cx.drawImage(im, 0, 0, w, h);
+            var d = cx.getImageData(0, 0, w, h).data;
+            var g = [];
+            for (var i = 0; i < d.length; i += 4) g.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+            var sum = 0, sum2 = 0, n = 0;
+            for (var y = 1; y < h - 1; y++) {
+              for (var x = 1; x < w - 1; x++) {
+                var k = y * w + x;
+                var lap = 4 * g[k] - g[k - 1] - g[k + 1] - g[k - w] - g[k + w];
+                sum += lap; sum2 += lap * lap; n++;
+              }
+            }
+            var mean = sum / n;
+            var varr = (sum2 / n) - mean * mean;
+            resolve(Math.round(varr));
+          } catch (e) { resolve(-1); }
+        };
+        im.onerror = function () { resolve(-1); };
+        im.src = src;
+      } catch (e) { resolve(-1); }
+    });
+  }
+
+  /* 2차 검수 — 시·도 보완 · 오타 보정 · 중복 의심 · 사진 흐름/주소 불명확 */
+  function drSecondPass(id, blur) {
+    var c = drFind(id);
+    if (!c || c._src === 'cs') return;
+    var warns = [];
+    var addr = String(c.address || '').trim();
+    var fixed = {};
+    var prevFix = (c.ai2 && c.ai2.fixed) || {};
+    /* 앞서 자동으로 고쳐 둔 것은 배지를 그대로 남긴다 (사장이 확인할 때까지) */
+    if (prevFix.typo && addr.indexOf(prevFix.typo.b) >= 0) {
+      fixed.typo = { a: prevFix.typo.a, b: prevFix.typo.b };
+      warns.push({ k: 'typo', a: prevFix.typo.a, b: prevFix.typo.b });
+    }
+    if (prevFix.prov && addr.indexOf(prevFix.prov) === 0) {
+      fixed.prov = prevFix.prov;
+      warns.push({ k: 'prov', p: prevFix.prov });
+    }
+    /* (1) 시·군·구 오타 — 알려진 이름과 한 글자만 다른 경우 보정 */
+    var out = [];
+    addr.split(/\s+/).filter(Boolean).forEach(function (tk) {
+      var bare = tk.replace(/[(),]/g, '');
+      if (/[시군구]$/.test(bare) && bare.length >= 2 && DR_CITIES.indexOf(bare) < 0) {
+        var cand = [], seen = {};
+        DR_CITIES.forEach(function (nm) {
+          if (seen[nm]) return;
+          if (drNear1(bare, nm)) { seen[nm] = 1; cand.push(nm); }
+        });
+        if (cand.length === 1) {
+          out.push(tk.replace(bare, cand[0]));
+          if (!fixed.typo) {
+            fixed.typo = { a: bare, b: cand[0] };
+            warns.push({ k: 'typo', a: bare, b: cand[0] });
+          }
+          return;
+        }
+      }
+      out.push(tk);
+    });
+    if (out.length) addr = out.join(' ');
+    /* (2) 시·도 누락 — 시·군 이름이 한 곳에만 있으면 채워 준다 */
+    if (addr && !drHasProv(addr)) {
+      var toks = addr.split(/[\s,]+/).filter(Boolean);
+      for (var i = 0; i < toks.length; i++) {
+        var pv = DR_PROV[toks[i]];
+        if (pv) {
+          if (!fixed.prov) { fixed.prov = pv; warns.push({ k: 'prov', p: pv }); }
+          addr = pv + ' ' + addr;
+          break;
+        }
+      }
+    }
+    /* (3) 전화·주소 중복 의심 — 지금 보드의 다른 손님과 비교 */
+    var ph = String(c.phone || '').replace(/[^0-9]/g, '');
+    var dup = null, dupAddr = null;
+    all().forEach(function (o) {
+      if (!o || o.id === c.id) return;
+      var op = String(o.phone || '').replace(/[^0-9]/g, '');
+      if (ph && ph.length >= 9 && op === ph && !dup) {
+        dup = String(o.fb || o.name || '').trim() || R('no_name');
+      }
+      if (!dupAddr && o.address && addr && String(o.address).replace(/\s+/g, '') === addr.replace(/\s+/g, '')) {
+        dupAddr = String(o.fb || o.name || '').trim() || R('no_name');
+      }
+    });
+    if (dup) warns.push({ k: 'dup', n: dup });
+    else if (dupAddr) warns.push({ k: 'dup', n: dupAddr, addr: 1 });
+    /* (4) 사진 흐름 · 주소 불명확 */
+    var phs = drPhotos(c).filter(function (p) { return p.kind === 'addr'; });
+    if (!addr || addr.replace(/\s+/g, '').length < 8) warns.push({ k: 'addr' });
+    else if (!phs.length) warns.push({ k: 'photo' });
+    else if (typeof blur === 'number' && blur >= 0 && blur < 40) warns.push({ k: 'photo' });
+    var patch = {};
+    if (addr !== String(c.address || '').trim()) patch.address = addr;
+    var next = { at: nowISO(), warns: warns, fixed: fixed };
+    if (typeof blur === 'number' && blur >= 0) next.blur = blur;
+    var prev = c.ai2 || {};
+    var same = JSON.stringify(prev.warns || []) === JSON.stringify(warns) &&
+      JSON.stringify(prev.fixed || {}) === JSON.stringify(fixed) &&
+      patch.address === undefined && prev.blur === next.blur;
+    if (!same) {
+      patch.ai2 = next;
+      try { drSave(c.id, patch); } catch (e) {}
+    }
+  }
+
+  /* 사진 흐름까지 포함한 2차 검수 (첫 주소 사진만 본다) */
+  function drSecondPassAll(id) {
+    var c = drFind(id);
+    if (!c || c._src === 'cs') return Promise.resolve();
+    var phs = drPhotos(c).filter(function (p) { return p.kind === 'addr'; });
+    if (!phs.length) { drSecondPass(id); return Promise.resolve(); }
+    return drBlurScore(phs[0].src).then(function (v) {
+      drSecondPass(id, v);
+    }, function () { drSecondPass(id); });
+  }
+
+  /* 1차 GPT + 2차 검수 — 보드에 추가 · 송장으로 보내기 순간에 돌린다 */
+  function drAutoRead(id) {
+    var c = drFind(id);
+    if (!c || c._src === 'cs') return;
+    drSecondPassAll(id);                       /* 2차는 기기에서 바로 (기다림 없음) */
+    if (c.aiRead) return;                      /* 이미 판독한 건은 다시 부르지 않는다 */
+    var phs = drPhotos(c).filter(function (p) { return p.kind === 'addr'; });
+    var ai = window.DD_AI;
+    if (!phs.length || !ai || !ai.enabled()) { return; }
+    toast(R('ai_run'));
+    ai.read(id)
+      .then(function () { toast(R('ai_ok')); return drSecondPassAll(id); })
+      .catch(function () { drSecondPassAll(id); });
+  }
+
+  /* 카드의 ✅/⚠️ 배지 (v21) */
+  function drBadgeHtml(c, kind) {
+    var w = (c.ai2 && c.ai2.warns) || [];
+    var h = '';
+    w.forEach(function (x) {
+      if (x.k === 'prov') h += '<span class="d-badge warn">' + drEsc(R('w_prov').replace('{p}', x.p)) + '</span>';
+      else if (x.k === 'typo') h += '<span class="d-badge warn">' + drEsc(R('w_typo').replace('{a}', x.a).replace('{b}', x.b)) + '</span>';
+      else if (x.k === 'dup') h += '<span class="d-badge warn">' + drEsc(R(x.addr ? 'w_dup2' : 'w_dup').replace('{n}', x.n)) + '</span>';
+      else if (x.k === 'photo') h += '<span class="d-badge warn">' + drEsc(R('w_photo')) + '</span>';
+      else if (x.k === 'addr') h += '<span class="d-badge warn">' + drEsc(R('w_addr')) + '</span>';
+    });
+    if (c.aiRead) h += '<span class="d-badge ok">' + drEsc(R('ai_done')) + '</span>';
+    else if (c.ai2 && c.ai2.at) h += '<span class="d-badge ok">' + drEsc(R('chk_done')) + '</span>';
+    if (kind === 'ship') {
+      h += '<span class="d-badge ' + (drOwnerOk(c) ? 'own' : 'wait') + '">' +
+        drEsc(R(drOwnerOk(c) ? 'own_ok' : 'own_wait')) + '</span>';
+    }
+    return h ? '<div class="d-badges">' + h + '</div>' : '';
+  }
+  function drWarnN(c) { return ((c.ai2 && c.ai2.warns) || []).length; }
   function drPhotos(c) {
     var out = [];
     try {
@@ -599,6 +1010,48 @@
       drRefresh();
       return;
     }
+    /* ── 💬 CS 확인 탭 전환 (v21) ─────────────────────────── */
+    if (act === 'cstab') {
+      RTAB = el.getAttribute('data-tab') || 'all';
+      if (RKINDS.indexOf(RTAB) >= 0) RTAB = 'ret';
+      drSheetPaint();
+      return;
+    }
+    /* ── 📁 주소 보관함 (v21) ─────────────────────────────── */
+    if (act === 'arch') { ARPOP = !ARPOP; drArchPaint(); return; }
+    if (act === 'archclose') { ARPOP = false; drArchPaint(); return; }
+    /* ── 🚚 발송 요청 체크 · 선택 송장 (v21) ──────────────────── */
+    if (act === 'sel') {
+      if (SEL[c.id]) delete SEL[c.id]; else SEL[c.id] = true;
+      drPaintBody('ship');
+      return;
+    }
+    if (act === 'selall') {
+      var hitAll = drHitList(drStaffShip(), Q.ship || '');
+      var allOn = hitAll.length > 0;
+      hitAll.forEach(function (x) { if (!SEL[x.id]) allOn = false; });
+      hitAll.forEach(function (x) { if (allOn) delete SEL[x.id]; else SEL[x.id] = true; });
+      drPaintBody('ship');
+      return;
+    }
+    if (act === 'xsel') {
+      var send = drSelExportable();
+      if (!send.length) { toast(R('xsel_none')); return; }
+      /* 사장 화면에서 고른 건은 그 선택이 곷 사장 확인 — 송장으로 넘기며 확인 시각을 남긴다 */
+      if (ROLE === 'owner') {
+        send.forEach(function (x) {
+          var d = drDefaults(x);
+          d.approved = true; d.hold = false;
+          if (!drOwnerOk(x)) d.ownerAt = nowISO();
+          try { drSave(x.id, d); } catch (e) {}
+        });
+      }
+      var ids = send.map(function (x) { return x.id; });
+      try { exportCj(send); } catch (e) { console.warn(e); }
+      ids.forEach(function (i) { delete SEL[i]; });
+      drRefresh();
+      return;
+    }
     if (act === 'tab') {                 /* 직원 보드 — 한 번 더 누르면 접힘 */
       var b = el.getAttribute('data-board');
       STAB = (STAB === b) ? '' : b;
@@ -627,7 +1080,7 @@
     var NOID = {
       back: 1, sub: 1, oview: 1, cj: 1, 'close-day': 1, gear: 1, lock: 1,
       day: 1, restore: 1, zoom: 1, 'clear-pend': 1, 'clear-slip': 1,
-      bclose: 1
+      bclose: 1, cstab: 1, selall: 1, xsel: 1, arch: 1, archclose: 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -728,6 +1181,7 @@
       drSave(c.id, d0);
       toast(L3('✅ 송장 대상으로 표시했어요 — 사장 확인에서 검수합니다',
         '✅ ตั้งเป็นใบปะหน้าแล้ว — เจ้าของตรวจอีกครั้ง', '✅ Marked to ship — the owner still checks it'));
+      drAutoRead(c.id);              /* 송장으로 보낼 때도 1차 분석 + 2차 검수 (v21) */
       return;
     }
     if (act === 'hold') {
@@ -738,6 +1192,7 @@
     if (act === 'owner-ok') {
       var d1 = drDefaults(c);
       d1.approved = true; d1.hold = false; d1.ownerAt = nowISO(); d1.addrAt = nowISO();
+      d1.ai2 = null;                 /* 사장이 확인했으니 검수 배지는 걷어 둔다 (aiRead 는 남긴다) */
       delete EDIT[c.id];
       drSave(c.id, d1);
       toast(L3('✅ 확인 — 송장 대상으로 보냈어요', '✅ ยืนยัน — ส่งเข้าใบปะหน้าแล้ว', '✅ Confirmed — sent to the invoice'));
@@ -754,7 +1209,7 @@
       var v = EDIT[c.id] || {};
       drSave(c.id, {
         name: v.name || '', address: v.address || '', zip: v.zip || '', phone: v.phone || '',
-        msg: v.msg || '', roadSrc: 'owner', roadAt: nowISO()
+        msg: v.msg || '', roadSrc: 'owner', roadAt: nowISO(), ai2: null
       });
       delete EDIT[c.id];
       toast(L3('저장했어요', 'บันทึกแล้ว', 'Saved'));
@@ -1030,6 +1485,15 @@
     drSheetPaint();
     drRefresh();
   }
+  /* 💬 CS 확인 탭 3개 (v21) — 답장 대기 · 반송·교환·오배송·수거 · 전체 */
+  function rTabs() {
+    var rn = drReplyCs().length, tn = rOpenList().length;
+    var items = [['reply', R('cs_t_reply'), rn], ['ret', R('cs_t_ret'), tn], ['all', R('cs_t_all'), rn + tn]];
+    return items.map(function (t) {
+      return '<button type="button" class="r-tab' + (RTAB === t[0] ? ' on' : '') + '" data-act="cstab" data-tab="' + t[0] + '">' +
+        '<span>' + drEsc(t[1]) + '</span><b>' + t[2] + '</b></button>';
+    }).join('');
+  }
   function drSheetPaint() {
     var root = $('ddRole');
     if (!root) return;
@@ -1040,14 +1504,35 @@
       return;
     }
     if (!cur || cur.parentNode !== root) { drSheetOpen(); return; }
-    /* 머리·칩·목록만 다시 그린다 — 등록 칸에 치던 글자는 남긴다 */
-    var sub = $('dRSub'); if (sub) sub.innerHTML = R('r_sub').replace('{n}', rOpenList().length);
+    /* 머리·탭·목록만 다시 그린다 — 등록 칸에 치던 글자는 남긴다 */
+    var sub = $('dRSub');
+    if (sub) sub.innerHTML = R('cs_sub').replace('{a}', drReplyCs().length).replace('{b}', rOpenList().length);
+    var tabs = $('dRTabs'); if (tabs) tabs.innerHTML = rTabs();
     var cnt = $('dRCounts'); if (cnt) cnt.innerHTML = rCounts();
     var fl = $('dRFilters'); if (fl) fl.innerHTML = rFilters();
-    var ls = $('dRList'); if (ls) ls.innerHTML = rList();
+    var rh = $('dRHead'); if (rh) rh.innerHTML = (RTAB === 'all') ? rRetHead() : '';
+    var rep = $('dRReply');
+    if (rep) rep.innerHTML = (RTAB === 'reply' || RTAB === 'all') ? rReplySection() : '';
+    var ls = $('dRList'); if (ls) ls.innerHTML = (RTAB === 'ret' || RTAB === 'all') ? rRetSection() : '';
     var ty = $('dRType'); if (ty) ty.textContent = rKindLabel(RTYPE);
     var hp = $('dRHelp'); if (hp) hp.className = 'r-help' + (RHELP ? ' open' : '');
     var rg = $('dRRegBox'); if (rg) rg.className = 'r-reg' + (RREG ? ' open' : '');
+    rLayout();
+  }
+  /* 탭에 따라 보이는 칸을 정한다 (답장 탭에서는 반송 도구를 감춘다) */
+  function rLayout() {
+    var ret = (RTAB === 'ret' || RTAB === 'all');
+    var retOnly = (RTAB === 'ret');
+    function show(id, on) {
+      var el = $(id);
+      if (el) el.hidden = !on;
+    }
+    show('dRKeep', retOnly);
+    show('dRCounts', retOnly);
+    show('dRTools', ret);
+    show('dRHint', !retOnly);
+    var hp = $('dRHelp');
+    if (hp) hp.style.display = ret ? '' : 'none';
   }
   function drSheetOpen() {
     var root = $('ddRole');
@@ -1058,17 +1543,20 @@
     wrap.className = 'd-scrim';
     wrap.id = 'dRScrim';
     wrap.innerHTML =
-      '<section class="d-sheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('r_title')) + '">' +
+      '<section class="d-sheet d-csheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('cs_title')) + '">' +
         '<div class="r-h">' +
           '<div class="r-top"><div class="r-t">' +
-            '<span class="r-title">' + R('r_title') + '</span>' +
+            '<span class="r-title">' + R('cs_title') + '</span>' +
             '<span class="r-sub" id="dRSub"></span>' +
           '</div><button type="button" class="r-x" data-act="rclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
-          '<div class="r-keep">' + R('r_keep') + '</div>' +
-          '<div class="r-counts" id="dRCounts"></div>' +
+          '<div class="r-tabs" id="dRTabs"></div>' +
         '</div>' +
         '<div class="r-b">' +
-          '<div class="r-filters" id="dRFilters"></div>' +
+          '<p class="r-hint" id="dRHint">' + R('cs_hint') + '</p>' +
+          '<div class="r-keep" id="dRKeep">' + R('r_keep') + '</div>' +
+          '<div id="dRReply"></div>' +
+          '<div class="r-counts" id="dRCounts"></div>' +
+          '<div id="dRTools"><div id="dRHead"></div><div class="r-filters" id="dRFilters"></div>' +
           '<div class="r-reg" id="dRRegBox">' +
             '<button type="button" class="r-reg-h" data-act="rregopen">' +
               '<span>' + R('r_reg_open') + '</span><em id="dRType"></em></button>' +
@@ -1085,7 +1573,7 @@
               '<div class="r-shots" id="dRShots"></div>' +
               '<input type="file" id="dRFile" accept="image/*" multiple style="display:none" />' +
             '</div>' +
-          '</div>' +
+          '</div></div>' +
           '<div id="dRList"></div>' +
         '</div>' +
         rHelpHtml() +
@@ -1120,7 +1608,6 @@
       h += '<button type="button" class="r-cnt' + (RFILT === 'old' ? ' on' : '') + '" data-act="rfilt" data-filt="old">' +
         '<b>' + oldN + '</b>' + R('r_old').replace('{d}', oldD) + '</button>';
     }
-    h += '<button type="button" class="r-cnt cs" data-act="rreply">💬 ' + R('r_reply_wait') + ' <b>' + drCs().length + '</b></button>';
     return h;
   }
   function rFilters() {
@@ -1133,7 +1620,25 @@
         '<span class="fs">' + R('r_' + k + '_s') + '</span></button>';
     }).join('');
   }
-  function rList() {
+  /* 답장 대기 — 기존 CS 카드(고객 메시지 · AI 정리 · 태국어 답장 · 복사/페북 · 답장 완료)
+     오래 기다린 손님이 위로 오게 접수 시각 순으로 놓는다. */
+  function rReplySection() {
+    var list = drReplyCs().slice().sort(function (a, b) {
+      return String(a.csAt || a.addedAt || '').localeCompare(String(b.csAt || b.addedAt || ''));
+    });
+    var h = '<div class="r-sec"><b>' + R('cs_sec_reply') + '</b><em>' + list.length + '</em>' +
+      '<span>' + L3('오래 기다린 순', 'รอนานสุดก่อน', 'longest wait first') + '</span></div>';
+    if (!list.length) h += '<div class="r-empty">' + R('empty_cs') + '</div>';
+    else list.forEach(function (c) { h += drCard(c, 'cs', ROLE); });
+    return h;
+  }
+
+  /* 반송·교환·오배송·수거 — 중요 먼저 · 보통 · 해결됨 */
+  function rRetHead() {
+    return '<div class="r-sechead"><b>🚨 ' + R('cs_t_ret') + '</b><em>' + rOpenList().length + '</em>' +
+      '<span>' + R('r_note') + '</span></div>';
+  }
+  function rRetSection() {
     var list = rFilt();
     var h = '';
     var hot = list.filter(rHot);
@@ -1256,13 +1761,21 @@
   function drStaffBody() {
     return '<nav class="d-tiles" role="tablist">' + drTileBtns('tab', STAB) + '</nav>' +
       '<p class="d-hint"' + (STAB ? ' hidden' : '') + '>' + R('hint_staff') + '</p>' +
+      drArchRow() +
       '<div id="dStaffLists"></div>' + drInputBox();
+  }
+
+  /* 📁 주소 보관함 — 작은 폴더 버튼 하나만. 누를 때만 큰 팝업으로 열린다 (v21) */
+  function drArchRow() {
+    return '<div class="d-archrow"><button type="button" class="d-archbtn" data-act="arch" ' +
+      'aria-expanded="' + (ARPOP ? 'true' : 'false') + '">' + R('arch_btn') +
+      ' <b>' + drArchRows().length + '</b></button></div>';
   }
 
   /* 3개 큰 보드 타일 (직원 d-act=tab · 사장 d-act=otab)
      · 💬 CS 확인 만 큰 팝업(data-act=rcs)을 연다 (v20) — 모서리에 ● 중요 N 코랄 배지 */
   function drTileBtns(act, cur) {
-    var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
+    var n = { cs: drCsN(), keep: drKeep().length, ship: drStaffShip().length };
     var hot = rHotN();
     var h = '<button type="button" class="d-tile' + (RPOP ? ' on' : '') + '" data-act="rcs" data-board="cs" ' +
       'aria-expanded="' + (RPOP ? 'true' : 'false') + '">' +
@@ -1314,15 +1827,165 @@
       h += '<section class="d-list show" data-board="' + kind + '">' +
         '<div class="d-list-h"><b>' + R(g[1]) + '</b><i>' + list.length + R('people') + '</i>' +
         '<button type="button" class="x" data-act="bclose" aria-label="' + drEsc(L3('접기', 'ปิด', 'Close')) + '">✕</button></div>' +
-        (kind === 'cs' ? '<p class="d-list-note">' + R('note_cs') + '</p>' : '');
-      if (!list.length) {
-        h += '<div class="d-empty">' + R(g[2]) + '</div>';
-      } else {
-        list.forEach(function (c) { h += drCard(c, kind, role); });
-      }
-      h += '</section>';
+        (kind === 'cs' ? '<p class="d-list-note">' + R('note_cs') + '</p>' : '') +
+        drQInput(kind) +
+        '<div class="d-lbody" id="dLbody_' + kind + '">' + drLBody(kind, list, role) + '</div>' +
+        '</section>';
     });
     return h;
+  }
+
+  /* 목록 본문 — 검색·체크·송장 버튼 때문에 따로 그린다 (검색할 때 이 부분만 다시 그린다) */
+  function drLBody(kind, list, role) {
+    var q = Q[kind] || '';
+    var hit = drHitList(list, q);
+    var h = '';
+    if (kind === 'ship') h += drShipHead(list, hit);
+    if (!hit.length) {
+      h += '<div class="d-empty">' + (q ? R('q_none') :
+        R(kind === 'cs' ? 'empty_cs' : (kind === 'keep' ? 'empty_keep' : 'empty_ship'))) + '</div>';
+    } else if (kind === 'ship') {
+      hit.forEach(function (c) {
+        h += '<div class="d-pick">' + drChk(c) + drCard(c, kind, role) + '</div>';
+      });
+      h += drXbar();
+    } else {
+      hit.forEach(function (c) { h += drCard(c, kind, role); });
+    }
+    return h;
+  }
+
+  /* 🚚 발송 요청 머리 — 오늘 건수 + AI 판독/새로 등록 + 확인 필요 + 전체 선택 */
+  function drShipHead(list, hit) {
+    var ai = list.filter(function (c) { return !!c.aiRead; }).length;
+    var warn = list.filter(function (c) { return drWarnN(c) > 0; }).length;
+    var sel = list.filter(function (c) { return !!SEL[c.id]; }).length;
+    var unit = String(R('ship_n')).replace('{n}', '').trim();
+    var h = '<div class="d-shiphead">' +
+      '<div class="d-shiprow"><span class="lb">' + R('ship_t') + '</span>' +
+      '<span class="n">' + list.length + '<i>' + drEsc(unit) + '</i></span></div>' +
+      '<div class="d-shipchips">' +
+      '<span class="d-mini ai">' + R('ship_sub').replace('{a}', ai).replace('{b}', list.length - ai) + '</span>' +
+      (warn ? '<span class="d-mini warn">' + drEsc(R('ship_warn').replace('{n}', warn)) + '</span>' : '') +
+      '</div></div>' +
+      '<div class="d-selbar">' +
+      '<button type="button" class="d-selall' + (hit.length && sel >= hit.length ? ' on' : '') + '" data-act="selall">' +
+      '<span class="bx">' + (hit.length && sel >= hit.length ? '✓' : '') + '</span>' + R('sel_all') + '</button>' +
+      '<span class="d-selcnt">' + drEsc(R('sel_cnt').replace('{a}', sel).replace('{b}', list.length)) + '</span></div>' +
+      (sel ? '<p class="d-seln">' + drEsc(R('sel_note').replace('{n}', sel)) + '</p>' : '');
+    return h;
+  }
+  function drChk(c) {
+    var on = !!SEL[c.id];
+    return '<button type="button" class="d-chk' + (on ? ' on' : '') + '" data-act="sel" data-id="' + drEsc(c.id) + '" ' +
+      'role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + drEsc(String(c.fb || c.name || '')) + '">' +
+      (on ? '✓' : '') + '</button>';
+  }
+  /* 아래 큰 버튼 — 체크한 건만 CJ 송장 엑셀 */
+  function drXbar() {
+    var sel = drSelList().length;
+    var ok = drSelExportable().length;
+    var note = !sel ? R('xsel_none')
+      : (ok === 0 ? R('xsel_wait').replace('{n}', sel)
+        : (ok < sel ? R('xsel_gate').replace('{n}', sel - ok).replace('{m}', ok)
+          : R('sel_note').replace('{n}', ok)));
+    return '<div class="d-xbar">' +
+      '<button type="button" class="d-xsel" data-act="xsel"' + (ok ? '' : ' disabled') + '>' +
+      drEsc(R('xsel').replace('{n}', sel)) + '</button>' +
+      '<span class="d-xnote">' + drEsc(note) + '</span></div>';
+  }
+
+  /* 검색어를 칠 때 그 목록 본문만 다시 그린다 (입력 칸과 커서는 그대로) */
+  function drPaintBody(kind) {
+    if (kind === 'rev') {
+      var rv = $('dLbody_rev');
+      if (rv) rv.innerHTML = drRevBody();
+      return;
+    }
+    var el = $('dLbody_' + kind);
+    if (!el) return;
+    var map = { cs: drCs(), keep: drKeep(), ship: drStaffShip() };
+    if (!map[kind]) return;
+    el.innerHTML = drLBody(kind, map[kind], ROLE);
+  }
+
+  /* ── 📁 주소 보관함 (v21) ───────────────────────────────
+     지난 발송 주소는 메인에 쌓지 않고 여기에만 기억해 둔다(날짜별 보관함 + 지금 보드).
+     누를 때만 큰 팝업으로 열리고, 페북 닉네임 · 이름 · 전화로 찾는다. */
+  function drArchRows() {
+    var out = [], seen = {};
+    function put(it, day) {
+      if (!it) return;
+      var nm = String(it.name || it.fb || '').trim();
+      var ph = String(it.phone || '').replace(/[^0-9]/g, '');
+      if (!nm && !ph) return;
+      var key = (ph || drFlat(nm)) + '|' + drFlat(it.fb || '') + '|' + drFlat(it.address || '').slice(0, 24);
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push({
+        id: String(it.id || ''), fb: String(it.fb || ''), name: nm, phone: String(it.phone || ''),
+        zip: String(it.zip || ''), address: String(it.address || ''), day: day || ''
+      });
+    }
+    try {
+      daylogIndex().forEach(function (d) {
+        var rec = getDaylog(d);
+        (((rec && rec.items) || [])).forEach(function (it) { put(it, d); });
+      });
+    } catch (e) {}
+    all().forEach(function (c) { if (c && c.address) put(c, ''); });
+    return out;
+  }
+  function drArchBody() {
+    var q = Q.arch || '';
+    var rows = drArchRows().filter(function (r) {
+      return drHit({ fb: r.fb, name: r.name, phone: r.phone, address: r.address }, q);
+    });
+    if (!rows.length) return '<div class="r-empty">' + R(q ? 'q_none' : 'arch_empty') + '</div>';
+    var h = '', last = '\u0000';
+    rows.forEach(function (r) {
+      var day = r.day || R('arch_today');
+      if (day !== last) {
+        h += '<div class="d-archday">' + drEsc(day) + '</div>';
+        last = day;
+      }
+      h += '<article class="d-arrow">' +
+        '<div class="r1"><b>' + drEsc(r.name || r.fb || R('no_name')) + '</b>' +
+        (r.fb ? '<em>' + drEsc(r.fb) + '</em>' : '') + '</div>' +
+        '<div class="r2">' + drEsc(r.phone || '') + (r.zip ? ' · ' + drEsc(r.zip) : '') + '</div>' +
+        '<div class="r3">' + drEsc(r.address || R('no_addr')) + '</div></article>';
+    });
+    return h;
+  }
+  function drArchPaint() {
+    var root = $('ddRole');
+    if (!root) return;
+    var cur = $('dAScrim');
+    if (!ARPOP) {
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      return;
+    }
+    if (cur && cur.parentNode === root) {
+      var lb = $('dAList');
+      if (lb) lb.innerHTML = drArchBody();
+      return;
+    }
+    if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+    var wrap = document.createElement('div');
+    wrap.className = 'd-scrim';
+    wrap.id = 'dAScrim';
+    wrap.innerHTML =
+      '<section class="d-sheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('arch_t')) + '">' +
+        '<div class="r-h"><div class="r-top"><div class="r-t">' +
+          '<span class="r-title">' + R('arch_t') + '</span>' +
+          '<span class="r-sub">' + R('arch_btn') + ' <b>' + drArchRows().length + '</b> · ' + R('arch_s') + '</span>' +
+        '</div><button type="button" class="r-x" data-act="archclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
+        drQInput('arch') +
+        '</div>' +
+        '<div class="r-b" id="dAList">' + drArchBody() + '</div>' +
+      '</section>';
+    root.appendChild(wrap);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) { ARPOP = false; drArchPaint(); } });
   }
 
   function drCard(c, kind, role) {
@@ -1347,7 +2010,8 @@
       '<div><div class="d-who-n">' + drEsc(name) +
       (badge ? '<em' + (badgeCls ? ' class="' + badgeCls + '"' : '') + '>' + drEsc(badge) + '</em>' : '') + '</div>' +
       '<div class="d-who-a">' + drEsc(addr || (c.issue ? c.issue : '')) + '</div></div>' +
-      '<span class="d-who-go">›</span></button>';
+      '<span class="d-who-go">›</span></button>' +
+      drBadgeHtml(c, kind);
 
     if (open) {
       var msg = String(c.raw || '').trim();
@@ -1427,6 +2091,7 @@
       '<div class="d-chips" id="dChips"></div>' +
       '<nav class="d-tiles" id="dOTiles"></nav>' +
       '<p class="d-hint" id="dOHint">' + R('hint_owner') + '</p>' +
+      '<div id="dOArch"></div>' +
       '<div id="dOLists"></div>' +
       '<div id="dOwnerPane"></div>' +
       '<nav class="d-subs" id="dSubs"></nav>' +
@@ -1458,6 +2123,11 @@
       hint.hidden = !showBoards || !!OTAB || RPOP;
       hint.textContent = R('hint_owner');
     }
+    var oarch = $('dOArch');
+    if (oarch) {
+      oarch.hidden = !showBoards;
+      if (showBoards) oarch.innerHTML = drArchRow();
+    }
     if (lists) {
       lists.innerHTML = showBoards ? drBoardLists([
         ['cs', 'l_cs', 'empty_cs', drCs()],
@@ -1486,13 +2156,21 @@
     var list = drReview();
     var h = '<section class="d-board">' +
       '<div class="d-sec-h"><b>' + R('sec_review') + '</b><i>' + list.length + R('people') + '</i>' +
-      '<span class="r">' + R('sec_right') + '</span></div>';
+      '<span class="r">' + R('sec_right') + '</span></div>' +
+      drQInput('rev') +
+      '<div id="dLbody_rev">' + drRevBody() + '</div>' +
+      '</section>';
+    return h;
+  }
+  function drRevBody() {
+    var list = drHitList(drReview(), Q.rev || '');
     if (!list.length) {
-      h += '<div class="d-empty">' + L3('확인할 새 건이 없어요', 'ยังไม่มีรายการใหม่ให้ตรวจ', 'Nothing new to check') + '</div>';
-    } else {
-      list.forEach(function (c) { h += drOrdCard(c); });
+      return '<div class="d-empty">' +
+        (Q.rev ? R('q_none') : L3('확인할 새 건이 없어요', 'ยังไม่มีรายการใหม่ให้ตรวจ', 'Nothing new to check')) +
+        '</div>';
     }
-    h += '</section>';
+    var h = '';
+    list.forEach(function (c) { h += drOrdCard(c); });
     return h;
   }
 
@@ -1508,6 +2186,7 @@
       '<div class="d-ord-top"><b>' + drEsc(name) + '</b>' +
       '<span class="d-tag' + tagCls + '">' + drEsc(tag) + '</span>' +
       '<span class="t">' + drEsc(drWhen(c)) + '</span></div>' +
+      drBadgeHtml(c) +
       '<div class="d-pair">' +
       '<div class="d-pane src"><div class="d-pane-h">' + R('p_src') + '</div>' +
       '<p class="d-quote' + (QOPEN[c.id] ? ' open' : '') + '" data-act="quote" data-id="' + drEsc(c.id) + '">' +
@@ -1699,7 +2378,9 @@
     });
 
     if (ROLE === 'staff') {
-      var n = { cs: drCs().length, keep: drKeep().length, ship: drStaffShip().length };
+      var n = { cs: drCsN(), keep: drKeep().length, ship: drStaffShip().length };
+      var ab0 = root.querySelector('.d-archbtn b');
+      if (ab0) ab0.textContent = String(drArchRows().length);
       Array.prototype.forEach.call(root.querySelectorAll('.d-tile'), function (b) {
         var k = b.getAttribute('data-board');
         var on = (k === 'cs') ? (RPOP || STAB === 'cs') : (k === STAB);
@@ -1724,8 +2405,7 @@
       var hint = root.querySelector('.d-hint');
       if (hint) { hint.hidden = !!(STAB || RPOP); hint.textContent = R('hint_staff'); }
       var lh = $('dStaffLists');
-      if (lh) lh.innerHTML = drStaffLists();
-    } else {
+      if (lh) lh.innerHTML = drStaffLists();    } else {
       Array.prototype.forEach.call(root.querySelectorAll('.d-mode'), function (b) {
         b.classList.toggle('on', b.getAttribute('data-view') === OVIEW);
       });
@@ -1797,6 +2477,13 @@
     root.addEventListener('input', function (ev) {
       var t = ev.target;
       if (!t || !t.getAttribute) return;
+      var qk = t.getAttribute('data-q');
+      if (qk) {                             /* 🔍 목록 검색 — 본문만 다시 그린다 */
+        Q[qk] = t.value || '';
+        if (qk === 'arch') drArchPaint();
+        else drPaintBody(qk);
+        return;
+      }
       var f = t.getAttribute('data-f');
       var id = t.getAttribute('data-id');
       if (f && id && EDIT[id] && f !== 'juso') EDIT[id][f] = t.value;
@@ -1908,6 +2595,8 @@
       return;
     }
     /* 앱 본체의 등록 처리에 그대로 넘긴다 (주소 뽑기 · 행안부 조회 · 보드 추가) */
+    var before = {};
+    try { all().forEach(function (c) { before[c.id] = 1; }); } catch (e) {}
     try {
       pendingPhotos = drPend.concat(drSlip);
       $('addFb').value = fb;
@@ -1918,6 +2607,11 @@
       toast(L3('등록하지 못했어요 — 다시 시도해 주세요', 'เพิ่มไม่สำเร็จ — ลองอีกครั้ง', 'Could not add — try again'));
       return;
     }
+    /* 방금 등록한 고객을 찾아 🤖 1차 GPT 분석 + 2차 검수를 바로 돌린다 (v21) */
+    try {
+      var fresh = all().filter(function (c) { return !before[c.id]; });
+      if (fresh.length) drAutoRead(fresh[fresh.length - 1].id);
+    } catch (e2) {}
     drPend = []; drSlip = [];
     if ($('dFb')) $('dFb').value = '';
     if ($('dRaw')) $('dRaw').value = '';
@@ -1936,11 +2630,13 @@
     OPEN = {};
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
     RFILT = ''; RTYPE = 'return';
+    RTAB = 'all'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
     built = '';
     drBuild();
   }
   window.DD_ROLE_ENTER = drEnter;
   window.DD_ROLE_REFRESH = drRefresh;
+  window.DD_DICT = D;              /* 검사용 — 세 언어 문구가 빠짐없이 있는지 테스트가 확인한다 */
 
   /* ── 설정: 사장님 비밀번호 · 지금 역할 ────────────────── */
   function drWireSettings() {

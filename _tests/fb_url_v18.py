@@ -92,17 +92,22 @@ def unlock(pg, pin, seed=False):
 LAST_CARD = [None]
 
 
+def close_sheet(pg):
+    if pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#dRScrim .r-x')
+        pg.wait_for_timeout(250)
+
+
 def open_card(pg, fb):
     """CS 타일 → 그 페북 ID 카드만 펼치기 (다른 카드는 접는다)"""
-    if not pg.evaluate("!!document.querySelector('#ddRole .d-list.show[data-board=cs]')"):
-        # v20: 💬 CS 확인 타일 = 큰 팝업 → '답장 대기' 칩이 기존 CS 손님 목록을 연다
-        if not pg.evaluate("!!document.getElementById('dRScrim')"):
-            pg.click('#ddRole .d-tile[data-board="cs"]')
-            pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
-            pg.wait_for_timeout(300)
-        pg.click('#dRScrim .r-cnt.cs')
-        pg.wait_for_timeout(450)
-    heads = pg.locator('#ddRole .d-list.show .d-who')
+    # v21: 💬 CS 확인 타일 = 큰 팝업 → '답장 대기' 탭 안에 CS 카드가 있다
+    if not pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#ddRole .d-tile[data-board="cs"]')
+        pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
+        pg.wait_for_timeout(300)
+    pg.click('#dRScrim .r-tab[data-tab="reply"]')
+    pg.wait_for_timeout(450)
+    heads = pg.locator('#dRScrim #dRReply .d-who')
     n = heads.count()
     for i in range(n):
         card = heads.nth(i)
@@ -177,17 +182,25 @@ with sync_playwright() as p:
     # 앱 화면은 그대로(새 창)
     check('앱 화면은 그대로(로컬 주소 유지)', pg.url.startswith('http://127.0.0.1:%d/' % PORT), pg.url)
 
-    # 태국어에서도 주소 동일
+    # 태국어에서도 주소 동일 (팝업이 떠 있으면 닫고 언어를 바꾼 뒤 카드를 다시 연다)
+    if pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#dRScrim .r-x')
+        pg.wait_for_timeout(250)
     pg.click('#ddRole .d-seg b[data-l="th"]')
     pg.wait_for_timeout(700)
+    open_card(pg, 'Kanya S.')          # 언어를 바꾸면 화면이 다시 그려져 카드를 다시 연다
     url5, _ = click_fb(pg, ctx)
     check('태국어 화면에서도 같은 주소',
           url5 == 'https://business.facebook.com/latest/inbox/all?asset_id=%s&selected_item_id=t_1234567890123456' % DEFAULT_ASSET, url5)
+    if pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#dRScrim .r-x')
+        pg.wait_for_timeout(250)
     pg.click('#ddRole .d-seg b[data-l="ko"]')
     pg.wait_for_timeout(400)
 
     # ── ② 사장 3535 · 같은 기기 ─────────────────────────────
     print('\n[2] 사장 3535')
+    close_sheet(pg)
     pg.click('#ddRole .d-lock')
     pg.wait_for_selector('#pinGate.on', timeout=20000)
     pg.keyboard.type('3535', delay=30)
@@ -201,6 +214,7 @@ with sync_playwright() as p:
     pg.screenshot(path=os.path.join(SHOTS, 'v18_fb_owner_default.png'))
 
     # ⚙️ 설정 화면 표시
+    close_sheet(pg)
     pg.click('#ddRole .d-gear')
     pg.wait_for_timeout(500)
     state = pg.inner_text('#ddFbPageState')
@@ -225,6 +239,7 @@ with sync_playwright() as p:
     check('설정값이 있으면 그 페이지 번호로', url3.startswith('https://business.facebook.com/latest/inbox/all?asset_id=109876543210'), url3)
 
     # 지우면 다시 기본
+    close_sheet(pg)
     pg.click('#ddRole .d-gear')
     pg.wait_for_timeout(500)
     pg.fill('#ddFbPage', '')

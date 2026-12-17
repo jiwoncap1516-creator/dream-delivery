@@ -355,9 +355,10 @@
     return n + '건을 ' + d + ' 보관함으로 옮겼어요';
   }
 
-  function exportCj() {
+  /* list 를 주면 그 건만으로 엑셀을 만든다 (🚚 발송 요청에서 체크한 N건 — v21) */
+  function exportCj(onlyList) {
     var rec = viewDate ? getDaylog(viewDate) : null;
-    var list = rec ? rec.items : shipList();
+    var list = rec ? rec.items : ((onlyList && onlyList.length) ? onlyList : shipList());
     if (!list || !list.length) {
       toast(rec ? t('arch_empty') : t('ship_empty'));
       return;
@@ -822,60 +823,86 @@
     save(cur.id, patch);      /* 앱의 저장 경로 그대로 — 카드가 새 값으로 다시 그려진다 */
   }
 
+  /* 한 고객을 GPT Vision 으로 읽는다 — 버튼/자동 모두 이 함수를 쓴다 (v21)
+     결과는 aiFill 로 고객 문서에 aiRead 로 남긴다. 실패는 그대로 던진다. */
+  function oaReadCustomer(cur) {
+    return new Promise(function (resolve, reject) {
+      var key = oaKey();
+      if (!key) { reject(new Error('no-key')); return; }
+      var photos = [];
+      try { photos = photoList(cur).filter(function (pi) { return pi.kind === 'addr'; }); } catch (e) { photos = []; }
+      if (!photos.length) { reject(new Error('no-photo')); return; }
+      toDataUrl(photos[0].src).then(function (dataUrl) {
+        var body = {
+          model: OA_MODEL,
+          temperature: 0,
+          max_tokens: 400,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: OA_SYS },
+            { role: 'user', content: [
+              { type: 'text', text: '이 사진에서 받는분 정보를 읽어 JSON으로 답해 주세요.' },
+              { type: 'image_url', image_url: { url: dataUrl, detail: 'high' } }
+            ] }
+          ]
+        };
+        return fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+          body: JSON.stringify(body)
+        });
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          if (!r.ok) {
+            var reason = '';
+            try { reason = (JSON.parse(txt).error || {}).message || ''; } catch (e) {}
+            throw new Error('(' + r.status + ') ' + (reason || 'OpenAI 응답 오류'));
+          }
+          var j = JSON.parse(txt);
+          var content = (((j.choices || [])[0] || {}).message || {}).content || '{}';
+          var data = null;
+          try { data = JSON.parse(content); } catch (e) {
+            var mm = /\{[\s\S]*\}/.exec(content);
+            data = mm ? JSON.parse(mm[0]) : {};
+          }
+          return data || {};
+        });
+      }).then(function (data) {
+        aiFill(cur, data);
+        resolve(data);
+      }).catch(reject);
+    });
+  }
+
+  /* 직원 화면이 부르는 자동 분석 통로 — 키가 있을 때만 동작한다 */
+  window.DD_AI = {
+    enabled: function () { try { return !!oaKey(); } catch (e) { return false; } },
+    read: function (id) {
+      var list = all();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) return oaReadCustomer(list[i]);
+      }
+      return Promise.reject(new Error('no-customer'));
+    }
+  };
+
   function aiRun(btn) {
     var cur = cardCustomer(btn && btn.closest ? btn.closest('.ticket') : null);
     if (!cur) return;
-    var key = oaKey();
-    if (!key) {
+    if (!oaKey()) {
       toast(t('ai_no_key'));
       openSettings();
       var m = $('ddOaMsg');
       if (m) { m.className = 'ddmsg bad'; m.textContent = t('ai_no_key'); }
       return;
     }
-    var photos = [];
-    try { photos = photoList(cur).filter(function (pi) { return pi.kind === 'addr'; }); } catch (e) { photos = []; }
-    if (!photos.length) { toast('이 고객에는 주소 사진이 없어요'); return; }
+    var has = [];
+    try { has = photoList(cur).filter(function (pi) { return pi.kind === 'addr'; }); } catch (e) { has = []; }
+    if (!has.length) { toast('이 고객에는 주소 사진이 없어요'); return; }
 
     var old = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '🤖 사진 읽는 중…'; }
-    toDataUrl(photos[0].src).then(function (dataUrl) {
-      var body = {
-        model: OA_MODEL,
-        temperature: 0,
-        max_tokens: 400,
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: OA_SYS },
-          { role: 'user', content: [
-            { type: 'text', text: '이 사진에서 받는분 정보를 읽어 JSON으로 답해 주세요.' },
-            { type: 'image_url', image_url: { url: dataUrl, detail: 'high' } }
-          ] }
-        ]
-      };
-      return fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-        body: JSON.stringify(body)
-      });
-    }).then(function (r) {
-      return r.text().then(function (txt) {
-        if (!r.ok) {
-          var reason = '';
-          try { reason = (JSON.parse(txt).error || {}).message || ''; } catch (e) {}
-          throw new Error('(' + r.status + ') ' + (reason || 'OpenAI 응답 오류'));
-        }
-        var j = JSON.parse(txt);
-        var content = (((j.choices || [])[0] || {}).message || {}).content || '{}';
-        var data = null;
-        try { data = JSON.parse(content); } catch (e) {
-          var mm = /\{[\s\S]*\}/.exec(content);
-          data = mm ? JSON.parse(mm[0]) : {};
-        }
-        return data || {};
-      });
-    }).then(function (data) {
-      aiFill(cur, data);
+    oaReadCustomer(cur).then(function () {
       toast('🤖 AI 1차 판독 완료 — 꼭 확인해 주세요');
     }).catch(function (e) {
       var msg = (e && e.message) ? e.message : '';

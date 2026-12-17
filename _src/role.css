@@ -821,3 +821,135 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .r-done{height:42px;font-size:12.5px;}
   #ddRole .r-cnote{font-size:8.5px;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v21 (2026-12-17) — 🔍 찾기 · 📁 주소 보관함 · 💬 CS 통합 탭 ·
+   🚚 발송 요청 체크/선택 송장 · ✅/⚠️ 2차 검수 배지
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole #dRKeep[hidden],#ddRole #dRCounts[hidden],#ddRole #dRFilters[hidden],
+#ddRole #dRRegBox[hidden],#ddRole #dRHint[hidden],#ddRole #dOArch[hidden],
+#ddRole .d-tiles[hidden]{display:none !important;}
+
+/* 🔍 검색 줄 — 페북 닉네임 · 이름 · 전화 */
+#ddRole .d-qrow{
+  display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:7px 10px;box-shadow:var(--dshadow);min-width:0;
+}
+#ddRole .d-qrow .qi{font-size:12px;opacity:.65;flex:0 0 auto;}
+#ddRole .d-qrow input{
+  flex:1;min-width:0;border:0;background:transparent;font-family:var(--dsans);
+  font-size:12.5px;font-weight:700;color:var(--ink);outline:none;padding:0;
+}
+#ddRole .d-qrow input::placeholder{color:var(--sub);font-weight:700;font-size:11px;letter-spacing:-.2px;}
+
+/* 📁 주소 보관함 — 작은 폴더 버튼 */
+#ddRole .d-archrow{display:flex;justify-content:flex-end;margin-top:-2px;}
+#ddRole .d-archbtn{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,253,249,.88);font-family:var(--dsans);
+  font-size:10.5px;font-weight:800;color:var(--sub);box-shadow:var(--dshadow);cursor:pointer;
+  letter-spacing:-.2px;
+}
+#ddRole .d-archbtn b{font-family:var(--ddisp);font-size:12px;font-weight:400;color:var(--teal);}
+#ddRole .d-archday{font-size:10.5px;font-weight:800;color:var(--teal);padding:4px 2px 0;letter-spacing:-.2px;}
+#ddRole .d-arrow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:var(--dshadow);}
+#ddRole .d-arrow .r1{display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .d-arrow .r1 b{font-size:12.5px;font-weight:800;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#ddRole .d-arrow .r1 em{
+  font-style:normal;font-size:9.5px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);
+  padding:1px 5px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%;
+}
+#ddRole .d-arrow .r2{font-size:10.5px;font-weight:800;color:var(--sub);margin-top:2px;}
+#ddRole .d-arrow .r3{font-size:11px;font-weight:700;color:var(--ink);margin-top:1px;word-break:keep-all;}
+
+/* ✅/⚠️ 2차 검수 배지 */
+#ddRole .d-badges{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 9px;}
+#ddRole .d-who.open .d-badges{padding-bottom:9px;}
+#ddRole .d-badge{
+  font-size:9.5px;font-weight:800;letter-spacing:-.3px;padding:2px 6px 3px;border-radius:999px;
+  border:1px solid var(--line);background:var(--sunken);color:var(--sub);white-space:nowrap;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+#ddRole .d-badge.warn{background:var(--red-soft);border-color:rgba(169,59,41,.25);color:#8E3223;}
+#ddRole .d-badge.ok{background:var(--teal-soft);border-color:rgba(12,106,95,.22);color:var(--teal-d);}
+#ddRole .d-badge.own{background:var(--green-soft);border-color:rgba(27,107,66,.22);color:var(--green);}
+#ddRole .d-badge.wait{background:var(--gold-soft);border-color:rgba(174,133,43,.28);color:#8A5F1B;}
+
+/* 🚚 발송 요청 — 오늘 건수 · 전체 선택 · 카드 체크 */
+#ddRole .d-shiphead{
+  background:linear-gradient(158deg,#13796C 0%,var(--teal-d) 100%);border-radius:16px;
+  padding:11px 13px 10px;color:#FFF8E9;box-shadow:0 14px 26px -18px rgba(8,78,71,.95),inset 0 1px 0 rgba(255,255,255,.18);
+}
+#ddRole .d-shiprow{display:flex;align-items:baseline;gap:8px;min-width:0;}
+#ddRole .d-shiprow .lb{font-size:11px;font-weight:800;color:rgba(255,248,233,.84);letter-spacing:-.2px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#ddRole .d-shiprow .n{margin-left:auto;font-family:var(--ddisp);font-size:29px;line-height:.95;letter-spacing:-1px;flex:0 0 auto;}
+#ddRole .d-shiprow .n i{font-style:normal;font-size:11.5px;margin-left:2px;font-family:var(--dsans);font-weight:800;}
+#ddRole .d-shipchips{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px;}
+#ddRole .d-mini{
+  font-size:9.5px;font-weight:800;padding:2px 7px 3px;border-radius:999px;letter-spacing:-.2px;
+  background:rgba(255,248,233,.16);color:#FFF8E9;
+}
+#ddRole .d-mini.warn{background:#FBE4DA;color:#8E3223;}
+#ddRole .d-selbar{display:flex;align-items:center;gap:8px;padding:1px 2px;min-width:0;}
+#ddRole .d-selall{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);font-family:var(--dsans);font-size:12px;
+  font-weight:800;color:var(--ink);box-shadow:var(--dshadow);cursor:pointer;flex:0 0 auto;
+}
+#ddRole .d-selall .bx{
+  width:15px;height:15px;border-radius:5px;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-size:10px;color:#fff;line-height:1;
+}
+#ddRole .d-selall.on{border-color:var(--teal);color:var(--teal-d);}
+#ddRole .d-selall.on .bx{background:var(--teal);border-color:var(--teal);}
+#ddRole .d-selcnt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--teal);white-space:nowrap;}
+#ddRole .d-seln{margin:-3px 2px 0;font-size:10px;font-weight:800;color:var(--sub);letter-spacing:-.2px;line-height:1.4;}
+#ddRole .d-pick{display:flex;align-items:flex-start;gap:7px;}
+#ddRole .d-pick .d-who{flex:1 1 auto;min-width:0;}
+#ddRole .d-chk{
+  flex:0 0 auto;width:24px;height:24px;margin-top:9px;border-radius:7px;border:1.5px solid var(--line);
+  background:var(--card);color:#fff;font-size:13px;font-weight:800;line-height:1;
+  display:grid;place-items:center;padding:0;cursor:pointer;font-family:var(--dsans);
+}
+#ddRole .d-chk.on{background:var(--teal);border-color:var(--teal);box-shadow:0 4px 9px -6px rgba(8,78,71,.9);}
+#ddRole .d-xbar{margin-top:5px;display:flex;flex-direction:column;gap:5px;padding:9px 0 2px;border-top:1px dashed var(--line);}
+#ddRole .d-xsel{
+  padding:13px 12px;border-radius:14px;border:0;background:linear-gradient(158deg,#13796C 0%,var(--teal-d) 100%);
+  color:#FFF8E9;font-family:var(--dsans);font-size:13px;font-weight:800;letter-spacing:-.3px;
+  box-shadow:0 12px 22px -14px rgba(8,78,71,.95);cursor:pointer;line-height:1.3;
+}
+#ddRole .d-xsel[disabled]{background:var(--sunken);color:var(--sub);box-shadow:none;cursor:default;}
+#ddRole .d-xnote{font-size:10px;font-weight:800;color:var(--sub);text-align:center;letter-spacing:-.2px;line-height:1.4;}
+
+/* 💬 CS 확인 — 탭 3개 */
+#ddRole #dRTools{display:flex;flex-direction:column;gap:9px;}
+#ddRole .r-tabs{margin-top:9px;display:grid;grid-template-columns:.95fr 1.45fr .72fr;gap:5px;}
+#ddRole .r-tab{
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 4px 6px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(255,253,249,.9);font-family:var(--dsans);
+  cursor:pointer;min-width:0;
+}
+#ddRole .r-tab span{
+  font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:100%;letter-spacing:-.3px;
+}
+#ddRole .r-tab b{font-family:var(--ddisp);font-size:14px;font-weight:400;color:var(--teal);line-height:1.05;}
+#ddRole .r-tab.on{border-color:transparent;background:linear-gradient(158deg,#13796C,var(--teal-d));box-shadow:0 8px 16px -12px rgba(8,78,71,.9);}
+#ddRole .r-tab.on span,#ddRole .r-tab.on b{color:#FFF8E9;}
+#ddRole .r-hint{margin:0;font-size:10.5px;font-weight:800;color:var(--sub);line-height:1.45;letter-spacing:-.2px;}
+#ddRole .r-sechead{display:flex;align-items:center;gap:6px;}
+#ddRole #dRHead:empty{display:none;}
+#ddRole .r-sechead b{font-size:12px;font-weight:800;color:#8E3223;letter-spacing:-.3px;}
+#ddRole .r-sechead em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--coral);}
+#ddRole .r-sechead span{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--sub);text-align:right;max-width:54%;line-height:1.35;}
+
+@media screen and (max-width:360px){
+  #ddRole .r-tab span{font-size:9px;}
+  #ddRole .d-shiprow .n{font-size:25px;}
+  #ddRole .d-xsel{font-size:12px;padding:12px 10px;}
+}
+
+/* 320px — 반송 머리 줄이 길어 두 줄로 접히지 않게 오른쪽 안내만 감춘다 */
+@media screen and (max-width:360px){
+  #ddRole .r-sechead span{display:none;}
+}

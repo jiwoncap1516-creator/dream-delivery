@@ -81,13 +81,19 @@ def mkctx(br, w, h):
 
 
 def open_cs_list(pg):
-    """v20: 💬 CS 확인 타일 → 큰 팝업 → '답장 대기' 칩 → 기존 CS 손님 목록."""
+    """v21: 💬 CS 확인 타일 → 큰 팝업 → '답장 대기' 탭 (예전 CS 손님 목록이 그 안에 있다)."""
     if not pg.evaluate("!!document.getElementById('dRScrim')"):
         pg.click('#ddRole .d-tile[data-board="cs"]')
         pg.wait_for_selector('#dRScrim .d-sheet', timeout=8000)
         pg.wait_for_timeout(300)
-    pg.click('#dRScrim .r-cnt.cs')
+    pg.click('#dRScrim .r-tab[data-tab="reply"]')
     pg.wait_for_timeout(450)
+
+
+def close_sheet(pg):
+    if pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#dRScrim .r-x')
+        pg.wait_for_timeout(300)
 
 
 def unlock(pg, pin, seed=False):
@@ -123,7 +129,7 @@ with sync_playwright() as p:
 
     print('[staff] 타일 =', pg.eval_on_selector_all('#ddRole .d-tile', 'e => e.map(x => x.innerText.replace(/\\n/g,"|"))'))
     print('[staff] 첫 화면 접힘 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"),
-          '| 열린 카드 =', pg.evaluate("document.querySelectorAll('#ddRole .d-who.open').length"))
+          '| 열린 카드 =', pg.evaluate("document.querySelectorAll('#dRScrim .d-who.open').length"))
     print('[staff] 안내 한 줄 =', pg.inner_text('#ddRole .d-hint'), '| 보임 =', pg.is_visible('#ddRole .d-hint'))
     print('[staff] "5분마다" 문구 =', pg.evaluate("/5분마다|새 메시지 확인/.test(document.body.innerText)"))
     print('[staff] 첫 카드 보임 =', pg.evaluate("document.querySelectorAll('#ddRole .d-who').length"))
@@ -131,56 +137,56 @@ with sync_playwright() as p:
 
     # 타일 → 목록 / 같은 타일 다시 → 접힘
     open_cs_list(pg)
-    print('[staff] CS 타일(팝업→답장 대기) 열기 =', pg.evaluate("!!document.querySelector('#ddRole .d-list.show[data-board=cs]')"),
+    print('[staff] CS 타일(팝업→답장 대기) 열기 =', pg.eval_on_selector_all('#dRScrim #dRReply .d-who', 'e => e.length'),
           '| 안내 숨김 =', pg.evaluate("document.querySelector('#ddRole .d-hint').hidden"))
-    pg.click('#ddRole .d-list.show .x')
+    pg.click('#dRScrim .r-x')
     pg.wait_for_timeout(300)
     print('[staff] 목록 ✕ → 접힘 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"),
           '| 안내 보임 =', pg.is_visible('#ddRole .d-hint'))
 
     # 목록 ✕ 로 닫기
     open_cs_list(pg)
-    pg.click('#ddRole .d-list.show .x')
+    pg.click('#dRScrim .r-x')
     pg.wait_for_timeout(300)
-    print('[staff] ✕ 닫기 =', pg.evaluate("document.querySelectorAll('#ddRole .d-list.show').length === 0"))
+    print('[staff] ✕ 닫기 =', pg.evaluate("!document.querySelector('#dRScrim')"))
 
     # 카드 펼침 — 추천 답장
     open_cs_list(pg)
-    pg.locator('#ddRole .d-list.show .d-who-head').first.click()
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
     pg.wait_for_timeout(350)
-    print('[staff] 카드 펼침 =', pg.evaluate("!!document.querySelector('#ddRole .d-who.open .d-who-body')"))
-    print('[staff] 추천 답장 =', pg.inner_text('#ddRole .d-who.open .d-reply-th'),
+    print('[staff] 카드 펼침 =', pg.evaluate("!!document.querySelector('#dRScrim .d-who.open .d-who-body')"))
+    print('[staff] 추천 답장 =', pg.inner_text('#dRScrim .d-who.open .d-reply-th'),
           '| 수정 가능 =', pg.evaluate("document.querySelector('.d-who.open .d-reply-th').isContentEditable"))
-    print('[staff] 한국어 뜻 없음 =', pg.evaluate("!document.querySelector('#ddRole .d-who.open .d-reply-ko')"))
-    print('[staff] 큰 버튼 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'))
-    print('[staff] 피클 버튼 없음 =', pg.evaluate("!document.querySelector('#ddRole .d-who.open .d-pkl')"))
-    print('[staff] 상태 버튼 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
+    print('[staff] 한국어 뜻 없음 =', pg.evaluate("!document.querySelector('#dRScrim .d-who.open .d-reply-ko')"))
+    print('[staff] 큰 버튼 =', pg.eval_on_selector_all('#dRScrim .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'))
+    print('[staff] 피클 버튼 없음 =', pg.evaluate("!document.querySelector('#dRScrim .d-who.open .d-pkl')"))
+    print('[staff] 상태 버튼 =', pg.eval_on_selector_all('#dRScrim .d-who.open .d-wacts button', 'e => e.map(x => x.innerText.trim())'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_staff_390_card.png'))
 
     # 복사
-    pg.click('#ddRole .d-who.open .b-copy')
+    pg.click('#dRScrim .d-who.open .b-copy')
     pg.wait_for_timeout(600)
     got = clip(pg)
-    print('[staff] 복사된 글 =', got, '| 답장과 같음 =', got.strip() == pg.inner_text('#ddRole .d-who.open .d-reply-th').strip())
-    print('[staff] 복사 버튼 표시 =', pg.inner_text('#ddRole .d-who.open .b-copy .t'), '| 토스트 =', pg.inner_text('#toast'))
+    print('[staff] 복사된 글 =', got, '| 답장과 같음 =', got.strip() == pg.inner_text('#dRScrim .d-who.open .d-reply-th').strip())
+    print('[staff] 복사 버튼 표시 =', pg.inner_text('#dRScrim .d-who.open .b-copy .t'), '| 토스트 =', pg.inner_text('#toast'))
 
     # 문구 고치기 → 다시 열어도 남나
     pg.evaluate("""() => { const p = document.querySelector('.d-who.open .d-reply-th');
         p.focus(); p.textContent = 'สวัสดีค่ะ จะเปลี่ยนไซซ์ M ให้และส่งใหม่พรุ่งนี้ค่ะ';
         p.dispatchEvent(new Event('input', {bubbles:true})); }""")
     pg.wait_for_timeout(400)
-    pg.click('#ddRole .d-who.open .b-copy')
+    pg.click('#dRScrim .d-who.open .b-copy')
     pg.wait_for_timeout(500)
     print('[staff] 고친 문구 복사 =', clip(pg))
-    pg.click('#ddRole .d-who.open .d-who-head')
+    pg.click('#dRScrim .d-who.open .d-who-head')
     pg.wait_for_timeout(250)
     pg.locator('#ddRole .d-who-head').first.click()
     pg.wait_for_timeout(350)
-    print('[staff] 다시 열어도 고친 문구 =', pg.inner_text('#ddRole .d-who.open .d-reply-th'))
+    print('[staff] 다시 열어도 고친 문구 =', pg.inner_text('#dRScrim .d-who.open .d-reply-th'))
 
     # 페북 채팅 열기
     pages_before = len(ctx.pages)
-    pg.click('#ddRole .d-who.open .b-fb')
+    pg.click('#dRScrim .d-who.open .b-fb')
     pg.wait_for_timeout(900)
     urls = [u.url for u in ctx.pages][pages_before:]
     print('[staff] 페북 채팅 새 창 =', urls, '| 토스트 =', pg.inner_text('#toast'))
@@ -192,26 +198,38 @@ with sync_playwright() as p:
           'clientWidth =', pg.evaluate('document.documentElement.clientWidth'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_staff_320_card.png'))
 
-    # 태국어 / 영어
+    # 태국어 / 영어 (팝업이 떠 있으면 언어 단추가 가려지므로 닫고 바꾼 뒤 다시 연다)
+    close_sheet(pg)
     pg.set_viewport_size({'width': 390, 'height': 844})
     pg.click('#ddRole .d-seg b[data-l="th"]')
     pg.wait_for_timeout(700)
+    open_cs_list(pg)
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
+    pg.wait_for_timeout(350)
     print('[staff th] 타일 =', pg.eval_on_selector_all('#ddRole .d-tile .tl', 'e => e.map(x => x.innerText)'),
-          '| 버튼 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'),
-          '| 답장 라벨 =', pg.inner_text('#ddRole .d-who.open .d-rh'))
+          '| 버튼 =', pg.eval_on_selector_all('#dRScrim .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'),
+          '| 답장 라벨 =', pg.inner_text('#dRScrim .d-who.open .d-rh'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_staff_390_th.png'))
+    close_sheet(pg)
     pg.click('#ddRole .d-seg b[data-l="en"]')
     pg.wait_for_timeout(700)
-    print('[staff en] 버튼 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'),
+    open_cs_list(pg)
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
+    pg.wait_for_timeout(350)
+    print('[staff en] 버튼 =', pg.eval_on_selector_all('#dRScrim .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'),
           '| 안내 =', pg.inner_text('#ddRole .d-hint'))
+    close_sheet(pg)
     pg.click('#ddRole .d-seg b[data-l="ko"]')
     pg.wait_for_timeout(500)
 
-    # 킵 · 발송 보드
+    # 킵 · 발송 보드 (팝업이 열려 있으면 닫고)
+    if pg.evaluate("!!document.getElementById('dRScrim')"):
+        pg.click('#dRScrim .r-x')
+        pg.wait_for_timeout(300)
     for b in ('keep', 'ship'):
         pg.click('#ddRole .d-tile[data-board="%s"]' % b)
         pg.wait_for_timeout(350)
-        print('[staff %s] 카드 =' % b, pg.eval_on_selector_all('#ddRole .d-list.show .d-who', 'e => e.length'),
+        print('[staff %s] 카드 =' % b, pg.eval_on_selector_all('#dRScrim #dRReply .d-who', 'e => e.length'),
               '| 답장 =', pg.evaluate("!!document.querySelector('#ddRole .d-list.show .d-reply-th')"))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_staff_390_ship.png'))
 
@@ -229,33 +247,34 @@ with sync_playwright() as p:
     pg.screenshot(path=os.path.join(SHOTS, 'v17_owner_390_clean.png'))
 
     open_cs_list(pg)
-    pg.locator('#ddRole .d-list.show .d-who-head').first.click()
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
     pg.wait_for_timeout(350)
-    print('[owner] 추천 답장 =', pg.inner_text('#ddRole .d-who.open .d-reply-th'))
-    print('[owner] 한국어 뜻 =', pg.inner_text('#ddRole .d-who.open .d-reply-ko'))
-    print('[owner] 버튼 =', pg.eval_on_selector_all('#ddRole .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'),
-          '| 피클 =', pg.inner_text('#ddRole .d-who.open .d-pkl'))
+    print('[owner] 추천 답장 =', pg.inner_text('#dRScrim .d-who.open .d-reply-th'))
+    print('[owner] 한국어 뜻 =', pg.inner_text('#dRScrim .d-who.open .d-reply-ko'))
+    print('[owner] 버튼 =', pg.eval_on_selector_all('#dRScrim .d-who.open .d-acts2 .d-big', 'e => e.map(x => x.innerText.trim())'),
+          '| 피클 =', pg.inner_text('#dRScrim .d-who.open .d-pkl'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_owner_390_card.png'))
 
-    pg.click('#ddRole .d-who.open .b-copy')
+    pg.click('#dRScrim .d-who.open .b-copy')
     pg.wait_for_timeout(500)
     print('[owner] 복사 =', clip(pg))
 
-    pg.click('#ddRole .d-who.open .d-pkl')
+    pg.click('#dRScrim .d-who.open .d-pkl')
     pg.wait_for_timeout(700)
     pk = clip(pg)
     print('[owner] 피클 복사문 =', pk.replace('\n', ' / '))
-    print('[owner] 피클 안내 =', pg.evaluate("!!document.querySelector('#ddRole .d-who.open .d-pkl-note')"),
-          '| 안내 글 =', pg.inner_text('#ddRole .d-who.open .d-pkl-note b'))
+    print('[owner] 피클 안내 =', pg.evaluate("!!document.querySelector('#dRScrim .d-who.open .d-pkl-note')"),
+          '| 안내 글 =', pg.inner_text('#dRScrim .d-who.open .d-pkl-note b'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_owner_390_pkl.png'))
 
     # 페북 페이지 번호 없이 열기
     pb = len(ctx.pages)
-    pg.click('#ddRole .d-who.open .b-fb')
+    pg.click('#dRScrim .d-who.open .b-fb')
     pg.wait_for_timeout(900)
     print('[owner] 페북(번호 없음) =', [u.url for u in ctx.pages][pb:])
 
-    # ⚙️ 설정 → 페이지 번호 저장 → 다시 열기
+    # ⚙️ 설정 → 페이지 번호 저장 → 다시 열기 (팝업은 닫고 — 뒤 카드 내용은 다시 열어 확인)
+    close_sheet(pg)
     pg.click('#ddRole .d-gear')
     pg.wait_for_timeout(400)
     print('[owner] 설정 페이지번호 칸 =', pg.evaluate("!!document.getElementById('ddFbPage')"),
@@ -266,8 +285,11 @@ with sync_playwright() as p:
     print('[owner] 저장 안내 =', pg.inner_text('#ddFbPageMsg'), '| 저장값 =', pg.evaluate("localStorage.getItem('fbcs_fbpage')"))
     pg.click('#ddSetClose')
     pg.wait_for_timeout(300)
+    open_cs_list(pg)
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
+    pg.wait_for_timeout(350)
     pb = len(ctx.pages)
-    pg.click('#ddRole .d-who.open .b-fb')
+    pg.click('#dRScrim .d-who.open .b-fb')
     pg.wait_for_timeout(900)
     print('[owner] 페북(번호 있음) =', [u.url for u in ctx.pages][pb:])
 
@@ -277,14 +299,23 @@ with sync_playwright() as p:
     print('[owner 320] scrollWidth =', pg.evaluate('document.documentElement.scrollWidth'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_owner_320_card.png'))
     pg.set_viewport_size({'width': 390, 'height': 844})
+    close_sheet(pg)
     pg.click('#ddRole .d-seg b[data-l="th"]')
     pg.wait_for_timeout(700)
-    print('[owner th] 피클 =', pg.inner_text('#ddRole .d-who.open .d-pkl'),
-          '| 뜻 =', pg.inner_text('#ddRole .d-who.open .d-reply-ko'))
+    open_cs_list(pg)
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
+    pg.wait_for_timeout(350)
+    print('[owner th] 피클 =', pg.inner_text('#dRScrim .d-who.open .d-pkl'),
+          '| 뜻 =', pg.inner_text('#dRScrim .d-who.open .d-reply-ko'))
     pg.screenshot(path=os.path.join(SHOTS, 'v17_owner_390_th.png'))
+    close_sheet(pg)
     pg.click('#ddRole .d-seg b[data-l="en"]')
     pg.wait_for_timeout(700)
-    print('[owner en] 피클 =', pg.inner_text('#ddRole .d-who.open .d-pkl'))
+    open_cs_list(pg)
+    pg.locator('#dRScrim #dRReply .d-who-head').first.click()
+    pg.wait_for_timeout(350)
+    print('[owner en] 피클 =', pg.inner_text('#dRScrim .d-who.open .d-pkl'))
+    close_sheet(pg)
     pg.click('#ddRole .d-seg b[data-l="ko"]')
     pg.wait_for_timeout(500)
 
