@@ -11343,7 +11343,8 @@ body.dd-sheet-on{overflow:hidden;}
       '<section class="d-sheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('arch_t')) + '">' +
         '<div class="r-h"><div class="r-top"><div class="r-t">' +
           '<span class="r-title">' + R('arch_t') + '</span>' +
-          '<span class="r-sub">' + R('arch_btn') + ' <b>' + drArchRows().length + '</b> · ' + R('arch_s') + '</span>' +
+          '<span class="r-sub"><b>' + drArchRows().length + '</b>' +
+            drEsc(String(R('ship_n')).replace('{n}', '').trim()) + ' · ' + R('arch_s') + '</span>' +
         '</div><button type="button" class="r-x" data-act="archclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
         drQInput('arch') +
         '</div>' +
