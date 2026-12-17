@@ -787,8 +787,10 @@
     if (c.aiRead) h += '<span class="d-badge ok">' + drEsc(R('ai_done')) + '</span>';
     else if (c.ai2 && c.ai2.at) h += '<span class="d-badge ok">' + drEsc(R('chk_done')) + '</span>';
     if (kind === 'ship') {
-      h += '<span class="d-badge ' + (drOwnerOk(c) ? 'own' : 'wait') + '">' +
-        drEsc(R(drOwnerOk(c) ? 'own_ok' : 'own_wait')) + '</span>';
+      /* 사장이 확인한 건만 ✅ 표시. 아직인 건은 직원 화면에서만 ⏳ 로 알려 준다
+         (사장 화면은 목록 자체가 '확인할 건'이라 같은 표시가 열다섯 줄 붙으면 잡음만 된다) */
+      if (drOwnerOk(c)) h += '<span class="d-badge own">' + drEsc(R('own_ok')) + '</span>';
+      else if (ROLE === 'staff') h += '<span class="d-badge wait">' + drEsc(R('own_wait')) + '</span>';
     }
     return h ? '<div class="d-badges">' + h + '</div>' : '';
   }
