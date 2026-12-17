@@ -350,6 +350,13 @@ with sync_playwright() as p:
     ok('중복 의심 배지 (기존 Sunisa와 같은 번호)', '중복 의심' in txt, txt.replace('\n', '|')[:200])
     ok('사진 흐림·주소 불명확 배지', '사진 흐림' in txt)
     ok('사장 확인 전 표시', '사장 확인 전' in txt)
+
+    # 긴 이름·띄어쓰기 없는 주소 — 카드가 화면 밖으로 밀리지 않는지 (실제 자료에 흔함)
+    pg.fill('#dFb', 'Suparat Krangklang Verylongname')
+    pg.fill('#dRaw', '수파랏 010-2222-3333 경기도 안산시 단원구 고잔동 530-2번지 거품스카이필리스 1001 호 1102동')
+    pg.click('#dAddBtn')
+    pg.wait_for_timeout(1500)
+    ok('긴 이름 손님도 발송 요청에', 'Suparat Krangklang' in pg.inner_text('#dLbody_ship'))
     pg.screenshot(path=os.path.join(SHOTS, 'v21_staff390_main.png'), full_page=True)
 
     print('\n[8] 390px 레이아웃')
