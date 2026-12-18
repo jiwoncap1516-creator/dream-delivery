@@ -259,7 +259,7 @@
 - 회귀: `v21_final.py` **139/139** (가짜 GPT 응답이 글 속 전화번호를 그대로 반영하도록 mock 보강) · `role_split.py` · `role_v17.py` · `fb_url_v18.py` 14/14 · `return_board_v20.py` · `cj_name_unit.py` 26건 · `cj_name_e2e.py` 모두 통과.
 - 서비스 워커 캐시 `dream-delivery-v23`.
 - 라이브 확인: `python3 _tests/live_v23.py` (390px 읽기 전용 — 등록·수정 저장·삭제·엑셀·AI 호출 안 함)
-  → 배포본 `sw.js = v23` · 공용 AI 키 로드됨(`window.__ddSharedAiKey` · `DD_AI.enabled()` true) · 화면 구성 그대로 · 390px 넘침 0 · 콘솔 오류 0.
+  → 배포본 `sw.js = v23` · 공용 AI 키 로드됨(`window.__ddSharedAiKey` 164자 · `DD_AI.enabled()` true · 개인 키 없음) · 화면 구성 그대로 · 390px 넘침 0 · 콘솔 오류 0 · **11/11 통과** (확인 시점 보드: CS 17 · 발송 요청 0 · 사장 확인 0 — 오전 18건은 14:17에 사장 확인 처리된 상태) · GitHub Pages `index.html`/`sw.js` md5 로컬과 일치.
 
 ### 데이터 규칙 (그대로 유지)
 
