@@ -355,47 +355,148 @@
     return n + '건을 ' + d + ' 보관함으로 옮겼어요';
   }
 
-  /* list 를 주면 그 건만으로 엑셀을 만든다 (🚚 발송 요청에서 체크한 N건 — v21) */
-  function exportCj(onlyList) {
-    var rec = viewDate ? getDaylog(viewDate) : null;
-    var list = rec ? rec.items : ((onlyList && onlyList.length) ? onlyList : shipList());
-    if (!list || !list.length) {
-      toast(rec ? t('arch_empty') : t('ship_empty'));
-      return;
-    }
+  /* list 를 주면 그 건만으로 엑셀을 만든다 (🚚 발송 요청에서 체크한 N건 — v21)
+     opts.share=true  → v24: 파일을 만든 뒤 navigator.share({ files, title })로 바로 공유.
+                         미지원(데스크톱 등)이면 파일 다운로드 + 토스트 안내로 안전 폴백.
+     opts.noArchive=true → 주소 보관함에서 이미 지난 건을 다시 뽑는 경우 등 —
+                         archiveShipped(오늘 보관함으로 이동·승인 해제)를 건너뛴다. */
+  var XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+  function cjBuildFiles(list) {
     var missing = list.filter(function (c) { return !c.zip || !c.address; }).length;
     /* 도로명 확인된 일반 건 / 도로명없음(지번만) 건을 나눠서 엑셀을 따로 낸다 */
     var noRoad = list.filter(function (c) { return isNoRoad(c.address); });
     var normal = list.filter(function (c) { return !isNoRoad(c.address); });
     var ymd = stampYmd(), hm = stampHm();
-    var made = [];
-    var file = '';
-    if (normal.length) {
-      file = 'THAICJ' + ymd + '_' + hm + '.xlsx';
-      if (!saveXlsx(file, [{ name: 'Sheet1', rows: cjRowsFrom(normal), widths: CJ_WIDTHS }])) return;
-      made.push(file);
-    }
-    var fileNr = '';
-    if (noRoad.length) {
-      fileNr = 'THAICJ_도로명없음_' + ymd + '_' + hm + '.xlsx';
-      /* 두 번째 파일은 살짝 늦게 내려보낸다 (크롬이 연달아 내려받기를 막을 때가 있어서) */
-      var rowsNr = cjRowsFrom(noRoad);
-      setTimeout(function () {
-        saveXlsx(fileNr, [{ name: 'Sheet1', rows: rowsNr, widths: CJ_WIDTHS }]);
-      }, 700);
-      made.push(fileNr);
-    }
-    var msg = '📄 ' + list.length + '건 · ' + made.join(' + ') + (missing ? ' · 주소 빈 칸 ' + missing + '건' : '');
-    if (noRoad.length) msg += ' · 도로명없음 ' + noRoad.length + '건 별도 분리';
-    if (!rec) {
-      var n = archiveShipped(list);
-      if (n) {
-        viewDate = null;
-        renderAll();
-        msg += ' → ' + movedMsg(n, todayStr());
+    var files = [];
+    try {
+      if (normal.length) {
+        files.push({
+          name: 'THAICJ' + ymd + '_' + hm + '.xlsx',
+          blob: xlsxBlob([{ name: 'Sheet1', rows: cjRowsFrom(normal), widths: CJ_WIDTHS }])
+        });
       }
+      if (noRoad.length) {
+        files.push({
+          name: 'THAICJ_도로명없음_' + ymd + '_' + hm + '.xlsx',
+          blob: xlsxBlob([{ name: 'Sheet1', rows: cjRowsFrom(noRoad), widths: CJ_WIDTHS }])
+        });
+      }
+    } catch (e) { return null; }
+    return { files: files, missing: missing, noRoadN: noRoad.length };
+  }
+  function cjDownloadAll(files) {
+    files.forEach(function (f, i) {
+      if (i === 0) downloadBlob(f.blob, f.name);
+      else setTimeout(function () { downloadBlob(f.blob, f.name); }, 700 * i);
+    });
+  }
+  /* 실제 공유 — navigator.share({ files: [File…], title }) · 미지원/거절 시 'fallback' */
+  function cjShareFiles(files) {
+    var shareList = [];
+    var ok = !!(navigator.share && typeof File !== 'undefined');
+    if (ok) {
+      try {
+        shareList = files.map(function (f) {
+          return new File([f.blob], f.name, { type: XLSX_MIME });
+        });
+        if (navigator.canShare && !navigator.canShare({ files: shareList })) ok = false;
+      } catch (e) { ok = false; }
     }
-    toast(msg);
+    if (!ok) return Promise.resolve('fallback');
+    var title = files.length === 1 ? files[0].name : files.map(function (f) { return f.name; }).join(' + ');
+    try {
+      return navigator.share({ files: shareList, title: title }).then(
+        function () { return 'shared'; },
+        function (err) {
+          if (err && (err.name === 'AbortError' || err.code === 20)) return 'abort';
+          return 'fallback';
+        }
+      );
+    } catch (e) { return Promise.resolve('fallback'); }
+  }
+
+  function exportCj(onlyList, opts) {
+    opts = opts || {};
+    var rec = (!(onlyList && onlyList.length) && viewDate) ? getDaylog(viewDate) : null;
+    var list = rec ? rec.items : ((onlyList && onlyList.length) ? onlyList : shipList());
+    if (!list || !list.length) {
+      toast(rec ? t('arch_empty') : t('ship_empty'));
+      return;
+    }
+
+    /* 기존 방식 그대로 — 파일 내려받기 (직원 · 선택 송장 · 기타 호출) */
+    if (!opts.share) {
+      var missing = list.filter(function (c) { return !c.zip || !c.address; }).length;
+      /* 도로명 확인된 일반 건 / 도로명없음(지번만) 건을 나눠서 엑셀을 따로 낸다 */
+      var noRoad = list.filter(function (c) { return isNoRoad(c.address); });
+      var normal = list.filter(function (c) { return !isNoRoad(c.address); });
+      var ymd = stampYmd(), hm = stampHm();
+      var made = [];
+      var file = '';
+      if (normal.length) {
+        file = 'THAICJ' + ymd + '_' + hm + '.xlsx';
+        if (!saveXlsx(file, [{ name: 'Sheet1', rows: cjRowsFrom(normal), widths: CJ_WIDTHS }])) return;
+        made.push(file);
+      }
+      var fileNr = '';
+      if (noRoad.length) {
+        fileNr = 'THAICJ_도로명없음_' + ymd + '_' + hm + '.xlsx';
+        /* 두 번째 파일은 살짝 늦게 내려보낸다 (크롬이 연달아 내려받기를 막을 때가 있어서) */
+        var rowsNr = cjRowsFrom(noRoad);
+        setTimeout(function () {
+          saveXlsx(fileNr, [{ name: 'Sheet1', rows: rowsNr, widths: CJ_WIDTHS }]);
+        }, 700);
+        made.push(fileNr);
+      }
+      var msg = '📄 ' + list.length + '건 · ' + made.join(' + ') + (missing ? ' · 주소 빈 칸 ' + missing + '건' : '');
+      if (noRoad.length) msg += ' · 도로명없음 ' + noRoad.length + '건 별도 분리';
+      if (!rec) {
+        var n = archiveShipped(list);
+        if (n) {
+          viewDate = null;
+          renderAll();
+          msg += ' → ' + movedMsg(n, todayStr());
+        }
+      }
+      toast(msg);
+      return;
+    }
+
+    /* v24 — 사장님(3535) 화면: 엑셀 생성 + 바로 공유 (공유 창 없으면 파일 다운로드 폴백) */
+    var built = cjBuildFiles(list);
+    if (!built || !built.files.length) {
+      toast('엑셀을 만들지 못했어요 — 다시 눌러 주세요');
+      return;
+    }
+    var head = '📄 ' + list.length + '건 · ' + built.files.map(function (f) { return f.name; }).join(' + ') +
+      (built.missing ? ' · 주소 빈 칸 ' + built.missing + '건' : '') +
+      (built.noRoadN ? ' · 도로명없음 ' + built.noRoadN + '건 별도 분리' : '');
+    cjShareFiles(built.files).then(function (res) {
+      if (res === 'abort') {
+        toast(L3('공유를 취소했어요', 'ยกเลิกการแชร์แล้ว', 'Share cancelled'));
+        return;
+      }
+      if (res === 'fallback') cjDownloadAll(built.files);
+      var tail = '';
+      if (!rec && !opts.noArchive) {
+        var saved = archiveShipped(list);
+        if (saved) {
+          viewDate = null;
+          renderAll();
+          tail += ' → ' + movedMsg(saved, todayStr());
+        }
+      }
+      tail += res === 'shared'
+        ? ' · ' + L3('📤 공유 창에서 보냈어요', '📤 แชร์ผ่านหน้าต่างแชร์แล้ว', '📤 Shared via the share sheet')
+        : ' · ' + L3('📥 공유 창이 없어 파일로 저장했어요 — 카톡에 첨부해 보내세요',
+          '📥 ไม่มีหน้าต่างแชร์ — บันทึกเป็นไฟล์แล้ว แนบส่งในแชทได้เลย',
+          '📥 No share sheet — saved the file; attach it in a chat');
+      toast(head + tail);
+    }, function () {
+      cjDownloadAll(built.files);
+      toast(head);
+    });
   }
 
   /* ── 3. 주소 검증 (도로명주소) ─────────────────────────── */

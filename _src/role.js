@@ -52,7 +52,7 @@
       a_ok: '✅ 확인 — 송장으로 보내기', a_edit: '✏️ 수정', a_hold: '📦 합배송 보류',
       a_del: '🗑️ 삭제', del_arm: '한 번 더 누르면 지워요',
       s_cs: '💬 CS', s_pay: '💰 입금', s_arch: '📂 보관함',
-      bar_cj: '📄 CJ 송장 접수', bar_close: '🌙 오늘 마감',
+      bar_cj: '📥 엑셀파일생성+공유', bar_close: '🌙 오늘 마감',
       tag_new: '새로 등록', tag_staff: '직원 확인', tag_auto: '자동 변환', tag_ai: 'AI 판독',
       cs_todo: '답장 필요', cs_doing: '처리중', cs_done: '해결',
       e_save: '저장', e_cancel: '취소',
@@ -116,6 +116,19 @@
       arch_today: '오늘',
       arch_memo: '기억용',
       arch_empty: '아직 보관한 주소가 없어요',
+      /* ── v24 (2026-12-18): 사장님(3535) 전용 — 엑셀생성+공유 · 확인건 보관 · 📂 주소 보관함 · 사장 확인 카드 ── */
+      arch_savebtn: '💾 확인건 보관', arch_save_toast: '💾 확인건 {n}건을 {d} 보관함에 보관했어요',
+      arch_save_none: '보관할 확인건이 없어요',
+      arch_own_t: '📂 주소 보관함',
+      arch_orig_ai: '📄 원본 · 🤖 AI 분석', arch_view: '보기 ▾', arch_hide: '접기 ▴',
+      arch_orig: '📄 원본', arch_ai: '🤖 AI 분석', arch_ai_done: '완료', arch_no_raw: '원본 글이 없어요',
+      arch_pick: '선택', arch_total: '총 {n}건', arch_dn: '{n}건', arch_paren: ' ({n}건)',
+      arch_rest_btn: '↩️ 복구', arch_xlsx_btn: '📥 CJ 송장엑셀+공유',
+      arch_rest_ok: '↩️ {n}건을 보드로 복구했어요', arch_rest_need: '복구할 건을 먼저 체크해 주세요',
+      arch_xlsx_need: '송장으로 만들 건을 먼저 체크해 주세요',
+      arch_xlsx: '📥 다시 엑셀생성공유',
+      arch_xlsx_note: '이 날 보관한 송장 그대로 엑셀을 다시 만들어 공유해요',
+      rev_ok_btn: '✅ 확인 처리',
       cs_t_reply: '답장 대기',
       cs_t_ret: '반송·교환·오배송·수거',
       cs_t_all: '전체',
@@ -186,7 +199,7 @@
       a_ok: '✅ ยืนยัน — ส่งเข้าใบปะหน้า', a_edit: '✏️ แก้ไข', a_hold: '📦 พักรวมส่ง',
       a_del: '🗑️ ลบ', del_arm: 'กดอีกครั้งเพื่อลบ',
       s_cs: '💬 CS', s_pay: '💰 โอน', s_arch: '📂 คลัง',
-      bar_cj: '📄 ออกใบปะหน้า CJ', bar_close: '🌙 ปิดวันนี้',
+      bar_cj: '📥 สร้าง+แชร์ไฟล์ Excel', bar_close: '🌙 ปิดวันนี้',
       tag_new: 'เพิ่มใหม่', tag_staff: 'พนักงานยืนยัน', tag_auto: 'แปลงอัตโนมัติ', tag_ai: 'อ่านจากรูป',
       cs_todo: 'ต้องตอบ', cs_doing: 'กำลังทำ', cs_done: 'แก้แล้ว',
       e_save: 'บันทึก', e_cancel: 'ยกเลิก',
@@ -249,6 +262,18 @@
       arch_today: 'วันนี้',
       arch_memo: 'ความจำ',
       arch_empty: 'ยังไม่มีที่อยู่ที่เก็บไว้',
+      arch_savebtn: '💾 เก็บรายการที่ตรวจแล้ว', arch_save_toast: '💾 เก็บ {n} รายการที่ตรวจแล้วเข้าคลังวันที่ {d} แล้ว',
+      arch_save_none: 'ไม่มีรายการที่ตรวจแล้วให้เก็บ',
+      arch_own_t: '📂 คลังที่อยู่',
+      arch_orig_ai: '📄 ต้นฉบับ · 🤖 AI วิเคราะห์', arch_view: 'ดู ▾', arch_hide: 'ย่อ ▴',
+      arch_orig: '📄 ต้นฉบับ', arch_ai: '🤖 AI วิเคราะห์', arch_ai_done: 'สำเร็จ', arch_no_raw: 'ไม่มีข้อความต้นฉบับ',
+      arch_pick: 'เลือก', arch_total: 'ทั้งหมด {n} รายการ', arch_dn: '{n} รายการ', arch_paren: ' ({n} รายการ)',
+      arch_rest_btn: '↩️ กู้คืน', arch_xlsx_btn: '📥 Excel ใบปะหน้า CJ + แชร์',
+      arch_rest_ok: '↩️ กู้คืน {n} รายการเข้าบอร์ดแล้ว', arch_rest_need: 'เลือกก่อนว่าต้องการกู้คืนรายการใด',
+      arch_xlsx_need: 'เลือกก่อนว่าจะออกใบปะหน้ารายการใด',
+      arch_xlsx: '📥 สร้าง+แชร์ Excel อีกครั้ง',
+      arch_xlsx_note: 'สร้างไฟล์ Excel จากใบปะหน้าที่เก็บไว้วันนั้นแล้วแชร์ต่อ',
+      rev_ok_btn: '✅ ตรวจแล้ว',
       cs_t_reply: 'รอตอบ',
       cs_t_ret: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
       cs_t_all: 'ทั้งหมด',
@@ -319,7 +344,7 @@
       a_ok: '✅ Confirm — send to invoice', a_edit: '✏️ Edit', a_hold: '📦 Combine-hold',
       a_del: '🗑️ Delete', del_arm: 'Tap again to delete',
       s_cs: '💬 CS', s_pay: '💰 Payment', s_arch: '📂 Archive',
-      bar_cj: '📄 CJ invoice', bar_close: '🌙 Close today',
+      bar_cj: '📥 Excel file · create + share', bar_close: '🌙 Close today',
       tag_new: 'New', tag_staff: 'Staff marked', tag_auto: 'Auto', tag_ai: 'AI read',
       cs_todo: 'Needs reply', cs_doing: 'In progress', cs_done: 'Solved',
       e_save: 'Save', e_cancel: 'Cancel',
@@ -382,6 +407,18 @@
       arch_today: 'Today',
       arch_memo: 'memory',
       arch_empty: 'No archived address yet',
+      arch_savebtn: '💾 Save checked', arch_save_toast: '💾 Saved {n} checked items to the {d} archive',
+      arch_save_none: 'Nothing checked to save',
+      arch_own_t: '📂 Address archive',
+      arch_orig_ai: '📄 Original · 🤖 AI analysis', arch_view: 'View ▾', arch_hide: 'Hide ▴',
+      arch_orig: '📄 Original', arch_ai: '🤖 AI analysis', arch_ai_done: 'done', arch_no_raw: 'No original text',
+      arch_pick: 'Select', arch_total: '{n} total', arch_dn: '{n} items', arch_paren: ' ({n})',
+      arch_rest_btn: '↩️ Restore', arch_xlsx_btn: '📥 CJ invoice Excel + share',
+      arch_rest_ok: '↩️ Restored {n} items to the board', arch_rest_need: 'Check items to restore first',
+      arch_xlsx_need: 'Check items for the invoice first',
+      arch_xlsx: '📥 Create & share Excel again',
+      arch_xlsx_note: 'Builds the Excel again from the invoices kept for this day and shares it',
+      rev_ok_btn: '✅ Confirm',
       cs_t_reply: 'Waiting reply',
       cs_t_ret: 'Return · exchange · wrong · pickup',
       cs_t_all: 'All',
@@ -445,6 +482,8 @@
   var DEL = {};                 /* 🗑️ 삭제 — 한 번 더 누르기를 기다리는 고객 id (v22) */
   var RTAB = 'all';             /* 💬 CS 확인 탭: reply | ret | all (v21) */
   var ARPOP = false;            /* 📁 주소 보관함 열림 (v21) */
+  var ASEL = {};                /* 📂 주소 보관함 — 체크한 행 key (v24 · 사장 전용) */
+  var AOPEN = {};               /* 📄 원본 · 🤖 AI 분석 펼친 행 key (v24 — 보관함 a-open:key · 사장 확인 rev:id) */
   var ui = {};                   /* 자주 쓰는 요소 */
   var aiNode = null, aiParent = null, cloudBar = null;
   var built = '';
@@ -1150,6 +1189,71 @@
     /* ── 📁 주소 보관함 (v21) ─────────────────────────────── */
     if (act === 'arch') { ARPOP = !ARPOP; drArchPaint(); return; }
     if (act === 'archclose') { ARPOP = false; drArchPaint(); return; }
+    /* ── 📂 주소 보관함 · 💾 확인건 보관 (v24 · 사장님 3535 전용) ──────── */
+    if (act === 'archpick') {
+      var ak = el.getAttribute('data-key') || '';
+      if (ASEL[ak]) delete ASEL[ak]; else ASEL[ak] = 1;
+      drArchPaint();
+      return;
+    }
+    if (act === 'archall') {
+      var vrows = drArchHit();
+      var allOn = vrows.length > 0 && vrows.every(function (r) { return !!ASEL[r.key]; });
+      vrows.forEach(function (r) { if (allOn) delete ASEL[r.key]; else ASEL[r.key] = 1; });
+      drArchPaint();
+      return;
+    }
+    if (act === 'archexp') {
+      var ek = el.getAttribute('data-key') || '';
+      if (AOPEN[ek]) delete AOPEN[ek]; else AOPEN[ek] = 1;
+      drArchPaint();
+      return;
+    }
+    if (act === 'archrestore') {
+      var rs = drArchSel();
+      if (!rs.length) { toast(R('arch_rest_need')); return; }
+      var ritems = rs.map(function (r) {
+        return { id: r.id, name: r.name, fb: r.fb, phone: r.phone, zip: r.zip,
+                 address: r.address, msg: r.msg, boxCount: r.boxCount, amount: r.amount, kind: 'addr' };
+      });
+      var rr = { n: rs.length };
+      try { rr = applyItems(ritems, false); } catch (e) { console.warn(e); }
+      var rn = (rr && rr.n) || rs.length;
+      ASEL = {};
+      drRefresh();
+      drArchPaint();
+      toast(R('arch_rest_ok').replace('{n}', rn));
+      return;
+    }
+    if (act === 'archxlsx') {
+      var xs = drArchSel();
+      if (!xs.length) { toast(R('arch_xlsx_need')); return; }
+      var xitems = xs.map(function (r) {
+        return { id: r.id, name: r.name, fb: r.fb, phone: r.phone, zip: r.zip,
+                 address: r.address, msg: r.msg, boxCount: r.boxCount, amount: r.amount };
+      });
+      /* 이미 보관된 주소를 다시 뽑는 것 → archiveShipped(오늘 보관함으로 이동·hidden 변경) 건너뜀 */
+      try { exportCj(xitems, { share: true, noArchive: true }); } catch (e) { console.warn(e); }
+      return;
+    }
+    if (act === 'arch-confirmed') {
+      /* 💾 확인건 보관 — 지금 송장 대상(approved && !hold && ownerAt)을 오늘 보관함에 합쳐 보관 */
+      var okList = drShip();
+      if (!okList.length) { toast(R('arch_save_none')); return; }
+      var savedN = 0;
+      try { savedN = saveDaylog(true); } catch (e) { savedN = 0; }
+      toast(R('arch_save_toast').replace('{n}', String(savedN || okList.length)).replace('{d}', todayStr()));
+      drRefresh();
+      return;
+    }
+    if (act === 'day-xlsx') {
+      /* 📥 다시 엑셀생성공유 — 그 날 보관 데이터 그대로 엑셀을 다시 만들어 공유 (보관함은 안 바뀜) */
+      var dx = el.getAttribute('data-day');
+      var recx = getDaylog(dx);
+      if (!recx || !recx.items || !recx.items.length) { toast(R('arch_empty')); return; }
+      try { exportCj(recx.items, { share: true, noArchive: true }); } catch (e) { console.warn(e); }
+      return;
+    }
     /* ── 🚚 발송 요청 체크 · 선택 송장 (v21) ──────────────────── */
     if (act === 'sel') {
       if (SEL[c.id]) delete SEL[c.id]; else SEL[c.id] = true;
@@ -1205,6 +1309,10 @@
     }
     if (act === 'acc') {                 /* 카드 펼치기 */
       if (c) { if (OPEN[c.id]) delete OPEN[c.id]; else OPEN[c.id] = true; drRefresh(); }
+      return;
+    }
+    if (act === 'revopen') {             /* 👀 사장 확인 카드 — 📄 원본 · 🤖 AI 분석 펼치기/접기 (v24) */
+      if (c) { var rk = 'rev:' + c.id; if (AOPEN[rk]) delete AOPEN[rk]; else AOPEN[rk] = 1; drRefresh(); }
       return;
     }
     /* data-id 없이도 되는 동작 (서브 탭 · 아래 바 · 보관함 · 잠금 …) 은 c 없이 진행 */
@@ -1433,7 +1541,11 @@
           if (c.ownerAt === undefined) save(c.id, { ownerAt: nowISO() }, false);
         });
       } catch (e) {}
-      try { exportCj(); } catch (e) { console.warn(e); }
+      try {
+        /* v24 — 사장님(3535)은 엑셀 생성 + 바로 공유 (공유 창 없으면 다운로드 폴백). 직원은 기존 그대로 */
+        if (ROLE === 'owner') exportCj(null, { share: true });
+        else exportCj();
+      } catch (e) { console.warn(e); }
       return;
     }
     if (act === 'close-day') {
@@ -2054,9 +2166,14 @@
     el.innerHTML = drLBody(kind, map[kind], ROLE);
   }
 
-  /* ── 📁 주소 보관함 (v21) ───────────────────────────────
+  /* ── 📁 주소 보관함 (v21 → v24 · 사장(3535) 전용 확장) ──────────────
      지난 발송 주소는 메인에 쌓지 않고 여기에만 기억해 둔다(날짜별 보관함 + 지금 보드).
-     누를 때만 큰 팝업으로 열리고, 페북 닉네임 · 이름 · 전화로 찾는다. */
+     누를 때만 큰 팝업으로 열리고, 페북 닉네임 · 이름 · 전화로 찾는다.
+     v24(2026-12-18 · 지원님 컨펌 #24110): 사장(3535)만
+       · 전체 선택 · 개별 체크 · 날짜별 묶음 · 📄 원본 · 🤖 AI 분석 펼치기
+       · 하단 고정 [↩️ 복구 (N건)] [📥 CJ 송장엑셀+공유 (N건)]
+       · daylog 항목에 raw·photos·paid 가 비어 있으면 같은 id 의 items 문서에서 찾아 채운다.
+       · 직원(1515)은 v21 그대로(drArchBodyOld · drArchPaintOld). */
   function drArchRows() {
     var out = [], seen = {};
     function put(it, day) {
@@ -2064,12 +2181,36 @@
       var nm = String(it.name || it.fb || '').trim();
       var ph = String(it.phone || '').replace(/[^0-9]/g, '');
       if (!nm && !ph) return;
-      var key = (ph || drFlat(nm)) + '|' + drFlat(it.fb || '') + '|' + drFlat(it.address || '').slice(0, 24);
-      if (seen[key]) return;
-      seen[key] = 1;
+      var dk = (ph || drFlat(nm)) + '|' + drFlat(it.fb || '') + '|' + drFlat(it.address || '').slice(0, 24);
+      if (seen[dk]) return;
+      seen[dk] = 1;
+      /* daylog 항목에는 raw·photos·paid 가 없다 — 같은 id 의 고객 문서(fbcs_item_*)에서 채워 보여 준다 */
+      var doc = null;
+      if (it.id) {
+        try {
+          var dv = load(String(it.id));
+          if (dv && (dv.id || dv.address || dv.raw || dv.photos)) doc = dv;
+        } catch (e) { doc = null; }
+      }
+      function val(f) {
+        var v = it[f];
+        if (v !== undefined && v !== null && v !== '') return v;
+        return doc ? doc[f] : undefined;
+      }
+      function arr(f) {
+        if (Array.isArray(it[f]) && it[f].length) return it[f];
+        return (doc && Array.isArray(doc[f])) ? doc[f] : [];
+      }
       out.push({
-        id: String(it.id || ''), fb: String(it.fb || ''), name: nm, phone: String(it.phone || ''),
-        zip: String(it.zip || ''), address: String(it.address || ''), day: day || ''
+        key: (day || 'today') + ':' + String(it.id || dk),
+        id: String(it.id || ''), fb: String(it.fb || (doc && doc.fb) || ''), name: nm,
+        phone: String(it.phone || (doc && doc.phone) || ''),
+        zip: String(val('zip') || ''), address: String(val('address') || ''), day: day || '',
+        msg: String(val('msg') || ''), raw: String(val('raw') || ''), issue: String(val('issue') || ''),
+        boxCount: val('boxCount'), amount: val('amount'),
+        paid: (it.paid !== undefined && it.paid !== null) ? it.paid : (doc ? doc.paid : undefined),
+        photos: arr('photos'), addrImgs: arr('addrImgs'), addrThumbs: arr('addrThumbs'),
+        aiRead: val('aiRead') || null, roadSrc: String(val('roadSrc') || '')
       });
     }
     try {
@@ -2081,7 +2222,35 @@
     all().forEach(function (c) { if (c && c.address) put(c, ''); });
     return out;
   }
-  function drArchBody() {
+  function drArchHit() {
+    var q = Q.arch || '';
+    return drArchRows().filter(function (r) {
+      return drHit({ fb: r.fb, name: r.name, phone: r.phone, address: r.address }, q);
+    });
+  }
+  function drArchSel() {
+    return drArchRows().filter(function (r) { return !!ASEL[r.key]; });
+  }
+  function drArchExp(r) {
+    var ph = drPhotos(r);
+    var raw = String(r.raw || '').trim();
+    var h = '<div class="a-exp">' +
+      '<div class="a-col a-orig"><div class="a-ch">' + R('arch_orig') + '</div>';
+    if (ph.length) h += '<img class="a-photo" src="' + drEsc(thumbOf(r, ph[0].src)) + '" alt="" loading="lazy" />';
+    h += raw
+      ? '<p class="a-raw">' + drEsc(raw) + '</p>'
+      : '<p class="a-raw none">' + R('arch_no_raw') + '</p>';
+    h += '</div><div class="a-col a-ai"><div class="a-ch">' + R('arch_ai') +
+      '<i class="ok">' + R('arch_ai_done') + '</i></div><dl>' +
+      '<dt>' + L3('이름', 'ชื่อ', 'Name') + '</dt><dd>' + drEsc(r.name || r.fb || R('no_name')) + '</dd>' +
+      '<dt>' + L3('전화', 'เบอร์', 'Phone') + '</dt><dd>' + drEsc(r.phone || '—') + '</dd>' +
+      '<dt>' + R('k_addr') + '</dt><dd>' + drAddrCell(r) + '</dd>' +
+      '<dt>' + R('k_pay') + '</dt><dd>' + drPayCell(r) + '</dd>' +
+      '</dl></div></div>';
+    return h;
+  }
+  /* v21 그대로 — 직원(1515) 화면은 바뀌지 않게 old 본문/그리기를 남긴다 */
+  function drArchBodyOld() {
     var q = Q.arch || '';
     var rows = drArchRows().filter(function (r) {
       return drHit({ fb: r.fb, name: r.name, phone: r.phone, address: r.address }, q);
@@ -2102,7 +2271,7 @@
     });
     return h;
   }
-  function drArchPaint() {
+  function drArchPaintOld() {
     var root = $('ddRole');
     if (!root) return;
     var cur = $('dAScrim');
@@ -2112,7 +2281,7 @@
     }
     if (cur && cur.parentNode === root) {
       var lb = $('dAList');
-      if (lb) lb.innerHTML = drArchBody();
+      if (lb) lb.innerHTML = drArchBodyOld();
       return;
     }
     if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
@@ -2128,11 +2297,100 @@
         '</div><button type="button" class="r-x" data-act="archclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
         drQInput('arch') +
         '</div>' +
-        '<div class="r-b" id="dAList">' + drArchBody() + '</div>' +
+        '<div class="r-b" id="dAList">' + drArchBodyOld() + '</div>' +
       '</section>';
     root.appendChild(wrap);
     wrap.addEventListener('click', function (ev) { if (ev.target === wrap) { ARPOP = false; drArchPaint(); } });
   }
+  function drArchBody() {
+    if (ROLE !== 'owner') return drArchBodyOld();
+    var rows = drArchHit();
+    if (!rows.length) return '<div class="r-empty">' + R(Q.arch ? 'q_none' : 'arch_empty') + '</div>';
+    var selN = 0;
+    rows.forEach(function (r) { if (ASEL[r.key]) selN++; });
+    var allOn = selN > 0 && selN === rows.length;
+    var cntTxt = selN
+      ? drEsc(R('sel_cnt')).replace('{a}', '<b>' + selN + '</b>').replace('{b}', String(rows.length))
+      : drEsc(R('arch_total').replace('{n}', rows.length));
+    var h = '<div class="a-selbar">' +
+      '<button type="button" class="a-all' + (allOn ? ' on' : (selN ? ' part' : '')) + '" data-act="archall" ' +
+      'role="checkbox" aria-checked="' + (allOn ? 'true' : (selN ? 'mixed' : 'false')) + '">' +
+      '<span class="bx">' + (allOn ? '✓' : (selN ? '–' : '')) + '</span>' + drEsc(R('sel_all')) + '</button>' +
+      '<span class="a-cnt">' + cntTxt + '</span></div>';
+    var last = '\u0000';
+    rows.forEach(function (r) {
+      var day = r.day || R('arch_today');
+      if (day !== last) {
+        var dn = 0;
+        rows.forEach(function (x) { if ((x.day || R('arch_today')) === day) dn++; });
+        h += '<div class="a-dayrow"><span class="d-archday">' + drEsc(day) + '</span><i>' +
+          drEsc(R('arch_dn').replace('{n}', dn)) + '</i></div>';
+        last = day;
+      }
+      var on = !!ASEL[r.key], op = !!AOPEN[r.key];
+      h += '<div class="a-pick">' +
+        '<button type="button" class="a-chk' + (on ? ' on' : '') + '" data-act="archpick" data-key="' + drEsc(r.key) + '" ' +
+        'role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' +
+        drEsc(R('arch_pick') + ' ' + (r.name || r.fb || '')) + '">' + (on ? '✓' : '') + '</button>' +
+        '<article class="d-arrow a-card' + (on ? ' on' : '') + (op ? ' open' : '') + '">' +
+          '<div class="a-top">' +
+            '<div class="r1"><b>' + drEsc(r.name || r.fb || R('no_name')) + '</b>' +
+              (r.fb ? '<em>' + drEsc(r.fb) + '</em>' : '') + '</div>' +
+            '<div class="r2">' + drEsc(r.phone || '') + (r.zip ? ' · ' + drEsc(r.zip) : '') + '</div>' +
+            '<div class="r3">' + drEsc(r.address || R('no_addr')) + '</div>' +
+          '</div>' +
+          '<button type="button" class="a-tog" data-act="archexp" data-key="' + drEsc(r.key) + '" aria-expanded="' + (op ? 'true' : 'false') + '">' +
+            '<span>' + R('arch_orig_ai') + '</span>' +
+            '<i>' + (op ? R('arch_hide') : R('arch_view')) + '</i></button>' +
+          (op ? drArchExp(r) : '') +
+        '</article></div>';
+    });
+    return h;
+  }
+  function drArchFt() {
+    var n = drArchSel().length;
+    var nTxt = drEsc(R('arch_paren').replace('{n}', n));
+    return '<button type="button" class="a-rest" data-act="archrestore"' + (n ? '' : ' disabled') + '>' +
+        R('arch_rest_btn') + nTxt + '</button>' +
+      '<button type="button" class="a-xl" data-act="archxlsx"' + (n ? '' : ' disabled') + '>' +
+        R('arch_xlsx_btn') + nTxt + '</button>';
+  }
+  function drArchPaint() {
+    if (ROLE !== 'owner') { drArchPaintOld(); return; }
+    var root = $('ddRole');
+    if (!root) return;
+    var cur = $('dAScrim');
+    if (!ARPOP) {
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      return;
+    }
+    if (cur && cur.parentNode === root) {
+      var lb = $('dAList');
+      if (lb) { var st = lb.scrollTop; lb.innerHTML = drArchBody(); lb.scrollTop = st; }
+      var ft = $('dAFt');
+      if (ft) ft.innerHTML = drArchFt();
+      return;
+    }
+    if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+    var wrap = document.createElement('div');
+    wrap.className = 'd-scrim';
+    wrap.id = 'dAScrim';
+    wrap.innerHTML =
+      '<section class="d-sheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('arch_own_t')) + '">' +
+        '<div class="r-h"><div class="r-top"><div class="r-t">' +
+          '<span class="r-title">' + R('arch_own_t') + '</span>' +
+          '<span class="r-sub"><b>' + drArchRows().length + '</b> ' +
+            drEsc(String(R('ship_n')).replace('{n}', '').trim()) + ' · ' + R('arch_s') + '</span>' +
+        '</div><button type="button" class="r-x" data-act="archclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
+        drQInput('arch') +
+        '</div>' +
+        '<div class="r-b" id="dAList">' + drArchBody() + '</div>' +
+        '<div class="a-ft" id="dAFt">' + drArchFt() + '</div>' +
+      '</section>';
+    root.appendChild(wrap);
+    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) { ARPOP = false; drArchPaint(); } });
+  }
+
 
   function drCard(c, kind, role) {
     var open = !!OPEN[c.id];
@@ -2309,9 +2567,12 @@
 
   function drReviewBoard() {
     var list = drReview();
+    var okN = drShip().length;
     var h = '<section class="d-board">' +
       '<div class="d-sec-h"><b>' + R('sec_review') + '</b><i>' + list.length + R('people') + '</i>' +
-      '<span class="r">' + R('sec_right') + '</span></div>' +
+      '<span class="r">' + R('sec_right') + '</span>' +
+      '<button type="button" class="d-savebtn" data-act="arch-confirmed"' + (okN ? '' : ' disabled') + '>' +
+      R('arch_savebtn') + '<b>' + okN + '</b></button></div>' +
       drQInput('rev') +
       '<div id="dLbody_rev">' + drRevBody() + '</div>' +
       '</section>';
@@ -2329,52 +2590,70 @@
     return h;
   }
 
-  function drOrdCard(c) {
-    var name = String(c.fb || c.name || '').trim() || R('no_name');
-    var raw = String(c.sheetRaw || c.raw || '').trim();
-    var tag = c.approved ? R('tag_staff') : (c.roadSrc === 'juso' || c.roadSrc === 'owner' ? R('tag_auto') : R('tag_new'));
-    var tagCls = c.approved ? '' : ' gold';
+  function drRevExp(c) {
     var photos = drPhotos(c).filter(function (p) { return p.kind === 'addr'; });
     if (!photos.length) photos = drPhotos(c);
-
-    var h = '<article class="d-ord" data-id="' + drEsc(c.id) + '">' +
-      '<div class="d-ord-top"><b>' + drEsc(name) + '</b>' +
-      '<span class="d-tag' + tagCls + '">' + drEsc(tag) + '</span>' +
-      '<span class="t">' + drEsc(drWhen(c)) + '</span></div>' +
-      drBadgeHtml(c) +
-      '<div class="d-pair">' +
-      '<div class="d-pane src"><div class="d-pane-h">' + R('p_src') + '</div>' +
-      '<p class="d-quote' + (QOPEN[c.id] ? ' open' : '') + '" data-act="quote" data-id="' + drEsc(c.id) + '">' +
-      drEsc(raw || L3('(올린 글이 없어요)', '(ไม่มีข้อความ)', '(no text)')) + '</p>';
-    if (!QOPEN[c.id] && raw.length > 90) {
-      h += '<div class="d-srcmet" style="cursor:pointer" data-act="quote" data-id="' + drEsc(c.id) + '">▾ ' + R('q_more') + '</div>';
-    }
+    var raw = String(c.sheetRaw || c.raw || '').trim();
+    var h = '<div class="a-exp d-pair">' +
+      '<div class="a-col a-orig"><div class="a-ch">' + R('arch_orig') + '</div>';
     if (photos.length) {
-      h += '<div class="d-thumb" data-act="zoom" data-src="' + drEsc(photos[0].src) + '">' +
-        '<img src="' + drEsc(thumbOf(c, photos[0].src)) + '" alt="' + drEsc(R('p_src')) + '" loading="lazy" /></div>';
+      h += '<img class="a-photo" src="' + drEsc(thumbOf(c, photos[0].src)) + '" alt="' + drEsc(R('p_src')) +
+        '" loading="lazy" data-act="zoom" data-src="' + drEsc(photos[0].src) + '" />';
     } else {
-      h += '<div class="d-thumb">' + L3('주소 사진 없음', 'ไม่มีรูปที่อยู่', 'No address photo') + '</div>';
+      h += '<div class="a-nophoto">' + L3('주소 사진 없음', 'ไม่มีรูปที่อยู่', 'No address photo') + '</div>';
     }
-    h += '<div class="d-srcmet">FB · ' + drEsc(String(c.fb || '-')) +
-      (photos.length ? ' · ' + R('src_photo') + ' ' + photos.length + R('photo_n') : '') + '</div></div>';
-
-    h += '<div class="d-pane dst"><div class="d-pane-h">' + R('p_dst') + '</div><dl class="d-kv">' +
-      '<dt>' + R('f_name') + '</dt><dd>' + drEsc(String(c.name || c.fb || '-')) + '</dd>' +
-      '<dt>' + R('f_addr') + '</dt><dd>' + drEsc(String(c.address || '-')) +
-      (!c.address ? '' : '<small>' + (ddHasRoad(c.address) ? L3('도로명 확인', 'ถนนยืนยันแล้ว', 'Road address') :
-        L3('🖐 지번뿐 — 도로명없음으로 접수', '🖐 เฉพาะที่ดิน — ส่งแบบไม่มีถนน', '🖐 Jibun only')) + '</small>') + '</dd>' +
-      '<dt>' + R('f_zip') + '</dt><dd>' + drEsc(String(c.zip || '—')) + '</dd>' +
-      '<dt>' + R('f_phone') + '</dt><dd>' + drEsc(String(c.phone || DEF_PHONE)) + '</dd>' +
+    h += raw
+      ? '<p class="a-raw d-quote">' + drEsc(raw) + '</p>'
+      : '<p class="a-raw none d-quote">' + L3('(올린 글이 없어요)', '(ไม่มีข้อความ)', '(no text)') + '</p>';
+    h += '</div><div class="a-col a-ai"><div class="a-ch">' + R('arch_ai') +
+      '<i class="ok">' + R('arch_ai_done') + '</i></div><dl class="d-kv">' +
+      '<dt>' + L3('이름', 'ชื่อ', 'Name') + '</dt><dd>' + drEsc(String(c.name || c.fb || '-')) + '</dd>' +
+      '<dt>' + L3('전화', 'เบอร์', 'Phone') + '</dt><dd>' + drEsc(String(c.phone || DEF_PHONE)) + '</dd>' +
+      '<dt>' + R('k_addr') + '</dt><dd>' + drAddrCell(c) + '</dd>' +
+      '<dt>' + R('k_pay') + '</dt><dd>' + drPayCell(c) + '</dd>' +
       (c.msg ? '<dt>' + R('f_msg') + '</dt><dd>' + drEsc(String(c.msg)) + '</dd>' : '') +
       '</dl></div></div>';
+    return h;
+  }
 
-    h += '<div class="d-acts">' +
-      '<button type="button" class="ok" data-act="owner-ok" data-id="' + drEsc(c.id) + '">' + R('a_ok') + '</button>' +
-      '<button type="button" class="mini" data-act="edit" data-id="' + drEsc(c.id) + '">' + R('a_edit') + '</button>' +
-      '<button type="button" class="mini" data-act="hold" data-id="' + drEsc(c.id) + '">' + R('a_hold') + '</button>' +
-      /* v22 — 검수 중에도 잘못 들어온 카드(중복·오배송)를 그 자리에서 지운다 */
-      '<button type="button" class="mini wide del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
-      (DEL[c.id] ? R('del_arm') : R('a_del')) + '</button>' +
+  /* 👀 사장 확인 카드 (v24 — 📂 주소 보관함 카드와 같은 깔끔한 모양 · 지원님 #24141)
+     상단: 이름 · 페북 · 전화/우편번호/도로명주소 + 경고 배지
+     가운데: 📄 원본 · 🤖 AI 분석 토글(보기 ▾ ↔ 접기 ▴) — 펼치면 원본 | AI 2칸
+     아래: ✅ 확인 처리(큰 버튼) · ✏️ 수정 · 작은 합배송 보류/삭제 */
+  function drOrdCard(c) {
+    var nm = String(c.name || c.fb || '').trim() || R('no_name');
+    var fb = String(c.fb || '').trim();
+    var addr = String(c.address || '').trim();
+    var op = !!AOPEN['rev:' + c.id];
+    var noRoad = (addr && !ddHasRoad(addr))
+      ? '<span class="d-badge warn">' + L3('도로명없음', 'ไม่มีถนน', 'jibun only') + '</span>' : '';
+    var bd = drBadgeHtml(c) || '';
+    if (noRoad) {
+      bd = bd ? bd.replace('<div class="d-badges">', '<div class="d-badges">' + noRoad)
+              : '<div class="d-badges">' + noRoad + '</div>';
+    }
+    var badges = bd ? '<div class="rev-bd">' + bd + '</div>' : '';
+
+    var h = '<article class="d-ord d-revcard' + (op ? ' open' : '') + '" data-id="' + drEsc(c.id) + '">' +
+      '<div class="a-top d-ord-top">' +
+        '<div class="r1"><b>' + drEsc(nm) + '</b>' +
+          (fb ? '<em>' + drEsc(fb) + '</em>' : '') +
+          '<span class="t">' + drEsc(drWhen(c)) + '</span></div>' +
+        '<div class="r2">' + drEsc(String(c.phone || DEF_PHONE)) + (c.zip ? ' · ' + drEsc(String(c.zip)) : '') + '</div>' +
+        '<div class="r3">' + drEsc(addr || R('no_addr')) + '</div>' +
+      '</div>' +
+      badges +
+      '<button type="button" class="a-tog" data-act="revopen" data-id="' + drEsc(c.id) + '" aria-expanded="' + (op ? 'true' : 'false') + '">' +
+        '<span>' + R('arch_orig_ai') + '</span>' +
+        '<i>' + (op ? R('arch_hide') : R('arch_view')) + '</i></button>' +
+      (op ? drRevExp(c) : '') +
+      '<div class="d-acts rev-acts">' +
+        '<button type="button" class="ok" data-act="owner-ok" data-id="' + drEsc(c.id) + '">' + R('rev_ok_btn') + '</button>' +
+        '<button type="button" class="mini edit" data-act="edit" data-id="' + drEsc(c.id) + '">' + R('a_edit') + '</button>' +
+        '<button type="button" class="mini hold" data-act="hold" data-id="' + drEsc(c.id) + '">' + R('a_hold') + '</button>' +
+        /* v22 — 검수 중에도 잘못 들어온 카드(중복·오배송)를 그 자리에서 지운다 */
+        '<button type="button" class="mini del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
+        (DEL[c.id] ? R('del_arm') : R('a_del')) + '</button>' +
       '</div>';
 
     if (EDIT[c.id]) h += drEditor(c);
@@ -2470,7 +2749,11 @@
           h += '<div class="row">' + drEsc(String(it.fb || it.name || it.id)) +
             '<i>' + drEsc(String(it.address || '')) + '</i></div>';
         });
-        h += '<button type="button" class="rest' + (ARM === d ? ' arm' : '') + '" data-act="restore" data-day="' + drEsc(d) + '">' +
+        /* v24 — 그 날 보관한 송장 그대로 엑셀을 다시 만들어 공유 (사장 전용) */
+        h += '<div class="d-day-xlsx">' +
+          '<button type="button" class="xls" data-act="day-xlsx" data-day="' + drEsc(d) + '">' + R('arch_xlsx') + '</button>' +
+          '<i class="note">' + R('arch_xlsx_note') + '</i></div>' +
+          '<button type="button" class="rest' + (ARM === d ? ' arm' : '') + '" data-act="restore" data-day="' + drEsc(d) + '">' +
           (ARM === d ? R('arch_arm') : R('arch_restore')) + '</button></div></article>';
       });
     }
@@ -2789,6 +3072,7 @@
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
     RFILT = ''; RTYPE = 'return';
     RTAB = 'all'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
+    ASEL = {}; AOPEN = {};
     built = '';
     drBuild();
   }

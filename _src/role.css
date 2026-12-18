@@ -962,3 +962,168 @@ body.dd-sheet-on{overflow:hidden;}
 @media screen and (max-width:360px){
   #ddRole .r-sechead span{display:none;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v24 (2026-12-18) — 사장님(3535) 전용 개편 (#24110 · #24141)
+   📥 엑셀파일생성+공유 · 💾 확인건 보관 · 📂 주소 보관함 팝업 · 👀 사장 확인 카드
+   (직원 1515 화면에는 아래 클래스가 렌더되지 않는다 — 바 글자 크기 규칙은 owner 로 한정)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1) 👀 사장 확인 헤더 오른쪽 작은 [💾 확인건 보관 N] 버튼 */
+#ddRole .d-savebtn{
+  display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;flex:0 0 auto;
+  border-radius:999px;border:1px solid rgba(174,133,43,.32);background:var(--gold-soft);
+  font-family:var(--dsans);font-size:10.5px;font-weight:800;letter-spacing:-.2px;color:#8A5F1B;
+  box-shadow:0 4px 10px -8px rgba(60,45,20,.6);cursor:pointer;white-space:nowrap;
+}
+#ddRole .d-savebtn b{font-family:var(--ddisp);font-size:12.5px;font-weight:400;color:#8A5F1B;line-height:1;}
+#ddRole .d-savebtn:active{transform:translateY(1px);}
+#ddRole .d-savebtn[disabled]{opacity:.42;cursor:default;}
+#ddRole .d-sec-h .r{margin-left:auto;}
+#ddRole .d-sec-h .d-savebtn{margin-left:0;}
+
+/* 2) 📂 보관함 — 펼친 날짜의 [📥 다시 엑셀생성공유] 큰 버튼 + 작은 안내 */
+#ddRole .d-day-xlsx{margin-top:10px;}
+#ddRole .d-day-b .xls{
+  width:100%;height:44px;border:0;border-radius:12px;cursor:pointer;
+  font-family:var(--dsans);font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:#FFF8E9;
+  background:linear-gradient(158deg,#13796C,var(--teal-d));
+  box-shadow:0 12px 22px -14px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.18);
+}
+#ddRole .d-day-b .xls:active{transform:translateY(1px);}
+#ddRole .d-day-xlsx .note{display:block;margin-top:5px;text-align:center;font-style:normal;
+  font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.2px;}
+
+/* 3) 사장님 아래 고정 바 — 📥 엑셀파일생성+공유 글자가 잘리지 않게 (owner 한정) */
+#ddRole[data-role="owner"] .d-bar > button{font-size:13px;letter-spacing:-.5px;}
+
+/* 4) 📂 주소 보관함 팝업 (사장 전용 확장) — 전체 선택 · 카드 체크 · 원본+AI 분석 · 하단 액션 바 */
+#ddRole .a-selbar{display:flex;align-items:center;gap:8px;padding:0 1px;min-width:0;}
+#ddRole .a-all{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);font-family:var(--dsans);
+  font-size:12px;font-weight:800;color:var(--ink);box-shadow:var(--dshadow);cursor:pointer;flex:0 0 auto;
+}
+#ddRole .a-all .bx{
+  width:16px;height:16px;border-radius:5px;border:1.5px solid #D5C5A8;
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;line-height:1;
+}
+#ddRole .a-all.on,#ddRole .a-all.part{border-color:var(--teal);color:var(--teal-d);}
+#ddRole .a-all.on .bx,#ddRole .a-all.part .bx{background:var(--teal);border-color:var(--teal);}
+#ddRole .a-cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--sub);white-space:nowrap;}
+#ddRole .a-cnt b{font-family:var(--ddisp);font-size:16px;font-weight:400;color:var(--teal);line-height:1;margin-right:1px;}
+
+#ddRole .a-dayrow{display:flex;align-items:baseline;gap:6px;padding:3px 2px 0;}
+#ddRole .a-dayrow .d-archday{padding:0;font-size:11.5px;letter-spacing:.1px;}
+#ddRole .a-dayrow i{font-style:normal;font-size:10px;font-weight:800;color:var(--sub);}
+
+#ddRole .a-pick{display:flex;align-items:flex-start;gap:7px;min-width:0;}
+#ddRole .a-chk{
+  flex:0 0 auto;width:24px;height:24px;margin-top:9px;border-radius:7px;border:1.5px solid #D5C5A8;
+  background:var(--card);color:#fff;font-size:14px;font-weight:800;line-height:1;
+  display:grid;place-items:center;padding:0;cursor:pointer;font-family:var(--dsans);
+}
+#ddRole .a-chk.on{background:var(--teal);border-color:var(--teal);box-shadow:0 4px 9px -6px rgba(8,78,71,.9);}
+#ddRole .a-pick .a-card{flex:1 1 auto;min-width:0;padding:0;overflow:hidden;}
+#ddRole .a-card.on{border-color:rgba(12,106,95,.45);background:#FCFEFD;}
+#ddRole .a-top{padding:8px 10px 8px;}
+
+#ddRole .a-tog{
+  width:100%;display:flex;align-items:center;gap:5px;padding:7px 10px 8px;border:0;border-top:1px dashed var(--line);
+  background:transparent;font-family:var(--dsans);font-size:10.5px;font-weight:800;color:var(--teal-d);
+  letter-spacing:-.2px;cursor:pointer;text-align:left;
+}
+#ddRole .a-tog i{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;color:var(--sub);}
+
+#ddRole .a-exp{display:grid;grid-template-columns:0.97fr 1.13fr;gap:6px;padding:0 9px 9px;}
+#ddRole .a-col{border-radius:11px;padding:7px 8px 8px;min-width:0;border:1px solid var(--line);background:var(--sunken);}
+#ddRole .a-col.a-ai{background:linear-gradient(160deg,#F0FAF6,#FBFDF9);border-color:rgba(12,106,95,.18);}
+#ddRole .a-ch{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;letter-spacing:.1px;color:var(--sub);}
+#ddRole .a-col.a-ai .a-ch{color:var(--teal);}
+#ddRole .a-col.a-ai .a-ch .ok{margin-left:auto;font-style:normal;font-size:9px;font-weight:800;color:var(--teal);opacity:.75;}
+#ddRole .a-photo{display:block;width:100%;height:54px;object-fit:cover;object-position:50% 44%;border-radius:8px;border:1px solid #E1D3BA;margin-top:5px;background:#fff;}
+#ddRole .a-raw{margin:5px 0 0;font-size:9.5px;font-weight:600;line-height:1.42;color:#544937;white-space:pre-wrap;word-break:break-word;}
+#ddRole .a-raw.none{color:var(--sub);}
+#ddRole .a-col.a-ai dl{display:grid;grid-template-columns:26px 1fr;gap:3px 5px;margin:5px 0 0;font-size:10px;line-height:1.4;}
+#ddRole .a-col.a-ai dt{font-size:9px;font-weight:800;color:var(--teal);letter-spacing:-.2px;padding-top:1px;}
+#ddRole .a-col.a-ai dd{margin:0;font-weight:700;color:#3D4A44;word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .a-col.a-ai dd .d-pill{font-size:9px;padding:1px 5px 2px;white-space:nowrap;}
+#ddRole .a-col.a-ai dd b{font-weight:800;color:var(--ink);}
+
+/* 팝업 하단 고정 액션 바 — ↩️ 복구 (N건) · 📥 CJ 송장엑셀+공유 (N건) */
+#ddRole .a-ft{
+  flex:0 0 auto;display:grid;grid-template-columns:0.92fr 1.35fr;gap:8px;
+  padding:9px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:linear-gradient(180deg,#FFFDF9,#FFFAF0);
+}
+#ddRole .a-ft button{
+  height:46px;border-radius:13px;font-family:var(--dsans);font-size:12.5px;font-weight:800;
+  letter-spacing:-.3px;white-space:nowrap;cursor:pointer;padding:0 6px;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:3px;
+}
+#ddRole .a-ft .a-rest{background:var(--card);border:1.5px solid rgba(12,106,95,.32);color:var(--teal-d);}
+#ddRole .a-ft .a-xl{border:0;color:#FFF8E9;background:linear-gradient(158deg,#13796C,var(--teal-d));
+  box-shadow:0 12px 22px -14px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.18);}
+#ddRole .a-ft button[disabled]{background:var(--sunken);border:1px solid var(--line);color:var(--sub);box-shadow:none;cursor:default;}
+#ddRole .a-ft button:active{transform:translateY(1px);}
+
+/* 5) 👀 사장 확인 카드 (v24 — 📂 주소 보관함 카드와 같은 깔끔한 모양 · #24141) */
+#ddRole .d-revcard{padding:0;overflow:hidden;gap:0;}
+#ddRole .d-revcard .a-top.d-ord-top{display:block;padding:10px 11px 8px;}
+#ddRole .d-revcard .r1{display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .d-revcard .r1 b{font-size:15px;font-weight:800;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#ddRole .d-revcard .r1 em{
+  font-style:normal;font-size:9.5px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);
+  padding:1px 5px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%;
+}
+#ddRole .d-revcard .r1 .t{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:700;color:var(--sub);}
+#ddRole .d-revcard .r2{font-size:10.5px;font-weight:800;color:var(--sub);margin-top:2px;}
+#ddRole .d-revcard .r3{font-size:11.5px;font-weight:700;color:var(--ink);margin-top:1px;word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .d-revcard .rev-bd .d-badges{padding:0 11px 7px;}
+#ddRole .d-revcard.open{border-color:rgba(12,106,95,.3);}
+#ddRole .d-revcard .a-tog{border-top:1px dashed var(--line);}
+#ddRole .d-revcard .a-exp{padding:2px 9px 9px;}
+#ddRole .d-revcard .a-raw.d-quote{
+  display:block;-webkit-line-clamp:unset;overflow:visible;font-size:9.5px;font-weight:600;
+  line-height:1.42;color:#544937;white-space:pre-wrap;word-break:break-word;margin:5px 0 0;
+}
+#ddRole .d-revcard .a-raw.d-quote.none{color:var(--sub);}
+#ddRole .d-revcard .a-photo{cursor:zoom-in;}
+#ddRole .a-nophoto{
+  display:flex;align-items:center;justify-content:center;height:54px;border-radius:8px;
+  border:1px dashed #E1D3BA;background:#fff;margin-top:5px;font-size:9.5px;font-weight:800;
+  color:#A28F72;text-align:center;padding:4px;
+}
+#ddRole .d-revcard .d-acts.rev-acts{display:grid;grid-template-columns:1fr auto;gap:6px 7px;padding:2px 10px 10px;}
+#ddRole .d-revcard .d-acts.rev-acts .ok{
+  grid-column:1;height:48px;border:0;border-radius:13px;cursor:pointer;
+  font-family:var(--dsans);font-size:14.5px;font-weight:800;color:#FFF8E9;
+  background:linear-gradient(158deg,#13796C,var(--teal-d));
+  box-shadow:0 12px 22px -16px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.18);
+}
+#ddRole .d-revcard .d-acts.rev-acts .mini.edit{
+  grid-column:2;width:84px;height:48px;border-radius:13px;cursor:pointer;background:var(--sunken);
+  border:1px solid var(--line);font-family:var(--dsans);font-size:12px;font-weight:800;color:#5E5342;padding:0 4px;
+}
+#ddRole .d-revcard .d-acts.rev-acts .mini.hold{
+  grid-column:1;height:34px;border-radius:11px;cursor:pointer;background:var(--sunken);
+  border:1px solid var(--line);font-family:var(--dsans);font-size:11px;font-weight:800;color:#5E5342;padding:0 4px;
+}
+#ddRole .d-revcard .d-acts.rev-acts .mini.del{
+  grid-column:2;width:84px;height:34px;border-radius:11px;cursor:pointer;background:#FBEDEA;
+  border:1px solid rgba(166,58,40,.20);font-family:var(--dsans);font-size:11px;font-weight:800;color:#A63A28;
+  padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#ddRole .d-revcard .d-acts.rev-acts .mini.del.arm{background:#A63A28;color:#FFF8E9;border-color:#A63A28;}
+#ddRole .d-revcard .d-acts.rev-acts button:active{transform:translateY(1px);}
+#ddRole .d-revcard .d-ed{padding:10px;}
+
+@media (max-width:340px){
+  #ddRole .d-sec-h .r{display:none;}
+  #ddRole[data-role="owner"] .d-bar > button{font-size:11.5px;letter-spacing:-.5px;}
+  #ddRole .a-ft{grid-template-columns:0.84fr 1.44fr;gap:6px;padding:8px 10px calc(9px + env(safe-area-inset-bottom));}
+  #ddRole .a-ft button{font-size:10.5px;height:44px;letter-spacing:-.5px;padding:0 3px;}
+  #ddRole .a-exp{grid-template-columns:1fr;}
+  #ddRole .d-revcard .d-acts.rev-acts .mini.edit,#ddRole .d-revcard .d-acts.rev-acts .mini.del{width:72px;font-size:10.5px;}
+  #ddRole .d-revcard .d-acts.rev-acts .ok{font-size:13px;}
+}

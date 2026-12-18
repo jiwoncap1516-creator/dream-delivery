@@ -233,8 +233,9 @@ with sync_playwright() as p:
     print('[owner] 검수 카드 내용 =', pg.evaluate("""() => {
         const c = document.querySelector('#ddRole .d-ord');
         if (!c) return null;
+        const q = c.querySelector('.d-quote') || c.querySelector('.a-raw');
         return {head: c.querySelector('.d-ord-top').innerText.replace(/\\n/g,'|'),
-                src: c.querySelector('.d-quote').innerText.slice(0,40),
+                src: q ? q.innerText.slice(0,40) : '(접힘)',
                 kv: Array.from(c.querySelectorAll('.d-kv dd')).map(d => d.innerText.replace(/\\n/g,' ')),
                 acts: Array.from(c.querySelectorAll('.d-acts button')).map(b => b.innerText.trim()),
                 photo: !!c.querySelector('.d-thumb img')};}"""))
