@@ -310,6 +310,30 @@
     if (CL.bootResolve) { CL.bootResolve(); CL.bootResolve = null; }
   }
 
+  /* ── 🔑 매장 공용 OpenAI 키 (shops/common/config/openai) ─────────────
+     · 직원 폰에는 따로 키를 넣지 않으므로 로그인 뒤 이 문서를 읽어 window.__ddSharedAiKey 에 둔다.
+     · 부팅 때 한 번 읽고, 1차 GPT 분석(extra.js)이 키를 기다리거나 실패 뒤 다시 부를 때
+       window.__ddEnsureAiKey() 로 같은 함수를 쓴다 (한 번 실패해도 다음 호출에서 재시도).
+     · 클라우드 자체가 안 될 때는 cloudBoot 의 catch 가 window.__ddAiKeyOffline = true 로 알린다. */
+  var AI_KEY_P = null;
+  function loadSharedAiKey() {
+    if (window.__ddSharedAiKey) return Promise.resolve(window.__ddSharedAiKey);
+    if (!CL.db || !CL.fs) return Promise.resolve('');
+    if (AI_KEY_P) return AI_KEY_P;
+    AI_KEY_P = CL.fs.getDoc(CL.fs.doc(CL.db, 'shops', 'common', 'config', 'openai')).then(function (d) {
+      var k = '';
+      try { if (d && d.exists && d.exists()) k = String((d.data() || {}).apiKey || ''); } catch (e) {}
+      if (k) {
+        window.__ddSharedAiKey = k;
+        if (window.__ddPaintOaState) window.__ddPaintOaState();
+      }
+      AI_KEY_P = null;
+      return k;
+    }).catch(function () { AI_KEY_P = null; return ''; });
+    return AI_KEY_P;
+  }
+  window.__ddEnsureAiKey = loadSharedAiKey;
+
   function cloudBoot() {
     setCloud('boot');
     CL.dev = devId();
@@ -328,14 +352,7 @@
       var signed = auth.currentUser ? Promise.resolve(auth.currentUser)
         : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
       return signed.then(function () {
-        try {
-          fsMod.getDoc(fsMod.doc(CL.db, 'shops', 'common', 'config', 'openai')).then(function (d) {
-            if (d && d.exists && d.exists()) {
-              window.__ddSharedAiKey = (d.data() || {}).apiKey || '';
-              if (window.__ddPaintOaState) window.__ddPaintOaState();
-            }
-          }).catch(function () {});
-        } catch (e) {}
+        try { loadSharedAiKey(); } catch (e) {}
         CL.cfgRef = fsMod.doc.apply(null, [CL.db].concat(SHOP, ['config', 'main']));
         return fsMod.getDoc(CL.cfgRef);
       }).then(function (snap) {
@@ -362,6 +379,7 @@
       });
     }).catch(function (err) {
       console.warn('[dd] boot failed', err && err.message);
+      window.__ddAiKeyOffline = true;      /* 클라우드 없음 → 공용 AI 키도 받을 수 없다 */
       setCloud('local');
       var ok = lsGet('dd_pin_ok') || '';
       bootDone();

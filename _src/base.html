@@ -4126,10 +4126,13 @@
        직원은 다음 고객을 바로 이어 올리므로, 입력 칸에 '방금 등록' 한 줄만 남기고
        그 자리에서 다음 사진·글을 붙여넣을 수 있게 한다. (카드 보기는 버튼으로) */
     showJustAdded(item);
-    /* 바로 행안부 도로명주소 조회 — 되면 카드의 도로명·우편번호가 채워진다 */
-    jusoFill(item).then(function(got){
-      if (got) { renderAll(); toast(t("bc_convert_one_ok")); showJustAdded(item); }
-    });
+    /* 바로 행안부 도로명주소 조회 — 되면 카드의 도로명·우편번호가 채워진다.
+       v23: 역할 화면에서는 1차 GPT 분석 뒤에 drAutoRead 가 보완하므로 여기서 먼저 덮어쓰지 않는다 */
+    if (!document.body.classList.contains("dd-role-on")) {
+      jusoFill(item).then(function(got){
+        if (got) { renderAll(); toast(t("bc_convert_one_ok")); showJustAdded(item); }
+      });
+    }
   });
 
   /* 📷 어디서든 한 번에 등록 칸으로 — 직원이 상단 서류를 지나 내려가지 않게 (2026-12-16 밤) */

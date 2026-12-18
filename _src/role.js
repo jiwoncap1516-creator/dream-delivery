@@ -56,7 +56,7 @@
       tag_new: '새로 등록', tag_staff: '직원 확인', tag_auto: '자동 변환', tag_ai: 'AI 판독',
       cs_todo: '답장 필요', cs_doing: '처리중', cs_done: '해결',
       e_save: '저장', e_cancel: '취소',
-      e_ai: '🤖 AI 주소 읽기', e_ai_sub: '설정에 OpenAI 키가 있을 때',
+      e_ai: '🤖 AI 주소 읽기', e_ai_again: '🤖 AI 다시 읽기', e_ai_sub: '설정에 OpenAI 키가 있을 때',
       e_juso: '🔍 행안부에서 찾기', e_paste_ph: '(우편번호) 도로명주소 붙여넣기', e_apply: '적용',
       ed_name: '받는분', ed_addr: '도로명 · 상세주소', ed_zip: '우편번호', ed_phone: '전화', ed_msg: '요청사항',
       arch_title: '📂 날짜별 송장 보관함', arch_n: '건', arch_restore: '↩️ 이 날 복구',
@@ -190,7 +190,7 @@
       tag_new: 'เพิ่มใหม่', tag_staff: 'พนักงานยืนยัน', tag_auto: 'แปลงอัตโนมัติ', tag_ai: 'อ่านจากรูป',
       cs_todo: 'ต้องตอบ', cs_doing: 'กำลังทำ', cs_done: 'แก้แล้ว',
       e_save: 'บันทึก', e_cancel: 'ยกเลิก',
-      e_ai: '🤖 อ่านที่อยู่ด้วย AI', e_ai_sub: 'ใช้ได้เมื่อมีคีย์ในตั้งค่า',
+      e_ai: '🤖 อ่านที่อยู่ด้วย AI', e_ai_again: '🤖 อ่านด้วย AI อีกครั้ง', e_ai_sub: 'ใช้ได้เมื่อมีคีย์ในตั้งค่า',
       e_juso: '🔍 ค้นที่อยู่ (juso)', e_paste_ph: 'วาง (รหัสไปรษณีย์) ที่อยู่', e_apply: 'ใช้ค่านี้',
       ed_name: 'ผู้รับ', ed_addr: 'ที่อยู่ · รายละเอียด', ed_zip: 'รหัสไปรษณีย์', ed_phone: 'โทร', ed_msg: 'หมายเหตุ',
       arch_title: '📂 คลังใบปะหน้าตามวัน', arch_n: 'รายการ', arch_restore: '↩️ กู้ของวันนี้',
@@ -323,7 +323,7 @@
       tag_new: 'New', tag_staff: 'Staff marked', tag_auto: 'Auto', tag_ai: 'AI read',
       cs_todo: 'Needs reply', cs_doing: 'In progress', cs_done: 'Solved',
       e_save: 'Save', e_cancel: 'Cancel',
-      e_ai: '🤖 Read address (AI)', e_ai_sub: 'needs a key in settings',
+      e_ai: '🤖 Read address (AI)', e_ai_again: '🤖 Read again (AI)', e_ai_sub: 'needs a key in settings',
       e_juso: '🔍 Find on juso', e_paste_ph: 'Paste (ZIP) road address', e_apply: 'Apply',
       ed_name: 'Name', ed_addr: 'Address · detail', ed_zip: 'ZIP', ed_phone: 'Phone', ed_msg: 'Message',
       arch_title: '📂 Invoices by date', arch_n: 'items', arch_restore: '↩️ Restore this day',
@@ -778,19 +778,126 @@
     }, function () { drSecondPass(id); });
   }
 
-  /* 1차 GPT + 2차 검수 — 보드에 추가 · 송장으로 보내기 순간에 돌린다 */
-  function drAutoRead(id) {
+  /* ── v23 1차 GPT + 2차 검수 — 보드에 추가 · 송장으로 보내기 순간에 돌린다 ──
+     · 사진만 / 사진 밑 글(raw)만 / 둘 다 → 입력이 하나라도 있으면 무조건 gpt-4o-mini 1차 분석.
+     · 공용 OpenAI 키는 로그인 뒤에 비동기로 온다 — 아직 안 왔으면 DD_AI.waitKey() 로 잠깐 기다린다.
+     · 키 없음·연결 실패·한도 초과는 조용히 넘기지 않고 토스트로 알리며,
+       사장 확인(3535)의 ✏️ 수정 안 🤖 다시 읽기 로 같은 일을 다시 돌릴 수 있다. */
+  var DRAI = {};                 /* id 별 진행 중인 분석 (같은 건 두 번 부르지 않는다) */
+  function drHasAiInput(c) {
+    var ph = drPhotos(c).some(function (p) { return p.kind === 'addr'; });
+    return ph || !!String(c.raw || c.issue || '').trim();
+  }
+  /* 행안부가 준 도로명주소를 기존 주소에 합친다 — 꼬리의 동·층·호 상세는 살린다 */
+  function drMergeRoad(cur, road) {
+    cur = String(cur || '').replace(/\s+/g, ' ').trim();
+    road = String(road || '').replace(/\s+/g, ' ').trim();
+    if (!cur) return road;
+    if (!road) return cur;
+    var nc = cur.replace(/\s+/g, ''), nr = road.replace(/\s+/g, '');
+    if (nr && nc.indexOf(nr) >= 0) return cur;      /* 이미 도로명주소가 들어 있으면 그대로 */
+    var det = '';
+    var comma = cur.lastIndexOf(',');
+    if (comma >= 0) det = cur.slice(comma + 1).trim();
+    else {
+      var tk = cur.split(' ');
+      var i = tk.length - 1;
+      while (i >= 1 && /(동|층|호|호수|Room|room|아파트|빌라|하우스|팰리스|오피스텔|타운|빌딩)\s*\d*$|^\d+\s*(동|층|호)$/.test(tk[i])) i--;
+      if (i < tk.length - 1) det = tk.slice(i + 1).join(' ');
+    }
+    if (det && nr.indexOf(det.replace(/\s+/g, '').slice(0, 4)) >= 0) det = '';
+    return (road + (det ? ' ' + det : '')).trim();
+  }
+  /* GPT 가 채운 주소 뒤 행안부 도로명주소 조회 — 가능할 때만 우편번호·정식 도로명 보완.
+     브라우저 CORS 로 막히면 jusoSearch 가 표시를 남기고 조용히 넘어간다 (기존과 같음). */
+  function drJusoRefine(id) {
     var c = drFind(id);
-    if (!c || c._src === 'cs') return;
+    if (!c || c._src === 'cs') return Promise.resolve(false);
+    var cur = String(c.address || '').trim();
+    if (!cur) return Promise.resolve(false);
+    if (ddHasRoad(cur) && /^\d{5}$/.test(String(c.zip || '').trim())) return Promise.resolve(false);
+    try { if (jusoBlocked()) return Promise.resolve(false); } catch (e) { return Promise.resolve(false); }
+    return jusoSearch(cur).then(function (list) {
+      if (!list || !list.length) return false;
+      var best = list[0], fresh = drFind(id);
+      if (!fresh) return false;
+      var addrNew = drMergeRoad(String(fresh.address || '').trim() || cur, best.road);
+      var patch = { address: addrNew, zip: best.zip || fresh.zip || '', roadSrc: 'juso', roadAt: nowISO(), roadAlts: list.slice(0, 3) };
+      if (addrNew === String(fresh.address || '').trim() && patch.zip === String(fresh.zip || '').trim()) return false;
+      drSave(id, patch);
+      return true;
+    }).catch(function () { return false; });
+  }
+  function drAutoRead(id, force) {
+    var c = drFind(id);
+    if (!c || c._src === 'cs') return Promise.resolve(false);
+    if (DRAI[id]) return DRAI[id];
     drSecondPassAll(id);                       /* 2차는 기기에서 바로 (기다림 없음) */
-    if (c.aiRead) return;                      /* 이미 판독한 건은 다시 부르지 않는다 */
-    var phs = drPhotos(c).filter(function (p) { return p.kind === 'addr'; });
+    if (!force && c.aiRead) return Promise.resolve(true);    /* 이미 판독한 건은 다시 부르지 않는다 */
     var ai = window.DD_AI;
-    if (!phs.length || !ai || !ai.enabled()) { return; }
-    toast(R('ai_run'));
-    ai.read(id)
-      .then(function () { toast(R('ai_ok')); return drSecondPassAll(id); })
-      .catch(function () { drSecondPassAll(id); });
+    if (!ai || typeof ai.read !== 'function') return Promise.resolve(false);
+    if (!drHasAiInput(c)) return Promise.resolve(false);
+    var p = (typeof ai.waitKey === 'function' ? ai.waitKey() : Promise.resolve(ai.enabled() ? 'k' : ''))
+      .then(function (key) {
+        if (!key) {
+          toast(R('ai_skip'));
+          return drJusoRefine(id).then(function () { return false; }, function () { return false; });
+        }
+        toast(R('ai_run'));
+        return ai.read(id, { force: true }).then(function () {
+          toast(R('ai_ok'));
+          return drJusoRefine(id).then(function () { return true; }, function () { return true; });
+        }, function (e) {
+          var m = (e && e.message) ? e.message : '';
+          if (m === 'no-key') toast(R('ai_skip'));
+          else if (/Failed to fetch|NetworkError|Load failed/i.test(m)) {
+            toast(L3('🤖 AI 연결이 막혔어요 — 사장 확인에서 🤖 다시 읽기를 눌러 주세요',
+              '🤖 เชื่อมต่อ AI ไม่ได้ — กด 🤖 อ่านซ้ำที่หน้าเจ้าของ',
+              '🤖 Could not reach AI — tap 🤖 Read again in the owner check'));
+          } else if (/401|invalid_api_key|Incorrect API key/i.test(m)) {
+            toast(L3('🤖 OpenAI 가 키를 거절했어요 — ⚙️ 설정에서 새 키를 넣어 주세요',
+              '🤖 OpenAI ปฏิเสธคีย์ — ใส่คีย์ใหม่ใน ⚙️ ตั้งค่า',
+              '🤖 OpenAI rejected the key — add a new key in ⚙️ Settings'));
+          } else if (/429|quota|billing/i.test(m)) {
+            toast(L3('🤖 OpenAI 사용 한도/결제 문제예요 — 키 계정의 결제·한도를 확인해 주세요',
+              '🤖 โควตา/การชำระเงินของ OpenAI มีปัญหา',
+              '🤖 OpenAI quota or billing problem'));
+          } else {
+            toast(L3('🤖 AI 1차 분석 실패 — ' + (m || '다시 시도해 주세요'),
+              '🤖 AI วิเคราะห์รอบแรกไม่สำเร็จ — ' + (m || 'ลองอีกครั้ง'),
+              '🤖 AI first pass failed — ' + (m || 'try again')));
+          }
+          return drJusoRefine(id).then(function () { return false; }, function () { return false; });
+        });
+      })
+      .then(function (r) {
+        return drSecondPassAll(id).then(function () { return r; }, function () { return r; });
+      });
+    DRAI[id] = p.then(function (r) { delete DRAI[id]; return r; },
+      function () { delete DRAI[id]; return false; });
+    return DRAI[id];
+  }
+
+  /* ✏️ 수정 안의 🤖 다시 읽기 — 사진·글을 다시 GPT 로 읽고, 열려 있는 수정 칸에도 새 값을 채운다 */
+  function drAiAgain(id) {
+    var cur = drFind(id);
+    if (!cur || cur._src === 'cs') return;
+    if (!drHasAiInput(cur)) {
+      toast(L3('주소 사진이나 글이 있어야 AI로 읽을 수 있어요',
+        'ต้องมีรูปที่อยู่หรือข้อความก่อนให้ AI อ่าน', 'AI needs an address photo or text'));
+      return;
+    }
+    drAutoRead(id, true).then(function (ok) {
+      var c2 = drFind(id);
+      if (ok && c2 && EDIT[id]) {
+        EDIT[id].name = c2.name || '';
+        EDIT[id].address = c2.address || '';
+        EDIT[id].zip = c2.zip || '';
+        EDIT[id].phone = c2.phone || '';
+        EDIT[id].msg = c2.msg || '';
+      }
+      try { drRefresh(); } catch (e) {}
+    });
   }
 
   /* 카드의 ✅/⚠️ 배지 (v21) */
@@ -1263,16 +1370,8 @@
     }
     if (act === 'juso') { try { jusoOpen(c); } catch (e) {} return; }
     if (act === 'ai') {
-      /* ⚙️ 설정에 OpenAI 키가 있을 때만 동작 — 기존 카드의 🤖 버튼을 그대로 불러 쓴다 */
-      delete EDIT[c.id];
-      try {
-        addrFilter = 'all';
-        renderAddr();
-        var ab = document.querySelector('#addrCard .bcard[data-id="' + c.id + '"] .ai-btn');
-        if (ab) { drRefresh(); ab.click(); return; }
-      } catch (e) {}
-      drRefresh();
-      toast(L3('주소 사진이 있어야 AI로 읽을 수 있어요', 'ต้องมีรูปที่อยู่ก่อนให้ AI อ่าน', 'AI needs an address photo'));
+      /* ✏️ 수정 안의 🤖 다시 읽기 (v23) — 숨은 옛 화면 버튼을 거치지 않고 바로 다시 분석한다 */
+      drAiAgain(c.id);
       return;
     }
     if (act === 'juso-apply') {
@@ -2300,7 +2399,7 @@
       area('msg', R('ed_msg'), v.msg) +
       '<div class="d-ed-row"><button type="button" class="d-ghost" data-act="juso" data-id="' + drEsc(c.id) + '">' + R('e_juso') + '</button>' +
       '<button type="button" class="d-ghost" data-act="juso-apply" data-id="' + drEsc(c.id) + '">' + R('e_apply') + '</button></div>' +
-      '<div class="d-ed-row"><button type="button" class="d-ghost" data-act="ai" data-id="' + drEsc(c.id) + '">' + R('e_ai') + '</button>' +
+      '<div class="d-ed-row"><button type="button" class="d-ghost" data-act="ai" data-id="' + drEsc(c.id) + '">' + R(c.aiRead ? 'e_ai_again' : 'e_ai') + '</button>' +
       '<span style="font-size:10px;font-weight:700;color:var(--sub);align-self:center">' + R('e_ai_sub') + '</span></div>' +
       '<label>' + R('e_paste_ph') + '<input type="text" data-f="juso" data-id="' + drEsc(c.id) + '" value="" placeholder="' + drEsc(R('e_paste_ph')) + '" /></label>' +
       '<div class="d-ed-btns"><button type="button" class="save" data-act="edit-save" data-id="' + drEsc(c.id) + '">' + R('e_save') + '</button>' +
@@ -2666,11 +2765,11 @@
       toast(L3('등록하지 못했어요 — 다시 시도해 주세요', 'เพิ่มไม่สำเร็จ — ลองอีกครั้ง', 'Could not add — try again'));
       return;
     }
-    /* 방금 등록한 고객을 찾아 🤖 1차 GPT 분석 + 2차 검수를 바로 돌린다 (v21) */
+    /* 방금 등록한 고객을 찾아 🤖 1차 GPT 분석 + 2차 검수를 바로 돌린다 (v21 → v23: 사진·글 전부) */
     try {
       var fresh = all().filter(function (c) { return !before[c.id]; });
-      if (fresh.length) drAutoRead(fresh[fresh.length - 1].id);
-    } catch (e2) {}
+      if (fresh.length) drAutoRead(fresh[0].id);
+    } catch (e2) { console.warn('[dd] ai auto read', e2); }
     drPend = []; drSlip = [];
     if ($('dFb')) $('dFb').value = '';
     if ($('dRaw')) $('dRaw').value = '';

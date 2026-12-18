@@ -706,13 +706,47 @@
        최종 교차 검증할 수 있게 한다. 1차 판독일 뿐이므로 배지로 '꼭 확인'을 남긴다. */
   var OA_KEY = 'dd_openai_key';
   var OA_MODEL = 'gpt-4o-mini';
-  var OA_SYS = '너는 한국 택배 송장에 들어갈 주소를 읽는 도우미다. 사진(주소 캡처·메모·송장 라벨)에서 아래 값을 뽑아 JSON으로만 답한다.\n' +
-    '키: name(받는분 이름), phone(휴대폰 번호, 010-0000-0000 형식), zip(5자리 우편번호), address(도로명주소와 상세주소를 한 줄로), memo(배송 메모: 문 앞·현관 비밀번호·경비실 등)\n' +
-    '규칙: 사진에 없는 값은 빈 문자열로 둔다. 추측해서 만들지 않는다. 태국어 이름은 그대로 적는다. 주소는 줄바꿈 없이 한 줄로 잇는다.' +
-    ' 고객이 지번 뒤에 층수를 띄어쓰기 없이 붙여 쓰는 경우가 있다(예: 272-24 층 401 호 → 실제는 272-2 + 4층 401호, 272-22층 201호 → 272-2 + 2층 201호). 번지와 층수가 붙었는지 확인해 address에는 지번과 층·호를 띄어 구분해 적고, 확실하지 않으면 사진에 보이는 그대로 적는다. 지번을 지어내지 않는다.';
+  /* v23 — 사진만 보던 것을 **사진 + 사진 밑 글(raw)** 전부 함께 읽는다. 글만 있는 건도 분석한다. */
+  var OA_SYS = '너는 한국 택배 송장에 들어갈 주소를 읽는 도우미다. 고객이 올린 사진(주소 캡처·메모·송장 라벨)과 사진 밑 글을 모두 함께 읽고, 아래 값을 JSON으로만 답한다.\n' +
+    '키: name(받는분 이름), phone(휴대폰 번호, 010-0000-0000 형식), zip(5자리 우편번호), address(도로명주소와 동·층·호 등 상세주소를 한 줄로), memo(배송 메모: 공동현관 비밀번호·문 앞·경비실 등)\n' +
+    '규칙: 사진과 글 중 한쪽에만 있는 값도 반드시 반영한다. 둘이 다르면 도로명주소·우편번호가 붙은 쪽을 쓰고, 애매하면 사진을 우선한다. 사진·글에 없는 값은 빈 문자열로 둔다. 추측해서 만들지 않는다. 태국어 이름은 그대로 적는다. 주소는 줄바꿈 없이 한 줄로 잇는다. 우편번호는 주소로 확실할 때만 적는다.' +
+    ' 고객이 지번 뒤에 층수를 띄어쓰기 없이 붙여 쓰는 경우가 있다(예: 272-24 층 401 호 → 실제는 272-2 + 4층 401호, 272-22층 201호 → 272-2 + 2층 201호). 번지와 층수가 붙었는지 확인해 address에는 지번과 층·호를 띄어 구분해 적고, 확실하지 않으면 원문에 보이는 그대로 적는다. 지번을 지어내지 않는다. memo 에는 공동현관 비밀번호·문 앞 등 배송에 필요한 숫자와 문구를 그대로 적는다.';
+  var OA_MAX_IMG = 3;           /* 사진이 여러 장이면 앞의 3장까지 함께 읽는다 */
+  var OA_TEXT_MAX = 1500;       /* 아주 긴 글은 앞부분만 (토큰·비용 제한) */
   var AI_BADGE = '🤖 AI 1차 판독 완료 (피클 최종 검수 전 꼭 확인해 주세요)';
 
   function oaKey() { try { return localStorage.getItem(OA_KEY) || window.__ddSharedAiKey || ''; } catch (e) { return window.__ddSharedAiKey || ''; } }
+
+  /* 키를 기다린다 (v23) — 공용 키(window.__ddSharedAiKey)는 로그인 뒤에 비동기로 오고,
+     한 번 실패하면 다시 안 오므로 cloud.js 의 window.__ddEnsureAiKey() 로 재시도한다.
+     클라우드 자체가 안 되는 기기(window.__ddAiKeyOffline)에서는 바로 빈 값으로 끝낸다. */
+  function oaWaitKey(timeoutMs) {
+    var k = oaKey();
+    if (k) return Promise.resolve(k);
+    if (window.__ddAiKeyOffline) return Promise.resolve('');
+    var wait = (typeof timeoutMs === 'number' && timeoutMs > 0) ? timeoutMs : 8000;
+    return new Promise(function (resolve) {
+      var t0 = Date.now(), done = false, iv = 0, to = 0, lastAsk = 0;
+      function fin(v) { if (done) return; done = true; clearInterval(iv); clearTimeout(to); resolve(v || ''); }
+      function ask() {
+        if (done) return;
+        var kk = oaKey();
+        if (kk) { fin(kk); return; }
+        if (window.__ddAiKeyOffline) { fin(''); return; }
+        var now = Date.now();
+        if (now - lastAsk > 2000 && typeof window.__ddEnsureAiKey === 'function') {
+          lastAsk = now;
+          try {
+            var p = window.__ddEnsureAiKey();
+            if (p && p.then) p.then(function (kv) { if (kv) fin(kv); }, function () {});
+          } catch (e) {}
+        }
+      }
+      ask();
+      iv = setInterval(ask, 250);
+      to = setTimeout(function () { fin(oaKey() || ''); }, wait);
+    });
+  }
 
   function oaSaveKey() {
     var el = $('ddOaKey');
@@ -804,83 +838,123 @@
     });
   }
 
-  function aiFill(cur, data) {
+  function oaPhone(raw) {
+    var d = String(raw || '').replace(/[^0-9]/g, '');
+    if (d.indexOf('82') === 0 && d.length >= 10) d = '0' + d.slice(2);
+    if (d.length === 11 && d.charAt(0) === '0') return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10 && d.charAt(0) === '0') return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(raw || '').trim();
+  }
+  function oaOneLine(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+
+  /* GPT 결과를 고객 문서에 채운다.
+     · 요청사항(msg)은 기본 '외국인사진필수'를 지우지 않고, 공동현관 비번 같은 메모를 앞에 붙인다
+       (실제 송장 메모 관례: '공동현관 3260* 외국인사진필수 4169'). */
+  function aiFill(cur, data, meta) {
+    var name = oaOneLine(data.name), phone = oaPhone(data.phone);
+    var zip = String(data.zip || '').replace(/[^0-9]/g, '').slice(0, 5);
+    var addr = oaOneLine(data.address);
+    var memo = oaOneLine(data.memo || data.msg);
+    var msgNext = String(cur.msg || '').trim();
+    if (memo) {
+      if (msgNext.indexOf('외국인사진필수') >= 0 && memo.indexOf('외국인사진필수') < 0) msgNext = memo + ' ' + msgNext;
+      else if (!msgNext) msgNext = memo;
+      else if (msgNext.indexOf(memo) < 0) msgNext = msgNext + ' ' + memo;
+    }
     var patch = {
-      name: String(data.name || '').trim() || cur.name || '',
-      phone: String(data.phone || '').trim() || cur.phone || '',
-      zip: String(data.zip || '').trim() || cur.zip || '',
-      address: String(data.address || '').trim() || cur.address || '',
-      msg: String(data.memo || data.msg || '').trim() || cur.msg || '',
+      name: name || cur.name || '',
+      phone: phone || cur.phone || '',
+      zip: zip || cur.zip || '',
+      address: addr || cur.address || '',
+      msg: msgNext || cur.msg || '',
       aiRead: {
-        at: nowISO(), model: OA_MODEL,
-        result: {
-          name: String(data.name || '').trim(), phone: String(data.phone || '').trim(),
-          zip: String(data.zip || '').trim(), address: String(data.address || '').trim(),
-          memo: String(data.memo || data.msg || '').trim()
-        }
+        at: nowISO(), model: OA_MODEL, src: (meta && meta.src) || '',
+        result: { name: name, phone: phone, zip: zip, address: addr, memo: memo }
       }
     };
+    /* 주소가 바뀌면 앞서 (GPT 전 주소로) 계산해 둔 2차 배지는 비운다 — drAutoRead 가 GPT 뒤에 다시 계산 */
+    if (addr && addr !== String(cur.address || '').trim()) patch.ai2 = null;
     save(cur.id, patch);      /* 앱의 저장 경로 그대로 — 카드가 새 값으로 다시 그려진다 */
   }
 
-  /* 한 고객을 GPT Vision 으로 읽는다 — 버튼/자동 모두 이 함수를 쓴다 (v21)
-     결과는 aiFill 로 고객 문서에 aiRead 로 남긴다. 실패는 그대로 던진다. */
-  function oaReadCustomer(cur) {
-    return new Promise(function (resolve, reject) {
-      var key = oaKey();
-      if (!key) { reject(new Error('no-key')); return; }
+  /* 한 고객을 gpt-4o-mini 로 읽는다 — 버튼/자동 모두 이 함수를 쓴다 (v23)
+     · 사진(주소 사진 앞 3장)과 사진 밑 글(raw)을 함께 보낸다. 사진만 / 글만 / 둘 다 모두 실행.
+     · 공용 키가 아직 안 왔으면 oaWaitKey 로 잠깐 기다린다.
+     · 결과는 aiFill 로 고객 문서에 aiRead 로 남긴다. 실패는 그대로 던진다 (연결 오류는 한 번 더 시도). */
+  function oaReadCustomer(cur, opts) {
+    opts = opts || {};
+    return oaWaitKey(opts.waitMs).then(function (key) {
+      if (!key) throw new Error('no-key');
       var photos = [];
       try { photos = photoList(cur).filter(function (pi) { return pi.kind === 'addr'; }); } catch (e) { photos = []; }
-      if (!photos.length) { reject(new Error('no-photo')); return; }
-      toDataUrl(photos[0].src).then(function (dataUrl) {
+      var txt = String(cur.raw || '').trim() || String(cur.issue || '').trim();
+      if (txt.length > OA_TEXT_MAX) txt = txt.slice(0, OA_TEXT_MAX);
+      if (!photos.length && !txt) throw new Error('no-input');
+      var pick = photos.slice(0, OA_MAX_IMG);
+      return Promise.all(pick.map(function (p) {
+        return toDataUrl(p.src).then(function (u) { return u; }, function () { return null; });
+      })).then(function (urls) {
+        urls = urls.filter(function (u) { return !!u; });
+        if (!urls.length && !txt) throw new Error('no-input');
+        var kind = urls.length ? (txt ? 'both' : 'photo') : 'text';
+        var say = '아래 ' + (urls.length
+          ? ('사진' + (urls.length > 1 ? ' ' + urls.length + '장' : '') + (txt ? '과 사진 밑 글' : ''))
+          : '글') + '에서 받는분 정보를 읽어 JSON으로만 답해 주세요.';
+        if (txt) say += '\n\n[사진 밑 글 / 고객이 올린 글]\n' + txt;
+        var content = [{ type: 'text', text: say }];
+        urls.forEach(function (u) { content.push({ type: 'image_url', image_url: { url: u, detail: 'high' } }); });
         var body = {
           model: OA_MODEL,
           temperature: 0,
-          max_tokens: 400,
+          max_tokens: 500,
           response_format: { type: 'json_object' },
           messages: [
             { role: 'system', content: OA_SYS },
-            { role: 'user', content: [
-              { type: 'text', text: '이 사진에서 받는분 정보를 읽어 JSON으로 답해 주세요.' },
-              { type: 'image_url', image_url: { url: dataUrl, detail: 'high' } }
-            ] }
+            { role: 'user', content: content }
           ]
         };
-        return fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-          body: JSON.stringify(body)
+        function call(n) {
+          return fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+            body: JSON.stringify(body)
+          }).then(function (r) {
+            return r.text().then(function (t) {
+              if (!r.ok) {
+                var reason = '';
+                try { reason = (JSON.parse(t).error || {}).message || ''; } catch (e) {}
+                throw new Error('(' + r.status + ') ' + (reason || 'OpenAI 응답 오류'));
+              }
+              var j = JSON.parse(t);
+              var c = (((j.choices || [])[0] || {}).message || {}).content || '{}';
+              var data = null;
+              try { data = JSON.parse(c); } catch (e) {
+                var mm = /\{[\s\S]*\}/.exec(c);
+                data = mm ? JSON.parse(mm[0]) : {};
+              }
+              return data || {};
+            });
+          }, function (e) {
+            if (n > 0) return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return call(n - 1); });
+            throw e;
+          });
+        }
+        return call(1).then(function (data) {
+          aiFill(cur, data, { src: kind });
+          return data;
         });
-      }).then(function (r) {
-        return r.text().then(function (txt) {
-          if (!r.ok) {
-            var reason = '';
-            try { reason = (JSON.parse(txt).error || {}).message || ''; } catch (e) {}
-            throw new Error('(' + r.status + ') ' + (reason || 'OpenAI 응답 오류'));
-          }
-          var j = JSON.parse(txt);
-          var content = (((j.choices || [])[0] || {}).message || {}).content || '{}';
-          var data = null;
-          try { data = JSON.parse(content); } catch (e) {
-            var mm = /\{[\s\S]*\}/.exec(content);
-            data = mm ? JSON.parse(mm[0]) : {};
-          }
-          return data || {};
-        });
-      }).then(function (data) {
-        aiFill(cur, data);
-        resolve(data);
-      }).catch(reject);
+      });
     });
   }
 
   /* 직원 화면이 부르는 자동 분석 통로 — 키가 있을 때만 동작한다 */
   window.DD_AI = {
     enabled: function () { try { return !!oaKey(); } catch (e) { return false; } },
-    read: function (id) {
+    waitKey: function (ms) { return oaWaitKey(ms); },
+    read: function (id, opts) {
       var list = all();
       for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) return oaReadCustomer(list[i]);
+        if (list[i].id === id) return oaReadCustomer(list[i], opts);
       }
       return Promise.reject(new Error('no-customer'));
     }
@@ -898,7 +972,8 @@
     }
     var has = [];
     try { has = photoList(cur).filter(function (pi) { return pi.kind === 'addr'; }); } catch (e) { has = []; }
-    if (!has.length) { toast('이 고객에는 주소 사진이 없어요'); return; }
+    var hasTxt = !!String(cur.raw || '').trim();
+    if (!has.length && !hasTxt) { toast('이 고객에는 주소 사진이나 글이 없어요'); return; }
 
     var old = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '🤖 사진 읽는 중…'; }
@@ -936,9 +1011,9 @@
       btn.type = 'button';
       btn.addEventListener('click', function () { aiRun(btn); });
       bar.appendChild(btn);
-      var hasAddrPhoto = false;
+      var hasAddrPhoto = false, hasRawTxt = !!String(cur.raw || '').trim();
       try { hasAddrPhoto = photoList(cur).some(function (pi) { return pi.kind === 'addr'; }); } catch (e) {}
-      if (!hasAddrPhoto) bar.appendChild(E('span', 'aibar-sub', t('ai_no_photo')));
+      if (!hasAddrPhoto && !hasRawTxt) bar.appendChild(E('span', 'aibar-sub', t('ai_no_photo')));
       else if (!oaKey()) bar.appendChild(E('span', 'aibar-sub', t('ai_no_key')));
       var host = card.querySelector('.bcov') || card;
       host.appendChild(bar);

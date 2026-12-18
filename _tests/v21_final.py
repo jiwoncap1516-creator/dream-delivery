@@ -132,7 +132,27 @@ def mkctx(br, w, h):
     def route(r):
         url = r.request.url
         if url.startswith('https://api.openai.com/'):
-            body = {"choices": [{"message": {"content": json.dumps(AI_JSON, ensure_ascii=False)}}]}
+            # v23: 글만 있는 건도 GPT 로 분석한다 — 가짜 응답도 글 속 전화번호는 그대로 반영한다
+            # (v21 [7] '중복 의심' 검사가 같은 번호를 쓰도록)
+            out = dict(AI_JSON)
+            try:
+                req = json.loads(r.request.post_data or '{}')
+                txt = ''
+                for m in req.get('messages', []):
+                    c = m.get('content')
+                    if isinstance(c, str):
+                        txt += c
+                    elif isinstance(c, list):
+                        for part in c:
+                            if isinstance(part, dict) and part.get('type') == 'text':
+                                txt += part.get('text', '')
+                mm = re.search(r'01[016789][\s.\-]?\d{3,4}[\s.\-]?\d{4}', txt)
+                if mm:
+                    d = re.sub(r'\D', '', mm.group(0))
+                    out['phone'] = d[:3] + '-' + d[3:-4] + '-' + d[-4:]
+            except Exception:
+                pass
+            body = {"choices": [{"message": {"content": json.dumps(out, ensure_ascii=False)}}]}
             r.fulfill(status=200, content_type='application/json',
                       body=json.dumps(body, ensure_ascii=False))
             return
