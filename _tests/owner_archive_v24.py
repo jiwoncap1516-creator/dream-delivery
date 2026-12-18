@@ -370,6 +370,7 @@ with sync_playwright() as p:
         okBtn: (c.querySelector('[data-act="owner-ok"]') || {}).innerText || '',
         editBtn: (c.querySelector('[data-act="edit"]') || {}).innerText || '',
         holdBtn: (c.querySelector('[data-act="hold"]') || {}).innerText || '',
+        undoBtn: (c.querySelector('[data-act="undo"]') || {}).innerText || '',
         delBtn: (c.querySelector('[data-act="del-item"]') || {}).innerText || '',
         r2Warn: m.querySelector('.rev-bd') ? m.querySelector('.rev-bd').innerText : '',
         r2Addr: m.querySelector('.a-top .r3').innerText,
@@ -385,8 +386,11 @@ with sync_playwright() as p:
        '📄 원본 · 🤖 AI 분석' in card_info['togText'] and '보기 ▾' in card_info['togText'], card_info['togText'])
     ok('✅ 확인 처리 버튼 보임', '확인 처리' in card_info['okBtn'] and card_info['okVisible'], card_info['okBtn'])
     ok('✏️ 수정 버튼 보임', '수정' in card_info['editBtn'] and card_info['editVisible'], card_info['editBtn'])
-    ok('합배송 보류 · 삭제 버튼 유지', '보류' in card_info['holdBtn'] and '삭제' in card_info['delBtn'] and card_info['dlVisible'],
-       (card_info['holdBtn'], card_info['delBtn']))
+    # v25 (지원님 #24203) — 합배송 보류 버튼은 없어지고 ↩️ 복구 · 🗑️ 삭제만 남는다
+    ok('📦 합배송 보류 없음 · ↩️ 복구 + 🗑️ 삭제 버튼',
+       '보류' not in card_info['holdBtn'] and '복구' in card_info['undoBtn'] and
+       '삭제' in card_info['delBtn'] and card_info['dlVisible'],
+       (card_info['holdBtn'], card_info['undoBtn'], card_info['delBtn']))
     ok('경고 배지 도로명없음 (지번만 주소 r2)', '도로명없음' in card_info['r2Warn'] and '고잔동 530-2' in card_info['r2Addr'],
        (card_info['r2Warn'], card_info['r2Addr']))
 

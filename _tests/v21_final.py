@@ -554,12 +554,13 @@ with sync_playwright() as p:
        pg.is_visible('#dLbody_rev .d-ord [data-act="del-item"]'))
     pg.click('#ddRole .d-tile[data-board="ship"]')
     pg.wait_for_timeout(450)
-    pg.locator('#dLbody_ship .d-who .d-who-head').first.click()      # 카드 펼치기
-    pg.wait_for_timeout(350)
-    ok('사장 발송 요청 카드도 ✏️ 수정 · 🗑️ 삭제',
-       pg.is_visible('#dLbody_ship .d-who.open [data-act="edit"]') and
-       pg.is_visible('#dLbody_ship .d-who.open [data-act="del-item"]'))
-    pg.locator('#dLbody_ship .d-who.open .d-who-head').first.click()  # 다시 접기
+    # v25 — 사장 화면 발송 요청 카드는 사장 확인과 같은 통일 카드(.d-owncard)
+    pg.locator('#dLbody_ship .d-owncard .a-tog').first.click()        # 📄 원본 · 🤖 AI 분석 펼치기
+    pg.wait_for_timeout(400)
+    ok('사장 발송 요청 카드도 ✏️ 수정 · 🗑️ 삭제 (v25 통일 카드)',
+       pg.is_visible('#dLbody_ship .d-owncard.open [data-act="edit"]') and
+       pg.is_visible('#dLbody_ship .d-owncard.open [data-act="del-item"]'))
+    pg.locator('#dLbody_ship .d-owncard.open .a-tog').first.click()   # 다시 접기
     pg.wait_for_timeout(300)
     n_ship = pg.eval_on_selector_all('#dLbody_ship .d-chk', 'e => e.length')
     ok('발송 요청 카드 있음 (%d)' % n_ship, n_ship >= 3)
@@ -576,7 +577,8 @@ with sync_playwright() as p:
       const out = [];
       document.querySelectorAll('#dLbody_ship .d-pick').forEach(p => {
         if (!p.querySelector('.d-chk').classList.contains('on')) {
-          out.push((p.querySelector('.d-who-n') || {}).textContent || '');
+          const nmEl = p.querySelector('.d-who-n') || p.querySelector('.d-ord-top .r1 b');
+          out.push((nmEl || {}).textContent || '');
         }
       });
       return out;

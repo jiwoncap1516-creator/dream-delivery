@@ -129,6 +129,12 @@
       arch_xlsx: '📥 다시 엑셀생성공유',
       arch_xlsx_note: '이 날 보관한 송장 그대로 엑셀을 다시 만들어 공유해요',
       rev_ok_btn: '✅ 확인 처리',
+      /* ── v25 (2026-12-18): 📦 합배송 보류 대신 ↩️ 복구 · 🗑️ 삭제 (사장님 보드 카드 통일) ── */
+      a_undo: '↩️ 복구', undo_none: '되돌릴 것이 없어요', undo_ok: '↩️ 되돌렸어요',
+      undo_del_ok: '↩️ 다시 보드에 올렸어요', undo_del_t: '방금 지운', undo_del_btn: '↩️ 복구',
+      undo_ok_t: '방금 확인 처리한', undo_keep_t: '방금 킵 해제한', undo_pay_t: '방금 입금 확인한',
+      undo_off: '이 카드에는 되돌릴 이력이 없어요',
+      del_ok_owner: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요', del_ok_staff: '🗑️ 목록에서 지웠어요 — 필요하면 ⚙️ 설정의 ↩️ 복구로 되살릴 수 있어요',
       cs_t_reply: '답장 대기',
       cs_t_ret: '반송·교환·오배송·수거',
       cs_t_all: '전체',
@@ -274,6 +280,11 @@
       arch_xlsx: '📥 สร้าง+แชร์ Excel อีกครั้ง',
       arch_xlsx_note: 'สร้างไฟล์ Excel จากใบปะหน้าที่เก็บไว้วันนั้นแล้วแชร์ต่อ',
       rev_ok_btn: '✅ ตรวจแล้ว',
+      a_undo: '↩️ คืนค่า', undo_none: 'ไม่มีอะไรให้ย้อน', undo_ok: '↩️ ย้อนกลับแล้ว',
+      undo_del_ok: '↩️ กลับขึ้นบอร์ดแล้ว', undo_del_t: 'เพิ่งลบ', undo_del_btn: '↩️ คืนค่า',
+      undo_ok_t: 'เพิ่งยืนยัน', undo_keep_t: 'เพิ่งเลิกฝากเก็บ', undo_pay_t: 'เพิ่งยืนยันโอน',
+      undo_off: 'การ์ดนี้ไม่มีประวัติให้ย้อน',
+      del_ok_owner: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน', del_ok_staff: '🗑️ ลบออกจากรายการแล้ว — กู้คืนได้ที่ ⚙️ ตั้งค่า ↩️',
       cs_t_reply: 'รอตอบ',
       cs_t_ret: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
       cs_t_all: 'ทั้งหมด',
@@ -419,6 +430,11 @@
       arch_xlsx: '📥 Create & share Excel again',
       arch_xlsx_note: 'Builds the Excel again from the invoices kept for this day and shares it',
       rev_ok_btn: '✅ Confirm',
+      a_undo: '↩️ Undo', undo_none: 'Nothing to undo', undo_ok: '↩️ Undone',
+      undo_del_ok: '↩️ Back on the board', undo_del_t: 'Just deleted', undo_del_btn: '↩️ Undo',
+      undo_ok_t: 'Just confirmed', undo_keep_t: 'Just released', undo_pay_t: 'Just marked paid',
+      undo_off: 'This card has nothing to undo',
+      del_ok_owner: '🗑️ Deleted — bring it back with ↩️ Undo above', del_ok_staff: '🗑️ Removed from the list — restore it in ⚙️ Settings ↩️',
       cs_t_reply: 'Waiting reply',
       cs_t_ret: 'Return · exchange · wrong · pickup',
       cs_t_all: 'All',
@@ -483,7 +499,9 @@
   var RTAB = 'all';             /* 💬 CS 확인 탭: reply | ret | all (v21) */
   var ARPOP = false;            /* 📁 주소 보관함 열림 (v21) */
   var ASEL = {};                /* 📂 주소 보관함 — 체크한 행 key (v24 · 사장 전용) */
-  var AOPEN = {};               /* 📄 원본 · 🤖 AI 분석 펼친 행 key (v24 — 보관함 a-open:key · 사장 확인 rev:id) */
+  var AOPEN = {};               /* 📄 원본 · 🤖 AI 분석 펼친 행 key (v24 — 보관함 key · 사장 보드 card:종류:id) */
+  var UNDO = {};                /* ↩️ 복구 — id 별로 방금 바꾼 값(prev) · 방금 지운 건(del) 기억 (v25) */
+  var UNDEL = [];               /* 🗑️ 최근 지운 id (지운 순서) — 위 복구 줄에 쓴다 (v25) */
   var ui = {};                   /* 자주 쓰는 요소 */
   var aiNode = null, aiParent = null, cloudBar = null;
   var built = '';
@@ -1311,8 +1329,27 @@
       if (c) { if (OPEN[c.id]) delete OPEN[c.id]; else OPEN[c.id] = true; drRefresh(); }
       return;
     }
-    if (act === 'revopen') {             /* 👀 사장 확인 카드 — 📄 원본 · 🤖 AI 분석 펼치기/접기 (v24) */
-      if (c) { var rk = 'rev:' + c.id; if (AOPEN[rk]) delete AOPEN[rk]; else AOPEN[rk] = 1; drRefresh(); }
+    if (act === 'revopen' || act === 'owopen') {   /* 📄 원본 · 🤖 AI 분석 펼치기/접기 (v24 사장 확인 → v25 모든 사장 보드) */
+      if (c) {
+        var okd = el.getAttribute('data-kind') || 'rev';
+        var rk = 'card:' + okd + ':' + c.id;
+        if (AOPEN[rk]) delete AOPEN[rk]; else AOPEN[rk] = 1;
+        drRefresh();
+      }
+      return;
+    }
+    if (act === 'undo-del' || act === 'undo-one') {   /* ↩️ 위 복구 줄 — 방금 처리한/지운 건 되돌리기 */
+      var uone = el.getAttribute('data-id');
+      if (!uone) {
+        var uids = UNDEL.filter(function (x) { return !!UNDO[x] && !!UNDO[x].del; });
+        uone = uids.length ? uids[uids.length - 1] : '';
+      }
+      if (!uone || !UNDO[uone]) { toast(R('undo_none')); return; }
+      drUndo(uone);
+      return;
+    }
+    if (act === 'undo') {                /* ↩️ 복구 — 이 카드의 방금 바꾼 상태로 되돌리기 */
+      if (c) drUndo(c.id);
       return;
     }
     /* data-id 없이도 되는 동작 (서브 탭 · 아래 바 · 보관함 · 잠금 …) 은 c 없이 진행 */
@@ -1405,6 +1442,7 @@
       return;
     }
     if (act === 'keep-off') {
+      drSnap(c, 'keep', ['hold', 'approved']);          /* ↩️ 복구 — 다시 킵으로 */
       drSave(c.id, { hold: false });
       toast(L3('✅ 킵을 풀었어요 — 사장 확인으로 갑니다', '✅ เลิกฝากเก็บ — ส่งให้เจ้าของตรวจ',
         '✅ Keep released — sent to the owner check'));
@@ -1438,19 +1476,19 @@
       }
       delete DEL[c.id];
       try { pushBackup([c]); } catch (e) {}          /* ↩️ 복구(설정)로 되살릴 수 있게 백업 */
-      var hid = [];
-      try { hid = JSON.parse(localStorage.getItem('fbcs_hidden') || '[]'); } catch (e) { hid = []; }
-      if (!Array.isArray(hid)) hid = [];
+      /* v25 — ↩️ 복구 : 지운 카드는 목록에서 사라지니 위 복구 줄(UNDEL)과 카드별 이력(UNDO)에 남긴다 */
+      UNDO[c.id] = { act: 'del', del: true, at: Date.now(), prev: null, name: String(c.name || c.fb || '').trim() };
+      if (UNDEL.indexOf(c.id) < 0) UNDEL.push(c.id);
+      var hid = drHidden();
       if (hid.indexOf(c.id) < 0) hid.push(c.id);
       localStorage.setItem('fbcs_hidden', JSON.stringify(hid));
       delete SEL[c.id]; delete OPEN[c.id]; delete EDIT[c.id];
-      try { toast(L3('🗑️ 목록에서 지웠어요 — 필요하면 ⚙️ 설정의 ↩️ 복구로 되살릴 수 있어요',
-        '🗑️ ลบออกจากรายการแล้ว — กู้คืนได้ที่ ⚙️ ตั้งค่า ↩️',
-        '🗑️ Removed from the list — restore it in ⚙️ Settings ↩️')); } catch (e) {}
+      try { toast(ROLE === 'owner' ? R('del_ok_owner') : R('del_ok_staff')); } catch (e) {}
       try { renderAll(); } catch (e) { drRefresh(); }
       return;
     }
     if (act === 'owner-ok') {
+      drSnap(c, 'ok', ['approved', 'hold', 'ownerAt', 'addrAt', 'ai2']);   /* ↩️ 복구 — 사장 확인으로 */
       var d1 = drDefaults(c);
       d1.approved = true; d1.hold = false; d1.ownerAt = nowISO(); d1.addrAt = nowISO();
       d1.ai2 = null;                 /* 사장이 확인했으니 검수 배지는 걷어 둔다 (aiRead 는 남긴다) */
@@ -1502,8 +1540,8 @@
       toast(next === 'done' ? L3('✅ 문제 해결', '✅ แก้แล้ว', '✅ Solved') : L3('🟡 처리중으로 옮겼어요', '🟡 กำลังทำ', '🟡 In progress'));
       return;
     }
-    if (act === 'paid-on') { drSave(c.id, { paid: true }); toast(L3('입금 확인', 'โอนแล้ว', 'Paid')); return; }
-    if (act === 'paid-off') { drSave(c.id, { paid: false }); toast(L3('미입금으로 표시', 'ยังไม่โอน', 'Marked unpaid')); return; }
+    if (act === 'paid-on') { drSnap(c, 'pay', ['paid']); drSave(c.id, { paid: true }); toast(L3('입금 확인', 'โอนแล้ว', 'Paid')); return; }
+    if (act === 'paid-off') { drSnap(c, 'pay', ['paid']); drSave(c.id, { paid: false }); toast(L3('미입금으로 표시', 'ยังไม่โอน', 'Marked unpaid')); return; }
     if (act === 'day') {
       var dk = el.getAttribute('data-day');
       if (DAYOPEN[dk]) delete DAYOPEN[dk]; else DAYOPEN[dk] = true;
@@ -2393,6 +2431,10 @@
 
 
   function drCard(c, kind, role) {
+    /* v25 — 사장님(3535) 화면은 보드 카드를 drOwnCard 하나로 그린다 (직원 + CS 답장 팝업 = 아래 그대로)
+       · 💬 CS 답장 팝업(#dRReply)은 그 자리에서 답장을 복사·전송하는 화면이라 옛 카드를 그대로 쓴다.
+         사장님 CS 보드(서브 탭)는 drSubPane 이 drOwnCard(c,'cs') 로 그린다. */
+    if (role === 'owner' && kind !== 'cs') return drOwnCard(c, kind);
     var open = !!OPEN[c.id];
     var owner = (role === 'owner');
     var name = String(c.fb || c.name || '').trim() || R('no_name');
@@ -2502,6 +2544,7 @@
       '<button type="button" class="d-mode' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai">' +
       '<b>' + R('m_ai') + '</b><span>' + R('m_ai_s') + '</span></button></nav>' +
       '<div class="d-chips" id="dChips"></div>' +
+      '<div id="dUndoWrap">' + drUndoBar() + '</div>' +
       '<nav class="d-tiles" id="dOTiles"></nav>' +
       '<p class="d-hint" id="dOHint">' + R('hint_owner') + '</p>' +
       '<div id="dOArch"></div>' +
@@ -2528,16 +2571,14 @@
         '<span class="d-chip warn"><b>' + pay + '</b> ' + R('c_pay') + '</span>';
     }
     if (tiles) {
-      tiles.hidden = !showBoards;
-      if (showBoards) tiles.innerHTML = drTileBtns('otab', OTAB);
+      tiles.hidden = !showBoards;      if (showBoards) tiles.innerHTML = drTileBtns('otab', OTAB);
       else tiles.innerHTML = '';
     }
     if (hint) {
       hint.hidden = !showBoards || !!OTAB || RPOP;
       hint.textContent = R('hint_owner');
     }
-    var oarch = $('dOArch');
-    if (oarch) {
+    var oarch = $('dOArch');    if (oarch) {
       oarch.hidden = !showBoards;
       if (showBoards) oarch.innerHTML = drArchRow();
     }
@@ -2563,6 +2604,8 @@
       if (aiMode) drMountAi();
       else drUnmountAi();
     }
+    var uw = $('dUndoWrap');
+    if (uw) uw.innerHTML = drUndoBar();   /* 방금 처리한/지운 건 — 보드 위 한 줄 복구 (v25 · 목록을 그린 뒤에) */
   }
 
   function drReviewBoard() {
@@ -2590,8 +2633,83 @@
     return h;
   }
 
-  function drRevExp(c) {
-    var photos = drPhotos(c).filter(function (p) { return p.kind === 'addr'; });
+  /* ═══════════════════════════════════════════════════════════════════
+     v25 (2026-12-18 · 지원님 #24203) — 사장님(3535) 보드 카드 통일
+     "이렇게 합배송 보류 대신 복구 삭제만 있으면 됨 / 모든 칸이 주소 원본 ai 분석으로"
+     · 사장 화면의 **모든 보드 카드**(👀 사장 확인 · 📦 킵 요청 · 🚚 발송 요청 · 💰 입금 · 💬 CS)가
+       v24 👀 사장 확인 카드와 같은 모양이다 — 콤팩트 머리 + 📄 원본 · 🤖 AI 분석 2칸.
+     · 📦 합배송 보류 버튼은 사장 화면에서 없앤다. 카드 아래 두 줄로 정리:
+         1줄 [그 보드의 처리 버튼 | ✏️ 수정] · 2줄 [↩️ 복구 | 🗑️ 삭제]
+     · 직원(1515) 카드는 v22 그대로 — drCard 가 role 을 보고 옛 카드를 그린다.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  /* ↩️ 복구 — 방금 지운 건 되살리기 / 방금 바꾼 상태(확인 처리 · 킵 해제 · 입금) 되돌리기
+     · UNDO[id] = { act, at, prev, name } — 값을 바꾸기 **직전** 값을 담아 둔다.
+     · 삭제는 문서를 지우지 않고 fbcs_hidden 에만 넣으므로, 목록에서 빼면 그대로 살아난다. */
+  function drHidden() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fbcs_hidden') || '[]');
+      return Array.isArray(h) ? h : [];
+    } catch (e) { return []; }
+  }
+  function drSnap(c, act, fields) {
+    if (!c || !c.id) return;
+    var prev = {};
+    fields.forEach(function (f) { prev[f] = (c[f] === undefined ? null : c[f]); });
+    UNDO[c.id] = { act: act, at: Date.now(), prev: prev, name: String(c.name || c.fb || '').trim() };
+    UNDEL = UNDEL.filter(function (x) { return x !== c.id; });
+  }
+  function drHasUndo(id) { return !!UNDO[id]; }
+  function drUndo(id) {
+    var u = UNDO[id];
+    if (!u) { toast(R('undo_none')); return; }
+    if (u.del) {                       /* 🗑️ 삭제 되돌리기 — 숨김 목록에서 빼면 보드에 다시 올라온다 */
+      var hid = drHidden(), i = hid.indexOf(id);
+      if (i >= 0) hid.splice(i, 1);
+      try { localStorage.setItem('fbcs_hidden', JSON.stringify(hid)); } catch (e) {}
+      UNDEL = UNDEL.filter(function (x) { return x !== id; });
+      delete UNDO[id];
+      try { renderAll(); } catch (e) { drRefresh(); }
+      toast(R('undo_del_ok'));
+      return;
+    }
+    var c = drFind(id);
+    if (!c) { delete UNDO[id]; toast(R('undo_none')); return; }
+    var prev = u.prev;
+    delete UNDO[id];
+    UNDEL = UNDEL.filter(function (x) { return x !== id; });
+    drSave(c.id, prev);
+    toast(R('undo_ok'));
+  }
+  /* 위쪽 복구 줄 — 방금 처리한 건이 목록에서 사라졌을 때(=지운 건 · 입금 확인한 건 · 다른 보드로 넘어간 건)
+     보드 위 한 줄로 『방금 … 한 {이름} · ↩️ 복구』를 띄운다. 카드가 화면에 보이면 카드 안 ↩️ 복구로 충분하다. */
+  function drRecentUndo() {
+    var best = null;
+    Object.keys(UNDO).forEach(function (id) {
+      var u = UNDO[id];
+      if (!u) return;
+      if (!best || (u.at || 0) > (best.at || 0)) {
+        best = { id: id, at: u.at || 0, act: u.act || '', del: !!u.del, name: u.name || '' };
+      }
+    });
+    return best;
+  }
+  function drUndoBar() {
+    var r = drRecentUndo();
+    if (!r) return '';
+    if (!r.del) {
+      var vis = null;
+      try { vis = document.querySelector('#ddRole [data-id="' + r.id + '"]'); } catch (e) { vis = null; }
+      if (vis) return '';            /* 카드가 화면에 보이면 카드 안 ↩️ 복구로 되돌린다 */
+    }
+    var label = R(r.del ? 'undo_del_t' : (r.act === 'pay' ? 'undo_pay_t' : (r.act === 'keep' ? 'undo_keep_t' : 'undo_ok_t')));
+    return '<div class="d-undo" id="dUndo"><span class="t">' + label + ' <b>' + drEsc(r.name) + '</b></span>' +
+      '<button type="button" class="u" data-act="undo-one" data-id="' + drEsc(r.id) + '">' + R('undo_del_btn') + '</button></div>';
+  }
+
+  /* 📄 원본 · 🤖 AI 분석 — 펼친 내용 (원본 사진 + 원문 | AI 분석 이름·전화·우편번호·주소·입금) */
+  function drOwnExp(c, kind) {
+    var photos = drPhotos(c).filter(function (p) { return p.kind === 'addr' || p.kind === 'cs'; });
     if (!photos.length) photos = drPhotos(c);
     var raw = String(c.sheetRaw || c.raw || '').trim();
     var h = '<div class="a-exp d-pair">' +
@@ -2606,35 +2724,84 @@
       ? '<p class="a-raw d-quote">' + drEsc(raw) + '</p>'
       : '<p class="a-raw none d-quote">' + L3('(올린 글이 없어요)', '(ไม่มีข้อความ)', '(no text)') + '</p>';
     h += '</div><div class="a-col a-ai"><div class="a-ch">' + R('arch_ai') +
-      '<i class="ok">' + R('arch_ai_done') + '</i></div><dl class="d-kv">' +
+      (c.aiRead ? '<i class="ok">' + R('arch_ai_done') + '</i>' : '') + '</div><dl class="d-kv">' +
       '<dt>' + L3('이름', 'ชื่อ', 'Name') + '</dt><dd>' + drEsc(String(c.name || c.fb || '-')) + '</dd>' +
       '<dt>' + L3('전화', 'เบอร์', 'Phone') + '</dt><dd>' + drEsc(String(c.phone || DEF_PHONE)) + '</dd>' +
       '<dt>' + R('k_addr') + '</dt><dd>' + drAddrCell(c) + '</dd>' +
       '<dt>' + R('k_pay') + '</dt><dd>' + drPayCell(c) + '</dd>' +
+      (kind === 'ship' ? '<dt>' + R('k_read') + '</dt><dd>' + drReadCell(c) + '</dd>' : '') +
       (c.msg ? '<dt>' + R('f_msg') + '</dt><dd>' + drEsc(String(c.msg)) + '</dd>' : '') +
       '</dl></div></div>';
     return h;
   }
 
-  /* 👀 사장 확인 카드 (v24 — 📂 주소 보관함 카드와 같은 깔끔한 모양 · 지원님 #24141)
-     상단: 이름 · 페북 · 전화/우편번호/도로명주소 + 경고 배지
-     가운데: 📄 원본 · 🤖 AI 분석 토글(보기 ▾ ↔ 접기 ▴) — 펼치면 원본 | AI 2칸
-     아래: ✅ 확인 처리(큰 버튼) · ✏️ 수정 · 작은 합배송 보류/삭제 */
-  function drOrdCard(c) {
+  /* 카드 아래 버튼 — 보드 성격에 맞는 처리 버튼 + ✏️ 수정 / ↩️ 복구 + 🗑️ 삭제 */
+  function drOwnActs(c, kind) {
+    var id = drEsc(c.id);
+    var edit = '<button type="button" class="mini edit" data-act="edit" data-id="' + id + '">' + R('a_edit') + '</button>';
+    var can = drHasUndo(c.id);
+    var undo = '<button type="button" class="mini undo' + (can ? '' : ' off') + '" data-act="undo" data-id="' + id +
+      '" data-off="' + (can ? '0' : '1') + '" title="' + drEsc(can ? R('a_undo') : R('undo_off')) + '">' + R('a_undo') + '</button>';
+    var del = '<button type="button" class="mini del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + id + '">' +
+      (DEL[c.id] ? R('del_arm') : R('a_del')) + '</button>';
+
+    /* 💰 입금 — 처리 버튼이 둘(입금 확인 / 미입금)이라 세 칸짜리 줄을 쓴다 */
+    if (kind === 'pay') {
+      return '<div class="d-acts own-acts">' +
+        '<div class="oa-row">' +
+          '<button type="button" class="mini on-pay' + (c.paid === true ? ' act' : '') + '" data-act="paid-on" data-id="' + id + '">✅ ' + R('v_paid') + '</button>' +
+          '<button type="button" class="mini on-nopay' + (c.paid === false ? ' act' : '') + '" data-act="paid-off" data-id="' + id + '">' + R('v_unpaid') + '</button>' +
+        '</div>' +
+        '<div class="oa-row three">' + edit + undo + del + '</div></div>';
+    }
+    /* 💬 CS — 답장 대화용이라 처리(단계) 버튼만. 삭제·복구는 CS 문서에 없다 */
+    if (kind === 'cs') {
+      if (c.cs === 'done') return '';
+      return '<div class="d-acts own-acts"><div class="oa-row">' +
+        '<button type="button" class="ok" data-act="cs-adv" data-id="' + id + '">' +
+        (c.cs === 'doing' ? L3('✅ 문제 해결', '✅ แก้แล้ว', '✅ Mark solved')
+          : L3('🟡 처리중으로', '🟡 กำลังทำ', '🟡 In progress')) + '</button></div></div>';
+    }
+
+    var h = '<div class="d-acts own-acts"><div class="oa-row">';
+    if (kind === 'rev') {
+      h += '<button type="button" class="ok" data-act="owner-ok" data-id="' + id + '">' + R('rev_ok_btn') + '</button>' + edit;
+    } else if (kind === 'keep') {
+      h += '<button type="button" class="ok" data-act="keep-off" data-id="' + id + '">' + R('btn_unkeep') + '</button>' + edit;
+    } else if (drOwnerOk(c)) {   /* 🚚 발송 요청 — 사장 확인을 마친 건은 고치거나 지운다 */
+      h += '<button type="button" class="ok edit-only" data-act="edit" data-id="' + id + '">' + R('a_edit') + '</button>';
+    } else {                     /* 🚚 발송 요청 — 아직 확인 전이면 그 자리에서 확인 처리 */
+      h += '<button type="button" class="ok" data-act="owner-ok" data-id="' + id + '">' + R('rev_ok_btn') + '</button>' + edit;
+    }
+    h += '</div><div class="oa-row">' + undo + del + '</div></div>';
+    return h;
+  }
+
+  /* 사장님 보드 카드 하나 — 모든 보드가 이 함수를 쓴다 (v25) */
+  function drOwnCard(c, kind) {
+    var key = 'card:' + kind + ':' + c.id;
+    var op = !!AOPEN[key];
     var nm = String(c.name || c.fb || '').trim() || R('no_name');
     var fb = String(c.fb || '').trim();
     var addr = String(c.address || '').trim();
-    var op = !!AOPEN['rev:' + c.id];
     var noRoad = (addr && !ddHasRoad(addr))
       ? '<span class="d-badge warn">' + L3('도로명없음', 'ไม่มีถนน', 'jibun only') + '</span>' : '';
-    var bd = drBadgeHtml(c) || '';
+    var bd = drBadgeHtml(c, kind) || '';
+    if (kind === 'keep') {                        /* 📦 킵 요청 — 며칠째 묶여 있는지 */
+      bd = '<span class="d-badge">' + drEsc(drDays(c) + R('day_n')) + '</span>' + bd;
+    }
+    if (kind === 'cs') {                          /* 💬 CS — 답장 단계 */
+      var stg = R(c.cs === 'done' ? 'cs_done' : (c.cs === 'doing' ? 'cs_doing' : 'cs_todo'));
+      bd = '<span class="d-badge warn">' + drEsc(stg) + '</span>' + bd;
+    }
     if (noRoad) {
       bd = bd ? bd.replace('<div class="d-badges">', '<div class="d-badges">' + noRoad)
               : '<div class="d-badges">' + noRoad + '</div>';
     }
     var badges = bd ? '<div class="rev-bd">' + bd + '</div>' : '';
 
-    var h = '<article class="d-ord d-revcard' + (op ? ' open' : '') + '" data-id="' + drEsc(c.id) + '">' +
+    var h = '<article class="d-ord d-revcard d-owncard' + (op ? ' open' : '') + '" data-id="' + drEsc(c.id) +
+      '" data-kind="' + kind + '">' +
       '<div class="a-top d-ord-top">' +
         '<div class="r1"><b>' + drEsc(nm) + '</b>' +
           (fb ? '<em>' + drEsc(fb) + '</em>' : '') +
@@ -2643,23 +2810,25 @@
         '<div class="r3">' + drEsc(addr || R('no_addr')) + '</div>' +
       '</div>' +
       badges +
-      '<button type="button" class="a-tog" data-act="revopen" data-id="' + drEsc(c.id) + '" aria-expanded="' + (op ? 'true' : 'false') + '">' +
+      '<button type="button" class="a-tog" data-act="owopen" data-kind="' + kind + '" data-id="' + drEsc(c.id) +
+        '" aria-expanded="' + (op ? 'true' : 'false') + '">' +
         '<span>' + R('arch_orig_ai') + '</span>' +
         '<i>' + (op ? R('arch_hide') : R('arch_view')) + '</i></button>' +
-      (op ? drRevExp(c) : '') +
-      '<div class="d-acts rev-acts">' +
-        '<button type="button" class="ok" data-act="owner-ok" data-id="' + drEsc(c.id) + '">' + R('rev_ok_btn') + '</button>' +
-        '<button type="button" class="mini edit" data-act="edit" data-id="' + drEsc(c.id) + '">' + R('a_edit') + '</button>' +
-        '<button type="button" class="mini hold" data-act="hold" data-id="' + drEsc(c.id) + '">' + R('a_hold') + '</button>' +
-        /* v22 — 검수 중에도 잘못 들어온 카드(중복·오배송)를 그 자리에서 지운다 */
-        '<button type="button" class="mini del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
-        (DEL[c.id] ? R('del_arm') : R('a_del')) + '</button>' +
-      '</div>';
-
-    if (EDIT[c.id]) h += drEditor(c);
-    h += '</article>';
+      (op ? drOwnExp(c, kind) : '') +
+      (kind === 'pay'
+        ? '<div class="d-amount own-amt"><span class="lb">' + R('k_pay') + '</span>' +
+          '<input type="number" inputmode="numeric" min="0" step="1000" data-pay="' + drEsc(c.id) + '" placeholder="' +
+          R('amount_ph') + '" value="' +
+          (c.amount === null || c.amount === undefined || c.amount === '' ? '' : drEsc(String(c.amount))) + '" /></div>'
+        : '') +
+      drOwnActs(c, kind) +
+      (EDIT[c.id] ? drEditor(c) : '') +
+      '</article>';
     return h;
   }
+
+  /* 👀 사장 확인 카드 — v24 모양 그대로 (v25 부터 drOwnCard('rev') 가 그린다) */
+  function drOrdCard(c) { return drOwnCard(c, 'rev'); }
 
   function drEditor(c) {
     var v = EDIT[c.id] || {};
@@ -2693,46 +2862,13 @@
     if (sub === 'cs') {
       var list = csRecords();
       if (!list.length) h += '<div class="d-empty">' + R('empty_cs') + '</div>';
-      list.forEach(function (c) {
-        var nm = String(c.fb || c.name || '').trim() || R('no_name');
-        var stage = c.cs === 'done' ? R('cs_done') : (c.cs === 'doing' ? R('cs_doing') : R('cs_todo'));
-        var ph = drPhotos(c);
-        h += '<article class="d-card"><div class="d-card-h"><b>' + drEsc(nm) + '</b>' +
-          '<span class="d-pill' + (c.cs === 'done' ? ' ok' : (c.cs === 'doing' ? '' : ' red')) + '">' + drEsc(stage) + '</span>' +
-          '<span class="t">' + drEsc(drWhen(c)) + '</span></div>' +
-          '<div class="d-issue">' + drEsc(String(c.issue || c.raw || L3('(내용 없음)', '(ไม่มีข้อความ)', '(empty)'))) + '</div>';
-        if (ph.length) {
-          h += '<div class="d-shots">';
-          ph.slice(0, 3).forEach(function (p) {
-            h += '<img src="' + drEsc(thumbOf(c, p.src)) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
-          });
-          h += '<span>' + ph.length + R('photo_n') + '</span></div>';
-        }
-        if (c.cs !== 'done') {
-          h += '<div class="d-two" style="grid-template-columns:1fr"><button type="button" data-act="cs-adv" data-id="' + drEsc(c.id) + '">' +
-            (c.cs === 'doing' ? L3('✅ 문제 해결', '✅ แก้แล้ว', '✅ Mark solved') : L3('🟡 처리중으로', '🟡 กำลังทำ', '🟡 In progress')) +
-            '</button></div>';
-        }
-        h += '</article>';
-      });
+      /* v25 — 사장님 CS 카드도 주소 · 📄 원본 · 🤖 AI 분석 2칸 카드로 통일 (처리 버튼은 답장 단계만) */
+      list.forEach(function (c) { h += drOwnCard(c, 'cs'); });
     } else if (sub === 'pay') {
-      /* 입금: 금액을 적고 입금완료/미입금만 정한다 (송장과 무관) */
+      /* 입금: 금액을 적고 입금완료/미입금만 정한다 (송장과 무관) — v25 카드 통일 */
       var pl = drPayList();
       if (!pl.length) h += '<div class="d-empty">' + R('empty_pay') + '</div>';
-      pl.forEach(function (c) {
-        var nm = String(c.fb || c.name || '').trim() || R('no_name');
-        h += '<article class="d-card"><div class="d-card-h"><b>' + drEsc(nm) + '</b>' +
-          '<span class="d-pill' + (c.paid === false ? ' red' : '') + '">' +
-          (c.paid === false ? R('v_unpaid') : R('v_check')) + '</span>' +
-          '<span class="t">' + drEsc(drWhen(c)) + '</span></div>' +
-          '<div class="d-issue">' + drEsc((c.zip ? '[' + c.zip + '] ' : '') + (c.address || R('no_addr'))) + '</div>' +
-          '<div class="d-amount"><span style="font-size:11px;font-weight:800;color:var(--sub)">' + R('k_pay') + '</span>' +
-          '<input type="number" inputmode="numeric" min="0" step="1000" data-pay="' + drEsc(c.id) + '" placeholder="' + R('amount_ph') + '" value="' +
-          (c.amount === null || c.amount === undefined || c.amount === '' ? '' : drEsc(String(c.amount))) + '" /></div>' +
-          '<div class="d-two"><button type="button" class="' + (c.paid === true ? 'on-pay' : '') + '" data-act="paid-on" data-id="' + drEsc(c.id) + '">✅ ' + R('v_paid') + '</button>' +
-          '<button type="button" class="' + (c.paid === false ? 'on-nopay' : '') + '" data-act="paid-off" data-id="' + drEsc(c.id) + '">' + R('v_unpaid') + '</button></div>' +
-          '</article>';
-      });
+      pl.forEach(function (c) { h += drOwnCard(c, 'pay'); });
     } else {
       var idx = daylogIndex();
       if (!idx.length) h += '<div class="d-empty">' + R('arch_empty') + '</div>';
