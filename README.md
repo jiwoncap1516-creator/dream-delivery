@@ -338,7 +338,11 @@
   (사장 3535 🗑️ 삭제 → `lsSet` → `shops/dream-delivery/kv/fbcs_hidden` setDoc · ↩️ 복구 → setDoc 값에서 id 빠짐 · 직원 1515 발송 요청 카드 삭제도 setDoc · 사장 PIN 4646 변경 → `dd_pin_ok` 새 해시 · 새로고침해도 잠금 안 뜸 · 매장 PIN 변경 시 사장 `dd_pin_ok` 유지).
 - 회귀: `owner_unify_v25.py` **93/93** · `role_split.py` 정상.
 - 서비스 워커 캐시 `dream-delivery-v26`.
-- 라이브 확인: `python3 _tests/live_v26.py` (390px 읽기 전용 — 쓰기 동작은 누르지 않음, `lsSet` 호출 0회 · Firestore 스냅샷 전/후 동일).
+- 라이브 확인: `python3 _tests/live_v26.py` (390px 읽기 전용 — 쓰기 동작은 누르지 않음, `lsSet` 호출 0회 · Firestore 스냅샷 전/후 동일)
+  → 배포본 `sw.js = v26` · `index.html`/`sw.js` md5 로컬과 일치 · 인라인 스크립트에 `drSetHidden` · 클라우드 `live` · 사장·직원 모드 · ⚙️ 설정 열기(사장 비밀번호 칸, 저장 안 누름) · 태국어 버튼 · 390px · 콘솔 오류 0 · **16/16 통과**.
+  · **운영 데이터 무변경**: 작업 전/후 Firestore `items` 132 · `daylog` 6 · `kv` 7 · `cs` 18 · `kv/fbcs_hidden` 143개 스냅샷 동일, 화면 조작 중 `lsSet` 호출 0회.
+  · 확인 시점(08:5x KST) 사장 확인 0 · 킵 0 · 발송 0건이라 **💬 CS 보드 17장으로 실데이터 렌더링을 확인**했고, 삭제·복구의 서버 동기화(`kv/fbcs_hidden` setDoc)와 사장 PIN 변경은 로컬 v26 테스트 37건(가짜 Firebase SDK)으로 확인했습니다.
+  · 라이브 390px 스크린샷: `_tests/shots/v26_live_owner_390.png` · 로컬 설정: `_tests/shots/v26_owner_settings_390.png`.
 
 ### 데이터 규칙 (그대로 유지)
 

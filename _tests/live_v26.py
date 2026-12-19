@@ -222,7 +222,7 @@ with sync_playwright() as p:
     if stf['n']:
         ps.locator('#dLbody_ship .d-who .d-who-head').first.click()
         ps.wait_for_timeout(500)
-        delb = ps.evaluate("document.querySelectorAll('#dLbody_ship .d-who.open [data-act=\\"del-item\\"]').length")
+        delb = ps.evaluate("""document.querySelectorAll("#dLbody_ship .d-who.open [data-act='del-item']").length""")
         ok('직원 발송 요청 카드 펼치면 🗑️ 삭제 버튼 있음 (누르지 않음)', delb >= 1, delb)
     w2 = ps.evaluate("window.__lsKeys.slice()")
     ok('직원 화면 조작 중 lsSet 0회', len(w2) == 0, w2)
