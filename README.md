@@ -317,6 +317,29 @@
   · 확인 시점(16:0x KST) 사장 확인 0 · 송장 대상 0 · 입금 미확인 0 · 킵 0 · 발송 0건이라 **💬 CS 보드 17장으로 실데이터에서 통일 카드(원본 | AI 2칸)를 확인**했고, 나머지 보드의 카드 모양·복구/삭제 동작은 로컬 v25 테스트 93건과 스크린샷으로 확인했습니다.
   · 라이브/로컬 390px 스크린샷: `_tests/shots/v25_live_owner_390.png` · `v25_live_owner_cs_390.png` · `v25_owner_rev_390.png` · `v25_owner_keep_390.png` · `v25_owner_ship_390.png` · `v25_owner_pay_390.png` · `v25_owner_main_390.png` (320px: `v25_owner_rev_320.png` · `v25_owner_pay_320.png`).
 
+### 🔧 v26 — 🗑️ 삭제 · ↩️ 복구의 `fbcs_hidden` 서버 동기화 + 사장 PIN 변경 `dd_pin_ok` (2026-12-20)
+
+전수 테스트에서 찾은 **핵심 버그 2건**을 고쳤습니다. 화면·버튼 모양은 v25 그대로입니다.
+
+1. **🗑️ 삭제 · ↩️ 복구가 Firestore 로 안 올라가던 버그 (12-19 오전 지운 7건 누락과 같은 원인)**
+   - 원인: `_src/role.js` 는 `build.py` 의 `localStorage.setItem(` → `lsSet(` 자동 치환 **뒤에** 덧붙여지므로,
+     role.js 안의 `localStorage.setItem('fbcs_hidden', ...)` 두 곳(`del-item` 삭제 · `drUndo` 복구)은 그대로 남아
+     기기 저장만 바꾸고 `cloudPush`(Firestore `kv/fbcs_hidden`)를 타지 않았습니다.
+     → 지운 카드가 다른 기기에서는 그대로 보이고, 새로고침·다른 기기 동기화 때 서버의 옛 목록이 다시 덮어썼습니다.
+   - 수정: `drSetHidden(hid)` 하나로 모아 **`lsSet('fbcs_hidden', raw)` 경유**(기기 저장 + 서버 올리기). `lsSet` 이 없을 때만 `localStorage` 폴백.
+2. **사장님 비밀번호 변경 뒤 `dd_pin_ok` 가 갱신되지 않던 버그** (`_src/cloud.js` `changePin`)
+   - 원인: 사장 분기의 조건이 `dd_pin_ok === CL.pinHash`(직원 해시)라, 사장으로 열린 기기(`dd_pin_ok` = 옛 **사장 해시**)에서는 늘 거짓 →
+     `dd_pin_ok` 가 옛 해시로 남아 새로고침하면 잠금 화면으로 떨어졌습니다.
+   - 수정: 바꾸기 직전의 값(`prevStaff` · `prevOwner` · `dd_pin_ok` · `dd_role`)을 잡아 두고,
+     사장으로 열려 있고 `dd_pin_ok === 옛 ownerHash` 이면 새 해시로 바꿉니다. 사장이 매장 PIN 을 바꿀 때는 `dd_pin_ok`(사장 해시)를 건드리지 않습니다.
+
+- 구현: `_src/role.js`(`drSetHidden` · `del-item` · `drUndo`) · `_src/cloud.js`(`changePin`) · `sw.js`(cache `dream-delivery-v26`).
+- 검증: `python3 _tests/hidden_sync_v26.py` — Firebase SDK 모듈 자리에 **가짜 모듈**을 끼워 `cloudPush → setDoc` 호출을 관찰(Firestore 무접속) · **37/37 통과** · 콘솔 오류 0
+  (사장 3535 🗑️ 삭제 → `lsSet` → `shops/dream-delivery/kv/fbcs_hidden` setDoc · ↩️ 복구 → setDoc 값에서 id 빠짐 · 직원 1515 발송 요청 카드 삭제도 setDoc · 사장 PIN 4646 변경 → `dd_pin_ok` 새 해시 · 새로고침해도 잠금 안 뜸 · 매장 PIN 변경 시 사장 `dd_pin_ok` 유지).
+- 회귀: `owner_unify_v25.py` **93/93** · `role_split.py` 정상.
+- 서비스 워커 캐시 `dream-delivery-v26`.
+- 라이브 확인: `python3 _tests/live_v26.py` (390px 읽기 전용 — 쓰기 동작은 누르지 않음, `lsSet` 호출 0회 · Firestore 스냅샷 전/후 동일).
+
 ### 데이터 규칙 (그대로 유지)
 
 - 새 저장 키는 만들지 않았습니다 — 기존 `fbcs_item_*` 문서에 `ownerAt`(사장 확인 시각)만 더합니다.
@@ -521,6 +544,10 @@ _src/addon.css        덧붙임 스타일
 _src/addon-body.html  잠금 화면 · 설정 화면
 build.py              index.html 빌드 (python3 build.py)
 _tests/role_split.py  직원·사장 화면 점검 (Firebase 막고 이 기기만 · Playwright · 한/태/영 · 390/320px)
+_tests/owner_unify_v25.py  v25 점검 — 합배송 보류 제거(복구·삭제) · 사장님 모든 보드 카드 원본/AI 2칸 통일
+_tests/hidden_sync_v26.py  v26 점검 — 🗑️ 삭제·↩️ 복구 fbcs_hidden 서버 동기화(가짜 Firebase SDK 로 setDoc 관찰) · 사장 PIN 변경 dd_pin_ok
+_tests/live_v25.py    v25 라이브 읽기 전용 확인 (배포본 md5 · 화면 · Firestore 무변경)
+_tests/live_v26.py    v26 라이브 읽기 전용 확인 (sw v26 · md5 · lsSet 0회 · Firestore 무변경)
 _tests/role_v17.py    v17 점검 — 접힘 첫 화면 · 추천 답장/복사/페북 채팅 · 사장 한국어 뜻·피클 답변 시키기
 _tests/fb_url_v18.py  💬 페북 채팅 주소 점검 (v18) — 기본 asset_id 314307355090791 · threadId 직행 · 설정값/지우기 · 새 기기
 _tests/return_board_v20.py  🚨 반송·교환·오배송·수거 큰 팝업 점검 (v20) — 타일 배지 · 94%/91vh · 유형 필터 · 등록 · 단계 · 재발송 송장 · 해결됨 · 매일 유지

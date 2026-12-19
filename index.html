@@ -3494,15 +3494,22 @@ body.dd-sheet-on{overflow:hidden;}
     if (!/^\d{4}$/.test(a)) return fail('4자리 숫자로 정해 주세요');
     if (a !== b) return fail('두 번 넣은 비밀번호가 달라요');
     sha256Hex('ddpw:' + a).then(function (h) {
+      /* v26 — dd_pin_ok 에는 지금 이 기기를 연 해시가 들어 있다(직원=옛 pinHash, 사장=옛 ownerHash).
+         사장 비밀번호를 바꿀 때 옛 조건(dd_pin_ok === CL.pinHash)은 사장 해시와 비교해서 늘 거짓 →
+         dd_pin_ok 가 옛 사장 해시로 남아 새로고침하면 잠금 화면으로 떨어졌다. */
+      var prevStaff = CL.pinHash || lsGet('dd_pin_local') || '';
+      var prevOwner = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
+      var okNow = lsGet('dd_pin_ok') || '';
+      var roleNow = lsGet('dd_role') || '';
       var done = function () {
         if (owner) {
           CL.ownerHash = h;
           lsPut('dd_pin_owner_local', h);
-          if (lsGet('dd_pin_ok') === CL.pinHash && lsGet('dd_role') === 'owner') lsPut('dd_pin_ok', h);
+          if (roleNow === 'owner' && okNow === prevOwner) lsPut('dd_pin_ok', h);
         } else {
           CL.pinHash = h;
           lsPut('dd_pin_local', h);
-          if (lsGet('dd_role') !== 'owner') lsPut('dd_pin_ok', h);
+          if (roleNow !== 'owner' && (!okNow || okNow === prevStaff)) lsPut('dd_pin_ok', h);
         }
         if (cb) cb(true, '');
       };
@@ -11246,7 +11253,7 @@ body.dd-sheet-on{overflow:hidden;}
       if (UNDEL.indexOf(c.id) < 0) UNDEL.push(c.id);
       var hid = drHidden();
       if (hid.indexOf(c.id) < 0) hid.push(c.id);
-      localStorage.setItem('fbcs_hidden', JSON.stringify(hid));
+      drSetHidden(hid);            /* v26 — lsSet 으로 저장해 Firestore(kv/fbcs_hidden)에도 올린다 */
       delete SEL[c.id]; delete OPEN[c.id]; delete EDIT[c.id];
       try { toast(ROLE === 'owner' ? R('del_ok_owner') : R('del_ok_staff')); } catch (e) {}
       try { renderAll(); } catch (e) { drRefresh(); }
@@ -12417,6 +12424,16 @@ body.dd-sheet-on{overflow:hidden;}
       return Array.isArray(h) ? h : [];
     } catch (e) { return []; }
   }
+  /* v26 (2026-12-20) — fbcs_hidden 저장은 반드시 lsSet 경유(기기 저장 + Firestore kv/fbcs_hidden).
+     예전 v22~v25 는 role.js 안에서 localStorage.setItem 을 직접 불러 서버로 안 올라갔다
+     (12-19 오전 지운 7건이 다른 기기에 그대로 남아 있던 원인). */
+  function drSetHidden(hid) {
+    var raw = JSON.stringify(hid);
+    try {
+      if (typeof lsSet === 'function') lsSet('fbcs_hidden', raw);
+      else localStorage.setItem('fbcs_hidden', raw);
+    } catch (e) {}
+  }
   function drSnap(c, act, fields) {
     if (!c || !c.id) return;
     var prev = {};
@@ -12431,7 +12448,7 @@ body.dd-sheet-on{overflow:hidden;}
     if (u.del) {                       /* 🗑️ 삭제 되돌리기 — 숨김 목록에서 빼면 보드에 다시 올라온다 */
       var hid = drHidden(), i = hid.indexOf(id);
       if (i >= 0) hid.splice(i, 1);
-      try { localStorage.setItem('fbcs_hidden', JSON.stringify(hid)); } catch (e) {}
+      drSetHidden(hid);            /* v26 — lsSet 경유(서버 동기화) */
       UNDEL = UNDEL.filter(function (x) { return x !== id; });
       delete UNDO[id];
       try { renderAll(); } catch (e) { drRefresh(); }

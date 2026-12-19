@@ -516,15 +516,22 @@
     if (!/^\d{4}$/.test(a)) return fail('4자리 숫자로 정해 주세요');
     if (a !== b) return fail('두 번 넣은 비밀번호가 달라요');
     sha256Hex('ddpw:' + a).then(function (h) {
+      /* v26 — dd_pin_ok 에는 지금 이 기기를 연 해시가 들어 있다(직원=옛 pinHash, 사장=옛 ownerHash).
+         사장 비밀번호를 바꿀 때 옛 조건(dd_pin_ok === CL.pinHash)은 사장 해시와 비교해서 늘 거짓 →
+         dd_pin_ok 가 옛 사장 해시로 남아 새로고침하면 잠금 화면으로 떨어졌다. */
+      var prevStaff = CL.pinHash || lsGet('dd_pin_local') || '';
+      var prevOwner = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
+      var okNow = lsGet('dd_pin_ok') || '';
+      var roleNow = lsGet('dd_role') || '';
       var done = function () {
         if (owner) {
           CL.ownerHash = h;
           lsPut('dd_pin_owner_local', h);
-          if (lsGet('dd_pin_ok') === CL.pinHash && lsGet('dd_role') === 'owner') lsPut('dd_pin_ok', h);
+          if (roleNow === 'owner' && okNow === prevOwner) lsPut('dd_pin_ok', h);
         } else {
           CL.pinHash = h;
           lsPut('dd_pin_local', h);
-          if (lsGet('dd_role') !== 'owner') lsPut('dd_pin_ok', h);
+          if (roleNow !== 'owner' && (!okNow || okNow === prevStaff)) lsPut('dd_pin_ok', h);
         }
         if (cb) cb(true, '');
       };

@@ -1481,7 +1481,7 @@
       if (UNDEL.indexOf(c.id) < 0) UNDEL.push(c.id);
       var hid = drHidden();
       if (hid.indexOf(c.id) < 0) hid.push(c.id);
-      localStorage.setItem('fbcs_hidden', JSON.stringify(hid));
+      drSetHidden(hid);            /* v26 — lsSet 으로 저장해 Firestore(kv/fbcs_hidden)에도 올린다 */
       delete SEL[c.id]; delete OPEN[c.id]; delete EDIT[c.id];
       try { toast(ROLE === 'owner' ? R('del_ok_owner') : R('del_ok_staff')); } catch (e) {}
       try { renderAll(); } catch (e) { drRefresh(); }
@@ -2652,6 +2652,16 @@
       return Array.isArray(h) ? h : [];
     } catch (e) { return []; }
   }
+  /* v26 (2026-12-20) — fbcs_hidden 저장은 반드시 lsSet 경유(기기 저장 + Firestore kv/fbcs_hidden).
+     예전 v22~v25 는 role.js 안에서 localStorage.setItem 을 직접 불러 서버로 안 올라갔다
+     (12-19 오전 지운 7건이 다른 기기에 그대로 남아 있던 원인). */
+  function drSetHidden(hid) {
+    var raw = JSON.stringify(hid);
+    try {
+      if (typeof lsSet === 'function') lsSet('fbcs_hidden', raw);
+      else localStorage.setItem('fbcs_hidden', raw);
+    } catch (e) {}
+  }
   function drSnap(c, act, fields) {
     if (!c || !c.id) return;
     var prev = {};
@@ -2666,7 +2676,7 @@
     if (u.del) {                       /* 🗑️ 삭제 되돌리기 — 숨김 목록에서 빼면 보드에 다시 올라온다 */
       var hid = drHidden(), i = hid.indexOf(id);
       if (i >= 0) hid.splice(i, 1);
-      try { localStorage.setItem('fbcs_hidden', JSON.stringify(hid)); } catch (e) {}
+      drSetHidden(hid);            /* v26 — lsSet 경유(서버 동기화) */
       UNDEL = UNDEL.filter(function (x) { return x !== id; });
       delete UNDO[id];
       try { renderAll(); } catch (e) { drRefresh(); }
