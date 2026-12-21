@@ -393,6 +393,29 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   · 라이브 스크린샷: `_tests/shots/live_v27_owner_main_390.png` · `live_v27_owner_cs_390.png` · `live_v27_owner_cs_holdsheet_390.png` · `live_v27_owner_cs_th_390.png` · `live_v27_staff_cs_390.png` · `live_v27_owner_cs_320.png`
   · 참고: Firestore 중복 문서 최신값 규칙으로 기존 생산 데이터의 `cs_20261216_urai`(done, 최신)가 옛 `fbcs_cs_…`(todo)에 덮이지 않아 확인완료 1건으로 바로 보입니다.
 
+### 🛠 v28 — 사장 PIN 새로고침 유지 · CJ 송장 이름 원본 그대로(1글자만 님) · 직원 삭제 후 ↩️ 복구 (2026-12-22 · 실사용 QA 수정 승인 "다가자")
+
+실사용 QA(2026-12-22)에서 찾은 3가지를 고쳤습니다. **v27 큰화면 CS 보드 · 화면 유지 · v26 이하 기능은 그대로.**
+
+| # | 바뀐 것 | 내용 |
+| --- | --- | --- |
+| 1 | **[높음] 사장(3535) 새로고침 시 PIN 재잠금** | 운영 `config/main` 에 `ownerPinHash` 가 없는데 부팅 블록(`_src/cloud.js`)이 `lsPut('dd_pin_owner_local', CL.ownerHash)` 로 기기의 사장 해시를 빈 값으로 덮어써 `dd_pin_ok`(사장 해시)가 지워지고 잠금 화면으로 떨어졌습니다. → **`CL.ownerHash` 가 비어 있지 않을 때만 덮어쓰고**, `own = CL.ownerHash \|\| lsGet('dd_pin_owner_local') \|\| ''` 로 비교. 사장(3535)도 직원(1515)도 새로고침 뒤 잠금 없이 역할·CS 보드/탭·입력 그대로 유지 |
+| 2 | **[결정 반영] CJ 송장 이름 규칙 `cjName()`** | 2026-12-21 지원님 지시대로 **직원이 올린 원본 이름(영어·태국어·한국어) 그대로** + **1글자 이름만 뒤에 `님`**. 예: `오` → `오님`, `สุวิตรา เฮืองฮุง` → `สุวิตรา เฮืองฮุง`, `Wannakangsai Punsiri` → `Wannakangsai Punsiri`, `박민지` → `박민지`. 이름이 비면 페북 아이디, 둘 다 비면 `고객님`. 옛 규칙(태국어→페북 앞 5글자 · 태국어 3글자 · 페북 전체 이름 복사 시 앞이름만)은 없앴습니다. `work/morning-dispatch/build_dispatch.py` `cj_name()` 도 같이 맞춤 |
+| 3 | **[UX] 직원(1515) 삭제 후 ↩️ 복구 줄** | 직원 화면 `drStaffBody()` 에도 사장 화면과 같은 `#dUndoWrap`(보드 타일 바로 아래)을 두고, 카드 🗑️ 삭제(`fbcs_hidden`) 직후 `방금 지운 {이름} [↩️ 복구]` 줄이 뜹니다. 누르면 `fbcs_hidden` 에서 빠지고(서버 `kv/fbcs_hidden` 동기화) 카드가 보드에 되살아납니다. 직원 삭제 토스트도 `🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요` |
+
+**버전**: `sw.js` 캐시 `dream-delivery-v28` · 라이브 `https://jiwoncap1516-creator.github.io/dream-delivery/?v=28`
+
+**검증** (운영 Firestore 쓰기 0건 · 외부 네트워크 차단 · mock Firestore 로 `ownerPinHash` 없는 운영 config 재현)
+
+- `_tests/cj_name_unit.py` — 이름 규칙 표 **29/29** (앱 JS · 빌드된 `index.html` · 아침 출고 스캔 Python 3곳 같은 답: `오`→`오님` · `สุวิตรา เฮืองฮุง` 그대로 · `Wannakangsai Punsiri` 그대로 · `박민지` 그대로 · 빈 이름은 페북 그대로 · 둘 다 없으면 `고객님`)
+- `_tests/cj_name_e2e.py` — Firebase 막고 사장 3535 → 📄 CJ 송장 접수 → 엑셀 22열 `받는분성명` 6행 = `สุวิตรา เฮืองฮุง` · `Wannakangsai Punsiri` · `오님` · `박민지` · `ลูบี่` · `고객님`
+- `work/_verify_v28_v31/test_dd_v28.py` — 로컬 격리 **21/21**: `config/main = {pinHash}`(`ownerPinHash` 없음) · 온라인 mock
+  · 수정 전(HEAD `index.html`): 3535 로그인 → 새로고침 → **잠금 재발생(버그 재현)** · 스크린샷 `work/_verify_v28_v31/shots/before_dd_owner_after_reload.png`
+  · 수정 후: 3535 로그인(☁️ 실시간 공유 중) → 새로고침 → **잠금 안 뜸 · role=owner · CS 보드 답장 대기 탭 유지** (두 번째 새로고침도) · `dd_pin_ok`/`dd_pin_owner_local` 사장 해시 그대로 · mock config 에 불필요한 쓰기 없음
+  · 직원 1515: 새로고침 → 잠금 없음 · 발송 요청 보드 유지 → 카드 🗑️ 삭제(2단계) → `fbcs_hidden` 추가 · **위 ↩️ 복구 줄 `방금 지운 박민지 ↩️ 복구`** · 클릭 → 복구(mock `kv/fbcs_hidden` 동기화) · 직원 CJ 송장 엑셀 4행 `['Wannakangsai Punsiri','박민지','오님','สุวิตรา เฮืองฮุง']` · 콘솔 오류 0
+  · 스크린샷: `after_dd_owner_main.png` · `after_dd_owner_after_reload.png` · `after_dd_staff_deleted_undo_bar_top.png` · `after_dd_staff_after_undo.png` · `after_dd_staff_after_excel.png`
+- 라이브 읽기 전용 확인(`?v=28`): `after_dd_live_v28_owner_after_reload.png` 등 — `work/_verify_v28_v31/live_dd_v28.py` 결과 참고
+
 ### 데이터 규칙 (그대로 유지)
 
 - 새 저장 키는 만들지 않았습니다 — 기존 `fbcs_item_*` 문서에 `ownerAt`(사장 확인 시각)만 더합니다.
@@ -487,28 +510,21 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   사진이 읽히는지 확인해 주세요. 브라우저에서 `Failed to fetch`가 뜨면 OpenAI가 브라우저 직접 호출을
   막는 것이므로, 그때는 중계 서버나 피클 경유 방식으로 바꿔야 합니다.
 
-### CJ 송장 이름 규칙 (`cjName`) — 2026-12-16 지원님 지시로 새로 정리 (sw v19)
+### CJ 송장 이름 규칙 (`cjName`) — 2026-12-21 지원님 지시로 **원본 그대로 + 1글자만 님** (2026-12-22 v28 반영)
 
-지원님 요청: "태국어가 이름이 길면 페이스북 앞부분 5글자 정도로 대체, 태국어 이름은 최대 3자만 입력,
-이름이 하나면 무조건 님 붙이는 거 — 이게 자동으로 안 돼?"
+지원님 지시(12-21): "그냥 원본대로 해줘 직원은 태국인이야" · "21번 글씨가 1개일경우 님자 붙여서"
 
-| 이름(`받는분`) | 송장에 들어가는 이름 |
+| 이름(`받는분`, 직원이 올린 원본) | 송장에 들어가는 이름 |
 | --- | --- |
-| 태국어 (예: `จันทรพร`) + 페북 있음 | 페북 앞이름 **영문/한글 5글자** — `Jantraporn Masosot` → `Jantr` · `Jiffy Onnum` → `Jiffy` · `Waraphon Ice` → `Warap` · `Natthawadee Patty` → `Natth` · `N Nuchjaree Nuch` → `Nuchj`(한 글자 낱자는 건너뛰고 다음 단어) |
-| 태국어 + 페북도 태국어뿐 (`สุวิตรา เฮืองฮุง`) | 태국어 공백 빼고 **3글자** — `สุวิต` (소리표시는 떼어 놓지 않는다) |
-| 태국어 + 페북 없음 | 그 이름 3글자까지 |
-| 이름이 비었을 때 | 페북 앞 5글자, 페북도 비면 `고객님` |
-| 한 글자 (`넨` · `수` · `A`) | 뒤에 `님` — `넨님` · `수님` · `A님` |
-| 보통 이름 (`라리타` · `아이스` · `심나은` · `Somboon` · `Nok`) | 그대로 (5글자로 줄이지 않는다) |
-| 이름이 페북 전체 이름을 그대로 복사한 경우 | 페북 쪽 표기로 앞이름만 — `Somboon Karuram` → `Somboon` |
+| 보통 이름 — 한글 · 영문 · 태국어 | **그대로** — `박민지` · `Wannakangsai Punsiri` · `สุวิตรา เฮืองฮุง` · `orawan somprasong` · `Cher` |
+| 한 글자 (`오` · `수` · `A` · `ก`) | 뒤에 `님` — `오님` · `수님` · `A님` · `ก님` |
+| 이름이 비었을 때 | 페북 아이디 그대로 (`Jiffy Onnum`), 페북도 한 글자면 `님`, 둘 다 비면 `고객님` |
 
-- 태국어가 남는 이름은 **어느 경로로 오든 3글자까지**로 잘립니다.
+- 옛 규칙(태국어 이름 → 페북 앞이름 5글자 · 태국어 3글자 · 페북 전체 이름을 복사한 경우 앞이름만)은 **없앴습니다** — 직원이 올린 원본 이름을 줄이거나 음역하지 않습니다.
 - `cjName` 한 곳만 고쳤기 때문에 CJ 엑셀 · 엑셀/CSV 명단 미리보기 · AI 테스트 탭이 모두 같은 규칙입니다.
 - **아침 출고 스캔**(`work/morning-dispatch/build_dispatch.py` 의 `cj_name`)도 같은 규칙으로 맞췄습니다.
-  두 곳이 같은 답을 내는지는 같은 표로 검사합니다 — `_tests/cj_name_cases.json` · `_tests/cj_name_unit.py`.
-- 검증: `python3 _tests/cj_name_unit.py` (26건 × 앱 JS · 빌드된 index.html · 아침 스캔 Python 3곳 모두 같은 답),
-  `python3 _tests/cj_name_e2e.py` (Firebase 막고 사장 3535 → 📄 CJ 송장 접수 → 엑셀 22열 확인:
-  `Jiffy` · `Jantr` · `넨님` · `라리타` · `สุวิต` · `고객님`), `role_v17.py` · `fb_url_v18.py` · `role_split.py` 회귀 통과.
+  두 곳이 같은 답을 내는지는 같은 표로 검사합니다 — `_tests/cj_name_cases.json` · `_tests/cj_name_unit.py` (29건 × 앱 JS · 빌드된 index.html · 아침 스캔 Python 3곳),
+  `_tests/cj_name_e2e.py` (Firebase 막고 사장 3535 → 📄 CJ 송장 접수 → 엑셀 22열 확인).
   ※ 이 환경에서는 Chromium 실행에 `LD_LIBRARY_PATH=/workspace/.local/chromedeps/usr/lib/x86_64-linux-gnu` 가 필요합니다.
 
 ### 송장 파일

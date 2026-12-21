@@ -376,13 +376,16 @@
       }).then(function (cfg) {
         CL.pinHash = (cfg && cfg.pinHash) || '';
         CL.ownerHash = (cfg && cfg.ownerPinHash) || '';
-        lsPut('dd_pin_local', CL.pinHash);
-        lsPut('dd_pin_owner_local', CL.ownerHash);
+        /* v28 — 운영 config/main 에 ownerPinHash 가 없을 때(사장 비밀번호를 바꾼 적 없음)
+           빈 값으로 기기의 사장 해시(dd_pin_owner_local)를 덮어쓰면 사장(3535)이 새로고침마다
+           잠금 화면으로 떨어졌다. 서버 값이 있을 때만 덮어쓰고, 없으면 이 기기 해시를 그대로 쓴다. */
+        if (CL.pinHash) lsPut('dd_pin_local', CL.pinHash);
+        if (CL.ownerHash) lsPut('dd_pin_owner_local', CL.ownerHash);
         var ok = lsGet('dd_pin_ok') || '';
         var own = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
         if (ok && ok !== CL.pinHash && !(own && ok === own)) { lsDel('dd_pin_ok'); ok = ''; }
         bootDone();
-        if (ok === CL.pinHash || (own && ok === own)) { enterRole(ok === CL.pinHash ? 'staff' : 'owner'); startSync(); }
+        if (ok && (ok === CL.pinHash || (own && ok === own))) { enterRole(ok === CL.pinHash ? 'staff' : 'owner'); startSync(); }
         else { gateReady(); showGate(false); setCloud('locked'); }
         watchConfig(fsMod);
       });

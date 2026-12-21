@@ -220,70 +220,18 @@
     '사용안함', '사용안함', '사용안함', '사용안함', '사용안함', '사용안함'];
   var CJ_WIDTHS = [13, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 8, 8, 18, 15, 11, 52, 30, 8, 8, 8, 8, 8, 8];
 
-  /* CJ 송장 이름 규칙 (지원님이 정한 것 — 2026-12-16)
-     · 이름이 한 글자면 뒤에 '님'을 붙여 두 글자로        (넨 → 넨님 · 수 → 수님 · A → A님)
-     · 이름이 태국어면 페북 앞이름 영문/한글 최대 5글자로   (Jantraporn Masosot → Jantr)
-     · 페북도 태국어뿐이면 태국어 공백 빼고 최대 3글자      (สุวิตรา เฮืองฮุง → สุวิต)
-     · 태국어가 남는 이름은 어느 길로 오든 최대 3글자
-     · 이름도 페북도 비었으면 '고객님'
+  /* CJ 송장 이름 규칙 (지원님이 정한 것 — 2026-12-21 지시로 원본 그대로)
+     · 직원이 올린 이름(영어 · 태국어 · 한국어)을 그대로 쓴다 — 줄이거나 음역하지 않는다
+       (Wannakangsai Punsiri → Wannakangsai Punsiri · สุวิตรา เฮืองฮุง → สุวิตรา เฮืองฮุง · 박민지 → 박민지)
+     · 이름이 한 글자일 때만 뒤에 '님'        (오 → 오님 · A → A님)
+     · 이름이 비면 페북 아이디 · 둘 다 비면 '고객님'
      아침 출고 스캔(work/morning-dispatch/build_dispatch.py `cj_name`)도 같은 규칙이다 —
      _tests/cj_name_unit.py 가 두 곳을 같은 표로 검사한다. */
-  var THAI_RE = /[\u0E00-\u0E7F]/;
-  var NAME_MAX_EN = 5;          /* 페북 앞이름에서 가져올 글자 수 */
-  var NAME_MAX_TH = 3;          /* 태국어 이름 최대 글자 수 (CJ 가 긴 이름을 못 읽는다) */
-  /* 태국어는 소리표시(ั ิ ี ึ ื ุ ู ่ ้ …)가 앞 글자에 붙는다 —
-     3글자로 자를 때 표시를 떼어 놓지 않는다 (สุวิตรา → สุวิต, สุว 가 아니다) */
-  var TH_MARK_RE = /[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/;
-  function cutThai(s, max) {
-    var chars = Array.from(String(s || '').replace(/\s+/g, ''));
-    var out = '', count = 0;
-    for (var i = 0; i < chars.length; i++) {
-      if (TH_MARK_RE.test(chars[i])) { if (out) out += chars[i]; continue; }
-      if (count >= max) break;
-      out += chars[i]; count++;
-    }
-    return out;
-  }
-  /* 페북 이름에서 영문/한글 앞부분 — 태국어·이모지·기호는 걷어낸다.
-     'Jiffy Onnum' → Jiffy · 'N Nuchjaree Nuch' → Nuchj (한 글자 낱자는 건너뛴다) */
-  function latinPrefix(fb, max) {
-    var words = String(fb || '').split(/\s+/);
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i].replace(/[^A-Za-z가-힣0-9]/g, '');
-      if (w.length >= 2) return Array.from(w).slice(0, max).join('');
-    }
-    var all = String(fb || '').replace(/[^A-Za-z가-힣0-9]/g, '');
-    return Array.from(all).slice(0, max).join('');
-  }
-  /* 마지막 다듬기 — 태국어면 3글자, 한 글자면 '님' */
-  function cjNameFinal(s) {
-    s = String(s || '').trim();
-    if (!s) return '고객님';
-    if (THAI_RE.test(s)) return cutThai(s, NAME_MAX_TH);
-    return s.length < 2 ? s + '님' : s;
-  }
   function cjName(c) {
-    var n = String((c && c.name) || '').trim();
-    var fb = String((c && c.fb) || '').trim();
-    /* 이름이 페이스북 전체 이름을 그대로 복사한 경우(실제 이름이 없을 때)
-       → CJ 에는 영문 앞이름만 (예: 'Somboon Karuram' → 'Somboon')
-       대소문자가 달라도 같은 이름이면 페북 쪽 표기(대문자)를 따른다 */
-    if (n && fb && n.replace(/\s+/g, ' ').toLowerCase() === fb.replace(/\s+/g, ' ').toLowerCase()) {
-      var first = fb.replace(/\s+/g, ' ').trim().split(' ')[0];
-      if (first.length >= 2 && !THAI_RE.test(first)) n = first;
-    }
-    if (!n || THAI_RE.test(n)) {
-      /* 태국어 이름이 길면 CJ 가 오류 — 페북 앞이름 5글자로 대체 */
-      var latin = fb ? latinPrefix(fb, NAME_MAX_EN) : '';
-      if (latin) return cjNameFinal(latin);
-      /* 페북에도 영문/한글이 없이 태국어뿐 → 태국어 3글자 */
-      var th = THAI_RE.test(fb) ? fb : (THAI_RE.test(n) ? n : '');
-      if (th) return cutThai(th, NAME_MAX_TH);
-      if (!n && fb) n = fb;
-    }
-    n = n.replace(/\s+/g, ' ').trim();
+    var n = String((c && c.name) || '').replace(/\s+/g, ' ').trim();
+    if (!n) n = String((c && c.fb) || '').replace(/\s+/g, ' ').trim();
     if (!n) return '고객님';
-    return cjNameFinal(n);
+    return Array.from(n).length < 2 ? n + '님' : n;
   }
 
   /* ── 도로명없음(지번만 있는 주소) 판별 ─────────────────────────

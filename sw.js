@@ -4,7 +4,7 @@
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
    데이터는 기기(localStorage)에도 먼저 저장되고, 공용 저장소(Firebase Firestore)는
    바깥 오리진이라 이 워커가 건드리지 않는다. Firebase SDK(www.gstatic.com)만 따로 캐시한다. */
-const CACHE = 'dream-delivery-v27';   /* v27: 💬 CS 확인을 1명씩 크게 보는 보드로 — 4개 상태 필터(답장 대기·보류·반송·교환·확인완료) · 대화 캡처 크게+전체 확대 · ⏸️ 보류 사유 시트(csHold) · ✅ 확인 완료/↩️ 대기로 · 3개국어 */
+const CACHE = 'dream-delivery-v28';   /* v28: 사장(3535) 새로고침 시 PIN 재잠금 버그 수정(ownerPinHash 없는 운영 config에서 로컬 사장 해시를 빈 값으로 덮어쓰지 않음) · CJ 송장 이름 규칙 원본 그대로 + 1글자만 '님' · 직원(1515) 화면 카드 🗑️ 삭제 후 ↩️ 복구 줄 추가 */
 const ASSETS = [
   './',
   './index.html',

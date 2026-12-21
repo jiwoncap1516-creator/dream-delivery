@@ -134,7 +134,7 @@
       undo_del_ok: '↩️ 다시 보드에 올렸어요', undo_del_t: '방금 지운', undo_del_btn: '↩️ 복구',
       undo_ok_t: '방금 확인 처리한', undo_keep_t: '방금 킵 해제한', undo_pay_t: '방금 입금 확인한',
       undo_off: '이 카드에는 되돌릴 이력이 없어요',
-      del_ok_owner: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요', del_ok_staff: '🗑️ 목록에서 지웠어요 — 필요하면 ⚙️ 설정의 ↩️ 복구로 되살릴 수 있어요',
+      del_ok_owner: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요', del_ok_staff: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요',
       cs_t_reply: '답장 대기',
       cs_t_ret: '반송·교환', cs_t_ret_full: '반송·교환·오배송·수거',
       cs_t_all: '전체',
@@ -316,7 +316,7 @@
       undo_del_ok: '↩️ กลับขึ้นบอร์ดแล้ว', undo_del_t: 'เพิ่งลบ', undo_del_btn: '↩️ คืนค่า',
       undo_ok_t: 'เพิ่งยืนยัน', undo_keep_t: 'เพิ่งเลิกฝากเก็บ', undo_pay_t: 'เพิ่งยืนยันโอน',
       undo_off: 'การ์ดนี้ไม่มีประวัติให้ย้อน',
-      del_ok_owner: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน', del_ok_staff: '🗑️ ลบออกจากรายการแล้ว — กู้คืนได้ที่ ⚙️ ตั้งค่า ↩️',
+      del_ok_owner: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน', del_ok_staff: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน',
       cs_t_reply: 'รอตอบ',
       cs_t_ret: 'ตีกลับ·เปลี่ยน', cs_t_ret_full: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
       cs_t_all: 'ทั้งหมด',
@@ -498,7 +498,7 @@
       undo_del_ok: '↩️ Back on the board', undo_del_t: 'Just deleted', undo_del_btn: '↩️ Undo',
       undo_ok_t: 'Just confirmed', undo_keep_t: 'Just released', undo_pay_t: 'Just marked paid',
       undo_off: 'This card has nothing to undo',
-      del_ok_owner: '🗑️ Deleted — bring it back with ↩️ Undo above', del_ok_staff: '🗑️ Removed from the list — restore it in ⚙️ Settings ↩️',
+      del_ok_owner: '🗑️ Deleted — bring it back with ↩️ Undo above', del_ok_staff: '🗑️ Deleted — bring it back with ↩️ Undo above',
       cs_t_reply: 'Waiting reply',
       cs_t_ret: 'Return·Change', cs_t_ret_full: 'Return · exchange · wrong · pickup',
       cs_t_all: 'All',
@@ -2534,6 +2534,7 @@
   /* ── 직원 화면 ─────────────────────────────────────────── */
   function drStaffBody() {
     return '<nav class="d-tiles" role="tablist">' + drTileBtns('tab', STAB) + '</nav>' +
+      '<div id="dUndoWrap">' + drUndoBar() + '</div>' +          /* v28 — 직원도 방금 지운 카드를 바로 ↩️ 복구 */
       '<p class="d-hint"' + (STAB ? ' hidden' : '') + '>' + R('hint_staff') + '</p>' +
       drArchRow() +
       '<div id="dStaffLists"></div>' + drInputBox();
@@ -3630,7 +3631,10 @@
       var hint = root.querySelector('.d-hint');
       if (hint) { hint.hidden = !!(STAB || RPOP); hint.textContent = R('hint_staff'); }
       var lh = $('dStaffLists');
-      if (lh) lh.innerHTML = drStaffLists();    } else {
+      if (lh) lh.innerHTML = drStaffLists();
+      var uwS = $('dUndoWrap');
+      if (uwS) uwS.innerHTML = drUndoBar();   /* v28 — 직원 화면도 방금 지운/처리한 건 ↩️ 복구 줄 */
+    } else {
       Array.prototype.forEach.call(root.querySelectorAll('.d-mode'), function (b) {
         b.classList.toggle('on', b.getAttribute('data-view') === OVIEW);
       });

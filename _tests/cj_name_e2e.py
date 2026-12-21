@@ -26,14 +26,14 @@ os.makedirs(SHOTS, exist_ok=True)
 BLOCK = ('firebaseapp.com', 'googleapis.com/identitytoolkit', 'firestore.googleapis.com',
          'securetoken.googleapis.com', 'gstatic.com/firebasejs', 'juso.go.kr')
 
-# 이름 규칙 확인용 고객 — (id, name, fb, 기대 송장 이름)
+# 이름 규칙 확인용 고객 — (id, name, fb, 기대 송장 이름) — 2026-12-21 지원님 지시: 원본 그대로 + 1글자만 '님'
 PEOPLE = [
-    ('cn1', '', 'Jiffy Onnum', 'Jiffy'),                # 이름 없음 → 페북 5글자
-    ('cn2', 'ลูบี่', 'Jantraporn Masosot', 'Jantr'),      # 태국어 이름 → 페북 5글자
-    ('cn3', '넨', '', '넨님'),                            # 한 글자 → 님
-    ('cn4', '라리타', 'Lalita S.', '라리타'),              # 보통 이름 그대로
-    ('cn5', '', 'สุวิตรา เฮืองฮุง', 'สุวิต'),             # 페북도 태국어뿐 → 3글자
-    ('cn6', '', '', '고객님'),                            # 둘 다 없음
+    ('cn1', 'สุวิตรา เฮืองฮุง', 'Wannakangsai Punsiri', 'สุวิตรา เฮืองฮุง'),   # 태국어 이름 원본 그대로
+    ('cn2', 'Wannakangsai Punsiri', '', 'Wannakangsai Punsiri'),           # 영문 전체 이름 그대로
+    ('cn3', '오', '', '오님'),                                              # 한 글자 → 님
+    ('cn4', '박민지', '', '박민지'),                                         # 한글 이름 그대로
+    ('cn5', 'ลูบี่', 'Jiffy Onnum', 'ลูบี่'),                                 # 태국어 이름 그대로 (페북으로 대체 안 함)
+    ('cn6', '', '', '고객님'),                                              # 둘 다 없음
 ]
 
 SEED = """(people) => {
@@ -108,12 +108,7 @@ with sync_playwright() as p:
     ok(len(names) == len(PEOPLE), '송장 %d행 (기대 %d)' % (len(names), len(PEOPLE)))
     for want in [x[3] for x in PEOPLE]:
         ok(want in names, '송장에 %r 있음' % want)
-    def thai_base(s):        # 태국어 소리표시는 앞 글자에 붙는다 — 글자 수로 세지 않는다
-        marks = set('\u0e31\u0e34\u0e35\u0e36\u0e37\u0e38\u0e39\u0e3a\u0e47\u0e48\u0e49\u0e4a\u0e4b\u0e4c\u0e4d\u0e4e')
-        return sum(1 for ch in s if '\u0e00' <= ch <= '\u0e7f' and ch not in marks)
-
-    ok(all(thai_base(n) <= 3 for n in names),
-       '태국어 이름은 3글자까지 %s' % [(n, thai_base(n)) for n in names if thai_base(n)])
+    ok(set(names) == set(x[3] for x in PEOPLE), '송장 받는분성명 = 원본 이름 그대로(1글자만 님) %s' % names)
     ok(all(len(n) >= 2 for n in names), '두 글자 이상 (한 글자 없음)')
     ok(not errs, 'JS 오류 없음 %s' % (errs[:3] or ''))
     pg.screenshot(path=os.path.join(SHOTS, 'cjname_export.png'))

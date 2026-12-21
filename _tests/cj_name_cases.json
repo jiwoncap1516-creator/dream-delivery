@@ -1,38 +1,38 @@
 {
-  "_note": "CJ 받는분성명 규칙 표 — Dream Delivery 앱(cjName)과 아침 출고 스캔(build_dispatch.cj_name)이 같은 답을 내는지 검사한다. 2026-12-16 지원님 요청.",
+  "_note": "CJ 받는분성명 규칙 표 — Dream Delivery 앱(cjName)과 아침 출고 스캔(build_dispatch.cj_name)이 같은 답을 내는지 검사한다. 2026-12-21 지원님 지시: 직원이 올린 원본 이름(영어·태국어·한국어) 그대로 + 1글자만 '님'.",
   "cases": [
-    {"why": "태국어 이름 → 페북 앞이름 5글자", "name": "ลูบี่", "fb": "Jiffy Onnum", "want": "Jiffy"},
-    {"why": "태국어 이름 → 페북 앞이름 5글자", "name": "จันทรพร", "fb": "Jantraporn Masosot", "want": "Jantr"},
-    {"why": "첫 단어가 한 글자면 다음 단어에서 (Nuchj)", "name": "ลักษณ์", "fb": "N Nuchjaree Nuch", "want": "Nuchj"},
-    {"why": "태국어 이름 → 페북 앞이름 5글자", "name": "วราภรณ์", "fb": "Waraphon Ice", "want": "Warap"},
-    {"why": "태국어 이름 → 페북 앞이름 5글자", "name": "ณัฐวดี", "fb": "Natthawadee Patty", "want": "Natth"},
-
-    {"why": "이름 없음 + 페북 영문 → 5글자", "name": "", "fb": "Jiffy Onnum", "want": "Jiffy"},
-    {"why": "이름 없음 + 페북 영문 한 단어", "name": "  ", "fb": "Somboon", "want": "Sombo"},
-    {"why": "페북에 이모지·기호가 섞여도 영문만", "name": "ลูบี่", "fb": "Jiffy 🦋 Onnum", "want": "Jiffy"},
-
-    {"why": "페북도 태국어뿐 → 공백 빼고 3글자", "name": "", "fb": "สุวิตรา เฮืองฮุง", "want": "สุวิต"},
-    {"why": "페북도 태국어뿐 → 3글자 (소리표시 안 떼어짐)", "name": "ลูบี่", "fb": "เฮืองฮุง", "want": "เฮือ"},
-    {"why": "페북 없이 태국어 이름만 → 3글자", "name": "สุวิตรา", "fb": "", "want": "สุวิต"},
-    {"why": "태국어 짧은 이름은 그대로 (3글자 이하)", "name": "ลูบี่", "fb": "", "want": "ลูบี่"},
-
+    {"why": "한 글자 한글 → 님 (오 → 오님)", "name": "오", "fb": "", "want": "오님"},
+    {"why": "한 글자 한글 + 페북 있어도 이름 우선", "name": "오", "fb": "Suparat J", "want": "오님"},
+    {"why": "앞뒤 공백 지우고 한 글자 → 님", "name": "  오  ", "fb": "", "want": "오님"},
     {"why": "한 글자 한글 → 님", "name": "넨", "fb": "", "want": "넨님"},
     {"why": "한 글자 한글 → 님", "name": "수", "fb": "Soo", "want": "수님"},
     {"why": "한 글자 영문 → 님", "name": "A", "fb": "", "want": "A님"},
+    {"why": "한 글자 태국어 → 님", "name": "ก", "fb": "", "want": "ก님"},
 
+    {"why": "긴 태국어 이름 그대로 (3글자로 자르지 않음)", "name": "สุวิตรา เฮืองฮุง", "fb": "", "want": "สุวิตรา เฮืองฮุง"},
+    {"why": "태국어 이름은 페북 영문이 있어도 이름 그대로", "name": "สุวิตรา เฮืองฮุง", "fb": "Wannakangsai Punsiri", "want": "สุวิตรา เฮืองฮุง"},
+    {"why": "태국어 이름 그대로 (페북 앞이름으로 대체하지 않음)", "name": "ลูบี่", "fb": "Jiffy Onnum", "want": "ลูบี่"},
+    {"why": "태국어 이름 그대로", "name": "จันทรพร", "fb": "Jantraporn Masosot", "want": "จันทรพร"},
+    {"why": "긴 태국어 이름 그대로", "name": "ณัฐวดี ศรีสุข", "fb": "Natthawadee Patty", "want": "ณัฐวดี ศรีสุข"},
+    {"why": "태국어 이름 그대로 (페북이 한 글자여도)", "name": "ลูบี่", "fb": "N", "want": "ลูบี่"},
+
+    {"why": "영문 전체 이름 그대로 (앞이름만 남기지 않음)", "name": "Wannakangsai Punsiri", "fb": "Wannakangsai Punsiri", "want": "Wannakangsai Punsiri"},
+    {"why": "영문 전체 이름 그대로 (대소문자 유지)", "name": "orawan somprasong", "fb": "", "want": "orawan somprasong"},
+    {"why": "영문 이름 그대로", "name": "Somboon Karuram", "fb": "Somboon Karuram", "want": "Somboon Karuram"},
+    {"why": "영문 이름 그대로", "name": "Cher", "fb": "", "want": "Cher"},
+    {"why": "두 글자 이름은 그대로", "name": "Nok", "fb": "", "want": "Nok"},
+
+    {"why": "한글 이름 그대로", "name": "박민지", "fb": "", "want": "박민지"},
+    {"why": "한글 이름은 페북이 달라도 이름 그대로", "name": "박민지", "fb": "Jiffy Onnum", "want": "박민지"},
     {"why": "보통 이름은 그대로", "name": "라리타", "fb": "Lalita S.", "want": "라리타"},
     {"why": "보통 이름은 그대로", "name": "아이스", "fb": "Ice Za", "want": "아이스"},
     {"why": "보통 이름은 그대로", "name": "심나은", "fb": "", "want": "심나은"},
-    {"why": "영문 이름은 그대로 (5글자로 줄이지 않음)", "name": "Somboon", "fb": "Somboon Karuram", "want": "Somboon"},
-    {"why": "두 글자 이름은 그대로", "name": "Nok", "fb": "", "want": "Nok"},
+    {"why": "띄어쓴 이름은 한 칸으로 정리", "name": "김  민지", "fb": "", "want": "김 민지"},
 
-    {"why": "이름·페북 다 없음 → 고객님", "name": "", "fb": "", "want": "고객님"},
-    {"why": "이름 없음 + 페북 태국어 → 3글자", "name": "", "fb": "ดรีมห้องเสื้อ", "want": "ดรีม"},
-
-    {"why": "이름이 페북 전체 이름 복사면 앞이름만", "name": "Somboon Karuram", "fb": "Somboon Karuram", "want": "Somboon"},
-    {"why": "위와 같음 (대소문자 무시)", "name": "somboon karuram", "fb": "Somboon Karuram", "want": "Somboon"},
-
-    {"why": "페북이 한 글자뿐이면 그 글자 + 님", "name": "ลูบี่", "fb": "N", "want": "N님"},
-    {"why": "긴 태국어 이름 + 긴 페북 태국어 → 3글자", "name": "ณัฐวดี", "fb": "ณัฐวดี ศรีสุข", "want": "ณัฐว"}
+    {"why": "이름 없음 → 페북 아이디 그대로", "name": "", "fb": "Jiffy Onnum", "want": "Jiffy Onnum"},
+    {"why": "이름 없음 + 페북 한 단어 그대로", "name": "  ", "fb": "Somboon", "want": "Somboon"},
+    {"why": "이름 없음 + 페북 태국어 그대로", "name": "", "fb": "สุวิตรา เฮืองฮุง", "want": "สุวิตรา เฮืองฮุง"},
+    {"why": "이름 없음 + 페북 한 글자 → 님", "name": "", "fb": "A", "want": "A님"},
+    {"why": "이름·페북 다 없음 → 고객님", "name": "", "fb": "", "want": "고객님"}
   ]
 }

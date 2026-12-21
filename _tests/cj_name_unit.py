@@ -20,12 +20,12 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.dirname(BASE)          # work/  (morning-dispatch 가 있는 곳)
 CASES = os.path.join(BASE, '_tests', 'cj_name_cases.json')
 
-START = 'var THAI_RE = /[\\u0E00-\\u0E7F]/;'
+START = 'function cjName(c)'
 END = '/* ── 도로명없음'
 
 
 def region(path):
-    """파일에서 이름 규칙 블록(cjName·cutThai·latinPrefix·cjNameFinal)만 떼어 낸다."""
+    """파일에서 이름 규칙 블록(cjName)만 떼어 낸다."""
     with open(path, encoding='utf-8') as f:
         src = f.read()
     a = src.find(START)

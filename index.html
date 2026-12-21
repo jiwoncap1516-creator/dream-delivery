@@ -3566,13 +3566,16 @@ body.dd-sheet-on{overflow:hidden;}
       }).then(function (cfg) {
         CL.pinHash = (cfg && cfg.pinHash) || '';
         CL.ownerHash = (cfg && cfg.ownerPinHash) || '';
-        lsPut('dd_pin_local', CL.pinHash);
-        lsPut('dd_pin_owner_local', CL.ownerHash);
+        /* v28 — 운영 config/main 에 ownerPinHash 가 없을 때(사장 비밀번호를 바꾼 적 없음)
+           빈 값으로 기기의 사장 해시(dd_pin_owner_local)를 덮어쓰면 사장(3535)이 새로고침마다
+           잠금 화면으로 떨어졌다. 서버 값이 있을 때만 덮어쓰고, 없으면 이 기기 해시를 그대로 쓴다. */
+        if (CL.pinHash) lsPut('dd_pin_local', CL.pinHash);
+        if (CL.ownerHash) lsPut('dd_pin_owner_local', CL.ownerHash);
         var ok = lsGet('dd_pin_ok') || '';
         var own = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
         if (ok && ok !== CL.pinHash && !(own && ok === own)) { lsDel('dd_pin_ok'); ok = ''; }
         bootDone();
-        if (ok === CL.pinHash || (own && ok === own)) { enterRole(ok === CL.pinHash ? 'staff' : 'owner'); startSync(); }
+        if (ok && (ok === CL.pinHash || (own && ok === own))) { enterRole(ok === CL.pinHash ? 'staff' : 'owner'); startSync(); }
         else { gateReady(); showGate(false); setCloud('locked'); }
         watchConfig(fsMod);
       });
@@ -8178,70 +8181,18 @@ body.dd-sheet-on{overflow:hidden;}
     '사용안함', '사용안함', '사용안함', '사용안함', '사용안함', '사용안함'];
   var CJ_WIDTHS = [13, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 8, 8, 18, 15, 11, 52, 30, 8, 8, 8, 8, 8, 8];
 
-  /* CJ 송장 이름 규칙 (지원님이 정한 것 — 2026-12-16)
-     · 이름이 한 글자면 뒤에 '님'을 붙여 두 글자로        (넨 → 넨님 · 수 → 수님 · A → A님)
-     · 이름이 태국어면 페북 앞이름 영문/한글 최대 5글자로   (Jantraporn Masosot → Jantr)
-     · 페북도 태국어뿐이면 태국어 공백 빼고 최대 3글자      (สุวิตรา เฮืองฮุง → สุวิต)
-     · 태국어가 남는 이름은 어느 길로 오든 최대 3글자
-     · 이름도 페북도 비었으면 '고객님'
+  /* CJ 송장 이름 규칙 (지원님이 정한 것 — 2026-12-21 지시로 원본 그대로)
+     · 직원이 올린 이름(영어 · 태국어 · 한국어)을 그대로 쓴다 — 줄이거나 음역하지 않는다
+       (Wannakangsai Punsiri → Wannakangsai Punsiri · สุวิตรา เฮืองฮุง → สุวิตรา เฮืองฮุง · 박민지 → 박민지)
+     · 이름이 한 글자일 때만 뒤에 '님'        (오 → 오님 · A → A님)
+     · 이름이 비면 페북 아이디 · 둘 다 비면 '고객님'
      아침 출고 스캔(work/morning-dispatch/build_dispatch.py `cj_name`)도 같은 규칙이다 —
      _tests/cj_name_unit.py 가 두 곳을 같은 표로 검사한다. */
-  var THAI_RE = /[\u0E00-\u0E7F]/;
-  var NAME_MAX_EN = 5;          /* 페북 앞이름에서 가져올 글자 수 */
-  var NAME_MAX_TH = 3;          /* 태국어 이름 최대 글자 수 (CJ 가 긴 이름을 못 읽는다) */
-  /* 태국어는 소리표시(ั ิ ี ึ ื ุ ู ่ ้ …)가 앞 글자에 붙는다 —
-     3글자로 자를 때 표시를 떼어 놓지 않는다 (สุวิตรา → สุวิต, สุว 가 아니다) */
-  var TH_MARK_RE = /[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/;
-  function cutThai(s, max) {
-    var chars = Array.from(String(s || '').replace(/\s+/g, ''));
-    var out = '', count = 0;
-    for (var i = 0; i < chars.length; i++) {
-      if (TH_MARK_RE.test(chars[i])) { if (out) out += chars[i]; continue; }
-      if (count >= max) break;
-      out += chars[i]; count++;
-    }
-    return out;
-  }
-  /* 페북 이름에서 영문/한글 앞부분 — 태국어·이모지·기호는 걷어낸다.
-     'Jiffy Onnum' → Jiffy · 'N Nuchjaree Nuch' → Nuchj (한 글자 낱자는 건너뛴다) */
-  function latinPrefix(fb, max) {
-    var words = String(fb || '').split(/\s+/);
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i].replace(/[^A-Za-z가-힣0-9]/g, '');
-      if (w.length >= 2) return Array.from(w).slice(0, max).join('');
-    }
-    var all = String(fb || '').replace(/[^A-Za-z가-힣0-9]/g, '');
-    return Array.from(all).slice(0, max).join('');
-  }
-  /* 마지막 다듬기 — 태국어면 3글자, 한 글자면 '님' */
-  function cjNameFinal(s) {
-    s = String(s || '').trim();
-    if (!s) return '고객님';
-    if (THAI_RE.test(s)) return cutThai(s, NAME_MAX_TH);
-    return s.length < 2 ? s + '님' : s;
-  }
   function cjName(c) {
-    var n = String((c && c.name) || '').trim();
-    var fb = String((c && c.fb) || '').trim();
-    /* 이름이 페이스북 전체 이름을 그대로 복사한 경우(실제 이름이 없을 때)
-       → CJ 에는 영문 앞이름만 (예: 'Somboon Karuram' → 'Somboon')
-       대소문자가 달라도 같은 이름이면 페북 쪽 표기(대문자)를 따른다 */
-    if (n && fb && n.replace(/\s+/g, ' ').toLowerCase() === fb.replace(/\s+/g, ' ').toLowerCase()) {
-      var first = fb.replace(/\s+/g, ' ').trim().split(' ')[0];
-      if (first.length >= 2 && !THAI_RE.test(first)) n = first;
-    }
-    if (!n || THAI_RE.test(n)) {
-      /* 태국어 이름이 길면 CJ 가 오류 — 페북 앞이름 5글자로 대체 */
-      var latin = fb ? latinPrefix(fb, NAME_MAX_EN) : '';
-      if (latin) return cjNameFinal(latin);
-      /* 페북에도 영문/한글이 없이 태국어뿐 → 태국어 3글자 */
-      var th = THAI_RE.test(fb) ? fb : (THAI_RE.test(n) ? n : '');
-      if (th) return cutThai(th, NAME_MAX_TH);
-      if (!n && fb) n = fb;
-    }
-    n = n.replace(/\s+/g, ' ').trim();
+    var n = String((c && c.name) || '').replace(/\s+/g, ' ').trim();
+    if (!n) n = String((c && c.fb) || '').replace(/\s+/g, ' ').trim();
     if (!n) return '고객님';
-    return cjNameFinal(n);
+    return Array.from(n).length < 2 ? n + '님' : n;
   }
 
   /* ── 도로명없음(지번만 있는 주소) 판별 ─────────────────────────
@@ -10127,7 +10078,7 @@ body.dd-sheet-on{overflow:hidden;}
       undo_del_ok: '↩️ 다시 보드에 올렸어요', undo_del_t: '방금 지운', undo_del_btn: '↩️ 복구',
       undo_ok_t: '방금 확인 처리한', undo_keep_t: '방금 킵 해제한', undo_pay_t: '방금 입금 확인한',
       undo_off: '이 카드에는 되돌릴 이력이 없어요',
-      del_ok_owner: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요', del_ok_staff: '🗑️ 목록에서 지웠어요 — 필요하면 ⚙️ 설정의 ↩️ 복구로 되살릴 수 있어요',
+      del_ok_owner: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요', del_ok_staff: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요',
       cs_t_reply: '답장 대기',
       cs_t_ret: '반송·교환', cs_t_ret_full: '반송·교환·오배송·수거',
       cs_t_all: '전체',
@@ -10309,7 +10260,7 @@ body.dd-sheet-on{overflow:hidden;}
       undo_del_ok: '↩️ กลับขึ้นบอร์ดแล้ว', undo_del_t: 'เพิ่งลบ', undo_del_btn: '↩️ คืนค่า',
       undo_ok_t: 'เพิ่งยืนยัน', undo_keep_t: 'เพิ่งเลิกฝากเก็บ', undo_pay_t: 'เพิ่งยืนยันโอน',
       undo_off: 'การ์ดนี้ไม่มีประวัติให้ย้อน',
-      del_ok_owner: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน', del_ok_staff: '🗑️ ลบออกจากรายการแล้ว — กู้คืนได้ที่ ⚙️ ตั้งค่า ↩️',
+      del_ok_owner: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน', del_ok_staff: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน',
       cs_t_reply: 'รอตอบ',
       cs_t_ret: 'ตีกลับ·เปลี่ยน', cs_t_ret_full: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
       cs_t_all: 'ทั้งหมด',
@@ -10491,7 +10442,7 @@ body.dd-sheet-on{overflow:hidden;}
       undo_del_ok: '↩️ Back on the board', undo_del_t: 'Just deleted', undo_del_btn: '↩️ Undo',
       undo_ok_t: 'Just confirmed', undo_keep_t: 'Just released', undo_pay_t: 'Just marked paid',
       undo_off: 'This card has nothing to undo',
-      del_ok_owner: '🗑️ Deleted — bring it back with ↩️ Undo above', del_ok_staff: '🗑️ Removed from the list — restore it in ⚙️ Settings ↩️',
+      del_ok_owner: '🗑️ Deleted — bring it back with ↩️ Undo above', del_ok_staff: '🗑️ Deleted — bring it back with ↩️ Undo above',
       cs_t_reply: 'Waiting reply',
       cs_t_ret: 'Return·Change', cs_t_ret_full: 'Return · exchange · wrong · pickup',
       cs_t_all: 'All',
@@ -12527,6 +12478,7 @@ body.dd-sheet-on{overflow:hidden;}
   /* ── 직원 화면 ─────────────────────────────────────────── */
   function drStaffBody() {
     return '<nav class="d-tiles" role="tablist">' + drTileBtns('tab', STAB) + '</nav>' +
+      '<div id="dUndoWrap">' + drUndoBar() + '</div>' +          /* v28 — 직원도 방금 지운 카드를 바로 ↩️ 복구 */
       '<p class="d-hint"' + (STAB ? ' hidden' : '') + '>' + R('hint_staff') + '</p>' +
       drArchRow() +
       '<div id="dStaffLists"></div>' + drInputBox();
@@ -13623,7 +13575,10 @@ body.dd-sheet-on{overflow:hidden;}
       var hint = root.querySelector('.d-hint');
       if (hint) { hint.hidden = !!(STAB || RPOP); hint.textContent = R('hint_staff'); }
       var lh = $('dStaffLists');
-      if (lh) lh.innerHTML = drStaffLists();    } else {
+      if (lh) lh.innerHTML = drStaffLists();
+      var uwS = $('dUndoWrap');
+      if (uwS) uwS.innerHTML = drUndoBar();   /* v28 — 직원 화면도 방금 지운/처리한 건 ↩️ 복구 줄 */
+    } else {
       Array.prototype.forEach.call(root.querySelectorAll('.d-mode'), function (b) {
         b.classList.toggle('on', b.getAttribute('data-view') === OVIEW);
       });
