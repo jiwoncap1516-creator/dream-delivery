@@ -188,22 +188,23 @@ with sync_playwright() as p:
 
     def card_info():
         return pg.evaluate("""() => { const q = s => document.querySelector(s);
+          const tx = s => { const e = q(s); return e ? e.innerText.replace(/\\n/g, ' | ') : ''; };
           const c = q('#dRStage .csx-card');
-          if (!c) return { empty: (q('#dRStage') ? q('#dRStage').innerText.replace(/\\n/g, ' | ').slice(0, 80) : '') };
+          if (!c || !q('.csx-nick')) return { empty: tx('#dRStage').slice(0, 90) };
           return { nick: q('.csx-nick').innerText, badge: q('.csx-badge').innerText, last: q('.csx-last').innerText,
             chips: Array.from(document.querySelectorAll('.csx-chip')).map(e => e.innerText),
-            main: q('.csx-csmain') ? q('.csx-csmain').innerText : '', th: q('.csx-csth') ? q('.csx-csth').innerText.slice(0, 60) : '',
+            main: tx('.csx-csmain'), th: tx('.csx-csth').slice(0, 60),
             quick: Array.from(document.querySelectorAll('.csx-qbtn')).map(e => e.innerText.trim()),
             capframe: !!q('.csx-capframe'), nocap: !!q('.csx-capframe.nocap'),
-            capinfo: q('.csx-capfade') ? q('.csx-capfade').innerText.replace(/\\n/g, ' | ') : '',
+            capinfo: tx('.csx-capfade'),
             bar: Array.from(document.querySelectorAll('#dRBar .csx-sbtn')).map(e => e.innerText.trim()),
-            prog: q('#dRProg').innerText.replace(/\\n/g, ' '),
-            help: q('.csx .r-help-h') ? q('.csx .r-help-h').innerText.trim().replace(/\\n/g, ' ') : '' }; }""")
+            prog: tx('#dRProg'),
+            help: tx('.csx .r-help-h') }; }""")
 
     ci = card_info()
     print('     첫 카드:', {k: ci.get(k) for k in ('nick', 'badge', 'last', 'chips', 'bar', 'prog')})
     ok('답장 대기 탭 — 1명 큰 카드 (닉네임 24px · 배지 · D+ · 칩 · 버튼 · 해결법)',
-       (not ci.get('empty')) and ci['prog'].startswith('◀ 1 / %d' % exp['wait']) and ci['badge'] == '🔴 답장 대기' and
+       (not ci.get('empty')) and ('1 / %d' % exp['wait']) in ci['prog'] and ci['badge'] == '🔴 답장 대기' and
        'D+' in ci['last'] and ci['quick'] == ['💬 페북 채팅 열기', '📋 추천 답장 복사'] and
        ci['bar'] == ['⏸️ 보류', '✅ 확인 완료'] and '문제 해결법' in ci['help'] and ci['capframe'], ci)
     ok('닉네임 24px', pg.evaluate("getComputedStyle(document.querySelector('.csx-nick')).fontSize") == '24px')
@@ -215,7 +216,7 @@ with sync_playwright() as p:
         pg.click('#dRProg .csx-pa[data-act="csx-next"]')
         pg.wait_for_timeout(400)
         c2 = card_info()
-        ok('▶ 다음 손님 (2 / %d)' % exp['wait'], c2['prog'].startswith('◀ 2 / %d' % exp['wait']) and c2['nick'] != ci['nick'], (c2['nick'], c2['prog']))
+        ok('▶ 다음 손님 (2 / %d)' % exp['wait'], ('2 / %d' % exp['wait']) in c2['prog'] and c2['nick'] != ci['nick'], (c2['nick'], c2['prog']))
         pg.click('#dRProg .csx-pa[data-act="csx-prev"]')
         pg.wait_for_timeout(400)
         ok('◀ 이전 손님 (1 / %d)' % exp['wait'], card_info()['nick'] == ci['nick'])

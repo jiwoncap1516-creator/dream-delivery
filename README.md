@@ -387,7 +387,11 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
 - `_tests/cloud_v27_test.py` — 클라우드 분리 구역 `shops/dream-test27` **27/27** (실제 Firebase 2대 동기화 · 캡처 dataURL 표시 · 보류/확인/대기로 Firestore 반영 · 중복 문서 최신값 · 운영 `shops/dream-delivery` 지문 전/후 동일 · 검사 후 정리)
 - `_tests/cs_capture_tool_test.py` — 캡처 도구 **22/22** (렌더 PNG 780px · csId/fb 매칭 · 중복 0 · 교체 · 닫힌 CS/없는 손님 skip · 검사 구역 정리 · 운영 무변경)
 - 회귀: `owner_unify_v25.py` **93/93** · `hidden_sync_v26.py` **37/37** (sw 버전 검사는 v26+ 허용으로 수정)
-- 라이브 읽기 전용: `_tests/live_v27.py` — GitHub Pages `?v=27` · 스크린샷 `_tests/shots/live_v27_*.png` (결과는 아래 커밋/보고 참조)
+- 라이브 읽기 전용: `_tests/live_v27.py` — GitHub Pages `?v=27` **34/34** · `sw.js = dream-delivery-v27` · `index.html`/`sw.js` md5 로컬과 일치 · 서비스워커 캐시 `dream-delivery-v27`
+  · 사장 3535 390px: 타일 💬 **16** (기대값과 일치) · 4탭 `답장 대기 16 · 보류 0 · 반송·교환 0 · 확인완료 1` = Firestore 실제와 일치 · 첫 카드 Tanyalut Toei(칩 3 · 요약 · 태국어 원문 · 캡처 없음 안내 · ⏸️ 보류/✅ 확인 완료) · ▶◀ · 보류 사유 시트 열기→취소(저장 안 누름) · 확인완료 Urai Kh · 반송·교환 탭 그대로 · 해결법 펼침 · 태국어 전환(한국어 0) · **lsSet 0회** · Firestore 전/후 동일(items 166 · daylog 7 · kv 7 · cs 18 · config)
+  · 직원 1515 390px: 같은 큰 보드 · 4탭 일치 · lsSet 0회 · Firestore 동일 · 320px 사장: 가로 넘침 0 · 잘림 0 · lsSet 0회 · 콘솔/페이지 오류 0
+  · 라이브 스크린샷: `_tests/shots/live_v27_owner_main_390.png` · `live_v27_owner_cs_390.png` · `live_v27_owner_cs_holdsheet_390.png` · `live_v27_owner_cs_th_390.png` · `live_v27_staff_cs_390.png` · `live_v27_owner_cs_320.png`
+  · 참고: Firestore 중복 문서 최신값 규칙으로 기존 생산 데이터의 `cs_20261216_urai`(done, 최신)가 옛 `fbcs_cs_…`(todo)에 덮이지 않아 확인완료 1건으로 바로 보입니다.
 
 ### 데이터 규칙 (그대로 유지)
 
