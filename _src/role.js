@@ -136,10 +136,10 @@
       undo_off: '이 카드에는 되돌릴 이력이 없어요',
       del_ok_owner: '🗑️ 지웠어요 — 위 ↩️ 복구로 되살릴 수 있어요', del_ok_staff: '🗑️ 목록에서 지웠어요 — 필요하면 ⚙️ 설정의 ↩️ 복구로 되살릴 수 있어요',
       cs_t_reply: '답장 대기',
-      cs_t_ret: '반송·교환·오배송·수거',
+      cs_t_ret: '반송·교환', cs_t_ret_full: '반송·교환·오배송·수거',
       cs_t_all: '전체',
       cs_title: '💬 CS 확인',
-      cs_sub: '답장 대기 <b>{a}</b> · 반송·교환·오배송·수거 <b>{b}</b> · 오늘도 그대로',
+      cs_sub: '답장 대기 <b>{a}</b> · 보류 <b class="h">{h}</b> · 반송·교환 <b class="r">{b}</b> · 오늘도 그대로',
       cs_hint: '탭 한 번으로 바꿔요 — 답장·반송·교환·오배송·수거를 한 화면에서 끝내요',
       cs_sec_reply: '답장 대기',
       ship_t: '오늘 저장한 송장',
@@ -169,7 +169,39 @@
       w_need: '확인 필요',
       ai_run: '🤖 AI 1차 분석 중…',
       ai_ok: '🤖 AI 1차 분석 완료 — 카드 배지를 확인해 주세요',
-      ai_skip: '키가 없어 AI 분석은 건너뛰고 검사만 했어요'
+      ai_skip: '키가 없어 AI 분석은 건너뛰고 검사만 했어요'      ,
+      /* ── v27 (2026-12-21): 큰화면 CS 확인 보드 — 1명씩 크게 · 대화 캡처 · 보류/확인 ── */
+      cs_t_wait: '답장 대기', cs_t_hold: '보류', cs_t_done: '확인완료',
+      csx_prev: '이전 손님', csx_next: '다음 손님',
+      csx_prog: '<b>{i}</b> / {n}명<span class="sd">·</span><em class="{cls}">{w}</em>',
+      csx_unit_wait: '답장 대기 {n}건', csx_unit_hold: '보류 {n}건', csx_unit_done: '확인 완료 {n}건',
+      csx_plat: '페북',
+      csx_b_wait: '🔴 답장 대기', csx_b_hold: '⏸️ 보류중', csx_b_done: '✅ 확인 완료',
+      csx_last: '🕐 {t}', csx_dplus: 'D+{n}',
+      csx_cs_lab: '💬 CS 내용',
+      csx_hold_lab: '⏸️ 보류 사유', csx_hold_at: '{t} 보류',
+      csx_cap_lab: '📷 페북 메신저 대화 캡처', csx_zoom_full: '전체 크게 보기 ⤢',
+      csx_zoom_hint: '🔍 눌러서 전체 크게 보기', csx_cap_n: '전체 {n}장', csx_cap_page: '{i} / {n}',
+      csx_cap_none_t: '대화 캡처가 아직 없어요', csx_cap_none_s: '페북 채팅을 열어 내용을 확인해요',
+      csx_cap_alt: '페북 대화 캡처', csx_zoom_aria: '대화 캡처 전체 크게 보기',
+      csx_z_title: '{n} · 페북 대화 캡처',
+      csx_b_fb: '💬 페북 채팅 열기', csx_b_copy: '📋 추천 답장 복사',
+      csx_btn_hold: '⏸️ 보류', csx_btn_done: '✅ 확인 완료', csx_btn_back: '↩️ 대기로',
+      csx_hs_t: '⏸️ 보류로 둘까요?', csx_hs_s: '손님: {n} · 아침에 다시 볼 건은 보류로 모아 둬요',
+      csx_hs_c1: '손님 답장 대기', csx_hs_c2: '사장님 확인 후', csx_hs_c3: '입금 확인 후', csx_hs_c4: '내일 다시',
+      csx_hs_memo: '보류 사유 한 줄 (선택)', csx_hs_cancel: '취소', csx_hs_ok: '⏸️ 보류하기',
+      csx_empty_wait_t: '🎉 답장 대기 CS를 다 처리했어요', csx_empty_wait_s: '보류 탭에서 다시 볼 수 있어요',
+      csx_empty_hold_t: '⏸️ 보류한 CS가 없어요', csx_empty_hold_s: '손님 답장을 기다리거나 나중에 볼 건은 ⏸️ 보류로 모아 둬요',
+      csx_empty_done_t: '아직 확인 완료한 CS가 없어요', csx_empty_done_s: '✅ 확인 완료를 누른 건이 여기에 쌓여요',
+      csx_toast_hold: '⏸️ {n}님을 보류로 옮겼어요', csx_toast_back: '↩️ {n}님을 답장 대기로 되돌렸어요',
+      csx_toast_done: '✅ {n}님 확인 완료 · 다음 손님으로', csx_toast_copy: '📋 추천 답장을 복사했어요',
+      csx_notice_hold: '⏸️ {n}님을 보류로 옮겼어요 · 다음 손님으로',
+      csx_notice_done: '✅ {n}님 확인 완료 · 다음 손님으로 넘어왔어요',
+      csx_notice_back: '↩️ {n}님을 답장 대기로 되돌렸어요',
+      csx_chip_paid: '입금 확인', csx_chip_unpaid: '미입금', csx_chip_check: '확인 필요',
+      csx_chip_slip: '슬립', csx_chip_waitpay: '입금 예정', csx_chip_return: '반송', csx_chip_exchange: '교환',
+      csx_chip_refund: '환불', csx_chip_addr: '주소', csx_chip_track: '송장 조회', csx_chip_lost: '미수령',
+      csx_chip_stmt: '정산서', csx_chip_job: '구직 문의', csx_chip_price: '가격 문의', csx_chip_waitreply: '답장 필요'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -286,10 +318,10 @@
       undo_off: 'การ์ดนี้ไม่มีประวัติให้ย้อน',
       del_ok_owner: '🗑️ ลบแล้ว — กู้คืนได้ที่ปุ่ม ↩️ ด้านบน', del_ok_staff: '🗑️ ลบออกจากรายการแล้ว — กู้คืนได้ที่ ⚙️ ตั้งค่า ↩️',
       cs_t_reply: 'รอตอบ',
-      cs_t_ret: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
+      cs_t_ret: 'ตีกลับ·เปลี่ยน', cs_t_ret_full: 'ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน',
       cs_t_all: 'ทั้งหมด',
       cs_title: '💬 ตรวจ CS',
-      cs_sub: 'รอตอบ <b>{a}</b> · ตีกลับ·เปลี่ยน·ส่งผิด·รับคืน <b>{b}</b> · วันนี้ก็ยังอยู่',
+      cs_sub: 'รอตอบ <b>{a}</b> · พักไว้ <b class="h">{h}</b> · ตีกลับ·เปลี่ยน <b class="r">{b}</b> · วันนี้ก็ยังอยู่',
       cs_hint: 'แตะแท็บเดียวเพื่อสลับ — จบได้ในหน้าเดียว',
       cs_sec_reply: 'รอตอบ',
       ship_t: 'ใบปะหน้าเก็บวันนี้',
@@ -319,7 +351,39 @@
       w_need: 'ต้องตรวจ',
       ai_run: '🤖 AI กำลังวิเคราะห์รอบแรก…',
       ai_ok: '🤖 AI วิเคราะห์รอบแรกเสร็จ — ดู badge ที่การ์ด',
-      ai_skip: 'ไม่มีคีย์ AI จึงข้ามการวิเคราะห์และตรวจให้เฉพาะที่ทำได้'
+      ai_skip: 'ไม่มีคีย์ AI จึงข้ามการวิเคราะห์และตรวจให้เฉพาะที่ทำได้'      ,
+      /* ── v27 (2026-12-21) ── */
+      cs_t_wait: 'รอตอบ', cs_t_hold: 'พักไว้', cs_t_done: 'ตรวจแล้ว',
+      csx_prev: 'คนก่อนหน้า', csx_next: 'คนถัดไป',
+      csx_prog: '<b>{i}</b> / {n} คน<span class="sd">·</span><em class="{cls}">{w}</em>',
+      csx_unit_wait: 'รอตอบ {n}', csx_unit_hold: 'พักไว้ {n}', csx_unit_done: 'ตรวจแล้ว {n}',
+      csx_plat: 'เฟซบุ๊ก',
+      csx_b_wait: '🔴 รอตอบ', csx_b_hold: '⏸️ พักอยู่', csx_b_done: '✅ ตรวจแล้ว',
+      csx_last: '🕐 {t}', csx_dplus: 'D+{n}',
+      csx_cs_lab: '💬 เรื่อง CS',
+      csx_hold_lab: '⏸️ เหตุผลที่พัก', csx_hold_at: 'พักเมื่อ {t}',
+      csx_cap_lab: '📷 ภาพแชท Messenger', csx_zoom_full: 'ดูเต็มจอ ⤢',
+      csx_zoom_hint: '🔍 แตะเพื่อดูเต็มจอ', csx_cap_n: 'ทั้งหมด {n} รูป', csx_cap_page: '{i} / {n}',
+      csx_cap_none_t: 'ยังไม่มีภาพแชท', csx_cap_none_s: 'เปิดแชท Facebook เพื่อดูข้อความ',
+      csx_cap_alt: 'ภาพแชท Facebook', csx_zoom_aria: 'ดูภาพแชทเต็มจอ',
+      csx_z_title: '{n} · ภาพแชท Facebook',
+      csx_b_fb: '💬 เปิดแชท Facebook', csx_b_copy: '📋 คัดลอกข้อความตอบ',
+      csx_btn_hold: '⏸️ พักไว้', csx_btn_done: '✅ ตรวจแล้ว', csx_btn_back: '↩️ กลับไปรอตอบ',
+      csx_hs_t: '⏸️ พักรายการนี้ไว้ไหม?', csx_hs_s: 'ลูกค้า: {n} · เรื่องที่ไว้ดูใหม่ตอนเช้า เก็บไว้ที่พัก',
+      csx_hs_c1: 'รอลูกค้าตอบ', csx_hs_c2: 'รอเจ้าของตรวจ', csx_hs_c3: 'รอตรวจการโอน', csx_hs_c4: 'พรุ่งนี้ค่อยดู',
+      csx_hs_memo: 'เหตุผลที่พัก 1 บรรทัด (ไม่จำเป็น)', csx_hs_cancel: 'ยกเลิก', csx_hs_ok: '⏸️ พักไว้',
+      csx_empty_wait_t: '🎉 ตรวจ CS ที่รอตอบครบแล้ว', csx_empty_wait_s: 'ดูรายการที่พักไว้ได้ที่แท็บ พักไว้',
+      csx_empty_hold_t: '⏸️ ไม่มีรายการที่พักไว้', csx_empty_hold_s: 'เรื่องที่รอลูกค้าหรือไว้ดูทีหลัง กด ⏸️ พักไว้ เก็บไว้ที่นี่',
+      csx_empty_done_t: 'ยังไม่มีรายการที่ตรวจแล้ว', csx_empty_done_s: 'รายการที่กด ✅ ตรวจแล้ว จะมาอยู่ที่นี่',
+      csx_toast_hold: '⏸️ ย้าย {n} ไปพักไว้แล้ว', csx_toast_back: '↩️ ย้าย {n} กลับไปรอตอบแล้ว',
+      csx_toast_done: '✅ ตรวจ {n} แล้ว · ไปคนถัดไป', csx_toast_copy: '📋 คัดลอกข้อความตอบแล้ว',
+      csx_notice_hold: '⏸️ ย้าย {n} ไปพักไว้ · ไปคนถัดไป',
+      csx_notice_done: '✅ ตรวจ {n} แล้ว · ไปคนถัดไป',
+      csx_notice_back: '↩️ ย้าย {n} กลับไปรอตอบแล้ว',
+      csx_chip_paid: 'โอนแล้ว', csx_chip_unpaid: 'ยังไม่โอน', csx_chip_check: 'ต้องตรวจ',
+      csx_chip_slip: 'สลิป', csx_chip_waitpay: 'จะโอน', csx_chip_return: 'ตีกลับ', csx_chip_exchange: 'เปลี่ยน',
+      csx_chip_refund: 'คืนเงิน', csx_chip_addr: 'ที่อยู่', csx_chip_track: 'เช็คพัสดุ', csx_chip_lost: 'ไม่ได้รับ',
+      csx_chip_stmt: 'ใบสรุปยอด', csx_chip_job: 'สมัครงาน', csx_chip_price: 'ถามราคา', csx_chip_waitreply: 'ต้องตอบ'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -436,10 +500,10 @@
       undo_off: 'This card has nothing to undo',
       del_ok_owner: '🗑️ Deleted — bring it back with ↩️ Undo above', del_ok_staff: '🗑️ Removed from the list — restore it in ⚙️ Settings ↩️',
       cs_t_reply: 'Waiting reply',
-      cs_t_ret: 'Return · exchange · wrong · pickup',
+      cs_t_ret: 'Return·Change', cs_t_ret_full: 'Return · exchange · wrong · pickup',
       cs_t_all: 'All',
       cs_title: '💬 CS check',
-      cs_sub: 'Waiting reply <b>{a}</b> · return·exchange·wrong·pickup <b>{b}</b> · still here today',
+      cs_sub: 'Waiting <b>{a}</b> · On hold <b class="h">{h}</b> · Return·Change <b class="r">{b}</b> · still here today',
       cs_hint: 'Switch with one tap — reply and return·exchange·wrong·pickup in one screen',
       cs_sec_reply: 'Waiting reply',
       ship_t: 'Invoices saved today',
@@ -469,7 +533,39 @@
       w_need: 'needs a check',
       ai_run: '🤖 AI first pass running…',
       ai_ok: '🤖 AI first pass done — check the card badges',
-      ai_skip: 'No AI key — skipped the AI pass and checked what can be checked'
+      ai_skip: 'No AI key — skipped the AI pass and checked what can be checked'      ,
+      /* ── v27 (2026-12-21) ── */
+      cs_t_wait: 'Waiting', cs_t_hold: 'On hold', cs_t_done: 'Done',
+      csx_prev: 'Previous customer', csx_next: 'Next customer',
+      csx_prog: '<b>{i}</b> / {n}<span class="sd">·</span><em class="{cls}">{w}</em>',
+      csx_unit_wait: 'Waiting {n}', csx_unit_hold: 'On hold {n}', csx_unit_done: 'Done {n}',
+      csx_plat: 'Facebook',
+      csx_b_wait: '🔴 Needs reply', csx_b_hold: '⏸️ On hold', csx_b_done: '✅ Done',
+      csx_last: '🕐 {t}', csx_dplus: 'D+{n}',
+      csx_cs_lab: '💬 CS summary',
+      csx_hold_lab: '⏸️ Hold reason', csx_hold_at: 'Held {t}',
+      csx_cap_lab: '📷 Messenger chat capture', csx_zoom_full: 'View full ⤢',
+      csx_zoom_hint: '🔍 Tap to view full size', csx_cap_n: 'All {n} photos', csx_cap_page: '{i} / {n}',
+      csx_cap_none_t: 'No chat capture yet', csx_cap_none_s: 'Open Facebook chat to check the message',
+      csx_cap_alt: 'Facebook chat capture', csx_zoom_aria: 'View full chat capture',
+      csx_z_title: '{n} · Facebook chat capture',
+      csx_b_fb: '💬 Open Facebook chat', csx_b_copy: '📋 Copy suggested reply',
+      csx_btn_hold: '⏸️ Hold', csx_btn_done: '✅ Mark done', csx_btn_back: '↩️ Back to waiting',
+      csx_hs_t: 'Put this on hold?', csx_hs_s: 'Customer: {n} · Keep it here to check again later',
+      csx_hs_c1: 'Waiting for reply', csx_hs_c2: 'After owner check', csx_hs_c3: 'After payment check', csx_hs_c4: 'Check again tomorrow',
+      csx_hs_memo: 'Hold note, one line (optional)', csx_hs_cancel: 'Cancel', csx_hs_ok: '⏸️ Hold',
+      csx_empty_wait_t: '🎉 All waiting CS handled', csx_empty_wait_s: 'Check the On hold tab for items you kept',
+      csx_empty_hold_t: '⏸️ Nothing on hold', csx_empty_hold_s: 'Put things you wait on or check later in ⏸️ Hold',
+      csx_empty_done_t: 'No completed CS yet', csx_empty_done_s: 'Items you mark ✅ Done collect here',
+      csx_toast_hold: '⏸️ Moved {n} to On hold', csx_toast_back: '↩️ {n} is back to Waiting',
+      csx_toast_done: '✅ {n} marked done · next customer', csx_toast_copy: '📋 Suggested reply copied',
+      csx_notice_hold: '⏸️ {n} moved to On hold · next customer',
+      csx_notice_done: '✅ {n} marked done · moved to the next customer',
+      csx_notice_back: '↩️ {n} is back to Waiting',
+      csx_chip_paid: 'Paid', csx_chip_unpaid: 'Unpaid', csx_chip_check: 'Needs check',
+      csx_chip_slip: 'Slip', csx_chip_waitpay: 'Payment due', csx_chip_return: 'Return', csx_chip_exchange: 'Exchange',
+      csx_chip_refund: 'Refund', csx_chip_addr: 'Address', csx_chip_track: 'Track parcel', csx_chip_lost: 'Not received',
+      csx_chip_stmt: 'Statement', csx_chip_job: 'Job inquiry', csx_chip_price: 'Price question', csx_chip_waitreply: 'Needs reply'
     }
   };
   function R(k) {
@@ -496,7 +592,8 @@
   var Q = { cs: '', keep: '', ship: '', rev: '', arch: '' };   /* 🔍 목록 검색어 (v21) */
   var SEL = {};                 /* 🚚 발송 요청 — 체크한 고객 id (v21) */
   var DEL = {};                 /* 🗑️ 삭제 — 한 번 더 누르기를 기다리는 고객 id (v22) */
-  var RTAB = 'all';             /* 💬 CS 확인 탭: reply | ret | all (v21) */
+  var RTAB = 'wait';            /* 💬 CS 확인 탭: wait 답장 대기 | hold 보류 | ret 반송·교환 | done 확인완료 (v27) */
+  var CSX = { cur: { wait: 0, hold: 0, done: 0 }, notice: null, hs: null, zoom: null, page: {}, regFb: '', regMemo: '' };  /* v27 큰화면 CS 보드 상태 */
   var ARPOP = false;            /* 📁 주소 보관함 열림 (v21) */
   var ASEL = {};                /* 📂 주소 보관함 — 체크한 행 key (v24 · 사장 전용) */
   var AOPEN = {};               /* 📄 원본 · 🤖 AI 분석 펼친 행 key (v24 — 보관함 key · 사장 보드 card:종류:id) */
@@ -1164,7 +1261,10 @@
     /* ── 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (v20) ───────────── */
     if (act === 'rcs') {                 /* 💬 CS 확인 타일 → 큰 팝업 열기/닫기 */
       RPOP = !RPOP; RHELP = false; RDONE = false;
-      if (RPOP) { STAB = ''; OTAB = ''; OPEN = {}; }   /* 뒤에는 클린 첫 화면 */
+      if (RPOP) {                        /* 뒤에는 클린 첫 화면 · v27 보드는 답장 대기부터 */
+        STAB = ''; OTAB = ''; OPEN = {};
+        RTAB = 'wait'; CSX.notice = null; CSX.hs = null; CSX.zoom = null;
+      } else { CSX.hs = null; CSX.zoom = null; }
       drRefresh();
       return;
     }
@@ -1197,10 +1297,115 @@
       drRefresh();
       return;
     }
-    /* ── 💬 CS 확인 탭 전환 (v21) ─────────────────────────── */
-    if (act === 'cstab') {
-      RTAB = el.getAttribute('data-tab') || 'all';
-      if (RKINDS.indexOf(RTAB) >= 0) RTAB = 'ret';
+    /* ── 💬 CS 확인 큰화면 보드 (v27) — 탭 · 넘기기 · 보류 · 확인 · 확대 ── */
+    if (act === 'cstab' || act === 'csx-tab') {
+      var tb = el.getAttribute('data-tab') || 'wait';
+      if (tb === 'reply' || tb === 'all') tb = 'wait';
+      RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(tb) >= 0) ? tb : 'wait';
+      CSX.notice = null; CSX.hs = null; CSX.zoom = null; RHELP = false;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-prev' || act === 'csx-next') {
+      if (RTAB === 'ret') return;
+      var cl = csxList(RTAB);
+      if (!cl.length) return;
+      var ci = Number(CSX.cur[RTAB] || 0) || 0;
+      ci = (act === 'csx-next') ? (ci + 1) % cl.length : (ci - 1 + cl.length) % cl.length;
+      CSX.cur[RTAB] = ci; CSX.notice = null; CSX.hs = null; CSX.zoom = null;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-page') {
+      if (!c) return;
+      var pph = csxPhotos(c);
+      if (!pph.length) return;
+      var pd = Number(el.getAttribute('data-d')) || 1;
+      var pi = csxPage(c, pph) + pd;
+      CSX.page[c.id] = ((pi % pph.length) + pph.length) % pph.length;
+      CSX.zoom = null;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-zoom') {
+      if (!c) return;
+      var zph = csxPhotos(c);
+      if (!zph.length) return;
+      CSX.zoom = { id: c.id, page: csxPage(c, zph) };
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-zoom-close') { CSX.zoom = null; drSheetPaint(); return; }
+    if (act === 'csx-zoom-prev' || act === 'csx-zoom-next') {
+      if (!CSX.zoom) return;
+      var zc = drFind(CSX.zoom.id);
+      var zl = zc ? csxPhotos(zc) : [];
+      if (!zl.length) { CSX.zoom = null; drSheetPaint(); return; }
+      var zi = Number(CSX.zoom.page) || 0;
+      zi += (act === 'csx-zoom-next') ? 1 : -1;
+      CSX.zoom.page = ((zi % zl.length) + zl.length) % zl.length;
+      CSX.page[CSX.zoom.id] = CSX.zoom.page;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-hold-open') {
+      if (!c) return;
+      CSX.hs = { id: c.id, pick: 0, memo: '' };
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-hold-cancel') { CSX.hs = null; drSheetPaint(); return; }
+    if (act === 'csx-hold-pick') {
+      if (!CSX.hs) return;
+      var mi0 = $('dRHsMemo'); if (mi0) CSX.hs.memo = mi0.value || '';
+      CSX.hs.pick = Number(el.getAttribute('data-i')) || 0;
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-hold-ok') {
+      var hso = CSX.hs;
+      if (!hso) return;
+      var hc = drFind(hso.id);
+      if (!hc) { CSX.hs = null; drSheetPaint(); return; }
+      var reasons = [R('csx_hs_c1'), R('csx_hs_c2'), R('csx_hs_c3'), R('csx_hs_c4')];
+      var hreason = reasons[hso.pick] || reasons[0];
+      var mi1 = $('dRHsMemo');
+      var hmemo = mi1 ? String(mi1.value || '').trim() : String(hso.memo || '').trim();
+      var hname = csxName(hc);
+      CSX.hs = null; CSX.zoom = null;
+      CSX.notice = { cls: 'hold', text: R('csx_notice_hold').replace('{n}', hname) };
+      toast(R('csx_toast_hold').replace('{n}', hname));
+      drSnap(hc, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      drSave(hc.id, { csHold: true, csHoldReason: hreason, csHoldNote: hmemo, csHoldAt: nowISO() });
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-done') {
+      if (!c) return;
+      var dn = csxName(c);
+      CSX.hs = null; CSX.zoom = null;
+      CSX.notice = { cls: '', text: R('csx_notice_done').replace('{n}', dn) };
+      toast(R('csx_toast_done').replace('{n}', dn));
+      drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      CSX.page[c.id] = 0;
+      drSave(c.id, { cs: 'done', csDoneAt: nowISO(), csHold: false, csHoldAt: null, csHoldReason: '', csHoldNote: '' });
+      drSheetPaint();
+      return;
+    }
+    if (act === 'csx-back') {
+      if (!c) return;
+      var bn = csxName(c), fromTab = RTAB;
+      CSX.hs = null; CSX.zoom = null;
+      CSX.notice = { cls: '', text: R('csx_notice_back').replace('{n}', bn) };
+      toast(R('csx_toast_back').replace('{n}', bn));
+      drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      drSave(c.id, { cs: 'todo', csDoneAt: null, csHold: false, csHoldAt: null, csHoldReason: '', csHoldNote: '' });
+      if (fromTab === 'done' || fromTab === 'hold') {
+        RTAB = 'wait';
+        var wl = csxWaitList(), wx = -1;
+        for (var wi = 0; wi < wl.length; wi++) if (wl[wi].id === c.id) { wx = wi; break; }
+        CSX.cur.wait = wx >= 0 ? wx : 0;
+      }
       drSheetPaint();
       return;
     }
@@ -1356,7 +1561,9 @@
     var NOID = {
       back: 1, sub: 1, oview: 1, cj: 1, 'close-day': 1, gear: 1, lock: 1,
       day: 1, restore: 1, zoom: 1, 'clear-pend': 1, 'clear-slip': 1,
-      bclose: 1, cstab: 1, selall: 1, xsel: 1, arch: 1, archclose: 1
+      bclose: 1, cstab: 1, selall: 1, xsel: 1, arch: 1, archclose: 1,
+      'csx-tab': 1, 'csx-prev': 1, 'csx-next': 1, 'csx-zoom-close': 1, 'csx-zoom-prev': 1, 'csx-zoom-next': 1,
+      'csx-hold-cancel': 1, 'csx-hold-ok': 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -1399,8 +1606,9 @@
       drReplyRemember(c.id, txt);
       var lab = el.querySelector('.t');
       var oldLab = lab ? lab.textContent : '';
+      var csxBtn = !!(el.classList && el.classList.contains('csx-qbtn'));
       drCopyText(txt).then(function (ok) {
-        toast(ok ? R('copy_ok') : R('copy_bad'));
+        toast(ok ? (csxBtn ? R('csx_toast_copy') : R('copy_ok')) : R('copy_bad'));
         if (!ok) return;
         el.classList.add('done');
         if (lab) lab.textContent = R('b_copy_done');
@@ -1721,6 +1929,7 @@
     if (!rPut(id, rec)) return;
     RTYPE = kind;
     rPend = [];
+    CSX.regFb = ''; CSX.regMemo = '';
     if ($('dRFb')) $('dRFb').value = '';
     if ($('dRMemo')) $('dRMemo').value = '';
     rPaintPend();
@@ -1747,6 +1956,7 @@
       return '<img src="' + drEsc(p.thumb || p.src) + '" alt="" data-act="zoom" data-src="' + drEsc(p.src) + '" />';
     }).join('') + (rPend.length ? '<button type="button" class="r-clear" data-act="rclear">✕ ' +
       L3('비우기', 'ล้าง', 'Clear') + '</button>' : '');
+    drPendSave();       /* v27 — 반송 빠른등록 사진도 임시저장 */
   }
 
   /* 📦 재발송 송장 넣기 (사장) — 이 고객을 👀 사장 확인/송장 대상 목록에 복제 */
@@ -1777,17 +1987,285 @@
   /* ── 그리기 ─────────────────────────────────────────────── */
   function rCloseSheet() {
     RPOP = false; RHELP = false; RDONE = false;
+    CSX.hs = null; CSX.zoom = null; CSX.notice = null;
     drSheetPaint();
     drRefresh();
   }
-  /* 💬 CS 확인 탭 3개 (v21) — 답장 대기 · 반송·교환·오배송·수거 · 전체 */
+  /* ═══════════════════════════════════════════════════════════════════════
+     v27 (2026-12-21) — 💬 CS 확인 '한 명씩 크게 보는 보드'
+     · 지원님 승인 시안(`work/_dd_v26_cs_preview/`) 그대로:
+       머리(제목·요약·4개 상태 필터) → 진행 줄 ◀ n / N명 ▶ → 1명 큰 카드 → 하단 큰 버튼 → 해결법 줄.
+     · 새 저장 키 없음 — 기존 fbcs_cs_* 문서에 필드만 더한다:
+         csHold(true) · csHoldReason · csHoldNote · csHoldAt
+       (cs 값은 건드리지 않으므로 타일 배지 drCsN·기존 집계에는 그대로 남는다)
+     · 기존 cs:'doing' 은 '답장 대기' 로 보인다.
+     · 대화 캡처 = CS 사진(photos/csPhotos 중 kind:'cs' 우선, 없으면 전체 사진) 첫 장을 크게,
+       여러 장이면 1/N 넘기기 · 탭하면 전체 화면 확대(#dRCsZoom).
+     ═══════════════════════════════════════════════════════════════════════ */
+  function csxName(c) { return String(c.fb || c.name || '').trim() || R('no_name'); }
+  function csxTs(s) { var t = new Date(s || '').getTime(); return isNaN(t) ? 0 : t; }
+  function csxWaitList() {     /* 오래 기다린 순 */
+    return drReplyCs().filter(function (c) { return !c.csHold; }).slice().sort(function (a, b) {
+      return csxTs(a.csAt || a.addedAt) - csxTs(b.csAt || b.addedAt);
+    });
+  }
+  function csxHoldList() {     /* 먼저 보류한 순 */
+    return drReplyCs().filter(function (c) { return !!c.csHold; }).slice().sort(function (a, b) {
+      return csxTs(a.csHoldAt || a.csAt) - csxTs(b.csHoldAt || b.csAt);
+    });
+  }
+  function csxDoneList() {     /* 최근 확인한 순 */
+    var out = csRecords().filter(function (c) { return c.cs === 'done' && !c.rkind; });
+    return out.slice().sort(function (a, b) {
+      return csxTs(b.csDoneAt || b.csAt) - csxTs(a.csDoneAt || a.csAt);
+    });
+  }
+  function csxList(tab) {
+    return tab === 'hold' ? csxHoldList() : (tab === 'done' ? csxDoneList() : csxWaitList());
+  }
+  function csxAge(c) {          /* D+n — 날짜 기준 (당일이면 0) */
+    var d0 = new Date(c.csAt || c.addedAt || c.holdAt || '');
+    if (isNaN(d0.getTime())) return 0;
+    var n = new Date();
+    var t1 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+    var t0 = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()).getTime();
+    return Math.max(0, Math.round((t1 - t0) / 86400000));
+  }
+  function csxAt(s) {
+    var d = new Date(s || '');
+    if (isNaN(d.getTime())) return '';
+    try { if (typeof shortTime === 'function') return shortTime(s); } catch (e) {}
+    function p(n) { return ('0' + n).slice(-2); }
+    return p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function csxPhotos(c) {       /* CS 대화 캡처 — kind:'cs' 사진을 먼저, 없으면 카드의 전체 사진 */
+    var all = drPhotos(c);
+    var cs = all.filter(function (p) { return p.kind === 'cs'; });
+    return cs.length ? cs : all;
+  }
+  function csxPage(c, ph) {
+    var n = ph.length;
+    if (!n) return 0;
+    var i = Number(CSX.page[c.id] || 0);
+    if (!isFinite(i)) i = 0;
+    i = ((Math.round(i) % n) + n) % n;
+    CSX.page[c.id] = i;
+    return i;
+  }
+  /* CS 내용 정리 — issue(태국어 + 한국어 뜻) · raw(원문) · note(메모)를
+     한국어 한 줄 요약 / 태국어 원문 으로 나눈다 (데이터는 그대로, 새로 만들지 않는다). */
+  function csxSplit(c) {
+    var issue = String(c.issue || '').trim();
+    var raw = String(c.raw || '').replace(/\r/g, '').trim();
+    var note = String(c.note || '').trim();
+    function hasThai(s) { return /[\u0E00-\u0E7F]/.test(s); }
+    function hasKo(s) { return /[\uAC00-\uD7A3]/.test(s); }
+    var ko = '', th = issue;
+    if (hasThai(issue)) {
+      var kos = [];
+      th = issue.replace(/\(([^()]*)\)/g, function (all, inner) {
+        if (hasKo(inner) && !hasThai(inner)) { kos.push(inner.trim()); return ' '; }
+        return all;
+      });
+      if (hasKo(th)) th = th.replace(/\s*[—–-]\s*[^—–-]*[\uAC00-\uD7A3][^—–-]*$/, '');
+      th = th.replace(/\s{2,}/g, ' ').replace(/\s+([—–·,])/g, ' $1').trim();
+      ko = kos.join(' · ');
+    } else if (hasKo(issue)) {
+      ko = issue; th = '';
+    }
+    if (!ko) ko = (note && hasKo(note)) ? note : (hasKo(issue) ? issue : (note || issue || String(c.fb || '')));
+    if (!th) {           /* 태국어 원문 — raw 첫 태국어 줄 */
+      var lines = raw.split(/\n|→/).map(function (x) {
+        return x.replace(/^\s*\[원문\]\s*/, '').replace(/^\s*—\s*/, '').trim();
+      }).filter(function (x) { return hasThai(x); });
+      if (lines.length) th = lines[0];
+    }
+    return { ko: ko, th: th };
+  }
+  function csxChips(c) {
+    var out = [], text = [c.issue, c.raw, c.note].join(' ');
+    var amt = Number(c.amount);
+    var paid = c.paid, ps = String(paid === null || paid === undefined ? '' : paid);
+    var isPaid = (paid === true) || /입금\s*확인|paid|โอนแล้ว/i.test(ps);
+    var isUnpaid = (paid === false) || /미입금|unpaid|ยังไม่โอน/i.test(ps);
+    var money = (isFinite(amt) && amt > 0) ? won(amt) : '';
+    if (isPaid) out.push(['gold', '✅ ' + R('csx_chip_paid') + (money ? ' ' + money : '')]);
+    else if (isUnpaid) out.push(['coral', '⛔ ' + R('csx_chip_unpaid') + (money ? ' ' + money : '')]);
+    else if (money) out.push(['coral', '💰 ' + money]);
+    else if (/확인\s*필요/.test(ps)) out.push(['gold', '❓ ' + R('csx_chip_check')]);
+    var rules = [
+      [/ตีกลับ|반송/, 'coral', '🔄', 'csx_chip_return'],
+      [/คืนเงิน|환불|คืนยอด/, 'coral', '↩️', 'csx_chip_refund'],
+      [/ไม่ได้รับ|분실|미수령/, 'coral', '📦', 'csx_chip_lost'],
+      [/เปลี่ยน|교환/, 'gold', '🔁', 'csx_chip_exchange'],
+      [/สลิป|슬립/, 'gold', '🧾', 'csx_chip_slip'],
+      [/นัดโอน|จะโอน|입금\s*예정|송금\s*예정/, 'gold', '⏳', 'csx_chip_waitpay'],
+      [/พัสดุ|운송장|송장|สถานะ/, 'gold', '🔎', 'csx_chip_track'],
+      [/ใบสรุปยอด|정산서/, 'gold', '🧾', 'csx_chip_stmt'],
+      [/สมัครงาน|구직|직원\s*뽑|รับพนักงาน/, 'gold', '🙋', 'csx_chip_job'],
+      [/ราคา|가격/, 'gold', '🏷️', 'csx_chip_price'],
+      [/ที่อยู่|주소/, 'gold', '📍', 'csx_chip_addr']
+    ];
+    for (var i = 0; i < rules.length && out.length < 3; i++) {
+      if (!rules[i][0].test(text)) continue;
+      var lab = R(rules[i][3]);
+      var dup = false;
+      out.forEach(function (x) { if (x[1].indexOf(lab) >= 0) dup = true; });
+      if (dup) continue;
+      out.push([rules[i][1], rules[i][2] + ' ' + lab]);
+    }
+    if (!out.length) out.push(['coral', '💬 ' + R('csx_chip_waitreply')]);
+    return out.slice(0, 3);
+  }
   function rTabs() {
-    var rn = drReplyCs().length, tn = rOpenList().length;
-    var items = [['reply', R('cs_t_reply'), rn], ['ret', R('cs_t_ret'), tn], ['all', R('cs_t_all'), rn + tn]];
-    return items.map(function (t) {
-      return '<button type="button" class="r-tab' + (RTAB === t[0] ? ' on' : '') + '" data-act="cstab" data-tab="' + t[0] + '">' +
-        '<span>' + drEsc(t[1]) + '</span><b>' + t[2] + '</b></button>';
+    var w = csxWaitList().length, h = csxHoldList().length, t = rOpenList().length, d = csxDoneList().length;
+    var items = [['wait', R('cs_t_wait'), w], ['hold', R('cs_t_hold'), h], ['ret', R('cs_t_ret'), t], ['done', R('cs_t_done'), d]];
+    return items.map(function (x) {
+      return '<button type="button" role="tab" class="csx-tab' + (RTAB === x[0] ? ' on' : '') + '" data-act="csx-tab" data-tab="' + x[0] +
+        '" aria-selected="' + (RTAB === x[0] ? 'true' : 'false') + '"><span>' + drEsc(x[1]) + '</span><b>' + x[2] + '</b></button>';
     }).join('');
+  }
+  function csxProgHtml(tab, i, n, one) {
+    var unit = tab === 'hold' ? 'csx_unit_hold' : (tab === 'done' ? 'csx_unit_done' : 'csx_unit_wait');
+    var cls = tab === 'hold' ? 'h' : (tab === 'done' ? 'd' : 'w');
+    var w = R(unit).replace('{n}', String(n));
+    return '<button type="button" class="csx-pa" data-act="csx-prev" aria-label="' + drEsc(R('csx_prev')) + '"' + (one ? ' disabled' : '') + '>◀</button>' +
+      '<div class="csx-ptxt">' + R('csx_prog').replace('{i}', String(i + 1)).replace('{n}', String(n)).replace('{w}', drEsc(w)).replace('{cls}', cls) + '</div>' +
+      '<button type="button" class="csx-pa" data-act="csx-next" aria-label="' + drEsc(R('csx_next')) + '"' + (one ? ' disabled' : '') + '>▶</button>';
+  }
+  function csxCardHtml(c, mode) {
+    var id = drEsc(c.id);
+    var name = csxName(c);
+    var nk = name.length >= 24 ? ' long' : (name.length >= 18 ? ' mid' : '');
+    var bcls = mode === 'hold' ? 'hold' : (mode === 'done' ? 'done' : 'wait');
+    var btxt = R(mode === 'hold' ? 'csx_b_hold' : (mode === 'done' ? 'csx_b_done' : 'csx_b_wait'));
+    var dcls = mode === 'hold' ? ' class="holdc"' : (mode === 'done' ? ' class="donec"' : '');
+    var at = csxAt(c.csAt || c.addedAt || c.holdAt);
+    var h = '<div class="csx-card ' + bcls + '" data-id="' + id + '" data-mode="' + mode + '">' +
+      '<div class="csx-who"><span class="csx-plat">' + drEsc(R('csx_plat')) + '</span>' +
+      '<b class="csx-nick' + nk + '">' + drEsc(name) + '</b></div>' +
+      '<div class="csx-whosub"><span class="csx-badge ' + bcls + '">' + drEsc(btxt) + '</span>' +
+      '<span class="csx-last">' + drEsc(R('csx_last').replace('{t}', at)) + (at ? ' · ' : '') +
+      '<b' + dcls + '>' + drEsc(R('csx_dplus').replace('{n}', String(csxAge(c)))) + '</b></span></div>';
+    if (mode === 'hold') {
+      var reason = String(c.csHoldReason || '').trim() || R('csx_hs_c1');
+      var memo = String(c.csHoldNote || '').trim();
+      h += '<div class="csx-holdbar"><div class="csx-hb1"><b>' + R('csx_hold_lab') + '</b>' +
+        '<span class="rsn">' + drEsc(reason) + '</span>' +
+        '<span class="at">' + drEsc(R('csx_hold_at').replace('{t}', csxAt(c.csHoldAt || c.csAt))) + '</span></div>' +
+        (memo ? '<div class="csx-hb2">📝 ' + drEsc(memo) + '</div>' : '') + '</div>';
+    }
+    var sp = csxSplit(c);
+    var chips = csxChips(c);
+    h += '<div class="csx-csbox"><div class="csx-cslab">' + R('csx_cs_lab') + '</div>' +
+      '<div class="csx-chips">' + chips.map(function (x) {
+        return '<span class="csx-chip ' + x[0] + '">' + drEsc(x[1]) + '</span>';
+      }).join('') + '</div>' +
+      '<div class="csx-csmain">' + drEsc(sp.ko) + '</div>' +
+      (sp.th ? '<div class="csx-csth">' + drEsc(sp.th) + '</div>' : '') + '</div>';
+    h += '<div class="csx-quick">' +
+      '<button type="button" class="csx-qbtn fb" data-act="fb" data-id="' + id + '"><span class="t">' + R('csx_b_fb') + '</span></button>' +
+      '<button type="button" class="csx-qbtn cp" data-act="copy" data-id="' + id + '"><span class="t">' + R('csx_b_copy') + '</span></button></div>';
+    var ph = csxPhotos(c);
+    if (ph.length) {
+      var pg = csxPage(c, ph);
+      h += '<div class="csx-caphead"><span class="l">' + R('csx_cap_lab') + '</span><span class="r">' + R('csx_zoom_full') + '</span></div>' +
+        '<div class="csx-capframe" id="csxCap" role="button" tabindex="0" data-act="csx-zoom" data-id="' + id + '" aria-label="' + drEsc(R('csx_zoom_aria')) + '">' +
+        '<img src="' + drEsc(ph[pg].src) + '" alt="' + drEsc(name + ' ' + R('csx_cap_alt')) + '" />' +
+        (ph.length > 1 ?
+          '<span class="csx-capn">' + drEsc(R('csx_cap_page').replace('{i}', String(pg + 1)).replace('{n}', String(ph.length))) + '</span>' +
+          '<button type="button" class="csx-pg prev" data-act="csx-page" data-id="' + id + '" data-d="-1" aria-label="' + drEsc(R('csx_prev')) + '">‹</button>' +
+          '<button type="button" class="csx-pg next" data-act="csx-page" data-id="' + id + '" data-d="1" aria-label="' + drEsc(R('csx_next')) + '">›</button>' : '') +
+        '<div class="csx-capfade"><span>' + drEsc(R('csx_zoom_hint')) + '</span><span class="ct">' + drEsc(R('csx_cap_n').replace('{n}', String(ph.length))) + '</span></div></div>';
+    } else {
+      h += '<div class="csx-caphead"><span class="l">' + R('csx_cap_lab') + '</span></div>' +
+        '<div class="csx-capframe nocap"><div class="csx-capnone"><span class="cn-ic">📷</span>' +
+        '<b>' + drEsc(R('csx_cap_none_t')) + '</b><span>' + drEsc(R('csx_cap_none_s')) + '</span></div></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function csxBarHtml(mode, c) {
+    var id = drEsc(c.id);
+    if (mode === 'wait') {
+      return '<button type="button" class="csx-sbtn holdb" id="csxHoldBtn" data-act="csx-hold-open" data-id="' + id + '">' + R('csx_btn_hold') + '</button>' +
+        '<button type="button" class="csx-sbtn doneb" id="csxDoneBtn" data-act="csx-done" data-id="' + id + '">' + R('csx_btn_done') + '</button>';
+    }
+    if (mode === 'hold') {
+      return '<button type="button" class="csx-sbtn backb" id="csxBackBtn" data-act="csx-back" data-id="' + id + '">' + R('csx_btn_back') + '</button>' +
+        '<button type="button" class="csx-sbtn doneb" id="csxDoneBtn" data-act="csx-done" data-id="' + id + '">' + R('csx_btn_done') + '</button>';
+    }
+    return '<button type="button" class="csx-sbtn backfull" id="csxBackBtn" data-act="csx-back" data-id="' + id + '">' + R('csx_btn_back') + '</button>';
+  }
+  function csxEmptyHtml(mode) {
+    var k = mode === 'hold' ? 'hold' : (mode === 'done' ? 'done' : 'wait');
+    var big = k === 'hold' ? '⏸️' : (k === 'done' ? '✅' : '🎉');
+    return '<div class="csx-card empty"><div class="csx-emptybox"><div class="big">' + big + '</div>' +
+      '<b>' + drEsc(R('csx_empty_' + k + '_t')) + '</b><span>' + drEsc(R('csx_empty_' + k + '_s')) + '</span></div></div>';
+  }
+  function csxRegBoxHtml() {
+    return '<div class="r-reg' + (RREG ? ' open' : '') + '" id="dRRegBox">' +
+      '<button type="button" class="r-reg-h" data-act="rregopen">' +
+        '<span>' + R('r_reg_open') + '</span><em id="dRType">' + drEsc(rKindLabel(RTYPE)) + '</em></button>' +
+      '<div class="r-reg-b">' +
+        '<div class="r-reg-row">' +
+          '<button type="button" class="r-shot" data-act="rpick">📷<i>' + R('r_reg_photo') + '</i></button>' +
+          '<label class="r-f2"><span>' + R('r_reg_fb') + '</span>' +
+          '<input id="dRFb" type="text" autocomplete="off" spellcheck="false" value="' + drEsc(CSX.regFb || '') + '" /></label>' +
+        '</div>' +
+        '<div class="r-reg-row">' +
+          '<input id="dRMemo" class="r-memo" type="text" autocomplete="off" value="' + drEsc(CSX.regMemo || '') + '" placeholder="' + drEsc(R('r_reg_memo')) + '" />' +
+          '<button type="button" class="r-add" data-act="radd">' + R('r_reg_add') + '</button>' +
+        '</div>' +
+        '<div class="r-shots" id="dRShots"></div>' +
+        '<input type="file" id="dRFile" accept="image/*" multiple style="display:none" />' +
+      '</div></div>';
+  }
+  function csxRetStageHtml() {
+    return '<div class="csx-ret">' +
+      '<div class="r-keep" id="dRKeep">' + R('r_keep') + '</div>' +
+      '<div class="r-counts" id="dRCounts">' + rCounts() + '</div>' +
+      '<div id="dRTools"><div id="dRHead">' + rRetHead() + '</div>' +
+      '<div class="r-filters" id="dRFilters">' + rFilters() + '</div>' +
+      csxRegBoxHtml() + '</div>' +
+      '<div id="dRList">' + rRetSection() + '</div>' +
+      '</div>';
+  }
+  function paintCsxHoldSheet() {
+    var box = $('dRHs'); if (!box) return;
+    if (!CSX.hs) { box.hidden = true; box.innerHTML = ''; return; }
+    var c = drFind(CSX.hs.id);
+    if (!c) { CSX.hs = null; box.hidden = true; box.innerHTML = ''; return; }
+    var chips = [R('csx_hs_c1'), R('csx_hs_c2'), R('csx_hs_c3'), R('csx_hs_c4')];
+    box.hidden = false;
+    box.innerHTML = '<div class="csx-hs" role="dialog" aria-modal="true" aria-labelledby="csxHsTitle">' +
+      '<h3 id="csxHsTitle">' + R('csx_hs_t') + '</h3>' +
+      '<p class="csx-hs-s">' + drEsc(R('csx_hs_s').replace('{n}', csxName(c))) + '</p>' +
+      '<div class="csx-hs-chips">' + chips.map(function (x, k) {
+        return '<button type="button" class="csx-hs-chip' + (CSX.hs.pick === k ? ' on' : '') + '" data-act="csx-hold-pick" data-i="' + k + '">' + drEsc(x) + '</button>';
+      }).join('') + '</div>' +
+      '<input class="csx-hs-in" id="dRHsMemo" type="text" autocomplete="off" placeholder="' + drEsc(R('csx_hs_memo')) + '" value="' + drEsc(CSX.hs.memo || '') + '" />' +
+      '<div class="csx-hs-btns"><button type="button" class="csx-sbtn csx-hs-cancel" data-act="csx-hold-cancel">' + R('csx_hs_cancel') + '</button>' +
+      '<button type="button" class="csx-sbtn csx-hs-ok" data-act="csx-hold-ok">' + R('csx_hs_ok') + '</button></div></div>';
+  }
+  function paintCsxZoom() {
+    var root = $('ddRole');
+    var z = $('dRCsZoom');
+    if (!root) return;
+    if (!RPOP || !CSX.zoom) { if (z && z.parentNode) z.parentNode.removeChild(z); return; }
+    var c = drFind(CSX.zoom.id);
+    var ph = c ? csxPhotos(c) : [];
+    if (!c || !ph.length) { CSX.zoom = null; if (z && z.parentNode) z.parentNode.removeChild(z); return; }
+    if (!z) { z = document.createElement('div'); z.id = 'dRCsZoom'; z.className = 'csx-zoom'; root.appendChild(z); }
+    var n = ph.length;
+    var pg = ((Math.round(Number(CSX.zoom.page) || 0) % n) + n) % n;
+    CSX.zoom.page = pg; CSX.page[c.id] = pg;
+    z.innerHTML = '<div class="csx-zm-top"><button type="button" class="csx-zm-x" data-act="csx-zoom-close" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button>' +
+      '<div class="csx-zm-title">' + drEsc(R('csx_z_title').replace('{n}', csxName(c))) + '</div>' +
+      '<div class="csx-zm-cnt">' + drEsc(R('csx_cap_page').replace('{i}', String(pg + 1)).replace('{n}', String(n))) + '</div></div>' +
+      '<div class="csx-zm-body"><img src="' + drEsc(ph[pg].src) + '" alt="' + drEsc(csxName(c) + ' ' + R('csx_cap_alt')) + '" /></div>' +
+      (n > 1 ? '<button type="button" class="csx-zm-nav prev" data-act="csx-zoom-prev" aria-label="' + drEsc(R('csx_prev')) + '">‹</button>' +
+        '<button type="button" class="csx-zm-nav next" data-act="csx-zoom-next" aria-label="' + drEsc(R('csx_next')) + '">›</button>' : '');
   }
   function drSheetPaint() {
     var root = $('ddRole');
@@ -1795,39 +2273,52 @@
     var cur = $('dRScrim');
     if (!RPOP) {
       if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      var zz = $('dRCsZoom'); if (zz && zz.parentNode) zz.parentNode.removeChild(zz);
       try { document.body.classList.remove('dd-sheet-on'); } catch (e) {}
       return;
     }
     if (!cur || cur.parentNode !== root) { drSheetOpen(); return; }
-    /* 머리·탭·목록만 다시 그린다 — 등록 칸에 치던 글자는 남긴다 */
+    if (['wait', 'hold', 'ret', 'done'].indexOf(RTAB) < 0) RTAB = 'wait';
     var sub = $('dRSub');
-    if (sub) sub.innerHTML = R('cs_sub').replace('{a}', drReplyCs().length).replace('{b}', rOpenList().length);
+    if (sub) sub.innerHTML = R('cs_sub').replace('{a}', String(csxWaitList().length)).replace('{h}', String(csxHoldList().length)).replace('{b}', String(rOpenList().length));
     var tabs = $('dRTabs'); if (tabs) tabs.innerHTML = rTabs();
-    var cnt = $('dRCounts'); if (cnt) cnt.innerHTML = rCounts();
-    var fl = $('dRFilters'); if (fl) fl.innerHTML = rFilters();
-    var rh = $('dRHead'); if (rh) rh.innerHTML = (RTAB === 'all') ? rRetHead() : '';
-    var rep = $('dRReply');
-    if (rep) rep.innerHTML = (RTAB === 'reply' || RTAB === 'all') ? rReplySection() : '';
-    var ls = $('dRList'); if (ls) ls.innerHTML = (RTAB === 'ret' || RTAB === 'all') ? rRetSection() : '';
-    var ty = $('dRType'); if (ty) ty.textContent = rKindLabel(RTYPE);
-    var hp = $('dRHelp'); if (hp) hp.className = 'r-help' + (RHELP ? ' open' : '');
-    var rg = $('dRRegBox'); if (rg) rg.className = 'r-reg' + (RREG ? ' open' : '');
-    rLayout();
-  }
-  /* 탭에 따라 보이는 칸을 정한다 (답장 탭에서는 반송 도구를 감춘다) */
-  function rLayout() {
-    var ret = (RTAB === 'ret' || RTAB === 'all');
-    var retOnly = (RTAB === 'ret');
-    function show(id, on) {
-      var el = $(id);
-      if (el) el.hidden = !on;
+    var prog = $('dRProg'), notice = $('dRNotice'), stage = $('dRStage'), bar = $('dRBar');
+    if (RTAB === 'ret') {
+      if (prog) prog.hidden = true;
+      if (bar) bar.innerHTML = '';
+      if (notice) notice.hidden = true;
+      if (stage) { stage.className = 'csx-stage retmode'; stage.innerHTML = csxRetStageHtml(); }
+    } else {
+      if (stage) stage.className = 'csx-stage';
+      var list = csxList(RTAB);
+      if (!list.length) {
+        CSX.notice = null;
+        if (prog) prog.hidden = true;
+        if (bar) bar.innerHTML = '';
+        if (notice) notice.hidden = true;
+        if (stage) stage.innerHTML = csxEmptyHtml(RTAB);
+      } else {
+        var i = Number(CSX.cur[RTAB] || 0) || 0;
+        if (i >= list.length) i = 0;
+        if (i < 0) i = list.length - 1;
+        CSX.cur[RTAB] = i;
+        var c = list[i];
+        if (prog) { prog.hidden = false; prog.innerHTML = csxProgHtml(RTAB, i, list.length, list.length <= 1); }
+        if (notice) {
+          if (CSX.notice) {
+            notice.hidden = false;
+            notice.className = 'csx-notice' + (CSX.notice.cls ? ' ' + CSX.notice.cls : '');
+            notice.textContent = CSX.notice.text;
+          } else { notice.hidden = true; notice.textContent = ''; }
+        }
+        if (stage) stage.innerHTML = csxCardHtml(c, RTAB);
+        if (bar) bar.innerHTML = csxBarHtml(RTAB, c);
+      }
     }
-    show('dRKeep', retOnly);
-    show('dRCounts', retOnly);
-    show('dRTools', ret);
-    show('dRHint', !retOnly);
-    var hp = $('dRHelp');
-    if (hp) hp.style.display = ret ? '' : 'none';
+    var hp = $('dRHelp'); if (hp) hp.className = 'r-help' + (RHELP ? ' open' : '');
+    paintCsxHoldSheet();
+    paintCsxZoom();
+    rPaintPend();
   }
   function drSheetOpen() {
     var root = $('ddRole');
@@ -1838,57 +2329,28 @@
     wrap.className = 'd-scrim';
     wrap.id = 'dRScrim';
     wrap.innerHTML =
-      '<section class="d-sheet d-csheet" role="dialog" aria-modal="true" aria-label="' + drEsc(R('cs_title')) + '">' +
-        '<div class="r-h">' +
-          '<div class="r-top"><div class="r-t">' +
-            '<span class="r-title">' + R('cs_title') + '</span>' +
-            '<span class="r-sub" id="dRSub"></span>' +
+      '<section class="d-sheet d-csheet csx" role="dialog" aria-modal="true" aria-label="' + drEsc(R('cs_title')) + '">' +
+        '<div class="csx-h">' +
+          '<div class="csx-top"><div class="csx-t">' +
+            '<span class="csx-title">' + R('cs_title') + '</span>' +
+            '<span class="csx-sub" id="dRSub"></span>' +
           '</div><button type="button" class="r-x" data-act="rclose" aria-label="' + drEsc(L3('닫기', 'ปิด', 'Close')) + '">✕</button></div>' +
-          '<div class="r-tabs" id="dRTabs"></div>' +
+          '<div class="csx-tabs" id="dRTabs" role="tablist"></div>' +
         '</div>' +
-        '<div class="r-b">' +
-          '<p class="r-hint" id="dRHint">' + R('cs_hint') + '</p>' +
-          '<div class="r-keep" id="dRKeep">' + R('r_keep') + '</div>' +
-          '<div id="dRReply"></div>' +
-          '<div class="r-counts" id="dRCounts"></div>' +
-          '<div id="dRTools"><div id="dRHead"></div><div class="r-filters" id="dRFilters"></div>' +
-          '<div class="r-reg" id="dRRegBox">' +
-            '<button type="button" class="r-reg-h" data-act="rregopen">' +
-              '<span>' + R('r_reg_open') + '</span><em id="dRType"></em></button>' +
-            '<div class="r-reg-b">' +
-              '<div class="r-reg-row">' +
-                '<button type="button" class="r-shot" data-act="rpick">📷<i>' + R('r_reg_photo') + '</i></button>' +
-                '<label class="r-f2"><span>' + R('r_reg_fb') + '</span>' +
-                '<input id="dRFb" type="text" autocomplete="off" spellcheck="false" /></label>' +
-              '</div>' +
-              '<div class="r-reg-row">' +
-                '<input id="dRMemo" class="r-memo" type="text" autocomplete="off" placeholder="' + drEsc(R('r_reg_memo')) + '" />' +
-                '<button type="button" class="r-add" data-act="radd">' + R('r_reg_add') + '</button>' +
-              '</div>' +
-              '<div class="r-shots" id="dRShots"></div>' +
-              '<input type="file" id="dRFile" accept="image/*" multiple style="display:none" />' +
-            '</div>' +
-          '</div></div>' +
-          '<div id="dRList"></div>' +
-        '</div>' +
+        '<div class="csx-prog" id="dRProg"></div>' +
+        '<div class="csx-notice" id="dRNotice" hidden></div>' +
+        '<div class="csx-stage" id="dRStage"></div>' +
+        '<div class="csx-bar" id="dRBar"></div>' +
         rHelpHtml() +
+        '<div class="csx-hs-scrim" id="dRHs" hidden></div>' +
       '</section>';
     root.appendChild(wrap);
     try { document.body.classList.add('dd-sheet-on'); } catch (e) {}
-    wrap.addEventListener('click', function (ev) { if (ev.target === wrap) rCloseSheet(); });
-    var file = $('dRFile');
-    if (file) file.addEventListener('change', function () { rAddPhotos(file.files); file.value = ''; });
-    var sh = wrap.querySelector('.d-sheet');
-    if (sh) sh.addEventListener('change', function (ev) {
-      var tg = ev.target;
-      var cid = tg && tg.getAttribute ? tg.getAttribute('data-claim') : null;
-      if (cid) {
-        drSave(cid, { claim: String(tg.value || '').trim() });
-        toast(R('r_claim_ok'));
-      }
+    wrap.addEventListener('click', function (ev) {
+      if (ev.target === wrap) rCloseSheet();
+      else if (ev.target && ev.target.id === 'dRHs') { CSX.hs = null; drSheetPaint(); }
     });
     drSheetPaint();
-    rPaintPend();
   }
 
   function rCounts() {
@@ -1930,7 +2392,7 @@
 
   /* 반송·교환·오배송·수거 — 중요 먼저 · 보통 · 해결됨 */
   function rRetHead() {
-    return '<div class="r-sechead"><b>🚨 ' + R('cs_t_ret') + '</b><em>' + rOpenList().length + '</em>' +
+    return '<div class="r-sechead"><b>🚨 ' + R('cs_t_ret_full') + '</b><em>' + rOpenList().length + '</em>' +
       '<span>' + R('r_note') + '</span></div>';
   }
   function rRetSection() {
@@ -2024,12 +2486,29 @@
       '</div></div>';
   }
 
-  /* Esc 로 큰 팝업 닫기 (확대 사진이 열려 있으면 사진이 먼저 닫힌다) */
+  /* Esc 로 큰 팝업 닫기 (확대 사진 → 보류 시트 → 해결법 → 팝업 순서 · v27) */
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
     var z = $('zoom');
     if (z && z.classList.contains('open')) return;
-    if (RPOP) rCloseSheet();
+    if (!RPOP) return;
+    if (CSX.zoom) { CSX.zoom = null; drSheetPaint(); return; }
+    if (CSX.hs) { CSX.hs = null; drSheetPaint(); return; }
+    if (RHELP) { RHELP = false; drSheetPaint(); return; }
+    rCloseSheet();
+  });
+  /* ← → 로 손님 넘기기 (v27 · 확대/보류 시트/해결법이 열려 있으면 건너뜀) */
+  document.addEventListener('keydown', function (ev) {
+    if (!RPOP || CSX.zoom || CSX.hs || RHELP || RTAB === 'ret') return;
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    var el = ev.target;
+    if (el && el.tagName && /INPUT|TEXTAREA/.test(el.tagName)) return;
+    var list = csxList(RTAB);
+    if (!list.length) return;
+    var i = Number(CSX.cur[RTAB] || 0) || 0;
+    i = (ev.key === 'ArrowRight') ? (i + 1) % list.length : (i - 1 + list.length) % list.length;
+    CSX.cur[RTAB] = i; CSX.notice = null;
+    drSheetPaint();
   });
 
   /* ── 머리 ─────────────────────────────────────────────── */
@@ -2800,9 +3279,12 @@
     if (kind === 'keep') {                        /* 📦 킵 요청 — 며칠째 묶여 있는지 */
       bd = '<span class="d-badge">' + drEsc(drDays(c) + R('day_n')) + '</span>' + bd;
     }
-    if (kind === 'cs') {                          /* 💬 CS — 답장 단계 */
+    if (kind === 'cs') {                          /* 💬 CS — 답장 단계 (+ v27 보류) */
       var stg = R(c.cs === 'done' ? 'cs_done' : (c.cs === 'doing' ? 'cs_doing' : 'cs_todo'));
       bd = '<span class="d-badge warn">' + drEsc(stg) + '</span>' + bd;
+      if (!!c.csHold && c.cs !== 'done') {
+        bd = '<span class="d-badge wait">' + drEsc(R('csx_b_hold')) + '</span>' + bd;
+      }
     }
     if (noRoad) {
       bd = bd ? bd.replace('<div class="d-badges">', '<div class="d-badges">' + noRoad)
@@ -2920,6 +3402,160 @@
       '<button type="button" class="second" data-act="close-day">' + R('bar_close') + '</button></div>';
   }
 
+  /* ═══════════════════════════════════════════════════════════════════════
+     v27 — 화면 유지 (2026-12-21 지원님: "모든 앱에서 화면 유지좀 하게해줘 ㅠ 사진올리다 다시하고")
+     모바일 크롬에서 카메라·갤러리를 열거나 다른 앱에 갔다 와 탭이 새로고침돼도
+       · PIN(cloud.js 가 dd_pin_ok 로 유지) · 역할
+       · 열린 탭(직원 STAB · 사장 OTAB/OVIEW/OSUB) · CS 확인 모달(RPOP) + 상태 탭 + 보고 있던 손님 · 보류 시트
+       · 입력값(dFb·dRaw·검색어 Q·반송 빠른등록 칸·✏️ 수정 중인 카드 EDIT)
+       · 올리던 사진(drPend 주소 사진 · drSlip 입금 캡처 · rPend 반송 사진 → IndexedDB 임시저장)
+     이 그대로 돌아온다. 화면 상태 = 이 기기 localStorage `dd_view_v1`, 사진 = IndexedDB `dd_pending_v1`.
+     ═══════════════════════════════════════════════════════════════════════ */
+  var DDVIEWK = 'dd_view_v1';
+  var SAVED = { fb: '', raw: '', scrollY: 0 };
+  var PENDREADY = false;
+  var PendDB = (function () {
+    var dbp = null;
+    function open() {
+      if (dbp) return dbp;
+      dbp = new Promise(function (res) {
+        try {
+          if (!window.indexedDB) { res(null); return; }
+          var rq = indexedDB.open('dd_pending_v1', 1);
+          rq.onupgradeneeded = function () { try { if (!rq.result.objectStoreNames.contains('kv')) rq.result.createObjectStore('kv'); } catch (e) {} };
+          rq.onsuccess = function () { res(rq.result); };
+          rq.onerror = function () { res(null); };
+          rq.onblocked = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+      return dbp;
+    }
+    function set(key, val) {
+      return open().then(function (db) {
+        if (!db) { try { localStorage.setItem('dd_pend_' + key, JSON.stringify(val)); } catch (e) {} return; }
+        return new Promise(function (res) {
+          try {
+            var tx = db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(val, key);
+            tx.oncomplete = function () { res(); };
+            tx.onerror = function () { res(); };
+            tx.onabort = function () { res(); };
+          } catch (e) { res(); }
+        });
+      }).catch(function () {});
+    }
+    function get(key) {
+      return open().then(function (db) {
+        if (!db) {
+          try { var s = localStorage.getItem('dd_pend_' + key); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+        }
+        return new Promise(function (res) {
+          try {
+            var tx = db.transaction('kv', 'readonly');
+            var rq = tx.objectStore('kv').get(key);
+            rq.onsuccess = function () { res(rq.result === undefined ? null : rq.result); };
+            rq.onerror = function () { res(null); };
+          } catch (e) { res(null); }
+        });
+      }).catch(function () { return null; });
+    }
+    return { set: set, get: get };
+  })();
+  function drPendSave() {
+    if (!PENDREADY) return;
+    try {
+      PendDB.set('addr', drPend || []);
+      PendDB.set('slip', drSlip || []);
+      PendDB.set('rpend', rPend || []);
+    } catch (e) {}
+  }
+  function drPendRestore(cb) {
+    try {
+      Promise.all([PendDB.get('addr'), PendDB.get('slip'), PendDB.get('rpend')]).then(function (a) {
+        var ch = false;
+        if (Array.isArray(a[0]) && a[0].length && !drPend.length) { drPend = a[0]; ch = true; }
+        if (Array.isArray(a[1]) && a[1].length && !drSlip.length) { drSlip = a[1]; ch = true; }
+        if (Array.isArray(a[2]) && a[2].length && !rPend.length) { rPend = a[2]; ch = true; }
+        PENDREADY = true;
+        if (ch) { try { drPaintPend(); } catch (e) {} try { rPaintPend(); } catch (e2) {} if (RPOP) drSheetPaint(); }
+        if (cb) cb(ch);
+      }).catch(function () { PENDREADY = true; });
+    } catch (e) { PENDREADY = true; }
+  }
+  function csxCurId() {
+    try {
+      if (!RPOP || RTAB === 'ret') return '';
+      var l = csxList(RTAB), i = Number(CSX.cur[RTAB] || 0) || 0;
+      if (l[i]) return String(l[i].id);
+    } catch (e) {}
+    return '';
+  }
+  function drViewSave() {
+    if (!ROLE) return;
+    try {
+      var fbEl = $('dFb'), rawEl = $('dRaw');
+      if (fbEl) SAVED.fb = fbEl.value || '';
+      if (rawEl) SAVED.raw = rawEl.value || '';
+      var sy = 0;
+      try { sy = Math.round(window.scrollY || 0); } catch (e) {}
+      if (!RPOP && !ARPOP) SAVED.scrollY = sy;
+      var v = {
+        v: 1, role: ROLE, at: Date.now(),
+        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB,
+        rpop: RPOP, rtab: RTAB, rhelp: RHELP, rreg: RREG, rfilt: RFILT, rtype: RTYPE, rdone: RDONE,
+        cur: CSX.cur, page: CSX.page, curId: csxCurId(),
+        hs: (CSX.hs && CSX.hs.id) ? CSX.hs : null, notice: CSX.notice,
+        q: Q, regFb: CSX.regFb, regMemo: CSX.regMemo, fb: SAVED.fb, raw: SAVED.raw,
+        open: OPEN, edit: EDIT, scrollY: SAVED.scrollY
+      };
+      localStorage.setItem(DDVIEWK, JSON.stringify(v));
+    } catch (e) {}
+  }
+  var __vwT = 0;
+  function drViewSaveSoon() {
+    if (__vwT) return;
+    __vwT = setTimeout(function () { __vwT = 0; drViewSave(); }, 250);
+  }
+  function drViewRestore() {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(DDVIEWK) || 'null'); } catch (e) { v = null; }
+    if (!v || v.role !== ROLE) return null;
+    STAB = v.stab || ''; OTAB = v.otab || ''; OVIEW = v.oview === 'ai' ? 'ai' : 'work'; OSUB = v.osub || '';
+    RPOP = !!v.rpop;
+    RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(v.rtab) >= 0) ? v.rtab : 'wait';
+    RHELP = !!v.rhelp; RREG = !!v.rreg; RFILT = v.rfilt || ''; RTYPE = v.rtype || 'return'; RDONE = !!v.rdone;
+    CSX.cur = { wait: (v.cur && Number(v.cur.wait)) || 0, hold: (v.cur && Number(v.cur.hold)) || 0, done: (v.cur && Number(v.cur.done)) || 0 };
+    CSX.page = (v.page && typeof v.page === 'object') ? v.page : {};
+    CSX.notice = v.notice || null;
+    CSX.hs = (v.hs && v.hs.id) ? v.hs : null;
+    Q = { cs: (v.q && v.q.cs) || '', keep: (v.q && v.q.keep) || '', ship: (v.q && v.q.ship) || '', rev: (v.q && v.q.rev) || '', arch: (v.q && v.q.arch) || '' };
+    CSX.regFb = v.regFb || ''; CSX.regMemo = v.regMemo || '';
+    SAVED.fb = v.fb || ''; SAVED.raw = v.raw || '';
+    SAVED.scrollY = Number(v.scrollY) || 0;
+    OPEN = (v.open && typeof v.open === 'object') ? v.open : {};
+    EDIT = (v.edit && typeof v.edit === 'object') ? v.edit : {};
+    if (v.curId && RTAB !== 'ret') {
+      var l = csxList(RTAB), ix = -1;
+      for (var i = 0; i < l.length; i++) if (String(l[i].id) === String(v.curId)) { ix = i; break; }
+      if (ix >= 0) CSX.cur[RTAB] = ix;
+    }
+    if (CSX.hs) {   /* 보류 시트를 열어 둔 채 새로고침됐으면 그 손님이 아직 답장 대기에 있을 때만 */
+      var okh = false, wl = csxWaitList();
+      for (var j = 0; j < wl.length; j++) if (String(wl[j].id) === String(CSX.hs.id)) okh = true;
+      if (!okh || RTAB !== 'wait' || !RPOP) CSX.hs = null;
+    }
+    return v;
+  }
+  try {
+    window.addEventListener('pagehide', drViewSave);
+    window.addEventListener('beforeunload', drViewSave);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') drViewSave(); });
+    window.addEventListener('scroll', function () {
+      if (__vwT) return;
+      __vwT = setTimeout(function () { __vwT = 0; drViewSave(); }, 300);
+    }, { passive: true });
+  } catch (e) {}
+
   /* ── 그리기 ───────────────────────────────────────────── */
   function drBuild() {
     var root = $('ddRole');
@@ -2942,6 +3578,8 @@
     drMountCloudBar();
     if (keepFb && $('dFb')) $('dFb').value = keepFb;
     if (keepRaw && $('dRaw')) $('dRaw').value = keepRaw;
+    if ($('dFb') && !$('dFb').value && SAVED.fb) $('dFb').value = SAVED.fb;    /* v27 — 새로고침 전에 치던 글 복원 */
+    if ($('dRaw') && !$('dRaw').value && SAVED.raw) $('dRaw').value = SAVED.raw;
     drPaintPend();
     drRefresh();
   }
@@ -3018,6 +3656,7 @@
     if (old) old.outerHTML = drBar();
     /* 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (열려 있으면 내용만 맞춘다) */
     drSheetPaint();
+    drViewSave();          /* v27 — 지금 화면(탭·모달·입력값)을 기기에 기억 */
   }
 
   /* ── AI 테스트: 기존 화면(#mode-ai)을 그대로 담아 쓴다 ────────── */
@@ -3067,13 +3706,19 @@
       var qk = t.getAttribute('data-q');
       if (qk) {                             /* 🔍 목록 검색 — 본문만 다시 그린다 */
         Q[qk] = t.value || '';
+        drViewSaveSoon();
         if (qk === 'arch') drArchPaint();
         else drPaintBody(qk);
         return;
       }
       var f = t.getAttribute('data-f');
       var id = t.getAttribute('data-id');
-      if (f && id && EDIT[id] && f !== 'juso') EDIT[id][f] = t.value;
+      if (f && id && EDIT[id] && f !== 'juso') { EDIT[id][f] = t.value; drViewSaveSoon(); }
+      if (t.id === 'dFb') { SAVED.fb = t.value || ''; drViewSaveSoon(); return; }
+      if (t.id === 'dRaw') { SAVED.raw = t.value || ''; drViewSaveSoon(); return; }
+      if (t.id === 'dRHsMemo' && CSX.hs) { CSX.hs.memo = t.value || ''; drViewSaveSoon(); return; }
+      if (t.id === 'dRFb') { CSX.regFb = t.value || ''; drViewSaveSoon(); return; }
+      if (t.id === 'dRMemo') { CSX.regMemo = t.value || ''; drViewSaveSoon(); return; }
       var rep = t.getAttribute('data-reply');
       if (rep) drReplyRemember(rep, t.textContent);
       var pay = t.getAttribute('data-pay');
@@ -3084,6 +3729,7 @@
     });
     root.addEventListener('change', function (ev) {
       var t = ev.target;
+      if (t && t.id === 'dRFile') { rAddPhotos(t.files); try { t.value = ''; } catch (e) {} return; }
       if (t && t.getAttribute && t.getAttribute('data-pay')) {
         var v = String(t.value || '').trim();
         save(t.getAttribute('data-pay'), { amount: v === '' ? null : Number(v) });
@@ -3171,6 +3817,7 @@
       }).join('') + (drSlip.length ? '<button type="button" class="d-ghost" data-act="clear-slip" style="align-self:center">✕ ' +
         L3('캡처 비우기', 'ล้างสลิป', 'Clear') + '</button>' : '');
     }
+    drPendSave();       /* v27 — 올리던 사진을 IndexedDB 에 임시저장 (새로고침돼도 유지) */
   }
 
   function drAddCustomer() {
@@ -3202,7 +3849,9 @@
     drPend = []; drSlip = [];
     if ($('dFb')) $('dFb').value = '';
     if ($('dRaw')) $('dRaw').value = '';
+    SAVED.fb = ''; SAVED.raw = '';
     drPaintPend();
+    drViewSave();
     setTimeout(function () { if ($('dFb')) { try { $('dFb').focus({ preventScroll: true }); } catch (e) {} } }, 60);
   }
 
@@ -3217,10 +3866,14 @@
     OPEN = {};
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
     RFILT = ''; RTYPE = 'return';
-    RTAB = 'all'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
+    RTAB = 'wait'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
+    CSX.cur = { wait: 0, hold: 0, done: 0 }; CSX.notice = null; CSX.hs = null; CSX.zoom = null; CSX.page = {}; CSX.regFb = ''; CSX.regMemo = '';
     ASEL = {}; AOPEN = {};
     built = '';
+    var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
     drBuild();
+    drPendRestore();               /* v27 — 올리던 사진(IndexedDB) 복원 */
+    if (rv && rv.scrollY && !RPOP) setTimeout(function () { try { window.scrollTo(0, rv.scrollY || 0); } catch (e) {} }, 80);
   }
   window.DD_ROLE_ENTER = drEnter;
   window.DD_ROLE_REFRESH = drRefresh;

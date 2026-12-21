@@ -232,7 +232,7 @@ ok("drSetHidden → lsSet('fbcs_hidden') 경유 (호출 2곳 · 정의 1곳)", h
 ok('cloud.js lsSet = lsPut + cloudPush', 'window.lsSet = function (k, v) {' in html and 'cloudPush(k, String(v));' in html)
 ok('cloud.js 사장 PIN 변경 — 새 조건(dd_pin_ok === prevOwner)', 'okNow === prevOwner' in html)
 sw = open(os.path.join(BASE, 'sw.js'), encoding='utf-8').read()
-ok("sw.js CACHE = dream-delivery-v26", "const CACHE = 'dream-delivery-v26'" in sw)
+ok("sw.js CACHE = dream-delivery-v26+ (v27 에서 버전만 올라감)", any(("const CACHE = 'dream-delivery-v%d'" % n) in sw for n in range(26, 40)))
 
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--disable-dev-shm-usage', '--disable-gpu'])

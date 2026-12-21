@@ -206,10 +206,19 @@
     var prev = CL.seen[coll];
     CL.applying = true;
     try {
+      /* v27 — 같은 저장 키(k)의 문서가 둘 이상(옛 배치 문서 `fbcs_cs_*` + 앱이 쓴 최신 문서)이면
+         t(저장 시각)가 가장 큰 것만 쓴다. 예전엔 문서 id 순서대로 덮어써서, 옛 문서가 나중에 적용되면
+         방금 한 보류·확인이 옛 값으로 되돌아갔다 (예: cs_20261216_urai ← done → 옛 fbcs_cs_… todo). */
+      var best = {};
       qs.forEach(function (d) {
         var o = d.data() || {};
         if (typeof o.d !== 'string') return;
         var k = (typeof o.k === 'string' && o.k) ? o.k : keyOf(coll, d.id);
+        var b = best[k];
+        if (!b || (o.t || 0) > (b.t || 0)) best[k] = { t: o.t || 0, o: o };
+      });
+      Object.keys(best).forEach(function (k) {
+        var o = best[k].o;
         seen[k] = 1;
         if (CL.gone[k] && now - CL.gone[k] < 120000) return;
         if (o.by === CL.dev && now - (o.t || 0) < 4000) return;   /* 방금 내가 쓴 것 */

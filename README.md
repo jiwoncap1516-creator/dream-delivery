@@ -344,6 +344,51 @@
   · 확인 시점(08:5x KST) 사장 확인 0 · 킵 0 · 발송 0건이라 **💬 CS 보드 17장으로 실데이터 렌더링을 확인**했고, 삭제·복구의 서버 동기화(`kv/fbcs_hidden` setDoc)와 사장 PIN 변경은 로컬 v26 테스트 37건(가짜 Firebase SDK)으로 확인했습니다.
   · 라이브 390px 스크린샷: `_tests/shots/v26_live_owner_390.png` · 로컬 설정: `_tests/shots/v26_owner_settings_390.png`.
 
+### 💬 v27 — 큰화면 CS 확인 보드 · 화면 유지 · 중복 CS 문서 최신값 (2026-12-21 · 지원님 승인 "드림택배 v26 CS 보드 시안 좋아요! 이대로 개발·배포하고 아침 페북 CS 자동 첨부도 연결해 주세요" · 추가 "모든 앱에서 화면 유지좀 하게해줘 ㅠ 사진올리다 다시하고")
+
+승인 시안(`work/_dd_v26_cs_preview/`)을 그대로 실제 앱에 옮겼습니다. (라이브 sw 캐시가 이미 `v26`(12-20 `fbcs_hidden` 동기화)이라 이 버전은 **v27**)
+
+| 부분 | 내용 |
+| --- | --- |
+| 4개 상태 필터 | **답장 대기** · **보류** · **반송·교환** · **확인완료** (건수 표시) · 요약 줄 `답장 대기 N · 보류 N · 반송·교환 N · 오늘도 그대로` |
+| 진행 줄 | `◀ 1 / N명 ▶` + 지금 탭 건수 — ◀▶ 버튼·키보드 ←→ 로 1명씩 순환 (끝에서 처음으로) |
+| 1명 큰 카드 | 닉네임 24px · 상태 배지(🔴 답장 대기 / ⏸️ 보류중 / 🔵 반송·교환 / ✅ 확인 완료) · `🕐 접수시각 · D+N` · 보류 사유/메모/시각 막대 · CS 내용(입금 칩 + 키워드 칩 ≤3 · 한국어 한 줄 · 태국어 원문) · `💬 페북 채팅 열기` · `📋 추천 답장 복사` · **대화 캡처 크게**(탭 → 전체 화면 확대, 여러 장이면 `‹ 1 / N ›`) · 캡처 없으면 "대화 캡처가 아직 없어요" |
+| 하단 큰 버튼 | `⏸️ 보류`(사유 시트: 손님 답장 대기 · 사장님 확인 후 · 입금 확인 후 · 내일 다시 + 메모 한 줄) · `✅ 확인 완료` · `↩️ 대기로` |
+| 맨 아래 | `📖 문제 해결법 · CJ 반품/배송 조회 보기` (그대로) |
+
+- **저장 필드**: `csHold`(true/false) · `csHoldReason` · `csHoldNote` · `csHoldAt`. 보류해도 `cs` 값은 그대로 두어(미해결) 타일 배지 `drCsN` 은 **보류 포함 미해결 전체**를 셉니다. `cs:'doing'`은 **답장 대기**로 보입니다.
+- **기존 데이터 100% 호환**: `반송·교환` 탭은 예전 보드 그대로(유형 필터 · 단계 막대 · 💰 택배사 클레임 · ✅ 해결됨/↩️ 되돌리기 · ＋ 새로 등록 사진·메모). `photos`/`csPhotos` 의 `kind:'cs'` 사진을 카드에 크게 보여 주고 `kind:'slip'` 등은 제외. `csNeed` 가 붙은 고객(`items`, 예: `fbcs_item_*`)도 같은 보드에 나옵니다.
+- **한·태·영** 사전 100% (`DD_DICT` ko/th/en 키 동일 · 태국어·영어에 한국어 0).
+- **중복 CS 문서 최신값 수정 (`_src/cloud.js` `applyDocColl`)**: 운영 `shops/dream-delivery/cs` 에는 같은 키(`fbcs_cs_cs_…`)의 옛 배치 문서(`doc id = fbcs_cs_cs_…`)와 앱이 쓴 문서(`cs_20261216_urai` 등)가 함께 있었습니다. 예전엔 문서 id 순서로 덮어써서 옛 문서가 나중에 적용되면 방금 한 보류·확인이 옛 값으로 되돌아갈 수 있었음 → **같은 `k` 중 `t`가 가장 큰 문서만 적용**하도록 고쳤습니다. 캡처 첨부 도구도 같은 규칙으로 최신 문서만 고칩니다.
+- **화면 유지 (추가 지시)**: 모바일 크롬에서 카메라·갤러리를 열거나 다른 앱에 갔다 와 탭이 새로고침돼도
+  · PIN(`dd_pin_ok` — cloud.js 그대로) · 역할 · 열린 보드 탭(`STAB`·`OTAB`·`OVIEW`·`OSUB`) · CS 확인 모달(`RPOP`) + 상태 탭 + 보고 있던 손님 + 보류 시트/메모
+  · 입력값(`#dFb`·`#dRaw`·검색어·반송 빠른등록 칸·✏️ 수정 중인 카드) · 스크롤 위치
+  · **올리던 사진**(`drPend` 주소 사진 · `drSlip` 입금 캡처 · `rPend` 반송 사진) → **IndexedDB `dd_pending_v1`** 임시저장
+  이 그대로 복원됩니다. 화면 상태는 이 기기 `localStorage['dd_view_v1']` (동기화하지 않음). 추가 성공·비우기 때 임시 사진도 비워집니다.
+
+**아침 8시 페북 CS 대화 캡처 자동 첨부 도구** (`tools/`)
+
+```bash
+# 1) 대화를 메신저 모양 PNG(780px 폭·DPR2) 로 그리기 — 이미 찍은 스크린샷은 항목에 "file" 로 주면 그대로 씀
+python3 work/dream-delivery-pwa/tools/render_fb_capture.py --manifest downloads/fb_cs_captures_YYYYMMDD/_threads.json
+# 2) 먼저 미리보기(dry-run) → 운영에 붙이기
+python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/fb_cs_captures_YYYYMMDD/_items.json --shop dream-delivery --dry-run
+python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/fb_cs_captures_YYYYMMDD/_items.json --shop dream-delivery
+```
+
+- `push_cs_captures.py` 는 **이미 보드에 있는 열린 CS 문서**의 `photos` 에 `{kind:'cs', src}` 만 추가합니다. **새 문서를 만들지 않고**, 닫힌 CS(`cs:'done'`)·보드에 없는 손님은 건너뜁니다. `cs`·`csHold*`·`note` 등 다른 필드는 그대로이며, 같은 캡처를 다시 올리면 중복 없이 `csCap.hash` 로 이전 도구 사진 자리만 바꿉니다. JPEG ≤780px · 레코드 68만 자 이하로 자동 압축.
+- 매니페스트 형식·예시는 `tools/render_fb_capture.py` 첫머리 주석 참조. 아침 8시 스케줄(`scheduled-actions/🌅-아침-8시-페북-입금-확인-보고/action.md`) 4번 절에 이 순서를 넣어 두었습니다.
+- 검사 구역: `--shop dream-test27` (운영 데이터에 테스트 더미 금지).
+
+**검증 (모두 통과 · 콘솔/페이지 오류 0)**
+
+- `_tests/cs_board_v27.py` — 로컬 390×844 · 320×844 **99/99** (4탭·진행 줄·카드·캡처 1/N·확대·보류 시트 4필드·확인완료/대기로·반송 보드 그대로·items csNeed·타일 배지·한/태/영 화면 전환·직원 1515)
+- `_tests/keep_view_v27.py` — 화면 유지 **18/18** (직원 사진·입력값·보드 탭·CS 모달·손님·보류 시트·반송 빠른등록 → `location.reload()` 뒤 그대로 · 사장 보드/서브 탭/✏️ 수정 칸/CS 보류 탭 · 추가 성공 시 임시 사진 비움)
+- `_tests/cloud_v27_test.py` — 클라우드 분리 구역 `shops/dream-test27` **27/27** (실제 Firebase 2대 동기화 · 캡처 dataURL 표시 · 보류/확인/대기로 Firestore 반영 · 중복 문서 최신값 · 운영 `shops/dream-delivery` 지문 전/후 동일 · 검사 후 정리)
+- `_tests/cs_capture_tool_test.py` — 캡처 도구 **22/22** (렌더 PNG 780px · csId/fb 매칭 · 중복 0 · 교체 · 닫힌 CS/없는 손님 skip · 검사 구역 정리 · 운영 무변경)
+- 회귀: `owner_unify_v25.py` **93/93** · `hidden_sync_v26.py` **37/37** (sw 버전 검사는 v26+ 허용으로 수정)
+- 라이브 읽기 전용: `_tests/live_v27.py` — GitHub Pages `?v=27` · 스크린샷 `_tests/shots/live_v27_*.png` (결과는 아래 커밋/보고 참조)
+
 ### 데이터 규칙 (그대로 유지)
 
 - 새 저장 키는 만들지 않았습니다 — 기존 `fbcs_item_*` 문서에 `ownerAt`(사장 확인 시각)만 더합니다.

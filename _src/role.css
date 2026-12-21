@@ -1159,3 +1159,215 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .d-undo .t{font-size:10.5px;}
   #ddRole .d-undo .u{font-size:10.5px;padding:0 9px;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v27 (2026-12-21) — 💬 CS 확인 '한 명씩 크게 보는 보드'
+     지원님이 승인한 시안(`work/_dd_v26_cs_preview/`)의 색·여백·글자 크기 그대로.
+     클래스는 `csx-` 로 시작하고 모두 #ddRole .d-scrim / .d-sheet 안(확대는 #dRCsZoom)에서만 산다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole .csx{--coral:#C2503A;--coral-soft:#FCEDE7;--fb:#1877F2;--fb-d:#166FE5;}
+#ddRole .csx [hidden],#ddRole .csx-prog[hidden],#ddRole .csx-notice[hidden],#ddRole .csx-hs-scrim[hidden]{display:none !important;}
+
+/* 머리 */
+#ddRole .csx-h{flex:0 0 auto;padding:9px 12px 7px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFAF0,var(--card));}
+#ddRole .csx-top{display:flex;align-items:flex-start;gap:8px;}
+#ddRole .csx-t{min-width:0;flex:1;}
+#ddRole .csx-title{display:block;font-size:16px;font-weight:900;line-height:1.2;letter-spacing:-.3px;color:var(--ink);white-space:nowrap;}
+#ddRole .csx-sub{margin-top:3px;display:block;font-size:10.5px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.2px;
+  overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-sub b{color:var(--teal);}
+#ddRole .csx-sub b.h{color:var(--gold);}
+#ddRole .csx-sub b.r{color:var(--red);}
+#ddRole .csx-tabs{margin-top:7px;display:grid;grid-template-columns:1.12fr .78fr 1.28fr .92fr;gap:4px;}
+#ddRole .csx-tab{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px 5px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(255,253,249,.9);min-width:0;}
+#ddRole .csx-tab span{font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.35px;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-tab b{font-size:15px;font-weight:900;color:var(--teal);line-height:1.1;letter-spacing:-.2px;font-variant-numeric:tabular-nums;}
+#ddRole .csx-tab[data-tab="hold"] b{color:var(--gold);}
+#ddRole .csx-tab[data-tab="done"] b{color:var(--green);}
+#ddRole .csx-tab.on{border-color:transparent;background:linear-gradient(158deg,#13796C,var(--teal-d));
+  box-shadow:0 8px 16px -12px rgba(8,78,71,.9);}
+#ddRole .csx-tab.on span,#ddRole .csx-tab.on b{color:#FFF8E9;}
+
+/* 진행 줄 · 알림 띠 */
+#ddRole .csx-prog{flex:0 0 auto;height:34px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center;gap:8px;padding:2px 12px 0;}
+#ddRole .csx-pa{width:30px;height:30px;border-radius:50%;background:var(--card);border:1.5px solid #D3C29E;color:var(--teal-d);
+  font-size:12px;font-weight:900;display:grid;place-items:center;box-shadow:var(--dshadow);padding:0;}
+#ddRole .csx-pa:disabled{opacity:.3;box-shadow:none;}
+#ddRole .csx-ptxt{text-align:center;font-size:12.5px;font-weight:900;color:var(--ink);white-space:nowrap;letter-spacing:-.2px;
+  font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-ptxt b{font-size:22px;font-weight:900;color:var(--teal-d);line-height:1;margin-right:2px;letter-spacing:-.4px;}
+#ddRole .csx-ptxt .sd{margin:0 4px;color:#D3C29E;}
+#ddRole .csx-ptxt em{font-style:normal;}
+#ddRole .csx-ptxt em.w{color:#8E2A1B;}
+#ddRole .csx-ptxt em.h{color:#7A5408;}
+#ddRole .csx-ptxt em.d{color:var(--green);}
+#ddRole .csx-notice{flex:0 0 auto;margin:0 12px 4px;height:26px;border-radius:9px;background:var(--teal-soft);
+  border:1.5px solid rgba(12,106,95,.22);color:var(--teal-d);font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;}
+#ddRole .csx-notice.hold{background:var(--gold-soft);border-color:rgba(174,133,43,.3);color:#7A5408;}
+
+/* 카드 영역 */
+#ddRole .csx-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:3px 12px 4px;}
+#ddRole .csx-stage.retmode{display:block;overflow:auto;overscroll-behavior:contain;padding:6px 12px 12px;}
+#ddRole .csx-stage.retmode::-webkit-scrollbar{width:0;}
+#ddRole .csx-ret{display:flex;flex-direction:column;gap:9px;padding-bottom:6px;}
+#ddRole .csx-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px;background:var(--card);
+  border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--dshadow);padding:9px 11px 10px;
+  position:relative;overflow:hidden;}
+#ddRole .csx-card.hold{border-color:rgba(174,133,43,.5);background:linear-gradient(180deg,#FFFAEC,var(--card) 58%);}
+#ddRole .csx-card.done{border-color:rgba(27,107,66,.32);background:linear-gradient(180deg,#F6FBF4,var(--card) 58%);}
+#ddRole .csx-card.empty{border-style:dashed;}
+
+#ddRole .csx-who{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;}
+#ddRole .csx-plat{flex:0 0 auto;font-size:9.5px;font-weight:900;line-height:1.1;padding:3px 6px;border-radius:6px;
+  background:var(--fb);color:#fff;letter-spacing:.1px;}
+#ddRole .csx-nick{font-size:24px;font-weight:900;line-height:1.3;letter-spacing:-.5px;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;min-width:0;}
+#ddRole .csx-nick.mid{font-size:20px;letter-spacing:-.4px;}
+#ddRole .csx-nick.long{font-size:16.5px;letter-spacing:-.3px;}
+#ddRole .csx-whosub{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;min-width:0;}
+#ddRole .csx-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;border-radius:999px;font-size:11px;font-weight:900;
+  padding:3px 8px;line-height:1.15;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .csx-badge.wait{background:var(--red-soft);color:#8E2A1B;border:1.5px solid rgba(169,59,41,.3);}
+#ddRole .csx-badge.hold{background:var(--gold-soft);color:#7A5408;border:1.5px solid rgba(174,133,43,.4);}
+#ddRole .csx-badge.done{background:var(--green-soft);color:var(--green);border:1.5px solid rgba(27,107,66,.3);}
+#ddRole .csx-last{font-size:10.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-last b{color:var(--red);font-weight:900;}
+#ddRole .csx-last b.holdc{color:#7A5408;}
+#ddRole .csx-last b.donec{color:var(--green);}
+
+#ddRole .csx-holdbar{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;min-width:0;padding:5px 8px 6px;border-radius:10px;
+  background:var(--gold-soft);border:1.5px solid rgba(174,133,43,.34);color:#6B4B0D;overflow:hidden;}
+#ddRole .csx-holdbar .csx-hb1{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;font-size:10.5px;font-weight:800;}
+#ddRole .csx-holdbar b{flex:0 0 auto;font-weight:900;color:#7A5408;}
+#ddRole .csx-holdbar .rsn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:900;color:#6B4B0D;}
+#ddRole .csx-holdbar .at{flex:0 0 auto;font-size:9px;font-weight:800;color:#9A7A3E;}
+#ddRole .csx-holdbar .csx-hb2{font-size:10.5px;font-weight:800;color:#6B4B0D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+#ddRole .csx-csbox{flex:0 0 auto;background:#FFF4EE;border:1.5px solid rgba(194,80,58,.20);border-left:5px solid var(--coral);
+  border-radius:13px;padding:4px 9px 6px 9px;min-width:0;}
+#ddRole .csx-cslab{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:#B33B27;letter-spacing:.1px;line-height:1.25;}
+#ddRole .csx-chips{margin-top:2px;display:flex;flex-wrap:wrap;gap:4px;}
+#ddRole .csx-chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;font-size:10.5px;font-weight:900;
+  padding:2px 8px;line-height:1.3;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .csx-chip.coral{background:#fff;color:#A9331F;border:1.5px solid rgba(194,80,58,.42);}
+#ddRole .csx-chip.gold{background:#FFF9E8;color:#7A5408;border:1.5px solid rgba(174,133,43,.42);}
+#ddRole .csx-csmain{margin-top:2px;font-size:14.5px;font-weight:900;line-height:1.26;letter-spacing:-.35px;color:var(--ink);
+  word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+#ddRole .csx-csth{margin-top:1px;font-size:10.5px;font-weight:700;line-height:1.3;color:#8F5B4F;letter-spacing:-.1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+#ddRole .csx-quick{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+#ddRole .csx-qbtn{height:30px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:10.5px;font-weight:900;
+  color:#5E5342;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;letter-spacing:-.3px;
+  overflow:hidden;text-overflow:ellipsis;padding:0 4px;}
+#ddRole .csx-qbtn .t{overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-qbtn.fb{color:#1666C8;border-color:rgba(24,119,242,.34);background:#F3F8FF;}
+#ddRole .csx-qbtn.cp{color:var(--teal-d);border-color:rgba(12,106,95,.3);background:#F2FAF7;}
+#ddRole .csx-qbtn.done{background:var(--teal-soft);}
+
+#ddRole .csx-caphead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px;white-space:nowrap;}
+#ddRole .csx-caphead .l{font-size:10.5px;font-weight:900;color:var(--sub);letter-spacing:-.1px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-caphead .r{font-size:10px;font-weight:900;color:var(--teal);flex:0 0 auto;}
+#ddRole .csx-capframe{flex:1 1 auto;min-height:120px;position:relative;border-radius:14px;border:1.5px solid #D9C9A8;overflow:hidden;
+  background:#EDEFF3;cursor:pointer;}
+#ddRole .csx-capframe img{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;user-select:none;}
+#ddRole .csx-capnone{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px 14px;
+  background:repeating-linear-gradient(45deg,#F6F0E2,#F6F0E2 10px,#FBF7EC 10px,#FBF7EC 20px);}
+#ddRole .csx-capnone .cn-ic{font-size:26px;line-height:1;opacity:.85;}
+#ddRole .csx-capnone b{font-size:13px;font-weight:900;color:#6B5A3C;letter-spacing:-.2px;}
+#ddRole .csx-capnone span{font-size:10.5px;font-weight:800;color:var(--sub);line-height:1.4;}
+#ddRole .csx-capframe.nocap{cursor:default;border-style:dashed;}
+#ddRole .csx-capfade{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
+  padding:0 10px 7px;background:linear-gradient(to top,rgba(16,30,24,.92) 0%,rgba(16,30,24,.6) 45%,rgba(16,30,24,0) 100%);
+  color:#fff;font-size:10.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;pointer-events:none;}
+#ddRole .csx-capfade .ct{opacity:.86;font-weight:800;}
+#ddRole .csx-capn{position:absolute;left:8px;top:8px;z-index:2;padding:2px 7px;border-radius:999px;background:rgba(16,30,24,.78);
+  color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.1px;}
+#ddRole .csx-pg{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:30px;height:44px;border-radius:10px;
+  background:rgba(255,253,249,.92);border:1px solid var(--line);color:var(--teal-d);font-size:22px;font-weight:900;line-height:1;
+  display:grid;place-items:center;padding:0 0 3px;box-shadow:var(--dshadow);}
+#ddRole .csx-pg.prev{left:6px;}
+#ddRole .csx-pg.next{right:6px;}
+
+#ddRole .csx-emptybox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px 16px;}
+#ddRole .csx-emptybox .big{font-size:40px;line-height:1;}
+#ddRole .csx-emptybox b{font-size:15.5px;font-weight:900;color:var(--teal-d);}
+#ddRole .csx-emptybox span{font-size:11px;font-weight:800;color:var(--sub);line-height:1.45;}
+
+/* 하단 큰 버튼 */
+#ddRole .csx-bar{flex:0 0 auto;display:flex;gap:7px;padding:4px 12px 7px;}
+#ddRole .csx-bar:empty{display:none;}
+#ddRole .csx-sbtn{height:52px;border-radius:15px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px;
+  letter-spacing:-.3px;white-space:nowrap;overflow:hidden;padding:0 8px;}
+#ddRole .csx-sbtn:active{transform:translateY(1px);}
+#ddRole .csx-sbtn.holdb{flex:0 0 104px;background:#FFF9E9;border:2px solid rgba(174,133,43,.55);color:#7A5408;font-size:14px;}
+#ddRole .csx-sbtn.backb{flex:0 0 104px;background:var(--card);border:2px solid rgba(12,106,95,.45);color:var(--teal-d);font-size:14px;}
+#ddRole .csx-sbtn.doneb{flex:1 1 auto;background:linear-gradient(158deg,#13796C,var(--teal-d));color:#FFF8E9;font-size:16.5px;
+  box-shadow:0 10px 18px -12px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.2);}
+#ddRole .csx-sbtn.backfull{flex:1 1 auto;background:var(--card);border:2px solid var(--teal);color:var(--teal-d);font-size:15.5px;}
+#ddRole .csx-sbtn[disabled]{opacity:.45;}
+
+/* 해결법 줄 (기존 r-help 그대로 · 시트 맨 아래 · 크기만 시안에 맞춤) */
+#ddRole .csx .r-help-h{padding:8px 13px;font-size:10.5px;}
+#ddRole .csx .r-help.open .r-help-h{padding:14px 13px 10px;}
+#ddRole .csx .r-help-b{padding:0 13px 13px;}
+
+/* 보류 사유 시트 (시트 안쪽 오버레이) */
+#ddRole .csx-hs-scrim{position:absolute;inset:0;z-index:20;background:rgba(14,26,20,.5);display:flex;align-items:flex-end;border-radius:26px;}
+#ddRole .csx-hs{width:100%;background:var(--card);border-radius:22px 22px 26px 26px;padding:14px 13px 13px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 -18px 40px -22px rgba(0,0,0,.5);}
+#ddRole .csx-hs h3{margin:0;font-size:16px;font-weight:900;letter-spacing:-.3px;color:var(--ink);}
+#ddRole .csx-hs .csx-hs-s{margin:0;font-size:10.5px;font-weight:800;color:var(--sub);line-height:1.4;}
+#ddRole .csx-hs-chips{display:flex;flex-wrap:wrap;gap:6px;}
+#ddRole .csx-hs-chip{height:31px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+  font-size:11px;font-weight:900;color:#5E5342;white-space:nowrap;}
+#ddRole .csx-hs-chip.on{background:var(--gold-soft);border-color:rgba(174,133,43,.6);color:#6B4B0D;}
+#ddRole .csx-hs-in{width:100%;height:42px;border-radius:12px;border:1.5px solid #D3C29E;background:#fff;padding:0 11px;
+  font-family:var(--dsans);font-size:12.5px;font-weight:700;color:var(--ink);outline:none;}
+#ddRole .csx-hs-in::placeholder{color:#A3937C;}
+#ddRole .csx-hs-btns{display:flex;gap:7px;margin-top:2px;}
+#ddRole .csx-hs-btns .csx-sbtn{height:48px;border-radius:14px;font-size:15px;flex:1 1 0;}
+#ddRole .csx-hs-cancel{background:var(--card);border:2px solid #D3C29E;color:var(--sub);}
+#ddRole .csx-hs-ok{background:linear-gradient(158deg,#C9973B,#8A6418);color:#fff;box-shadow:0 8px 14px -9px rgba(122,84,8,.8);}
+
+/* 전체 확대 (대화 캡처) — #dRCsZoom (root 바로 아래 · fixed) */
+#ddRole .csx-zoom{position:fixed;inset:0;z-index:9500;background:#101E18;display:flex;flex-direction:column;color:#fff;}
+#ddRole .csx-zm-top{flex:0 0 auto;height:52px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;background:#16271F;}
+#ddRole .csx-zm-x{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:900;display:grid;place-items:center;flex:0 0 auto;padding:0;}
+#ddRole .csx-zm-title{flex:1;min-width:0;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .csx-zm-cnt{flex:0 0 auto;font-size:11px;font-weight:800;color:#BFD6C9;padding-right:4px;}
+#ddRole .csx-zm-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#EDEFF3;}
+#ddRole .csx-zm-body img{width:100%;height:auto;max-width:560px;margin:0 auto;display:block;}
+#ddRole .csx-zm-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:54px;border-radius:12px;
+  background:rgba(255,255,255,.9);color:#084E47;font-size:26px;font-weight:900;line-height:1;display:grid;place-items:center;padding:0 0 3px;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.6);}
+#ddRole .csx-zm-nav.prev{left:8px;}
+#ddRole .csx-zm-nav.next{right:8px;}
+
+@media screen and (max-width:350px){
+  #ddRole .csx-h{padding:8px 10px 7px;}
+  #ddRole .csx-title{font-size:14.5px;}
+  #ddRole .csx-sub{font-size:9.5px;}
+  #ddRole .csx-tabs{gap:3px;}
+  #ddRole .csx-tab span{font-size:9px;}
+  #ddRole .csx-tab b{font-size:13.5px;}
+  #ddRole .csx-ptxt{font-size:11px;}
+  #ddRole .csx-ptxt b{font-size:19px;}
+  #ddRole .csx-stage{padding:3px 10px 4px;}
+  #ddRole .csx-card{padding:9px 9px 10px;gap:5px;}
+  #ddRole .csx-nick{font-size:20px;}
+  #ddRole .csx-nick.mid{font-size:17px;}
+  #ddRole .csx-nick.long{font-size:14.5px;}
+  #ddRole .csx-csmain{font-size:13px;}
+  #ddRole .csx-csth{font-size:9.5px;}
+  #ddRole .csx-qbtn{font-size:9.5px;height:29px;}
+  #ddRole .csx-bar{gap:6px;padding:4px 10px 7px;}
+  #ddRole .csx-sbtn{height:48px;}
+  #ddRole .csx-sbtn.holdb,#ddRole .csx-sbtn.backb{flex-basis:92px;font-size:12.5px;}
+  #ddRole .csx-sbtn.doneb{font-size:14.5px;}
+  #ddRole .csx-sbtn.backfull{font-size:14px;}
+  #ddRole .csx .r-help-h{font-size:9.5px;padding:8px 10px;}
+}

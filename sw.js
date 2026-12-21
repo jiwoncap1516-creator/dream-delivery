@@ -4,7 +4,7 @@
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
    데이터는 기기(localStorage)에도 먼저 저장되고, 공용 저장소(Firebase Firestore)는
    바깥 오리진이라 이 워커가 건드리지 않는다. Firebase SDK(www.gstatic.com)만 따로 캐시한다. */
-const CACHE = 'dream-delivery-v26';   /* v26: 카드 🗑️ 삭제 · ↩️ 복구가 fbcs_hidden 을 lsSet 으로 저장해 Firestore 까지 동기화(서버에 남아 다시 보이던 버그) · 사장 PIN 변경 뒤 dd_pin_ok 갱신(새로고침 잠금 방지) */
+const CACHE = 'dream-delivery-v27';   /* v27: 💬 CS 확인을 1명씩 크게 보는 보드로 — 4개 상태 필터(답장 대기·보류·반송·교환·확인완료) · 대화 캡처 크게+전체 확대 · ⏸️ 보류 사유 시트(csHold) · ✅ 확인 완료/↩️ 대기로 · 3개국어 */
 const ASSETS = [
   './',
   './index.html',
