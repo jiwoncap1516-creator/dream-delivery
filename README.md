@@ -414,7 +414,12 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   · 수정 후: 3535 로그인(☁️ 실시간 공유 중) → 새로고침 → **잠금 안 뜸 · role=owner · CS 보드 답장 대기 탭 유지** (두 번째 새로고침도) · `dd_pin_ok`/`dd_pin_owner_local` 사장 해시 그대로 · mock config 에 불필요한 쓰기 없음
   · 직원 1515: 새로고침 → 잠금 없음 · 발송 요청 보드 유지 → 카드 🗑️ 삭제(2단계) → `fbcs_hidden` 추가 · **위 ↩️ 복구 줄 `방금 지운 박민지 ↩️ 복구`** · 클릭 → 복구(mock `kv/fbcs_hidden` 동기화) · 직원 CJ 송장 엑셀 4행 `['Wannakangsai Punsiri','박민지','오님','สุวิตรา เฮืองฮุง']` · 콘솔 오류 0
   · 스크린샷: `after_dd_owner_main.png` · `after_dd_owner_after_reload.png` · `after_dd_staff_deleted_undo_bar_top.png` · `after_dd_staff_after_undo.png` · `after_dd_staff_after_excel.png`
-- 라이브 읽기 전용 확인(`?v=28`): `after_dd_live_v28_owner_after_reload.png` 등 — `work/_verify_v28_v31/live_dd_v28.py` 결과 참고
+- 라이브 읽기 전용 확인(`work/_verify_v28_v31/live_dd_v28.py`) **14/14** — `?v=28` GitHub Pages · `sw.js = dream-delivery-v28` · `index.html` md5 로컬과 일치 · 운영 `config/main` 에 `ownerPinHash` 없음 확인
+  · 사장 3535 390px: 로그인(☁️ 실시간 공유 중 · 요약칩 81 사장 확인 대기 / 2 송장 대상 / 74 입금 미확인) → CS 확인 보드(답장 대기 16 · 보류 0 · 반송·교환 0 · 확인완료 1 · 첫 카드 Tanyalut Toei) → **새로고침 → 잠금 안 뜬 · role=owner · CS 보드/답장 대기 탭 유지**(두 번째 새로고침도)
+  · 직원 1515 390px: 타일 `💬 16 CS 확인 / 📦 3 킵 요청 / 🚚 74 발송 요청` · `#dUndoWrap` 있음 · 발송 요청 보드 74장 → 새로고침 뒤 유지
+  · 운영 Firestore 쓰기 요청 **0건** · `shops/dream-delivery` {items 166 · daylog 8 · kv 7 · cs 18 · config} 스냅샷 전/후 동일 · 콘솔/페이지 오류 0
+  · 스크린샷 `work/_verify_v28_v31/shots/live_v28_owner_after_reload.png` · `live_v28_owner_cs_before_reload.png` · `live_v28_staff_ship_board.png` · `live_v28_staff_after_reload.png`
+- 회귀: `hidden_sync_v26.py` **37/37** · `owner_unify_v25.py` **93/93**
 
 ### 데이터 규칙 (그대로 유지)
 
