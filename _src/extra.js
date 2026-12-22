@@ -1626,6 +1626,9 @@
     }
     if (!AI.data) return;
 
+    /* 🤖 v29 — 큰 화면 CS 검토 보드 (cs_review) 먼저 */
+    try { rvRender(d.cs_review); } catch (e) {}
+
     var t = d.totals || {};
     var cmp = aiCompare();
     var ship = d.ship || [], noAddr = d.no_addr || [], unpaid = d.unpaid || [],
@@ -1977,6 +1980,233 @@
       var md = sp.get('mode');
       if (md === 'ai') setMode('ai', true);
     } catch (e) {}
+  })();
+
+  /* ═════════════════════════════════════════════════════════════════
+     🤖 v29 — AI 테스트 큰 화면: CS 학습·검토 보드 (cs_review)
+     · 자료: shops/dream-delivery/ai_dispatch/latest 의 json.cs_review
+     · 모든 건을 두 갈래로: 🤖 AI가 직접 대답할 건 / 🚨 사장님 메모(직접 확인)
+     · 실제 발송 없음 — 복사 · 페북 열기(새 창) · 검토완료 표시(이 기기만)
+     ═════════════════════════════════════════════════════════════════ */
+  var RV = { filter: 'all', done: {} };
+  try { RV.done = JSON.parse(localStorage.getItem('dd_ai_review_v1') || '{}') || {}; } catch (e) { RV.done = {}; }
+  function rvSaveDone() { try { localStorage.setItem('dd_ai_review_v1', JSON.stringify(RV.done)); } catch (e) {} }
+  function rvT(o) {
+    if (!o) return '';
+    if (typeof o === 'string') return o;
+    return L3(o.ko || '', o.th || o.ko || '', o.en || o.ko || '');
+  }
+  function rvDays(it) {
+    if (it && it.since) {
+      try {
+        var p = String(it.since).split('-');
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var now = new Date();
+        var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var n = Math.round((t0 - d) / 86400000);
+        if (!isNaN(n) && n >= 0) return n;
+      } catch (e) {}
+    }
+    return (it && it.days) || 0;
+  }
+  function rvChipLabel(k) {
+    if (k === 'all') return L3('전체', 'ทั้งหมด', 'All');
+    if (k === 'ai') return L3('🤖 AI가 직접 대답할 건', '🤖 AI ตอบเองได้', '🤖 AI can answer');
+    if (k === 'owner') return L3('🚨 사장님 메모(직접 확인)', '🚨 บันทึกถึงเจ้าของ', '🚨 Owner memo');
+    if (k === 'missed') return L3('👀 직원 놓침(후속 확인 누락)', '👀 พนักงานพลาด (ไม่ติดตาม)', '👀 Staff missed (no follow-up)');
+    if (k === 'claim') return L3('🚨 배송사고·사기·클레임', '🚨 ปัญหาจัดส่ง·โกง·เคลม', '🚨 Delivery/fraud/claim');
+    if (k === 'done') return L3('✅ 검토완료', '✅ ตรวจแล้ว', '✅ Reviewed');
+    return k;
+  }
+  function rvFlags(it) { return (it && it.flags) || []; }
+  function rvMatch(it, f) {
+    if (f === 'all') return true;
+    if (f === 'ai') return it.branch === 'ai';
+    if (f === 'owner') return it.branch === 'owner';
+    if (f === 'missed') return rvFlags(it).indexOf('missed') >= 0;
+    if (f === 'claim') return !!it.claim || rvFlags(it).indexOf('claim') >= 0;
+    if (f === 'done') return !!RV.done[it.id];
+    return true;
+  }
+  function rvFind(id) {
+    var items = (AI.data && AI.data.cs_review && AI.data.cs_review.items) || [];
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+    return null;
+  }
+  function rvRender(rev) {
+    var host = $('aiCsRev');
+    if (!host) return;
+    if (!rev || !rev.items || !rev.items.length) { host.hidden = true; host.textContent = ''; return; }
+    host.hidden = false;
+    host.textContent = '';
+    var items = rev.items;
+    var counts = { all: items.length, ai: 0, owner: 0, missed: 0, claim: 0, done: 0 };
+    items.forEach(function (it) {
+      if (it.branch === 'ai') counts.ai++; else if (it.branch === 'owner') counts.owner++;
+      if (rvFlags(it).indexOf('missed') >= 0) counts.missed++;
+      if (it.claim || rvFlags(it).indexOf('claim') >= 0) counts.claim++;
+      if (RV.done[it.id]) counts.done++;
+    });
+
+    /* 머리 */
+    var head = E('div', 'csrev-head');
+    head.appendChild(E('div', 'csrev-eyebrow', '🤖 AI CS REVIEW BOARD'));
+    head.appendChild(E('div', 'csrev-title', L3('AI CS 학습·검토 보드', 'บอร์ดตรวจงาน CS ของ AI', 'AI CS review board')));
+    head.appendChild(E('div', 'csrev-sub', L3(
+      '페북 메신저를 직접 읽고 정리한 결과 · 실제 발송 없음(복사·검토용) · ' + (rev.at ? String(rev.at).slice(0, 16).replace('T', ' ') : ''),
+      'อ่านข้อความ Messenger มาแล้วจัดให้ · ไม่มีการส่งจริง (ใช้คัดลอก/ตรวจ)',
+      'Read from Messenger · no real sending (copy/review only)')));
+    host.appendChild(head);
+
+    /* 요약 칩 */
+    var chips = E('div', 'csrev-chips');
+    ['all', 'ai', 'owner', 'missed', 'claim', 'done'].forEach(function (k) {
+      var b = E('button', 'rvchip' + (k === 'ai' ? ' ai' : (k === 'owner' || k === 'claim' ? ' owner' : '')) + (RV.filter === k ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-rv', 'chip');
+      b.setAttribute('data-f', k);
+      b.appendChild(document.createTextNode(rvChipLabel(k) + ' '));
+      b.appendChild(E('b', null, String(counts[k])));
+      chips.appendChild(b);
+    });
+    host.appendChild(chips);
+
+    /* 카드 목록 — 큰 카드 */
+    var list = E('div', 'rvlist');
+    var shown = 0;
+    items.forEach(function (it) {
+      if (!rvMatch(it, RV.filter)) return;
+      shown++;
+      var isOwner = it.branch === 'owner';
+      var card = E('article', 'rvcard' + (isOwner ? ' owner' : ' ai') + (RV.done[it.id] ? ' isdone' : ''));
+
+      var top = E('div', 'rv-top');
+      var bb = E('span', 'rvbadge ' + (isOwner ? 'owner' : 'ai'), rvT(it.branchLabel) || (isOwner ? L3('🚨 사장님 메모(직접 확인)', '', '') : L3('🤖 AI가 직접 대답할 건', '', '')));
+      top.appendChild(bb);
+      if (it.typeLabel) top.appendChild(E('span', 'rvbadge type', rvT(it.typeLabel)));
+      if (it.flagLabel) top.appendChild(E('span', 'rvbadge claim', rvT(it.flagLabel)));
+      if (RV.done[it.id]) top.appendChild(E('span', 'rvbadge done', L3('✅ 검토완료', '✅ ตรวจแล้ว', '✅ Reviewed')));
+      top.appendChild(E('span', 'rv-dn', 'D+' + rvDays(it)));
+      card.appendChild(top);
+
+      card.appendChild(E('div', 'rv-name', it.fb || ''));
+      var ttl = rvT(it.title);
+      if (ttl) card.appendChild(E('div', 'rv-title', ttl));
+      var sum = rvT(it.summary);
+      if (sum) card.appendChild(E('div', 'rv-sum', sum));
+
+      /* 대화 캡처 — 누르면 확대 */
+      if (it.capture) {
+        var cw = E('div', 'rv-capwrap');
+        var img = E('img', 'rv-cap');
+        img.src = it.capture;
+        img.alt = (it.fb || '') + ' ' + L3('대화 캡처', 'ภาพแชท', 'chat capture');
+        img.setAttribute('data-rv', 'zoom');
+        img.setAttribute('data-id', it.id);
+        cw.appendChild(img);
+        cw.appendChild(E('div', 'rv-caphint', L3('🔍 눌러서 크게 보기', '🔍 แตะเพื่อดูขนาดใหญ่', '🔍 Tap to enlarge')));
+        card.appendChild(cw);
+      }
+
+      /* 마지막 고객 메시지 */
+      if (it.lastIn) {
+        var last = E('div', 'rv-last');
+        last.appendChild(E('div', 'rv-lab', L3('마지막 고객 메시지', 'ข้อความล่าสุดของลูกค้า', 'Last customer message') + (it.lastInAt ? ' · ' + it.lastInAt : '')));
+        last.appendChild(E('div', 'rv-th', it.lastIn));
+        var ko = L3(it.lastInKo || '', it.lastInKo || '', it.lastInEn || it.lastInKo || '');
+        if (ko) last.appendChild(E('div', 'rv-ko', '뜻 · ' + ko));
+        card.appendChild(last);
+      }
+
+      /* AI 추천 답변 — 태국어 크게 + 한국어 뜻 */
+      if (it.reply) {
+        var rp = E('div', 'rv-reply');
+        rp.appendChild(E('div', 'rv-lab', isOwner
+          ? L3('🤖 AI 초안 답변 (태국어) — 사장님 확인 후 사용', '🤖 ร่างคำตอบ (ไทย) — ให้เจ้าของตรวจก่อน', '🤖 AI draft reply (Thai) — owner check first')
+          : L3('🤖 AI 추천 답변 (태국어)', '🤖 คำตอบที่ AI แนะนำ (ไทย)', '🤖 AI suggested reply (Thai)')));
+        rp.appendChild(E('div', 'rv-thbig', it.reply.th || ''));
+        rp.appendChild(E('div', 'rv-lab', L3('🇰🇷 한국어 뜻', '🇰🇷 ความหมายภาษาเกาหลี', '🇰🇷 Korean meaning')));
+        rp.appendChild(E('div', 'rv-kobig', it.reply.ko || ''));
+        var en = it.reply.en || '';
+        if (en && LANG === 'en') rp.appendChild(E('div', 'rv-kobig', en));
+        card.appendChild(rp);
+      }
+
+      /* 버튼 — 복사 · 페북 열기 · 검토완료 */
+      var btns = E('div', 'rv-btns');
+      if (it.reply && it.reply.th) {
+        var bc = E('button', 'rvbtn primary', L3('📋 답변 복사', '📋 คัดลอกคำตอบ', '📋 Copy reply'));
+        bc.type = 'button'; bc.setAttribute('data-rv', 'copy'); bc.setAttribute('data-id', it.id);
+        btns.appendChild(bc);
+      }
+      var bo = E('button', 'rvbtn', L3('💬 페북 열기', '💬 เปิด Facebook', '💬 Open Facebook'));
+      bo.type = 'button'; bo.setAttribute('data-rv', 'openfb'); bo.setAttribute('data-id', it.id);
+      btns.appendChild(bo);
+      var bd = E('button', 'rvbtn' + (RV.done[it.id] ? ' ok' : ''), RV.done[it.id]
+        ? L3('↩️ 검토완료 취소', '↩️ ยกเลิกว่าตรวจแล้ว', '↩️ Undo reviewed')
+        : L3('✅ 검토완료', '✅ ตรวจแล้ว', '✅ Mark reviewed'));
+      bd.type = 'button'; bd.setAttribute('data-rv', 'done'); bd.setAttribute('data-id', it.id);
+      btns.appendChild(bd);
+      card.appendChild(btns);
+
+      /* 사장님 메모 */
+      if (it.memo) {
+        var mm = E('div', 'rv-memo');
+        mm.appendChild(E('div', 'rv-lab', L3('📝 사장님 확인 메모', '📝 บันทึกถึงเจ้าของ', '📝 Owner memo')));
+        mm.appendChild(E('div', 'rv-kobig', rvT(it.memo)));
+        if (it.points && it.points.length) {
+          var ul = E('ul');
+          it.points.forEach(function (p) { ul.appendChild(E('li', null, p)); });
+          mm.appendChild(ul);
+        }
+        card.appendChild(mm);
+      }
+      list.appendChild(card);
+    });
+    host.appendChild(list);
+    if (!shown) host.appendChild(E('div', 'rv-foot', L3('이 칩에 해당하는 건이 없어요.', 'ไม่มีการสนทนาที่ตรงกับตัวกรองนี้', 'Nothing matches this filter.')));
+    host.appendChild(E('div', 'rv-foot', L3(
+      '자료: Firestore `shops/dream-delivery/ai_dispatch/latest` · cs_review · 읽기 전용(검토완료 표시는 이 기기에만 저장) · 실제 메시지 발송 없음',
+      'ข้อมูล: Firestore `shops/dream-delivery/ai_dispatch/latest` · cs_review · อ่านเท่านั้น (สถานะตรวจเก็บในเครื่องนี้) · ไม่มีการส่งข้อความจริง',
+      'Source: Firestore `shops/dream-delivery/ai_dispatch/latest` · cs_review · read-only (review state saved on this device) · no real message is sent')));
+  }
+
+  (function wireRv() {
+    var host = $('aiCsRev');
+    if (!host) return;
+    host.addEventListener('click', function (ev) {
+      var el = ev.target.closest ? ev.target.closest('[data-rv]') : null;
+      if (!el) return;
+      var act = el.getAttribute('data-rv');
+      var id = el.getAttribute('data-id');
+      if (act === 'chip') {
+        RV.filter = el.getAttribute('data-f') || 'all';
+        rvRender(AI.data && AI.data.cs_review);
+        return;
+      }
+      var it = rvFind(id);
+      if (!it) return;
+      if (act === 'zoom') {
+        openZoom(it.capture, (it.fb || '') + ' · ' + rvT(it.title));
+      } else if (act === 'copy') {
+        var txt = (it.reply && it.reply.th) || '';
+        var cp = window.__ddCopyText || function (t) {
+          try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) {}
+          return Promise.resolve(false);
+        };
+        cp(txt).then(function (ok) {
+          toast(ok ? L3('📋 태국어 답변을 복사했어요', '📋 คัดลอกคำตอบภาษาไทยแล้ว', '📋 Thai reply copied') : L3('복사가 막혔어요 — 길게 눌러 복사해 주세요', 'คัดลอกไม่ได้ — แตะค้างเพื่อคัดลอก', 'Copy blocked — long-press to copy'));
+        });
+      } else if (act === 'openfb') {
+        var url = window.__ddFbUrl ? window.__ddFbUrl({ threadId: it.threadId }) : ('https://business.facebook.com/latest/inbox/all?asset_id=314307355090791' + (it.threadId ? '&selected_item_id=' + encodeURIComponent(it.threadId) : ''));
+        if (window.__ddOpenUrl) window.__ddOpenUrl(url);
+        else { try { window.open(url, '_blank', 'noopener'); } catch (e) {} }
+      } else if (act === 'done') {
+        if (RV.done[it.id]) delete RV.done[it.id]; else RV.done[it.id] = 1;
+        rvSaveDone();
+        rvRender(AI.data && AI.data.cs_review);
+      }
+    });
   })();
 
   wire();

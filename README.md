@@ -421,6 +421,25 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   · 스크린샷 `work/_verify_v28_v31/shots/live_v28_owner_after_reload.png` · `live_v28_owner_cs_before_reload.png` · `live_v28_staff_ship_board.png` · `live_v28_staff_after_reload.png`
 - 회귀: `hidden_sync_v26.py` **37/37** · `owner_unify_v25.py` **93/93**
 
+### 🤖 v29 — AI 테스트 큰 화면 CS 학습·검토 보드 (2026-12-22 · 지원님 지시 "아직 직접 하진 말고 ai 테스트에 큰 화면 내용 답변등 니가 해봐고 나한테 보고하고 개발은 진행")
+
+페북 메신저를 **직접 읽고**(열람만 · 발송 0건) 정리한 CS 3건을 `🤖 AI 테스트` 탭 맨 위에 **큰 카드**로 올렸습니다. 자료는 `shops/dream-delivery/ai_dispatch/latest` 의 `json.cs_review` 하나만 더합니다(기존 아침 스캔 키 그대로).
+
+| 부분 | 내용 |
+| --- | --- |
+| 요약 칩 6개 | **전체** · **🤖 AI가 직접 대답할 건** · **🚨 사장님 메모(직접 확인)** · **👀 직원 놓침(후속 확인 누락)** · **🚨 배송사고·사기·클레임** · **✅ 검토완료** — 누르면 그 갈래만 보여요 |
+| 두 갈래 배지 | 모든 카드는 **🤖 AI가 직접 대답할 건**(보라) 또는 **🚨 사장님 메모(직접 확인)**(빨강) 중 하나로 딱 나뉩니다 |
+| 큰 카드 | 유형 배지 · 페북 이름(26px) · **D+N** 경과일 · 한 줄 요약 · **큰 대화 캡처(누르면 확대)** · 마지막 고객 메시지 원문(태국어)+뜻 · **AI 추천 답변(태국어 크게 + 한국어 뜻)** · `[📋 답변 복사]` `[💬 페북 열기]` `[✅ 검토완료]` · **📝 사장님 확인 메모**(이유·확인 포인트) |
+| 발송 없음 | 보내기/자동 발송 버튼은 없습니다 — 복사 · 새 창 열기 · **검토완료 표시(이 기기 localStorage `dd_ai_review_v1`)** 뿐. 탭 자체는 그대로 읽기 전용 |
+| 자료 모양 | `cs_review.items[]`: `id · csDocId · fb · threadId · since · branch('ai'\|'owner') · flags['missed','claim'] · claim · typeLabel · flagLabel · title · summary · lastIn · lastInAt · lastInKo · capture(dataURL) · reply{th,ko,en} · memo{ko,th,en} · points[]` (표시 글은 ko/th/en) |
+
+**버전**: `sw.js` 캐시 `dream-delivery-v29` · 라이브 `https://jiwoncap1516-creator.github.io/dream-delivery/?v=29` (v28 은 같은 날 오전 PIN 수정에 먼저 씀 — 캐시를 새로 끊기 위해 v29)
+
+**검증**
+
+- 로컬 `_tests/ai_review_v29.py` **32/32** — Firebase 가로채고 `DDCloud.readDoc` 만 가짜 문서로: 390px·1280px · 칩 6개 숫자(전체 3 · AI 1 · 사장님 2 · 놓침 3 · 클레임 1) · 카드 3장(Aoy Aoy · Melnie Melnie · Sunisa Jh) · D+6/D+5/D+0 · 캡처 3장 로드 · 태국어 추천답변+한국어 뜻 · 사장님 메모 3장 · 발송 버튼 0 · 캡처 클릭 확대/닫기 · 칩 필터 · 검토완료 저장/취소 · 복사 토스트 · 태국어 전환 · v27 CS 보드 회귀 · 콘솔/페이지 오류 0
+- 라이브 읽기 전용 확인 `work/dd_cs_cleanup_20261222/live_v29.py` — 아래 결과 참고(운영 Firestore 쓰기 0건)
+
 ### 데이터 규칙 (그대로 유지)
 
 - 새 저장 키는 만들지 않았습니다 — 기존 `fbcs_item_*` 문서에 `ownerAt`(사장 확인 시각)만 더합니다.

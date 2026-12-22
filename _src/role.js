@@ -4005,4 +4005,9 @@
   shipList = function () {
     return __ddShipList().filter(function (c) { return drOwnerOk(c); });
   };
+
+  /* v29 — AI 테스트 큰 화면(cs_review, extra.js)에서 쓰는 복사·새 창·페북 주소 도구를 바깥에 연결 */
+  window.__ddCopyText = drCopyText;
+  window.__ddOpenUrl = drOpenUrl;
+  window.__ddFbUrl = drFbUrl;
 })();

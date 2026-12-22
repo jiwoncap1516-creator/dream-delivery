@@ -664,3 +664,75 @@ button.btn:active { transform: translateY(1px); }
   .kpi-l .th { font-size: 8.5px; }
   .kpi-v { font-size: 16px; margin-top: 1px; }
 }
+
+/* ── 🤖 v29 — AI 테스트 큰 화면: CS 검토 보드 (ai_dispatch/latest · cs_review) ──
+   · 모든 건 두 갈래: 🤖 AI가 직접 대답할 건(보라) / 🚨 사장님 메모(빨강)
+   · 큰 카드: 유형 배지 · 이름 · D+N · 요약 · 큰 대화 캡처(클릭 확대) ·
+     마지막 고객 메시지 · AI 추천 답변(태국어 크게 + 한국어 뜻) · 복사 · 페북 열기 · 사장님 메모 */
+.csrev { display: flex; flex-direction: column; gap: 10px; }
+.csrev[hidden] { display: none; }
+.csrev-head { display: flex; flex-direction: column; gap: 3px; padding: 2px 2px 0; }
+.csrev-eyebrow { font-family: var(--mono); font-size: 9.5px; font-weight: 800; color: #6d4bd1; letter-spacing: .5px; }
+.csrev-title { font-family: var(--disp); font-size: 20px; line-height: 1.25; color: var(--ink); }
+.csrev-sub { font-size: 11px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+.csrev-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rvchip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 9px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 12px; font-weight: 800; cursor: pointer; line-height: 1.15; letter-spacing: -.2px;
+}
+.rvchip b { font-size: 13.5px; font-weight: 900; }
+.rvchip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.rvchip.on.ai { background: #6d4bd1; border-color: #6d4bd1; }
+.rvchip.on.owner { background: var(--red); border-color: var(--red); }
+.rvlist { display: flex; flex-direction: column; gap: 14px; margin-top: 2px; }
+.rvcard {
+  border: 1.5px solid var(--line); border-left: 6px solid #6d4bd1; border-radius: 16px;
+  background: var(--card); padding: 15px 14px 13px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.rvcard.owner { border-left-color: var(--red); }
+.rvcard.isdone { opacity: .6; }
+.rv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rvbadge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 900; border: 1.5px solid var(--line);
+  background: var(--sunken); color: var(--ink); white-space: nowrap; letter-spacing: -.2px;
+}
+.rvbadge.ai { background: color-mix(in srgb, #6d4bd1 13%, var(--card)); color: #5b3cc0; border-color: color-mix(in srgb, #6d4bd1 34%, transparent); }
+.rvbadge.owner, .rvbadge.claim { background: var(--red-soft); color: var(--red); border-color: color-mix(in srgb, var(--red) 34%, transparent); }
+.rvbadge.type { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+.rvbadge.done { background: var(--green-soft); color: var(--green); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.rv-dn { margin-left: auto; font-family: var(--mono); font-weight: 900; font-size: 14px; color: var(--red); }
+.rv-name { font-family: var(--disp); font-size: 26px; line-height: 1.12; color: var(--ink); letter-spacing: -.3px; }
+.rv-title { font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.35; }
+.rv-sum { font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--ink); }
+.rv-capwrap { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.rv-cap {
+  display: block; width: 100%; max-width: 380px; border-radius: 14px;
+  border: 1.5px solid var(--line); cursor: zoom-in; background: #fff;
+}
+.rv-caphint { font-size: 10.5px; font-weight: 700; color: var(--sub); }
+.rv-lab { font-size: 10.5px; font-weight: 900; letter-spacing: .2px; color: var(--sub); margin-bottom: 3px; }
+.rv-last, .rv-reply, .rv-memo { border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 12px; background: var(--sunken); }
+.rv-th { font-size: 16.5px; font-weight: 800; line-height: 1.5; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.rv-ko { font-size: 12.5px; font-weight: 700; color: var(--sub); margin-top: 4px; line-height: 1.5; }
+.rv-reply { background: color-mix(in srgb, #6d4bd1 7%, var(--card)); border-color: color-mix(in srgb, #6d4bd1 26%, transparent); }
+.rv-thbig { font-size: 17px; font-weight: 800; line-height: 1.65; color: var(--ink); white-space: pre-wrap; word-break: break-word; margin-bottom: 6px; }
+.rv-kobig { font-size: 13.5px; font-weight: 700; line-height: 1.6; color: var(--ink); word-break: break-word; }
+.rv-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+.rvbtn {
+  flex: 1 1 150px; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--card); font-size: 14px; font-weight: 900; cursor: pointer; padding: 10px 12px;
+  color: var(--ink); letter-spacing: -.2px;
+}
+.rvbtn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.rvbtn.ok { background: var(--green); border-color: var(--green); color: #fff; }
+.rv-memo { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+.rv-memo ul { margin: 7px 0 0 17px; padding: 0; font-size: 12px; font-weight: 700; line-height: 1.65; color: var(--ink); }
+.rv-foot { font-size: 10.5px; font-weight: 700; color: var(--sub); line-height: 1.6; padding: 0 2px 4px; }
+@media (max-width: 430px) {
+  .rv-name { font-size: 22px; }
+  .rv-thbig { font-size: 16px; }
+  .rvbtn { flex: 1 1 100%; }
+}
