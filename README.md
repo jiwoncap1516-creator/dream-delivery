@@ -438,7 +438,9 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
 **검증**
 
 - 로컬 `_tests/ai_review_v29.py` **32/32** — Firebase 가로채고 `DDCloud.readDoc` 만 가짜 문서로: 390px·1280px · 칩 6개 숫자(전체 3 · AI 1 · 사장님 2 · 놓침 3 · 클레임 1) · 카드 3장(Aoy Aoy · Melnie Melnie · Sunisa Jh) · D+6/D+5/D+0 · 캡처 3장 로드 · 태국어 추천답변+한국어 뜻 · 사장님 메모 3장 · 발송 버튼 0 · 캡처 클릭 확대/닫기 · 칩 필터 · 검토완료 저장/취소 · 복사 토스트 · 태국어 전환 · v27 CS 보드 회귀 · 콘솔/페이지 오류 0
-- 라이브 읽기 전용 확인 `work/dd_cs_cleanup_20261222/live_v29.py` — 아래 결과 참고(운영 Firestore 쓰기 0건)
+- 라이브 읽기 전용 확인 `work/dd_cs_cleanup_20261222/live_v29.py` **19/19** (운영 Firestore 쓰기 0건 · `shops/dream-delivery` items 144 · cs 3 · kv 7 · daylog 8 스냅샷 전/후 md5 동일) — `sw.js` v29 · `index.html` md5 로컬 일치 · 칩 6개(전체 3 · AI 1 · 사장님 2 · 놓침 3 · 클레임 1 · 검토완료 0) · 카드 3장 · 캡처 3장 · 확대 · 칩 필터 · 검토완료 로컬 저장/취소 · 기존 3보드 타일 · CS 확인 보드(`답장 대기 3 · 보류 0 · 확인완료 0`) · 콘솔 오류 0
+  · 스크린샷: `work/dd_cs_cleanup_20261222/shots/live_v29_ai_top.png` · `live_v29_ai_card.png` · `live_v29_ai_reply.png` · `live_v29_cs_board.png`
+  · `work/morning-dispatch/push_ai_dispatch.py` 는 아침 스캔 때 기존 `json.cs_review` 를 이어 붙이게 고쳤습니다(덮어쓰지 않게)
 
 ### 데이터 규칙 (그대로 유지)
 
