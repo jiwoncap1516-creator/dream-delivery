@@ -199,6 +199,33 @@
   };
 
   /* ── 받기 ─────────────────────────────────────────────── */
+  /* ── v33 — 문서 하나를 앱이 읽는 저장 값({k, d, t, by})으로 맞춘다 ─────────
+     · 앱이 쓴 문서:       { k:'fbcs_daylog_2026-12-19', d:'{…JSON…}', t, by }
+     · 23:50 자동 마감 문서: { date, savedAt, items[], cases, boxes, amount } — d 문자열이 없다.
+       (전에는 `typeof o.d === 'string'` 이 아니라서 이 날짜 daylog 가 새 기기에서 통째로 빠졌다)
+     · 어느 쪽이든 localStorage 에는 앱이 기대하는 날짜별 JSON 문자열을 넣는다. */
+  function daylogRec(coll, d, o) {
+    if (typeof o.d === 'string') {
+      return { k: (typeof o.k === 'string' && o.k) ? o.k : keyOf(coll, d.id), t: o.t || 0, o: o };
+    }
+    if (coll !== 'daylog' || !o || !Array.isArray(o.items)) return null;
+    var date = String(o.date || d.id || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    var savedAt = o.savedAt;
+    if (typeof savedAt === 'number' || (typeof savedAt === 'string' && /^\d+$/.test(savedAt))) {
+      try { savedAt = new Date(Number(savedAt)).toISOString(); } catch (e) { savedAt = ''; }
+    }
+    if (typeof savedAt !== 'string') savedAt = '';
+    var val = JSON.stringify({
+      date: date, savedAt: savedAt, items: o.items,
+      cases: (o.cases === undefined ? o.items.length : o.cases),
+      boxes: (o.boxes === undefined ? o.items.length : o.boxes),
+      amount: (o.amount === undefined ? 0 : o.amount)
+    });
+    var t = Number(o.t || o.savedAt || 0) || 0;
+    return { k: 'fbcs_daylog_' + date, t: t, o: { k: 'fbcs_daylog_' + date, d: val, t: t, by: o.by || '' } };
+  }
+
   function applyDocColl(coll, qs) {
     var now = Date.now();
     var seen = {};
@@ -212,10 +239,10 @@
       var best = {};
       qs.forEach(function (d) {
         var o = d.data() || {};
-        if (typeof o.d !== 'string') return;
-        var k = (typeof o.k === 'string' && o.k) ? o.k : keyOf(coll, d.id);
-        var b = best[k];
-        if (!b || (o.t || 0) > (b.t || 0)) best[k] = { t: o.t || 0, o: o };
+        var rec = daylogRec(coll, d, o);
+        if (!rec) return;
+        var b = best[rec.k];
+        if (!b || rec.t > b.t) best[rec.k] = rec;
       });
       Object.keys(best).forEach(function (k) {
         var o = best[k].o;
@@ -243,6 +270,14 @@
     if (changed) refresh();
   }
 
+  /* kv 문서 id → 저장 키. 앱은 encodeURIComponent(key) 로 문서를 만들고, 스케줄러가 쓴 문서는
+     인코딩 없는 id(예: 'fbcs_daylog_index')다. 어느 쪽이든 원래 키로 되돌린다. */
+  function kvKeyOf(id) {
+    var s = String(id || '');
+    if (!s) return '';
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+
   function mergeList(k, v) {
     var rem;
     try { rem = JSON.parse(v); } catch (e) { return false; }
@@ -250,13 +285,23 @@
     var cur;
     try { cur = JSON.parse(lsGet(k) || '[]'); } catch (e) { cur = []; }
     if (!Array.isArray(cur)) cur = [];
+    if (k === 'fbcs_daylog_index') rem = rem.filter(function (x) { return /^\d{4}-\d{2}-\d{2}$/.test(String(x)); });
     var out = cur.slice();
-    var grew = false;
+    var grew = false, localExtra = false;
     rem.forEach(function (x) { if (out.indexOf(x) < 0) { out.push(x); grew = true; } });
-    if (!grew && lsGet(k) !== null) return false;
+    cur.forEach(function (x) { if (rem.indexOf(x) < 0) localExtra = true; });
     if (k === 'fbcs_daylog_index') out.sort().reverse();
-    lsPut(k, JSON.stringify(out));
-    return true;
+    if (grew) lsPut(k, JSON.stringify(out));
+    /* 이 기기에만 있던 항목이 서버 목록에 없으면 합집합을 서버로 되돌려 준다(서버 목록 자가 복구) */
+    if (localExtra && out.length) {
+      var r = route(k);
+      if (r && r.coll === 'kv') {
+        var t = Date.now();
+        setLocalT(k, t);
+        enqueue('kv', r.id, { k: k, v: JSON.stringify(out), t: t, by: CL.dev });
+      }
+    }
+    return grew;
   }
 
   function applyKvSnap(qs) {
@@ -266,8 +311,12 @@
     try {
       qs.forEach(function (d) {
         var o = d.data() || {};
-        if (typeof o.k !== 'string' || typeof o.v !== 'string') return;
-        var k = o.k, t = o.t || 0;
+        if (typeof o.v !== 'string') return;
+        /* v33 — 일부 kv 문서(스케줄러가 쓴 fbcs_daylog_index)는 k 필드 없이 문서 id 만 있다.
+           예전엔 `typeof o.k !== 'string'` 이라 그냥 건너뛰어, 새 기기에서 날짜 목록이 안 들어왔다. */
+        var k = (typeof o.k === 'string' && o.k) ? o.k : kvKeyOf(d.id);
+        if (!k) return;
+        var t = o.t || 0;
         if (route(k) && route(k).coll !== 'kv') return;
         if (CL.gone[k] && now - CL.gone[k] < 120000) return;
         if (o.by === CL.dev && now - t < 4000) return;
@@ -649,6 +698,8 @@
 
   /* ── 바깥에 알려 주는 것 ──────────────────────────────── */
   window.DDCloud = {
+    /* 검사용(로컬 테스트) — 저장소 동기화 함수를 가짜 스냅샷으로 직접 돌려 본다 */
+    _testApply: { kv: applyKvSnap, coll: applyDocColl },
     readShopColl: readShopColl,
     paint: function () { setCloud(CL.state); },
     install: install,

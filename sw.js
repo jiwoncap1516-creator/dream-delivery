@@ -4,7 +4,7 @@
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
    데이터는 기기(localStorage)에도 먼저 저장되고, 공용 저장소(Firebase Firestore)는
    바깥 오리진이라 이 워커가 건드리지 않는다. Firebase SDK(www.gstatic.com)만 따로 캐시한다. */
-const CACHE = 'dream-delivery-v32';   /* v32: 📦 아침 포장 🖨️ A4 출력 · 공유(15명씩 묶음 1/N · PNG 저장·공유 · 인쇄) · 탭별 아래 바(아침 포장= A4 1개 · 중간 탭= 숨김 · ✍️ 택배 입력= 오늘 송장 등록 완료 | 🤖 AI 엑셀 만들기) · AI 킵요청(keep)은 주소가 있어도 킵요청 · 구버전 캐시 자동 삭제 */
+const CACHE = 'dream-delivery-v33';   /* v33: 📅 상단 날짜 바·달력 팝업(날짜 아래 주소 보관 건수) · 📁 주소 보관함 날짜별 묶음 · 지난 날짜 보관본(아침 포장·발송 요청·요약·A4 전부 그날 기준, 읽기 전용) · fbcs_daylog_index 동기화 수정(새 세션·새 기기에서도 날짜별 분리) · 구버전 캐시 자동 삭제 */
 const ASSETS = [
   './',
   './index.html',

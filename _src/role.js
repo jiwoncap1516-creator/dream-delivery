@@ -242,7 +242,25 @@
       csx_chip_paid: '입금 확인', csx_chip_unpaid: '미입금', csx_chip_check: '확인 필요',
       csx_chip_slip: '슬립', csx_chip_waitpay: '입금 예정', csx_chip_return: '반송', csx_chip_exchange: '교환',
       csx_chip_refund: '환불', csx_chip_addr: '주소', csx_chip_track: '송장 조회', csx_chip_lost: '미수령',
-      csx_chip_stmt: '정산서', csx_chip_job: '구직 문의', csx_chip_price: '가격 문의', csx_chip_waitreply: '답장 필요'
+      csx_chip_stmt: '정산서', csx_chip_job: '구직 문의', csx_chip_price: '가격 문의', csx_chip_waitreply: '답장 필요',
+      /* ── v33 (2026-12-23): 상단 📅 날짜 바 · 달력 팝업 · 주소 보관함 날짜별 묶음 ── */
+      dd_yday: '어제', dd_today: '오늘',
+      dd_datebar_aria: '날짜 바꾸기', dd_cal_aria: '날짜 선택',
+      dd_prev_m: '이전 달', dd_next_m: '다음 달', dd_close: '닫기',
+      dd_ym: '{y}년 {m}월',
+      dd_cal_hint: '날짜 아래 숫자 = 그날 <b>주소 보관 건수</b> · 누르면 그날로 전환',
+      dd_other: '다른 날짜', dd_go: '이동',
+      dd_past_txt: '보관본을 보고 있어요 · 모든 탭이 이 날짜 기준', dd_to_today: '오늘로 ↩️',
+      dd_no_rec: '{d}에는 보관된 기록이 없어요', dd_switched: '📅 {d} 기준으로 바꿨어요',
+      dd_past_cs: '지난 날짜 보관본에는 CS 기록이 없어요',
+      dd_past_input: '지난 날짜 보관본에서는 택배 입력을 할 수 없어요 — 오늘로 돌아가서 입력해 주세요',
+      dd_work_today: '🏢 실제 작업은 오늘 기준이에요',
+      dd_note_1150: '밤 <b>11:50</b>에 오늘 주소가 날짜별 보관함으로 옮겨져요',
+      dd_days: '일', dd_alln: '{n}건 모두 보기 ▸', dd_less: '접기 ▴', dd_more_days: '지난 날짜 더 보기',
+      dd_past_badge: '📦 {d} 보관', dd_boxes: '📦 {n}박스', dd_past_t: '📦 {d} 보관 주소',
+      dd_past_empty: '{d}에는 보관된 주소가 없어요',
+      a4_st_arch: '📦 보관', a4_none: '—',
+      a4_sum_past: '고객 {n}명 · 상품 {m}건 · 합계 {w}원 · 📦 {d} 보관본'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -463,7 +481,25 @@
       csx_chip_paid: 'โอนแล้ว', csx_chip_unpaid: 'ยังไม่โอน', csx_chip_check: 'ต้องตรวจ',
       csx_chip_slip: 'สลิป', csx_chip_waitpay: 'จะโอน', csx_chip_return: 'ตีกลับ', csx_chip_exchange: 'เปลี่ยน',
       csx_chip_refund: 'คืนเงิน', csx_chip_addr: 'ที่อยู่', csx_chip_track: 'เช็คพัสดุ', csx_chip_lost: 'ไม่ได้รับ',
-      csx_chip_stmt: 'ใบสรุปยอด', csx_chip_job: 'สมัครงาน', csx_chip_price: 'ถามราคา', csx_chip_waitreply: 'ต้องตอบ'
+      csx_chip_stmt: 'ใบสรุปยอด', csx_chip_job: 'สมัครงาน', csx_chip_price: 'ถามราคา', csx_chip_waitreply: 'ต้องตอบ',
+      /* ── v33: แถบวันที่ด้านบน · ปฏิทิน · คลังที่อยู่แยกตามวัน ── */
+      dd_yday: 'เมื่อวาน', dd_today: 'วันนี้',
+      dd_datebar_aria: 'เปลี่ยนวันที่', dd_cal_aria: 'เลือกวันที่',
+      dd_prev_m: 'เดือนก่อน', dd_next_m: 'เดือนถัดไป', dd_close: 'ปิด',
+      dd_ym: 'เดือน {m} ปี {y}',
+      dd_cal_hint: 'ตัวเลขใต้วันที่ = <b>จำนวนที่อยู่ที่เก็บไว้</b> ของวันนั้น · แตะเพื่อไปวันนั้น',
+      dd_other: 'วันอื่น', dd_go: 'ไป',
+      dd_past_txt: 'กำลังดูสำเนาที่เก็บไว้ · ทุกแท็บใช้ข้อมูลวันนี้', dd_to_today: 'กลับวันนี้ ↩️',
+      dd_no_rec: 'วันที่ {d} ไม่มีบันทึกที่เก็บไว้', dd_switched: '📅 เปลี่ยนเป็นข้อมูลวันที่ {d} แล้ว',
+      dd_past_cs: 'สำเนาวันก่อนไม่มีบันทึก CS',
+      dd_past_input: 'สำเนาวันก่อนกรอกพัสดุไม่ได้ — กลับไปวันนี้แล้วกรอก',
+      dd_work_today: '🏢 งานจริงใช้ข้อมูลของวันนี้',
+      dd_note_1150: 'เวลา <b>23:50</b> ที่อยู่ของวันนี้จะย้ายเข้าคลังตามวัน',
+      dd_days: ' วัน', dd_alln: 'ดูทั้งหมด {n} รายการ ▸', dd_less: 'ย่อ ▴', dd_more_days: 'ดูวันก่อนหน้าเพิ่ม',
+      dd_past_badge: '📦 เก็บไว้ {d}', dd_boxes: '📦 {n} กล่อง', dd_past_t: '📦 ที่อยู่ที่เก็บไว้ {d}',
+      dd_past_empty: 'วันที่ {d} ไม่มีที่อยู่ที่เก็บไว้',
+      a4_st_arch: '📦 เก็บไว้', a4_none: '—',
+      a4_sum_past: 'ลูกค้า {n} คน · สินค้า {m} รายการ · รวม {w} วอน · 📦 สำเนา {d}'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -684,7 +720,25 @@
       csx_chip_paid: 'Paid', csx_chip_unpaid: 'Unpaid', csx_chip_check: 'Needs check',
       csx_chip_slip: 'Slip', csx_chip_waitpay: 'Payment due', csx_chip_return: 'Return', csx_chip_exchange: 'Exchange',
       csx_chip_refund: 'Refund', csx_chip_addr: 'Address', csx_chip_track: 'Track parcel', csx_chip_lost: 'Not received',
-      csx_chip_stmt: 'Statement', csx_chip_job: 'Job inquiry', csx_chip_price: 'Price question', csx_chip_waitreply: 'Needs reply'
+      csx_chip_stmt: 'Statement', csx_chip_job: 'Job inquiry', csx_chip_price: 'Price question', csx_chip_waitreply: 'Needs reply',
+      /* ── v33: top date bar · calendar popup · date-grouped address archive ── */
+      dd_yday: 'Yesterday', dd_today: 'Today',
+      dd_datebar_aria: 'Change date', dd_cal_aria: 'Pick a date',
+      dd_prev_m: 'Previous month', dd_next_m: 'Next month', dd_close: 'Close',
+      dd_ym: '{y}-{m}',
+      dd_cal_hint: 'Number under a date = <b>archived addresses</b> that day · tap to switch',
+      dd_other: 'Other date', dd_go: 'Go',
+      dd_past_txt: 'Viewing the archived copy · all tabs use this date', dd_to_today: 'Today ↩️',
+      dd_no_rec: 'No archived record for {d}', dd_switched: '📅 Switched to {d}',
+      dd_past_cs: 'Past archives have no CS records',
+      dd_past_input: 'You cannot enter parcels on a past archive — go back to today',
+      dd_work_today: '🏢 Live work uses today',
+      dd_note_1150: 'At <b>11:50 PM</b> today’s addresses move into the date archive',
+      dd_days: ' days', dd_alln: 'View all {n} ▸', dd_less: 'Collapse ▴', dd_more_days: 'Show older dates',
+      dd_past_badge: '📦 Archived {d}', dd_boxes: '📦 {n} boxes', dd_past_t: '📦 Archived addresses {d}',
+      dd_past_empty: 'No archived addresses for {d}',
+      a4_st_arch: '📦 Archived', a4_none: '—',
+      a4_sum_past: 'Customers {n} · Items {m} · Total {w} KRW · 📦 {d} archive'
     }
   };
   function R(k) {
@@ -723,6 +777,33 @@
   var aiNode = null, aiParent = null, cloudBar = null;
   var built = '';
   var builtLang = '';
+
+  /* ── v33 (2026-12-23 · 승인 시안 _dream_delivery_v33_date_preview) — 날짜별 보관 · 상단 📅 달력 ──
+     · VD = 보고 있는 날짜. '' = 오늘(라이브 보드) · 'YYYY-MM-DD' = 그날 보관본(getDaylog(d).items)
+     · 오늘 화면은 v32 그대로(드림 정산 고객 분류표 · 실시간 제목)이고, 지난 날짜는 daylog/{날짜} 만 읽는다(쓰기 없음). */
+  var VD = '';                   /* '' = 오늘(라이브) | 'YYYY-MM-DD' = 그날 보관본 */
+  var CALOPEN = false;           /* 📅 달력 팝업 열림 */
+  var CALM = '';                 /* 달력에서 보고 있는 달 'YYYY-MM' */
+  var ARGOPEN = {};              /* 📁 주소 보관함 날짜 묶음 펼침 { 'YYYY-MM-DD': true/false } */
+  var ARGALLD = {};              /* 그 날짜 묶음 전부 보기 */
+  var ARGALL = false;            /* 지난 날짜 더 보기 */
+  var ARG_SHOWN = 4;             /* 기본은 최근 4일 묶음(오늘 + 3일)만 */
+
+  function drShift(ds, n) {
+    var p = String(ds || '').split('-').map(Number);
+    var t = new Date(p[0], p[1] - 1, p[2] + n);
+    return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+  }
+  function drVdLabel(ds) { return mmdd(ds) + ' (' + wdName(ds) + ')'; }           /* 12/23 (수) */
+  function drVdFull(ds) { return String(ds || '').replace(/-/g, '/') + ' (' + wdName(ds) + ')'; }   /* 2026/12/23 (수) */
+  function drHeadSub() {
+    return '<span class="d-role' + (ROLE === 'owner' ? ' own' : '') + '">' + R(ROLE === 'owner' ? 'role_owner' : 'role_staff') + '</span>' +
+      (VD ? drEsc(drVdLabel(VD)) : (R('today') + ' ' + drToday()));
+  }
+  function drAgOpen(d, today) {
+    if (ARGOPEN[d] !== undefined) return !!ARGOPEN[d];
+    return d === (VD || today);
+  }
 
   function $(id) { return document.getElementById(id); }
   function drEsc(s) {
@@ -1375,9 +1456,142 @@
     return p;
   }
 
+  /* ── v33 — 📅 날짜 바 · 달력 팝업 · 날짜 전환 ─────────────────────────────
+     · 달력의 날짜 아래 숫자 = 그날 주소 보관 건수(drArchGroups 과 같은 원천)
+     · 날짜를 고르면 VD 가 바꿔고 STAB · 아침 포장 · 주소 보관함 · 요약이 전부 그 날짜 기준
+       (오늘 = 라이브 보드, 지난 날 = getDaylog(d).items — 읽기 전용 · 쓰기 없음) */
+  function drCalCounts() {
+    var m = {};
+    drArchGroups().forEach(function (g) { m[g.d] = g.n; });
+    return m;
+  }
+  function drCalWd() {
+    if (LANG === 'th') return ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+    if (LANG === 'en') return ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    return ['일', '월', '화', '수', '목', '금', '토'];
+  }
+  function drSetDate(d, silent) {
+    d = String(d || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    var today = todayStr();
+    if (d !== today && !getDaylog(d)) { toast(R('dd_no_rec').replace('{d}', drVdLabel(d))); return; }
+    VD = (d === today) ? '' : d;
+    CALOPEN = false;
+    A4P = false;
+    ARGOPEN = {}; ARGALLD = {}; ARGALL = false;
+    P30.f = 'all';
+    if (ROLE === 'owner' && VD && OVIEW !== 'pack') OVIEW = 'pack';
+    if (VD && STAB === 'cs') STAB = 'pack';
+    drRefresh();
+    drViewSave();
+    if (!silent) toast(R('dd_switched').replace('{d}', drVdLabel(d)));
+  }
+  function drDateBarPaint() {
+    var root = $('ddRole');
+    if (!root) return;
+    var today = todayStr();
+    var cur = VD || today;
+    var lbl = $('dDateLbl');
+    if (lbl) lbl.textContent = drVdLabel(cur);
+    var yb = $('dYdayBtn');
+    if (yb) yb.classList.toggle('on', cur === drShift(today, -1));
+    var tb = $('dTodayBtn');
+    if (tb) tb.classList.toggle('on', !VD);
+    var db = $('dDateBtn');
+    if (db) db.setAttribute('aria-expanded', CALOPEN ? 'true' : 'false');
+  }
+  /* 📅 달력 팝업 — 드림 정산 v39 달력과 같은 모양: ◀ 2026년 12월 ▶ ✕ · 요일 7 · 날짜 아래 건수 · 오늘/어제 · 다른 날짜 [date] [이동] */
+  function drCalPaint() {
+    var root = $('ddRole');
+    if (!root || !ROLE) return;
+    var box = $('dCalBox');
+    if (!CALOPEN) {
+      if (box) box.hidden = true;
+      return;
+    }
+    if (!box || box.parentNode !== root) {
+      box = document.createElement('div');
+      box.id = 'dCalBox';
+      box.className = 'calbox';
+      root.appendChild(box);
+    }
+    box.hidden = false;
+    var today = todayStr();
+    var cur = VD || today;
+    var ym = /^\d{4}-\d{2}$/.test(CALM) ? CALM : cur.slice(0, 7);
+    var p = ym.split('-').map(Number);
+    var y = p[0], m = p[1];
+    var counts = drCalCounts();
+    var first = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var h = '';
+    for (var i = 0; i < first; i++) h += '<span class="cal-cell blank" aria-hidden="true"></span>';
+    for (var dn = 1; dn <= days; dn++) {
+      var ds = y + '-' + pad2(m) + '-' + pad2(dn);
+      var n = counts[ds] || 0;
+      var cls = 'cal-cell' + (n ? ' has' : '') + (ds === today ? ' today' : '') + (ds === cur ? ' sel' : '');
+      var lab = drVdLabel(ds) + (n ? ' · ' + n + R('arch_n') : '');
+      h += '<button type="button" class="' + cls + '" data-act="calpick" data-date="' + ds + '" aria-label="' + drEsc(lab) + '">' +
+        '<span class="cn">' + dn + '</span>' + (n ? '<span class="cc">' + n + '</span>' : '') + '</button>';
+    }
+    box.innerHTML = '<section class="cal-card" role="dialog" aria-modal="true" aria-label="' + drEsc(R('dd_cal_aria')) + '">' +
+      '<div class="cal-hd">' +
+        '<button type="button" class="cal-nav" data-act="calprev" aria-label="' + drEsc(R('dd_prev_m')) + '">◀</button>' +
+        '<span class="cal-ttl" id="dCalTtl">' + drEsc(R('dd_ym').replace('{y}', String(y)).replace('{m}', String(m))) + '</span>' +
+        '<button type="button" class="cal-nav" data-act="calnext" aria-label="' + drEsc(R('dd_next_m')) + '">▶</button>' +
+        '<button type="button" class="cal-x" data-act="calclose" aria-label="' + drEsc(R('dd_close')) + '">✕</button>' +
+      '</div>' +
+      '<div class="cal-wd">' + drCalWd().map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>' +
+      '<div class="cal-grid" id="dCalGrid">' + h + '</div>' +
+      '<div class="cal-hint">' + R('dd_cal_hint') + '</div>' +
+      '<div class="cal-foot">' +
+        '<button type="button" class="cal-q today" data-act="date-today">' + drEsc(R('dd_today')) + '</button>' +
+        '<button type="button" class="cal-q" data-act="date-yday">' + drEsc(R('dd_yday')) + '</button>' +
+        '<span class="cal-pick"><span class="olb">' + drEsc(R('dd_other')) + '</span>' +
+          '<input type="date" id="dCalDate" value="' + cur + '" aria-label="' + drEsc(R('dd_other')) + '" />' +
+          '<button type="button" class="cal-go" data-act="calgo">' + drEsc(R('dd_go')) + '</button></span>' +
+      '</div></section>';
+    var calIn = $('dCalDate');
+    if (calIn) calIn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); if (calIn.value) drSetDate(calIn.value); }
+    });
+  }
+  /* 달력에서 보고 있는 달을 앞/뒤로 — 'YYYY-MM' */
+  function drCalMove(delta) {
+    var base = /^\d{4}-\d{2}$/.test(CALM) ? CALM : (VD || todayStr()).slice(0, 7);
+    var p = base.split('-').map(Number);
+    var t = new Date(p[0], p[1] - 1 + delta, 1);
+    CALM = t.getFullYear() + '-' + pad2(t.getMonth() + 1);
+  }
+
   /* ── 동작 (data-act) ──────────────────────────────────── */
   function drAct(act, id, el) {
     var c = id ? drFind(id) : null;
+    /* ── 📅 v33 날짜 바 · 달력 · 📁 주소 보관함 날짜 묶음 ─────────── */
+    if (act === 'calopen') {
+      CALOPEN = !CALOPEN;
+      if (CALOPEN) CALM = (VD || todayStr()).slice(0, 7);
+      drRefresh();
+      return;
+    }
+    if (act === 'calclose') { CALOPEN = false; drRefresh(); return; }
+    if (act === 'calprev') { drCalMove(-1); drRefresh(); return; }
+    if (act === 'calnext') { drCalMove(1); drRefresh(); return; }
+    if (act === 'calpick') { drSetDate(el.getAttribute('data-date') || ''); return; }
+    if (act === 'calgo') { var calIn = $('dCalDate'); drSetDate(calIn ? calIn.value : ''); return; }
+    if (act === 'date-today') { drSetDate(todayStr()); return; }
+    if (act === 'date-yday') { drSetDate(drShift(todayStr(), -1)); return; }
+    if (act === 'ag') {
+      var agd = el.getAttribute('data-day') || '';
+      if (agd) { ARGOPEN[agd] = !drAgOpen(agd, todayStr()); drRefresh(); }
+      return;
+    }
+    if (act === 'agmore') {
+      var agd2 = el.getAttribute('data-day') || '';
+      if (agd2) { ARGALLD[agd2] = !ARGALLD[agd2]; drRefresh(); }
+      return;
+    }
+    if (act === 'agall') { ARGALL = true; drRefresh(); return; }
     /* ── 🔒 v31 상단 자물쇠 — 사장님 ↔ 직원 1탭 전환 (드림 정산과 같은 UX) ──
        · 사장님 → `🔒 잠금`: 직원(1515) 모드로 바로. dd_pin_ok 도 직원 해시로 바꿔 새로고침해도 직원으로 남는다.
        · 직원 → `🔑 사장님`: PIN 게이트를 열고 3535 를 넣으면 사장님 모드로 바로. */
@@ -1402,7 +1616,7 @@
       STAB = (sb30 === 'pack' || STAB === sb30) ? 'pack' : sb30;
       OPEN = {};
       drRefresh();
-      if (STAB === 'pack') p30Load(false);
+      if (STAB === 'pack' && !VD) p30Load(false);
       return;
     }
     /* ── 🖨️ v32 아침 포장 A4 출력 · 공유 — 열기/닫기 · PNG 저장·공유 · 인쇄 ── */
@@ -1441,6 +1655,7 @@
     if (act === 'p30reload') { p30Load(true); drRefresh(); return; }
     /* ── 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (v20) ───────────── */
     if (act === 'rcs') {                 /* 💬 CS 확인 타일 → 큰 팝업 열기/닫기 */
+      if (VD) { toast(R('dd_past_cs')); return; }   /* v33 — 지난 날짜 보관본에는 CS 기록이 없다 */
       RPOP = !RPOP; RHELP = false; RDONE = false; A4P = false;
       if (RPOP) {                        /* 뒤에는 클린 첫 화면 · v27 보드는 답장 대기부터 */
         STAB = ''; OTAB = ''; OPEN = {};
@@ -1743,6 +1958,8 @@
       back: 1, sub: 1, oview: 1, cj: 1, 'close-day': 1, gear: 1, lock: 1,
       day: 1, restore: 1, zoom: 1, 'clear-pend': 1, 'clear-slip': 1,
       bclose: 1, cstab: 1, selall: 1, xsel: 1, arch: 1, archclose: 1,
+      calopen: 1, calclose: 1, calprev: 1, calnext: 1, calpick: 1, calgo: 1,
+      'date-today': 1, 'date-yday': 1, ag: 1, agmore: 1, agall: 1,
       'csx-tab': 1, 'csx-prev': 1, 'csx-next': 1, 'csx-zoom-close': 1, 'csx-zoom-prev': 1, 'csx-zoom-next': 1,
       'csx-hold-cancel': 1, 'csx-hold-ok': 1
     };
@@ -1958,8 +2175,9 @@
       A4P = false;
       OVIEW = (v === 'ai') ? 'ai' : (v === 'pack' ? 'pack' : 'work');
       if (OVIEW !== 'work') OSUB = '';
+      if (VD && OVIEW !== 'pack') { VD = ''; toast(R('dd_work_today')); }   /* v33 — 실제 작업·AI 테스트는 오늘 기준 */
       drRefresh();
-      if (OVIEW === 'pack') p30Load(false);   /* v31 — 사장님도 📦 아침 포장 보드 (드림 정산 읽기 전용) */
+      if (OVIEW === 'pack' && !VD) p30Load(false);   /* v31 — 사장님도 📦 아침 포장 보드 (드림 정산 읽기 전용) */
       return;
     }
     if (act === 'cj') {
@@ -2695,13 +2913,31 @@
   });
 
   /* ── 머리 ─────────────────────────────────────────────── */
+  /* v33 — 상단 📅 날짜 바 (드림 정산 v39 날짜 바와 같은 형식): [📅 12/23 (수) ▾] [어제] [오늘] */
+  function drDateBar() {
+    var today = todayStr();
+    var cur = VD || today;
+    return '<div class="dd-datebar" id="dDateBar" role="group" aria-label="' + drEsc(R('dd_datebar_aria')) + '">' +
+      '<button type="button" class="dd-datecur" id="dDateBtn" data-act="calopen" aria-haspopup="dialog" aria-expanded="' + (CALOPEN ? 'true' : 'false') + '">' +
+        '📅 <span id="dDateLbl">' + drEsc(drVdLabel(cur)) + '</span> <span class="car">▾</span></button>' +
+      '<button type="button" class="dd-dateq' + (cur === drShift(today, -1) ? ' on' : '') + '" id="dYdayBtn" data-act="date-yday">' + drEsc(R('dd_yday')) + '</button>' +
+      '<button type="button" class="dd-dateq' + (!VD ? ' on' : '') + '" id="dTodayBtn" data-act="date-today">' + drEsc(R('dd_today')) + '</button>' +
+    '</div>';
+  }
+  /* 지난 날짜 보관본 배너 — YYYY/MM/DD (요일) 보관본을 보고 있어요 · 모든 탭이 이 날짜 기준 [오늘로 ↩️] */
+  function drPastBar() {
+    if (!VD) return '';
+    return '<div class="dd-past" id="dPastBar">' +
+      '<span class="pt">📅 <b>' + drEsc(drVdFull(VD)) + '</b> ' + drEsc(R('dd_past_txt')) + '</span>' +
+      '<button type="button" data-act="date-today">' + drEsc(R('dd_to_today')) + '</button></div>';
+  }
+
   function drHead() {
     var owner = ROLE === 'owner';
     var h = '<header class="d-hd">' +
       '<span class="d-logo">📦</span>' +
       '<div class="d-hd-t"><h1>' + L3('드림 택배', 'ดรีม พัสดุ', 'Dream Delivery') + '</h1>' +
-      '<div class="d-hd-s"><span class="d-role' + (owner ? ' own' : '') + '">' + R(owner ? 'role_owner' : 'role_staff') + '</span>' +
-      R('today') + ' ' + drToday() + '</div></div>' +
+      '<div class="d-hd-s">' + drHeadSub() + '</div></div>' +
       '<div class="d-hd-r">' +
       '<div class="d-seg" role="group" aria-label="Language">' +
       '<b data-l="ko"' + (LANG === 'ko' ? ' class="on"' : '') + '>한국어</b>' +
@@ -2717,7 +2953,8 @@
       '<button type="button" class="d-rb-btn" id="dRoleBtn" data-act="rwlock" aria-label="' +
       drEsc(R(owner ? 'rb_lock_aria' : 'rb_owner_aria')) + '">' + R(owner ? 'rb_lock' : 'rb_ownerbtn') + '</button>' +
       '</div>' +
-      '<div id="dCloudSlot"></div>';
+      '<div id="dCloudSlot"></div>' +
+      drDateBar();          /* v33 — 헤더 아래 📅 날짜 바 · 달력 팝업 열기 */
     return h;
   }
 
@@ -2727,29 +2964,102 @@
      가운데 📦 킵 요청 보드는 통합 보드 안으로 합쳤다 (발송요청 체크 OFF = 킵요청 · 📦 킵 버튼). */
   function drStaffBody() {
     return '<nav class="p30-tabs" id="dStaffTabs" role="tablist">' + drStaffTabs() + '</nav>' +
+      '<div id="dPastBar">' + drPastBar() + '</div>' +          /* v33 — 지난 날짜 보관본 배너 */
       '<div id="dUndoWrap">' + drUndoBar() + '</div>' +          /* v28 — 직원도 방금 지운 카드를 바로 ↩️ 복구 */
-      '<div id="dStaffArch">' + drArchRow() + '</div>' +
+      '<div id="dStaffArch">' + drArchSec() + '</div>' +         /* v33 — 📁 주소 보관함 날짜별 묶음(아코디언) */
       '<div id="dStaffPack"></div>' +                            /* v30 — 아침 포장 통합 보드 */
       '<div id="dStaffLists" hidden></div>' +                    /* v29 — 발송 요청 · CS 목록 (열었을 때) */
-      '<div id="dStaffInput" hidden>' + drInputBox() + '</div>'; /* v29 — ✍️ 직원 택배 입력란 (별도 탭) */
+      '<div id="dStaffInput" hidden><div class="dd-pastnote" id="dPastInputNote" hidden></div>' + drInputBox() + '</div>'; /* v29 — ✍️ 직원 택배 입력란 (별도 탭) */
   }
 
-  /* v30 직원 탭 — 📦 아침 포장 | 💬 CS n (중요 ● n) | 🚚 발송 요청 n | ✍️ 택배 입력 */
+  /* v30 직원 탭 — 📦 아침 포장 | 💬 CS n (중요 ● n) | 🚚 발송 요청 n | ✍️ 택배 입력
+     v33 — 지난 날짜 보관본을 보고 있을 때는 CS·발송 요청 숫자 배지를 숨긴다(보관본에 저장돼 있지 않아서) */
   function drStaffTabs() {
     var b = STAB || 'pack';
-    var csOn = RPOP || b === 'cs';
+    var past = !!VD;
+    var csOn = !past && (RPOP || b === 'cs');
     var hot = 0;
     try { hot = rHotN(); } catch (e) { hot = 0; }
     function tab(key, act, lab, extra, on) {
       return '<button type="button" class="p30-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="' + act + '" data-board="' + key + '">' + lab + (extra || '') + '</button>';
     }
-    return tab('pack', 'stab', '📦 ' + R('p30_tab_pack'), '', b === 'pack' && !RPOP) +
-      tab('cs', 'rcs', '💬 ' + R('p30_tab_cs'), ' <b>' + drCsN() + '</b>' + (hot ? ' <span class="p30-hot">● ' + hot + '</span>' : ''), csOn) +
-      tab('ship', 'stab', '🚚 ' + R('p30_tab_ship'), ' <b>' + drStaffShip().length + '</b>', b === 'ship' && !RPOP) +
-      tab('input', 'stab', '✍️ ' + R('p30_tab_input'), '', b === 'input' && !RPOP);
+    return tab('pack', 'stab', '📦 ' + R('p30_tab_pack'), '', b === 'pack' && (past || !RPOP)) +
+      tab('cs', 'rcs', '💬 ' + R('p30_tab_cs'), past ? '' : (' <b>' + drCsN() + '</b>' + (hot ? ' <span class="p30-hot">● ' + hot + '</span>' : '')), csOn) +
+      tab('ship', 'stab', '🚚 ' + R('p30_tab_ship'), past ? '' : (' <b>' + drStaffShip().length + '</b>'), b === 'ship' && (past || !RPOP)) +
+      tab('input', 'stab', '✍️ ' + R('p30_tab_input'), '', b === 'input' && (past || !RPOP));
   }
 
-  /* 📁 주소 보관함 — 작은 폴더 버튼 하나만. 누를 때만 큰 팝업으로 열린다 (v21) */
+  /* ── 📁 주소 보관함 날짜별 묶음 (v33 · 승인 시안 그대로) ───────────────────
+     · 한 덩어리 주소 목록 → 날짜별 아코디언: 오늘(펼침) · 이전 날짜(접힘) · 지난 날짜 더 보기
+     · 자료는 기존 그대로: 오늘 묶음 = 아직 마감 전 보드 주소(all()), 지난 날짜 = daylog/{YYYY-MM-DD}
+       (23:50 자동 마감 문서). 새 저장 키를 만들지 않는다. */
+  function drArchGroups() {
+    var rows = drArchRows();
+    var today = todayStr();
+    var map = {}, order = [];
+    rows.forEach(function (r) {
+      var d = r.day || today;
+      if (!map[d]) { map[d] = { d: d, today: d === today, n: 0, rows: [] }; order.push(d); }
+      map[d].n++;
+      map[d].rows.push(r);
+    });
+    order.sort(function (a, b) {
+      if (a === today) return -1;
+      if (b === today) return 1;
+      return a < b ? 1 : (a > b ? -1 : 0);
+    });
+    return order.map(function (d) { return map[d]; });
+  }
+  function drArchSec() {
+    var groups = drArchGroups();
+    var today = todayStr();
+    var total = groups.reduce(function (a, g) { return a + g.n; }, 0);
+    var shown = ARGALL ? groups : groups.slice(0, ARG_SHOWN);
+    var h = '<section class="dd-arch" id="dArchSec" aria-label="' + drEsc(R('arch_btn')) + '">' +
+      '<div class="dd-arch-h"><span class="t">' + R('arch_btn') + '</span>' +
+        '<span class="n"><span id="dArchDays">' + groups.length + drEsc(R('dd_days')) + '</span> · <b id="dArchTotal">' + total + '</b>' + drEsc(R('arch_n')) + '</span></div>' +
+      '<div class="dd-aglist" id="dAgList">';
+    shown.forEach(function (g) {
+      var open = drAgOpen(g.d, today);
+      var dtxt = mmdd(g.d) + ' (' + (g.today ? R('arch_today') : wdName(g.d)) + ')';
+      h += '<div class="dd-ag' + (open ? ' open' : '') + '" data-day="' + g.d + '">' +
+        '<button type="button" class="dd-agrow" data-act="ag" data-day="' + g.d + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="ic">' + (open ? '▾' : '▸') + '</span>' +
+          '<span class="dt">' + drEsc(dtxt) + '</span>' +
+          '<span class="cnt">' + g.n + '<small>' + drEsc(R('arch_n')) + '</small></span>' +
+        '</button>';
+      if (open) {
+        var showAll = !!ARGALLD[g.d];
+        var list = showAll ? g.rows : g.rows.slice(0, 2);
+        h += '<div class="dd-abody">';
+        list.forEach(function (r) {
+          h += '<div class="dd-aitem"><div class="ai-top"><b>' + drEsc(r.name || r.fb || R('no_name')) + '</b>' +
+            (r.fb && r.fb !== r.name ? '<em>' + drEsc(r.fb) + '</em>' : '') +
+            '<span class="ph">' + drEsc(r.phone || '') + '</span></div>' +
+            '<div class="ai-addr">' + drEsc(r.address || R('no_addr')) + '</div></div>';
+        });
+        if (g.rows.length > 2) {
+          h += '<button type="button" class="dd-amore" data-act="agmore" data-day="' + g.d + '">' +
+            drEsc(showAll ? R('dd_less') : R('dd_alln').replace('{n}', String(g.n))) + '</button>';
+        }
+        h += '</div>';
+      }
+      h += '</div>';
+    });
+    if (!groups.length) h += '<div class="dd-agnone">' + drEsc(R('arch_empty')) + '</div>';
+    if (!ARGALL && groups.length > ARG_SHOWN) {
+      var rest = groups.slice(ARG_SHOWN);
+      var rn = rest.reduce(function (a, g) { return a + g.n; }, 0);
+      h += '<button type="button" class="dd-agmore" data-act="agall">▸ ' + drEsc(R('dd_more_days')) + ' · <b>' +
+        rest.map(function (g) { return mmdd(g.d); }).join(' · ') + ' (' + rn + drEsc(R('arch_n')) + ')</b></button>';
+    }
+    h += '</div>';
+    if (!VD) h += '<div class="dd-note">🌙 ' + R('dd_note_1150') + '</div>';
+    h += '</section>';
+    return h;
+  }
+
+  /* 📁 주소 보관함 — 사장님(3535) 보드의 작은 폴더 버튼. 누를 때만 큰 팝업으로 열린다 (v21 · v24 사장 전용) */
   function drArchRow() {
     return '<div class="d-archrow"><button type="button" class="d-archbtn" data-act="arch" ' +
       'aria-expanded="' + (ARPOP ? 'true' : 'false') + '">' + R('arch_btn') +
@@ -2794,12 +3104,82 @@
   }
 
   function drStaffLists() {
+    /* v33 — 지난 날짜 보관본을 보고 있으면 🚚 발송 요청 탭도 그날 보관 주소로 바뀐다(읽기 전용) */
+    if (VD) return drPastList(VD);
     /* v30 — 직원 화면의 📦 킵 요청 보드는 통합 보드 안으로 합쳤다 (keep 목록은 사장 화면에 그대로 있다) */
     var map = [
       ['cs', 'l_cs', 'empty_cs', drCs()],
       ['ship', 'l_ship', 'empty_ship', drStaffShip()]
     ];
     return drBoardLists(map, STAB, 'staff');
+  }
+
+  /* ── v33 — 지난 날짜 보관본 (getDaylog(d).items 만 읽는다 · 쓰기 없음) ────────
+     시안 컷 3 그대로: 요약 `아침 포장 28명 · 상품 28개 · 총 561,000원`, 칩 `전체 28` · `📦 12/19 보관`,
+     카드 = 이름(페북) · 금액 · 박수 · 전화 · 주소 · 메모 (포장완료/킵 같은 라이브 버튼 없음). */
+  function drPastRows(d) {
+    var rec = getDaylog(d);
+    var items = (rec && Array.isArray(rec.items)) ? rec.items : [];
+    return items.filter(function (it) {
+      return it && (String(it.name || '').trim() || String(it.fb || '').trim() || String(it.phone || '').trim());
+    });
+  }
+  function drPastCard(it, d) {
+    var nm = String(it.name || '').trim();
+    var fb = String(it.fb || '').trim();
+    var title = nm || fb || R('no_name');
+    var sub = (fb && fb !== title) ? fb : '';
+    var amt = Number(it.amount);
+    var hasAmt = isFinite(amt) && amt > 0;
+    var ph = String(it.phone || '').trim();
+    var bx = Number(it.boxCount);
+    if (!isFinite(bx) || bx <= 0) bx = 1;
+    var md = mmdd(d);
+    return '<article class="p30-card dd-pcard" data-mode="past" data-id="' + drEsc(String(it.id || '')) + '">' +
+      '<div class="p30-chead"><h3 class="p30-name' + (drHasThai(title) ? ' th' : '') + '">' + drEsc(title) +
+        (sub ? ' <em class="dd-pfb' + (drHasThai(sub) ? ' th' : '') + '">' + drEsc(sub) + '</em>' : '') + '</h3>' +
+        (hasAmt ? '<div class="p30-amt">' + p30Won(amt) + '<small>' + drEsc(R('p30_won')) + '</small></div>' : '') + '</div>' +
+      '<div class="p30-badges">' +
+        '<span class="p30-cnt dd-pboxes">' + drEsc(R('dd_boxes').replace('{n}', String(bx))) + '</span>' +
+        (ph ? '<span class="p30-src">' + drEsc(ph) + '</span>' : '') +
+        '<span class="p30-state dd-pstate">' + drEsc(R('dd_past_badge').replace('{d}', md)) + '</span></div>' +
+      (String(it.address || '').trim() ? '<div class="dd-paddr">' + drEsc(it.address) + '</div>' : '') +
+      (String(it.msg || '').trim() ? '<div class="dd-pmsg">💬 ' + drEsc(it.msg) + '</div>' : '') +
+    '</article>';
+  }
+  function drPastBoard(d) {
+    var rec = getDaylog(d);
+    var items = (rec && Array.isArray(rec.items)) ? rec.items : [];
+    var rows = drPastRows(d);
+    var has = rows.length > 0;
+    var n = has ? ((rec && isFinite(Number(rec.cases))) ? Number(rec.cases) : items.length) : 0;
+    var sum = 0;
+    items.forEach(function (it) { var a = Number(it && it.amount); if (isFinite(a)) sum += a; });
+    var ra = Number(rec && rec.amount);
+    var amt = (isFinite(ra) && (ra > 0 || sum === 0)) ? ra : sum;
+    if (!has) { n = 0; amt = 0; }
+    var md = mmdd(d);
+    var h = '<div class="p30-board dd-pastboard" data-date="' + d + '">' +
+      '<header class="p30-top"><div class="p30-sum">' + R('p30_sum').replace('{n}', String(n)).replace('{m}', String(has ? items.length : 0)).replace('{w}', p30Won(amt)) + '</div>' +
+        '<div class="p30-chips"><div class="p30-chipsrow">' +
+          '<span class="p30-chip on" aria-current="true">' + drEsc(R('p30_f_all')) + ' <b>' + n + '</b></span>' +
+          '<span class="p30-chip past">' + drEsc(R('dd_past_badge').replace('{d}', md)) + '</span>' +
+        '</div></div></header>' +
+      '<div class="p30-cards">';
+    if (!rows.length) h += '<div class="p30-empty">' + drEsc(R('dd_past_empty').replace('{d}', drVdLabel(d))) + '</div>';
+    else rows.forEach(function (it) { h += drPastCard(it, d); });
+    h += '</div></div>';
+    return h;
+  }
+  function drPastList(d) {
+    var rows = drPastRows(d);
+    var h = '<section class="d-list show" data-board="ship">' +
+      '<div class="d-list-h"><b>' + drEsc(R('dd_past_t').replace('{d}', drVdLabel(d))) + '</b><i>' + rows.length + drEsc(R('arch_n')) + '</i></div>' +
+      '<div class="d-lbody" id="dLbody_ship">';
+    if (!rows.length) h += '<div class="d-empty">' + drEsc(R('dd_past_empty').replace('{d}', drVdLabel(d))) + '</div>';
+    else rows.forEach(function (it) { h += drPastCard(it, d); });
+    h += '</div></section>';
+    return h;
   }
 
   /* 고객 목록 — 직원·사장이 같은 함수를 쓴다 (role 이 카드 내용을 가른다) */
@@ -3235,6 +3615,7 @@
       '<b>' + R('m_work') + '</b><span>' + R('m_work_s') + '</span></button>' +
       '<button type="button" class="d-mode' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai">' +
       '<b>' + R('m_ai') + '</b><span>' + R('m_ai_s') + '</span></button></nav>' +
+      '<div id="dPastBar">' + drPastBar() + '</div>' +            /* v33 — 지난 날짜 보관본 배너 */
       '<div id="dOwnerPack" hidden></div>' +
       '<div class="d-chips" id="dChips"></div>' +
       '<div id="dUndoWrap">' + drUndoBar() + '</div>' +
@@ -3736,6 +4117,7 @@
       var v = {
         v: 1, role: ROLE, at: Date.now(),
         stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f, a4: A4P,
+        vd: VD, arg: ARGOPEN, argall: ARGALL, argd: ARGALLD,     /* v33 — 보고 있던 날짜·보관함 묶음 */
         rpop: RPOP, rtab: RTAB, rhelp: RHELP, rreg: RREG, rfilt: RFILT, rtype: RTYPE, rdone: RDONE,
         cur: CSX.cur, page: CSX.page, curId: csxCurId(),
         hs: (CSX.hs && CSX.hs.id) ? CSX.hs : null, notice: CSX.notice,
@@ -3762,6 +4144,11 @@
     OTAB = v.otab || ''; OVIEW = (v.oview === 'ai' || v.oview === 'pack') ? v.oview : 'work'; OSUB = v.osub || '';
     /* v32 — A4 미리보기를 열어 둔 채 새로고침되면 그대로 (아침 포장 탭일 때만) */
     A4P = !!v.a4 && ((ROLE === 'staff' && STAB === 'pack') || (ROLE === 'owner' && OVIEW === 'pack'));
+    /* v33 — 보고 있던 날짜 (지난 날짜는 그날 daylog 가 있을 때만 복원) */
+    VD = (v.vd && /^\d{4}-\d{2}-\d{2}$/.test(String(v.vd)) && v.vd !== todayStr() && getDaylog(v.vd)) ? String(v.vd) : '';
+    ARGOPEN = (v.arg && typeof v.arg === 'object') ? v.arg : {};
+    ARGALLD = (v.argd && typeof v.argd === 'object') ? v.argd : {};
+    ARGALL = !!v.argall;
     RPOP = !!v.rpop;
     RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(v.rtab) >= 0) ? v.rtab : 'wait';
     RHELP = !!v.rhelp; RREG = !!v.rreg; RFILT = v.rfilt || ''; RTYPE = v.rtype || 'return'; RDONE = !!v.rdone;
@@ -3784,6 +4171,11 @@
       var okh = false, wl = csxWaitList();
       for (var j = 0; j < wl.length; j++) if (String(wl[j].id) === String(CSX.hs.id)) okh = true;
       if (!okh || RTAB !== 'wait' || !RPOP) CSX.hs = null;
+    }
+    if (VD) {                       /* v33 — 지난 날짜 보관본이면 CS 팝업은 닫어 두고 사장님은 아침 포장으로 */
+      RPOP = false;
+      if (ROLE === 'owner' && OVIEW !== 'pack') OVIEW = 'pack';
+      if (ROLE === 'staff' && STAB === 'cs') STAB = 'pack';
     }
     return v;
   }
@@ -3837,19 +4229,23 @@
       h1.textContent = L3('드림 택배', '드림 พัสดุ', 'Dream Delivery');
     }
     var hs = root.querySelector('.d-hd-s');
-    if (hs) hs.innerHTML = '<span class="d-role' + (ROLE === 'owner' ? ' own' : '') + '">' +
-      R(ROLE === 'owner' ? 'role_owner' : 'role_staff') + '</span>' + R('today') + ' ' + drToday();
+    if (hs) hs.innerHTML = drHeadSub();
     Array.prototype.forEach.call(root.querySelectorAll('.d-seg b'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-l') === LANG);
     });
+    drDateBarPaint();      /* v33 — 📅 날짜 바 라벨·어제/오늘 강조 */
+    var pbS = $('dPastBar');
+    if (pbS) pbS.innerHTML = drPastBar();   /* v33 — 지난 날짜 보관본 배너 */
 
     if (ROLE === 'staff') {
       /* v30 — 탭 4개(📦 아침 포장 · 💬 CS · 🚚 발송 요청 · ✍️ 택배 입력) + 아침 포장 통합 보드 */
       if (!STAB) STAB = 'pack';
+      if (VD && STAB === 'cs') STAB = 'pack';
       var tabsS = $('dStaffTabs');
       if (tabsS) tabsS.innerHTML = drStaffTabs();
       var packS = $('dStaffPack'), shipS = $('dStaffLists'), inS = $('dStaffInput'), archS = $('dStaffArch');
-      var onPack = (STAB === 'pack'), onShip = (STAB === 'ship' || STAB === 'cs');
+      var onPack = (STAB === 'pack'), onShip = (STAB === 'ship' || (STAB === 'cs' && !VD));
+      if (archS) archS.innerHTML = drArchSec();    /* v33 — 📁 주소 보관함 날짜별 묶음 */
       if (packS) {
         packS.hidden = !onPack;
         if (onPack) packS.innerHTML = drPackBoard();
@@ -3858,10 +4254,13 @@
         shipS.hidden = !onShip;
         shipS.innerHTML = onShip ? drStaffLists() : '';
       }
-      if (inS) inS.hidden = (STAB !== 'input');
+      if (inS) {
+        inS.hidden = (STAB !== 'input');
+        var pinS = $('dPastInputNote'), bxS = $('dBox');
+        if (pinS) { pinS.hidden = !VD; pinS.textContent = VD ? ('📅 ' + R('dd_past_input')) : ''; }
+        if (bxS) bxS.hidden = !!VD;
+      }
       if (archS) archS.hidden = (STAB === 'input');
-      var ab0 = root.querySelector('.d-archbtn b');
-      if (ab0) ab0.textContent = String(drArchRows().length);
       var uwS = $('dUndoWrap');
       if (uwS) uwS.innerHTML = drUndoBar();   /* v28 — 직원 화면도 방금 지운/처리한 건 ↩️ 복구 줄 */
     } else {
@@ -3894,6 +4293,8 @@
     drSheetPaint();
     /* 🖨️ v32 — 아침 포장 A4 미리보기 (열려 있으면 내용만 맞춘다) */
     drA4Paint();
+    /* 📅 v33 — 달력 팝업 (열려 있으면 내용만 맞춘다) */
+    drCalPaint();
     drViewSave();          /* v27 — 지금 화면(탭·모달·입력값)을 기기에 기억 */
   }
 
@@ -3921,6 +4322,8 @@
     root.setAttribute('data-wired', '1');
 
     root.addEventListener('click', function (ev) {
+      /* v33 — 📅 달력 팝업 바깥(어두운 바탕) 누르면 닫힘 */
+      if (ev.target && ev.target.id === 'dCalBox') { CALOPEN = false; drRefresh(); return; }
       var lang = ev.target.closest ? ev.target.closest('.d-seg b[data-l]') : null;
       if (lang) {
         var l = lang.getAttribute('data-l');
@@ -3977,6 +4380,7 @@
     window.addEventListener('resize', function () { if (A4P) { try { a4Place(); } catch (e) {} } });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && A4P && !RPOP) { A4P = false; drRefresh(); }
+      else if (ev.key === 'Escape' && CALOPEN) { CALOPEN = false; drRefresh(); }
     });
     drWireInput();
   }
@@ -4115,6 +4519,7 @@
     RTAB = 'wait'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
     CSX.cur = { wait: 0, hold: 0, done: 0 }; CSX.notice = null; CSX.hs = null; CSX.zoom = null; CSX.page = {}; CSX.regFb = ''; CSX.regMemo = '';
     ASEL = {}; AOPEN = {}; A4P = false;
+    VD = ''; CALOPEN = false; CALM = ''; ARGOPEN = {}; ARGALLD = {}; ARGALL = false;   /* v33 — 날짜·달력 */
     built = '';
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
     if (ROLE === 'owner' && fromPack) OVIEW = 'pack';   /* v31 — 사장님도 직원과 같은 📦 아침 포장 보드로 바로 */
@@ -4505,6 +4910,7 @@
     '</article>';
   }
   function drPackBoard() {
+    if (VD) return drPastBoard(VD);      /* v33 — 지난 날짜 보관본 = 그날 daylog.items (읽기 전용) */
     if (!P30.ok && P30.err) {
       return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_err')) + '</div>' +
         '<button type="button" class="p30-retry" data-act="p30reload">' + drEsc(R('p30_reload')) + '</button></div>';
@@ -4693,8 +5099,30 @@
     var mm = (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
     return (P30.day || todayStr()) + ' ' + hh + ':' + mm;
   }
-  /* 지금 아침 포장 보드(필터 상관없이 전체) → A4 줄 · 15명씩 묶음 */
+  /* 지금 아침 포장 보드(필터 상관없이 전체) → A4 줄 · 15명씩 묶음
+     v33 — 지난 날짜 보관본을 보고 있으면 그날 daylog.items 로 만든다(입금·발송 상태는 보관본에 없어 — / 📦 보관) */
+  function a4PastModel(d) {
+    var rec = getDaylog(d);
+    var items = (rec && Array.isArray(rec.items)) ? rec.items : [];
+    var rows = items.filter(function (it) {
+      return it && (String(it.name || '').trim() || String(it.fb || '').trim() || String(it.phone || '').trim());
+    }).map(function (it) {
+      var amt = Number(it.amount);
+      if (!isFinite(amt)) amt = 0;
+      var nm = String(it.fb || '').trim(), tt = String(it.name || '').trim();
+      var g = { key: 'p:' + String(it.id || ''), fb: nm || tt || R('no_name'), tt: (nm && tt && nm !== tt) ? tt : '-',
+                items: [{ no: '', amount: amt }], sum: amt, shipFee: 0, total: amt };
+      return { g: g, st: { pay: false, ship: false }, past: true };
+    });
+    var m = { day: d, rows: rows, n: rows.length, items: rows.length, ship: 0, keep: 0, unpaid: 0, total: 0, pages: [], past: true };
+    rows.forEach(function (r) { m.total += r.g.total; });
+    var pagesN = Math.max(1, Math.ceil(m.n / 15));
+    var size = Math.max(1, Math.ceil(m.n / pagesN));
+    for (var i = 0; i < pagesN; i++) m.pages.push(rows.slice(i * size, (i + 1) * size));
+    return m;
+  }
   function a4Model() {
+    if (VD) return a4PastModel(VD);
     var idx = p30Idx();
     var rows = P30.groups.map(function (g) { return { g: g, st: p30StateOf(g, idx) }; });
     var m = { day: P30.day || todayStr(), rows: rows, n: rows.length, items: 0, ship: 0, keep: 0, unpaid: 0, total: 0, pages: [] };
@@ -4715,9 +5143,12 @@
     return a.length ? a.join(' · ') : '-';
   }
   function a4Sum(m) {
+    if (m && m.past) return R('a4_sum_past').replace('{n}', m.n).replace('{m}', m.items).replace('{w}', p30Won(m.total)).replace('{d}', mmdd(m.day));
     return R('a4_sum').replace('{n}', m.n).replace('{m}', m.items).replace('{s}', m.ship)
       .replace('{k}', m.keep).replace('{u}', m.unpaid).replace('{w}', p30Won(m.total));
   }
+  function a4PayCell(r) { return r.past ? R('a4_none') : (r.st.pay ? R('a4_paid') : R('a4_unpaid')); }
+  function a4StCell(r) { return r.past ? R('a4_st_arch') : (r.st.ship ? R('a4_st_ship') : R('a4_st_keep')); }
   function a4Title(m, pi, pagesN) {
     var t = L3('드림택배', 'ดรีม พัสดุ', 'Dream Delivery') + ' · ' + R('a4_title');
     if (pagesN > 1) t += ' · ' + R('a4_bundle').replace('{i}', pi + 1).replace('{n}', pagesN);
@@ -4770,9 +5201,7 @@
       { k: R('a4_h_st'), f: 0.15, al: 'left' }
     ];
     var trows = rows.map(function (r) {
-      return [a4Nm(r.g), a4No(r.g), p30Won(r.g.total),
-        r.st.pay ? R('a4_paid') : R('a4_unpaid'),
-        r.st.ship ? R('a4_st_ship') : R('a4_st_keep')];
+      return [a4Nm(r.g), a4No(r.g), p30Won(r.g.total), a4PayCell(r), a4StCell(r)];
     });
     var pSum = 0;
     rows.forEach(function (r) { pSum += r.g.total; });
@@ -4842,8 +5271,8 @@
       h += '<tr><td class="c-nm' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</td>' +
         '<td class="c-no">' + drEsc(a4No(r.g)) + '</td>' +
         '<td class="c-amt">' + p30Won(r.g.total) + '</td>' +
-        '<td class="c-pay">' + drEsc(r.st.pay ? R('a4_paid') : R('a4_unpaid')) + '</td>' +
-        '<td class="c-st ' + (r.st.ship ? 'ship' : 'keep') + '">' + drEsc(r.st.ship ? R('a4_st_ship') : R('a4_st_keep')) + '</td></tr>';
+        '<td class="c-pay">' + drEsc(a4PayCell(r)) + '</td>' +
+        '<td class="c-st ' + (r.past ? 'past' : (r.st.ship ? 'ship' : 'keep')) + '">' + drEsc(a4StCell(r)) + '</td></tr>';
     });
     h += '</tbody><tfoot><tr><td colspan="5"><div class="a4-tot"><span>' +
       drEsc(R('a4_tot').replace('{n}', rows.length).replace('{i}', pi + 1).replace('{p}', pagesN)) + '</span>' +
@@ -4862,6 +5291,8 @@
     var top = 8, bh = 76;
     try {
       if (nav) { var r = nav.getBoundingClientRect(); if (r.height) top = Math.max(8, Math.round(r.bottom + 4)); }
+      var pb = document.getElementById('dPastBar');
+      if (pb && pb.offsetHeight) { var pr2 = pb.getBoundingClientRect(); if (pr2.bottom) top = Math.max(top, Math.round(pr2.bottom + 4)); }
     } catch (e) {}
     try {
       var bar = root ? root.querySelector('.d-bar') : null;
@@ -4893,11 +5324,11 @@
     if (prevBody) prevTop = prevBody.scrollTop || 0;
     var h = '<section class="a4-modal" role="dialog" aria-modal="true" aria-label="' + drEsc(R('bar_a4')) + '">' +
       '<div class="a4-body" id="dA4Body">';
-    if (!P30.ok) {
+    if (!VD && !P30.ok) {
       h += '<div class="a4-msg">' + drEsc(R('a4_loading')) + '</div>';
     } else {
       var m = a4Model();
-      if (!m.n) h += '<div class="a4-msg">' + drEsc(R('a4_empty')) + '</div>';
+      if (!m.n) h += '<div class="a4-msg">' + drEsc(VD ? R('dd_past_empty').replace('{d}', drVdLabel(VD)) : R('a4_empty')) + '</div>';
       else {
         var pages = a4Pages(m);
         var stamp = A4C.stamp || a4Stamp();

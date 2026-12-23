@@ -1739,3 +1739,165 @@ body.dd-sheet-on{overflow:hidden;}
   body.dd-a4-print > #dA4PrintArea img:last-child{page-break-after:auto;break-after:auto;}
   @page{size:A4 portrait;margin:8mm;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v33 (2026-12-23 · 지원님 승인 시안 _dream_delivery_v33_date_preview)
+   상단 📅 날짜 바 · 달력 팝업 · 📁 주소 보관함 날짜별 묶음 · 지난 날짜 보관본
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 상단 날짜 바 — 드림 정산 v39 날짜 바와 같은 형식: [📅 12/23 (수) ▾] [어제] [오늘] ── */
+#ddRole .dd-datebar{
+  display:flex;align-items:center;gap:6px;padding:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--dshadow);
+}
+#ddRole .dd-datecur{
+  flex:1 1 auto;min-width:0;min-height:38px;padding:0 12px;appearance:none;-webkit-appearance:none;cursor:pointer;
+  display:flex;align-items:center;gap:4px;text-align:left;
+  border-radius:11px;border:1px solid rgba(12,106,95,.32);background:var(--teal-soft);color:var(--teal-d);
+  font-family:var(--dsans);font-size:13.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;
+}
+#ddRole .dd-datecur .car{margin-left:auto;font-size:11px;opacity:.8;}
+#ddRole .dd-datecur:active{transform:translateY(1px);}
+#ddRole .dd-dateq{
+  flex:0 0 auto;appearance:none;-webkit-appearance:none;cursor:pointer;min-height:38px;padding:0 13px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);
+  font-family:var(--dsans);font-size:12.5px;font-weight:900;white-space:nowrap;
+}
+#ddRole .dd-dateq.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+#ddRole .dd-dateq:active{transform:translateY(1px);}
+
+/* ── 지난 날짜 보관본 배너 ── */
+#ddRole .dd-past{
+  display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;min-width:0;
+  background:#FCEFD5;border:1px solid #E8C98A;border-radius:13px;
+  font-size:11.5px;font-weight:800;color:#7C4F06;line-height:1.35;word-break:keep-all;
+}
+#ddRole .dd-past .pt{min-width:0;}
+#ddRole .dd-past .pt b{font-weight:900;white-space:nowrap;}
+#ddRole .dd-past button{
+  margin-left:auto;flex:0 0 auto;appearance:none;-webkit-appearance:none;cursor:pointer;min-height:32px;padding:0 11px;
+  border-radius:999px;border:1px solid #E8C98A;background:#fff;color:#7C4F06;
+  font-family:var(--dsans);font-size:11px;font-weight:900;white-space:nowrap;
+}
+#ddRole .dd-past button:active{transform:translateY(1px);}
+
+/* ── 📁 주소 보관함 · 날짜별 묶음 아코디언 ── */
+#ddRole .dd-arch{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--dshadow);
+  padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px;
+}
+#ddRole #dStaffArch[hidden]{display:none !important;}
+#ddRole .dd-arch-h{display:flex;align-items:center;gap:6px;padding:1px 4px 0;min-width:0;}
+#ddRole .dd-arch-h .t{font-size:13.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .dd-arch-h .n{margin-left:auto;font-size:11px;font-weight:800;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .dd-arch-h .n b{color:var(--ink);font-weight:900;}
+#ddRole .dd-aglist{display:flex;flex-direction:column;gap:5px;}
+#ddRole .dd-ag{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden;}
+#ddRole .dd-ag.open{border-color:rgba(12,106,95,.5);background:#FFFEFB;box-shadow:0 8px 18px -16px rgba(8,78,71,.75);}
+#ddRole .dd-agrow{
+  width:100%;display:flex;align-items:center;gap:7px;min-height:39px;padding:0 10px;
+  background:transparent;border:0;cursor:pointer;text-align:left;font-family:var(--dsans);
+}
+#ddRole .dd-ag.open .dd-agrow{background:var(--teal-soft);}
+#ddRole .dd-agrow .ic{flex:0 0 auto;width:12px;font-size:10px;color:var(--teal);}
+#ddRole .dd-agrow .dt{font-size:13.5px;font-weight:900;letter-spacing:-.2px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .dd-agrow .cnt{margin-left:auto;flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--teal-d);font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .dd-agrow .cnt small{font-size:10.5px;font-weight:800;color:var(--sub);margin-left:1px;}
+#ddRole .dd-agrow:active{transform:translateY(1px);}
+#ddRole .dd-agmore{
+  appearance:none;-webkit-appearance:none;cursor:pointer;width:100%;min-height:34px;padding:4px 10px;text-align:left;
+  border:1px dashed #D6C8AE;border-radius:12px;background:transparent;color:var(--sub);
+  font-family:var(--dsans);font-size:11px;font-weight:800;line-height:1.3;letter-spacing:-.1px;
+}
+#ddRole .dd-agmore b{color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums;}
+#ddRole .dd-agmore:active{transform:translateY(1px);}
+#ddRole .dd-abody{padding:0 10px 4px;display:flex;flex-direction:column;}
+#ddRole .dd-aitem{padding:6px 0 7px;border-top:1px dashed var(--line);}
+#ddRole .dd-abody > .dd-aitem:first-child{border-top:0;}
+#ddRole .dd-aitem .ai-top{display:flex;align-items:baseline;gap:6px;min-width:0;}
+#ddRole .dd-aitem .ai-top b{flex:0 0 auto;font-size:12.5px;font-weight:900;letter-spacing:-.1px;white-space:nowrap;}
+#ddRole .dd-aitem .ai-top em{flex:0 1 auto;min-width:0;font-style:normal;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.2;overflow-wrap:anywhere;}
+#ddRole .dd-aitem .ai-top .ph{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .dd-aitem .ai-addr{margin-top:1px;font-size:11.5px;font-weight:600;color:var(--ink);opacity:.86;line-height:1.32;overflow-wrap:anywhere;}
+#ddRole .dd-amore{align-self:flex-start;appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:5px 0 4px;font-family:var(--dsans);font-size:11.5px;font-weight:900;color:var(--teal);cursor:pointer;white-space:nowrap;}
+#ddRole .dd-note{display:flex;align-items:center;gap:4px;padding:2px 4px 0;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.35;}
+#ddRole .dd-note b{font-weight:900;color:var(--teal-d);}
+#ddRole .dd-agnone{padding:8px 4px;font-size:11.5px;font-weight:800;color:var(--sub);}
+
+/* ── 📅 달력 팝업 (드림 정산 v39 달력과 같은 형식 · 날짜 아래 그날 주소 보관 건수) ── */
+#ddRole .calbox{
+  position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;
+  background:rgba(31,26,18,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+#ddRole .calbox[hidden]{display:none !important;}
+#ddRole .cal-card{
+  width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 24px 50px -24px rgba(31,26,18,.6);padding:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+#ddRole .cal-hd{display:flex;align-items:center;gap:6px;}
+#ddRole .cal-ttl{flex:1 1 auto;text-align:center;font-size:14.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .cal-nav,#ddRole .cal-x{
+  flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;appearance:none;-webkit-appearance:none;cursor:pointer;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:900;
+  font-family:var(--dsans);padding:0;
+}
+#ddRole .cal-x{color:var(--sub);}
+#ddRole .cal-nav:active,#ddRole .cal-x:active{transform:translateY(1px);}
+#ddRole .cal-wd,#ddRole .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+#ddRole .cal-wd span{text-align:center;font-size:10px;font-weight:800;color:var(--sub);padding:2px 0;}
+#ddRole .cal-cell{
+  appearance:none;-webkit-appearance:none;cursor:pointer;min-height:42px;padding:2px 0;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:var(--ink);
+  font-family:var(--dsans);font-size:13px;font-weight:800;line-height:1.05;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+}
+#ddRole .cal-cell.blank{visibility:hidden;pointer-events:none;}
+#ddRole .cal-cell .cn{font-variant-numeric:tabular-nums;}
+#ddRole .cal-cell .cc{font-size:8.5px;font-weight:900;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums;}
+#ddRole .cal-cell.has{background:var(--sunken);}
+#ddRole .cal-cell.today{border-color:var(--teal);}
+#ddRole .cal-cell.sel{background:var(--teal);border-color:var(--teal);color:#fff;}
+#ddRole .cal-cell.sel .cc{color:#fff;opacity:.92;}
+#ddRole .cal-cell:active{transform:translateY(1px);}
+#ddRole .cal-hint{text-align:center;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.35;margin-top:-2px;}
+#ddRole .cal-hint b{color:var(--teal-d);font-weight:900;}
+#ddRole .cal-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px;}
+#ddRole .cal-q,#ddRole .cal-go{
+  appearance:none;-webkit-appearance:none;cursor:pointer;font-family:var(--dsans);min-height:40px;padding:0 14px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:12.5px;font-weight:900;white-space:nowrap;
+}
+#ddRole .cal-q.today{background:var(--teal-soft);border-color:rgba(12,106,95,.32);color:var(--teal-d);}
+#ddRole .cal-go{background:var(--teal);border-color:var(--teal);color:#fff;}
+#ddRole .cal-pick{flex:1 1 100%;display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .cal-pick .olb{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--sub);white-space:nowrap;}
+#ddRole .cal-pick input{
+  flex:1 1 auto;min-width:0;height:40px;font-family:var(--dsans);font-size:12px;font-weight:800;
+  color:var(--ink);background:var(--sunken);border:1px solid var(--line);border-radius:11px;padding:0 8px;
+}
+
+/* ── 지난 날짜 보관본 보드 · 카드 (읽기 전용) ── */
+#ddRole .dd-pastboard .p30-chip.past{background:var(--teal-soft);border-color:rgba(12,106,95,.35);color:var(--teal-d);cursor:default;}
+#ddRole .dd-pcard .dd-pfb{font-style:normal;font-size:13px;font-weight:800;color:var(--p-sub);letter-spacing:-.2px;margin-left:4px;}
+#ddRole .dd-pcard .p30-cnt.dd-pboxes{background:var(--teal);font-size:13px;height:30px;padding:0 11px;box-shadow:0 5px 10px -6px rgba(12,106,95,.9);}
+#ddRole .dd-pcard .p30-state.dd-pstate{border-color:rgba(12,106,95,.35);background:var(--teal-soft);color:var(--teal-d);}
+#ddRole .dd-paddr{font-size:12px;font-weight:700;color:var(--ink);opacity:.86;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .dd-pmsg{font-size:11.5px;font-weight:700;color:var(--sub);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .dd-pastnote{
+  padding:9px 11px;border-radius:12px;background:#FCEFD5;border:1px solid #E8C98A;
+  font-size:12px;font-weight:800;color:#7C4F06;line-height:1.4;word-break:keep-all;
+}
+#ddRole .dd-pastnote[hidden]{display:none !important;}
+#ddRole .a4sh-tbl .c-st.past{color:var(--teal);}
+
+@media (max-width:360px){
+  #ddRole .dd-datecur{font-size:12.5px;padding:0 9px;}
+  #ddRole .dd-dateq{padding:0 10px;font-size:12px;}
+  #ddRole .cal-card{padding:12px;gap:6px;}
+  #ddRole .cal-cell{min-height:38px;font-size:12px;}
+  #ddRole .cal-nav,#ddRole .cal-x{width:34px;height:34px;}
+}
+
+/* v33 — 아래 고정 바가 sticky 요약(p30-top z30) 위에 오도록 (지난 날짜 보관본 첫 화면에서 바를 누를 수 있게) */
+#ddRole .d-bar{z-index:45;}
