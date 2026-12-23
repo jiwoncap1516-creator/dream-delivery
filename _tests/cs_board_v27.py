@@ -140,7 +140,10 @@ def attach_err(pg, tag):
 
 
 def open_cs(pg):
-    pg.click('#ddRole .d-tile[data-board="cs"]')
+    if pg.locator('#ddRole .d-tile[data-board="cs"]').count():
+        pg.click('#ddRole .d-tile[data-board="cs"]')
+    else:
+        pg.click('#ddRole #dStaffTabs [data-board="cs"]')     # v30 직원 탭
     pg.wait_for_selector('#dRScrim .d-sheet.csx', timeout=8000)
     pg.wait_for_timeout(350)
 
@@ -690,8 +693,8 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     attach_err(pg, 'staff390')
     unlock(pg, '1515')
-    tiles = pg.evaluate("Array.from(document.querySelectorAll('#ddRole .d-tile')).map(e => e.innerText.replace(/\\n/g, '|'))")
-    ok('직원 타일 CS 숫자 7 (보류 포함) · 중요 2', tiles[0] == '💬|7|CS 확인|중요 2', tiles[0])
+    tiles = pg.evaluate("Array.from(document.querySelectorAll('#ddRole #dStaffTabs .p30-tab')).map(e => e.innerText.replace(/\\n/g, ' ').trim())")
+    ok('직원 v30 탭 CS 숫자 7 (보류 포함) · 중요 2', 'CS 7' in tiles[1] and '● 2' in tiles[1], tiles)
     open_cs(pg)
     ok('직원도 같은 큰 보드 · 4탭', pg.evaluate("document.querySelectorAll('#dRTabs .csx-tab').length") == 4 and pg.inner_text('.csx-nick') == 'Tanyalut Toei')
     pg.click('#csxHoldBtn')

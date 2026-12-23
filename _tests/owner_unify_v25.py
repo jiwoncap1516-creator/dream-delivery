@@ -493,7 +493,7 @@ with sync_playwright() as p:
     ok('직원 화면에 ↩️ 복구 버튼 0', pg.eval_on_selector_all('#ddRole [data-act="undo"]', 'e => e.length') == 0)
     ok('직원 화면에 복구 줄(#dUndo) 0', pg.eval_on_selector_all('#ddRole #dUndo', 'e => e.length') == 0)
     ok('직원 화면에 사장 확인 카드 0', pg.eval_on_selector_all('#ddRole #dLbody_rev .d-ord', 'e => e.length') == 0)
-    pg.click('#ddRole .d-tile[data-board="ship"]')
+    pg.click('#ddRole #dStaffTabs [data-board="ship"]')     # v30 직원 탭(발송 요청)
     pg.wait_for_timeout(500)
     ok('직원 발송 요청 = 옛 카드(.d-who)', pg.eval_on_selector_all('#dLbody_ship .d-who', 'e => e.length') > 0)
     ok('직원 발송 카드에 📄 원본 · 🤖 AI 분석 토글 없음', pg.eval_on_selector_all('#dLbody_ship .a-tog', 'e => e.length') == 0)

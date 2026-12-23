@@ -2639,17 +2639,19 @@
       '<div id="dStaffInput" hidden>' + drInputBox() + '</div>'; /* v29 — ✍️ 직원 택배 입력란 (별도 탭) */
   }
 
-  /* v30 직원 탭 — 📦 아침 포장 | 💬 CS n | 🚚 발송 요청 n | ✍️ 택배 입력 */
+  /* v30 직원 탭 — 📦 아침 포장 | 💬 CS n (중요 ● n) | 🚚 발송 요청 n | ✍️ 택배 입력 */
   function drStaffTabs() {
     var b = STAB || 'pack';
     var csOn = RPOP || b === 'cs';
-    function tab(key, act, lab, num, on) {
-      return '<button type="button" class="p30-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="' + act + '" data-board="' + key + '">' + lab + (num === null ? '' : ' <b>' + num + '</b>') + '</button>';
+    var hot = 0;
+    try { hot = rHotN(); } catch (e) { hot = 0; }
+    function tab(key, act, lab, extra, on) {
+      return '<button type="button" class="p30-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="' + act + '" data-board="' + key + '">' + lab + (extra || '') + '</button>';
     }
-    return tab('pack', 'stab', '📦 ' + R('p30_tab_pack'), null, b === 'pack' && !RPOP) +
-      tab('cs', 'rcs', '💬 ' + R('p30_tab_cs'), drCsN(), csOn) +
-      tab('ship', 'stab', '🚚 ' + R('p30_tab_ship'), drStaffShip().length, b === 'ship' && !RPOP) +
-      tab('input', 'stab', '✍️ ' + R('p30_tab_input'), null, b === 'input' && !RPOP);
+    return tab('pack', 'stab', '📦 ' + R('p30_tab_pack'), '', b === 'pack' && !RPOP) +
+      tab('cs', 'rcs', '💬 ' + R('p30_tab_cs'), ' <b>' + drCsN() + '</b>' + (hot ? ' <span class="p30-hot">● ' + hot + '</span>' : ''), csOn) +
+      tab('ship', 'stab', '🚚 ' + R('p30_tab_ship'), ' <b>' + drStaffShip().length + '</b>', b === 'ship' && !RPOP) +
+      tab('input', 'stab', '✍️ ' + R('p30_tab_input'), '', b === 'input' && !RPOP);
   }
 
   /* 📁 주소 보관함 — 작은 폴더 버튼 하나만. 누를 때만 큰 팝업으로 열린다 (v21) */

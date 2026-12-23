@@ -1396,6 +1396,8 @@ body.dd-sheet-on{overflow:hidden;}
   box-shadow:0 14px 26px -16px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.2);
 }
 #ddRole .p30-tab.on b{color:#FFF8E9;}
+#ddRole .p30-tab .p30-hot{font-style:normal;font-size:9px;font-weight:900;letter-spacing:-.3px;color:#C2533E;white-space:nowrap;}
+#ddRole .p30-tab.on .p30-hot{color:#FFD9CF;}
 #ddRole .p30-tab:active{transform:translateY(1px);}
 #ddRole #dStaffArch{margin-top:-6px;}
 
