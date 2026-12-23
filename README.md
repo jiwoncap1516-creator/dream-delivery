@@ -14,7 +14,7 @@
 지원님 지시(#16281 · #16333 "직원은 간단하게 3보드, 사장은 택배 검수")대로 화면을 두 개로 나눴습니다.
 디자인은 확정된 시안(`work/_delivery_design_preview/staff_preview.html` · `owner_preview.html`) 그대로입니다.
 
-> 2026-12-23 **v30·v31·v32** 이후: 직원 첫 화면은 **📦 아침 포장** 통합 보드(탭 4개), 사장님은 탭 3개(**📦 아침 포장** · **🏢 실제 작업** · **🤖 AI 테스트**)이고, 맨 위 **모드 줄**(`🔒 잠금` / `🔑 사장님`)로 1탭 전환합니다. 아래 바는 탭마다 다릅니다(v32 — 📦 아침 포장 = `🖨️ A4 출력 · 공유` 1개 · 중간 탭 = 숨김 · ✍️ 택배 입력 = `✅ 오늘 송장 등록 완료 | 🤖 AI 엑셀 만들기`). 아래 표는 12-16 당시 화면 기록입니다.
+> 2026-12-23 **v30·v31·v32·v33** 이후: 직원 첫 화면은 **📦 아침 포장** 통합 보드(탭 4개), 사장님은 탭 3개(**📦 아침 포장** · **🏢 실제 작업** · **🤖 AI 테스트**)이고, 맨 위 **모드 줄**(`🔒 잠금` / `🔑 사장님`)로 1탭 전환합니다. 아래 바는 탭마다 다릅니다(v32 — 📦 아침 포장 = `🖨️ A4 출력 · 공유` 1개 · 중간 탭 = 숨김 · ✍️ 택배 입력 = `✅ 오늘 송장 등록 완료 | 🤖 AI 엑셀 만들기`). **v33**부터 헤더 아래에 **📅 날짜 바**(`[📅 12/23 (수) ▾] [어제] [오늘]`) · **달력 팝업** · **📁 주소 보관함 날짜별 묶음**이 있고, 지난 날짜를 고르면 모든 탭이 그날 보관본(`daylog/{날짜}`)을 봅니다. 아래 표는 12-16 당시 화면 기록입니다.
 
 ### 직원용 — `1515`
 
@@ -567,6 +567,52 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   · 390px 넘침 0 · 콘솔/페이지 오류 0 · **운영 Firestore 쓰기 0** — 전/후 스냅샷 완전 동일 (`dream-delivery` items 239 · cs 3 · kv 8 · daylog 8 · `dream-sales` sales 609 · keep 188 · kv 18 · config/main)
   · 스크린샷: `work/dd_v32_build/shots/live_v32_pack_a4.png` · `live_v32_input_bar.png` (보너스 `live_v32_a4_1of3.png` · `live_v32_ship_nobar.png`)
 
+### 📅 v33 — 상단 날짜 바 · 달력 팝업 · 주소 보관함 날짜별 묶음 · 지난 날짜 보관본 + `fbcs_daylog_index` 동기화 수정 (2026-12-23 · 지원님 시안 승인)
+
+지원님이 승인한 시안(`work/_dream_delivery_v33_date_preview/`, 67/67 PASS) 그대로입니다.
+요청은 `"모는거 날짜별로 따로 보관"` + `"위에 달력표시"` 두 가지였고, 시안 제작 중 발견된 **새 세션·새 기기에서 `fbcs_daylog_index` 가 안 들어와 daylog 가 "오늘" 한 덩어리로 묶이던 버그(97 vs 213)** 를 함께 고쳤습니다.
+
+| 부분 | v33 |
+| --- | --- |
+| 📅 상단 날짜 바 | 헤더(모드 줄) 아래 · 탭 위: **`[📅 12/23 (수) ▾]`** (flex · 연한 청록) + `[어제]` + **`[오늘]`**(진한 청록 = 오늘 보고 있음) — 드림 정산 v39 날짜 바와 같은 형식 · 직원·사장님 모두 |
+| 📅 달력 팝업 | `📅 … ▾` 클릭 → 중앙 카드(340px · 어두운 딤): `◀ 2026년 12월 ▶ ✕` · 요일 7 · 31칸 · **날짜 아래 숫자 = 그날 주소 보관 건수**(13:21 · 14:30 · 16:7 · 17:15 · 18:17 · 19:28 · 23:95) · 오늘 테두리 · 고른 날 진한 청록 · 안내 `날짜 아래 숫자 = 그날 주소 보관 건수 · 누르면 그날로 전환` · `[오늘]` `[어제]` · `다른 날짜 [date] [이동]` · ESC/바깥/✕ 닫힘 |
+| 📁 주소 보관함 날짜별 묶음 | 한 덩어리 → **아코디언**: `7일 · 213건` · 오늘 묶음(펼침 · 주소 2줄 + `95건 모두 보기 ▸`) · 이전 날짜 3일(접힘: 12/19 28 · 12/18 17 · 12/17 15) · `▸ 지난 날짜 더 보기 · 12/16 · 12/14 · 12/13 (58건)` · 꼬리 `🌙 밤 11:50에 오늘 주소가 날짜별 보관함으로 옮겨져요` · 묶음 줄 클릭 펼치기/접기 · `모두 보기` ↔ `접기` · 기존 23:50 마감 `daylog/{YYYY-MM-DD}` 구조 그대로(새 저장 키 없음) |
+| 날짜 전환 | 지난 날짜 선택 → 배너 **`📅 2026/12/19 (토) 보관본을 보고 있어요 · 모든 탭이 이 날짜 기준` + `[오늘로 ↩️]`** · 날짜 바 `📅 12/19 (토) ▾` · 탭 숫자 배지 숨김 · **📦 아침 포장** = 그날 `daylog.items` 읽기 전용 카드(요약 `아침 포장 28명 · 상품 28개 · 총 561,000원` · 칩 `전체 28` / `📦 12/19 보관` · `라시타 Moo Koy 32,000원` …) · **🚚 발송 요청** = 그날 보관 주소 목록 · **✍️ 택배 입력** = 입력칸 숨김 + 안내 · **💬 CS** = `지난 날짜 보관본에는 CS 기록이 없어요` · 주소 보관함은 그날 묶음만 펼침 · `11:50` 안내 숨김 |
+| 🖨️ A4 출력 · 공유 | 지난 날짜에서도 그날 목록 그대로 A4 미리보기(15명씩 묶음 · `고객 5명 · 상품 5건 · 합계 …원 · 📦 12/19 보관본` · 입금 `—` · 상태 `📦 보관`) · 배너 아래에서 시작 |
+| 사장님 3535 | 날짜 바 그대로 · 지난 날짜를 고르면 **📦 아침 포장** 보관본 · **🏢 실제 작업 · 🤖 AI 테스트**를 누르면 오늘로 복귀 + 안내 `🏢 실제 작업은 오늘 기준이에요` · v32 아래 바(엑셀파일생성+공유 · 오늘 마감) 그대로 |
+| 새로고침 | 보던 날짜(지난 날짜)·보관함 묶음 펼침 상태 유지 (`dd_view_v1.vd · arg · argall · argd`) |
+| 🐞 `fbcs_daylog_index` 동기화 수정 | ① `applyKvSnap` — 23:50 자동 마감이 쓴 `kv/fbcs_daylog_index` 문서에는 `k` 필드가 없어(문서 id 만 있음) 예전 `typeof o.k !== 'string'` 에서 건너뛰어졌다 → `k` 가 없으면 문서 id(`decodeURIComponent`)를 키로 사용 · `mergeList` 는 합집합·최신순·날짜 형식만 남기고, 이 기기에만 있는 날짜가 서버 목록에 없으면 합집합을 되돌려 자가 복구 ② `applyDocColl('daylog')` — `d` 문자열이 없는 최상위 `items` 모양 문서(12-20·12-21)를 앱 모양 `{date, savedAt(ISO), items, cases, boxes, amount}` 로 바꿔 저장 ③ 검사용 `DDCloud._testApply` |
+| 문구 3개국어 | 새 사전 키 29개(ko/th/en 동일) — `어제/오늘` · `날짜 바꾸기` · `날짜 선택` · `보관본을 보고 있어요 · 모든 탭이 이 날짜 기준` · `오늘로 ↩️` · `지난 날짜 더 보기` · `📦 {d} 보관` 등 · 태국어 달력 `เดือน 12 ปี 2026` · 영어 `2026-12` |
+| `sw.js` / `index.html` | 캐시 `dream-delivery-v33` · `<meta name="app-version" content="v33" />` |
+
+- `_src/cloud.js`: `daylogRec()` · `applyDocColl` daylog 최상위 items 모양 수용 · `kvKeyOf()` · `applyKvSnap` k 폴백 · `mergeList` 날짜 필터/합집합/자가 복구 · `DDCloud._testApply`.
+- `_src/role.js`: `VD/CALOPEN/CALM/ARGOPEN/ARGALLD/ARGALL` · `drDateBar/drPastBar/drDateBarPaint/drCalPaint/drCalCounts/drCalMove/drSetDate/drShift/drVdLabel/drVdFull/drHeadSub` · `drArchGroups/drArchSec/drAgOpen` (직원 보관함 아코디언 · 사장님 `d-archbtn` 팝업은 v24 그대로) · `drPastBoard/drPastCard/drPastRows/drPastList` · `a4PastModel` + `a4PayCell/a4StCell` · `calopen/calclose/calprev/calnext/calpick/calgo/date-today/date-yday/ag/agmore/agall` 동작 · `drRefresh` 날짜 바·배너·보관함·입력 안내·달력 · `drViewSave/Restore` · `drEnter` 초기화.
+- `_src/role.css`: `#ddRole .dd-datebar/.dd-datecur/.dd-dateq` · `.dd-past` · `.dd-arch/.dd-ag/.dd-agrow/.dd-abody/.dd-aitem/.dd-amore/.dd-agmore/.dd-note` · `.calbox/.cal-card/.cal-nav/.cal-wd/.cal-grid/.cal-cell(.has/.today/.sel)/.cal-hint/.cal-foot` · `.dd-pcard/.dd-pfb/.dd-paddr/.dd-pmsg/.dd-pastnote` · 아래 고정 바 `z-index:45`(sticky 요약 z30 위) · 360px 이하 축소.
+- `build.py`: `<meta name="app-version" content="v33" />`.
+
+#### 검증
+
+- `_tests/date_v33.py` **81/81 통과 · 콘솔/페이지 오류 0** (로컬 · 가짜 Firestore · 390/320px)
+  · 0) `DDCloud._testApply` 단위: k 없는 `fbcs_daylog_index` → 문서 id 로 최신순 저장 · 멱등 · 기기∪서버 합집합/날짜 아닌 값 제거 · 최상위 items daylog → 앱 모양(ISO savedAt) · d 문자열 daylog 그대로 · `%` 인코딩 kv id 복원
+  · A) 오늘: 날짜 바 `12/23 (수)` · `7일 · 17건` · 오늘 묶음 펼침(2줄 + `3건 모두 보기 ▸`) · 이전 3일 접힘 · `지난 날짜 더 보기 · … (4건)` · 11:50 안내 · v32 보드 그대로
+  · B) 묶음 펼치기/접기 · 모두 보기 ↔ 접기 · 지난 날짜 더 보기 → 7일 전부
+  · C) 달력: `2026년 12월` · 요일 7 · 31칸 · 7일 배지(값 일치) · today/sel · 안내 · 오늘/어제 · 다른 날짜 · 이전/다음 달 · ESC/바깥/✕
+  · D) 12/19(=오늘-4): 날짜 바·배너 `2026/12/19 (토) 보관본을 보고 있어요 · 모든 탭이 이 날짜 기준` · 배지 숨김 · 요약 `아침 포장 5명 · 상품 5개 · 총 134,000원` · 칩 `전체 5`/`📦 12/19 보관` · 카드 `라시타 Moo Koy 32,000원`(버튼 0) · 그날 묶음만 펼침 · A4 그날 목록(5줄 · `—` · `📦 보관`) · 🚚 발송 요청=보관 주소 5장 · ✍️ 입력 안내 · 💬 CS 안내 토스트
+  · E) `오늘로 ↩️` 복귀 · `어제`/기록 없는 날 → `…에는 보관된 기록이 없어요` · 빈 daylog 날짜 → `아침 포장 0명 · 상품 0개 · 총 0원` + `…에는 보관된 주소가 없어요`
+  · F) 사장님 3535: 날짜 바 · 12/19 📦 아침 포장 보관본 · 🏢 실제 작업 → 오늘 복귀 + 안내 · 🔒 잠금
+  · G) 새로고침 유지(지난 날짜 · 오늘) · H) 한·태·영 사전 키 동일 · th/en 한국어 0 · 달력/배너/카드 번역 · I) 390/320px 넘침 0
+- 회귀: `pack_v32.py` **58/58** · `role_switch_v31.py` **48/48** · `pack_v30.py` **70/70** · `owner_unify_v25.py` **93/93** · `hidden_sync_v26.py` **37/37** · `keep_view_v27.py` **18/18**
+- 라이브(`https://jiwoncap1516-creator.github.io/dream-delivery/?v=33`): `work/dd_v33_build/live_v33.py` **45/45** (새 세션 = 빈 localStorage 새 컨텍스트 · 운영 Firestore 쓰기 차단)
+  · `index.html` app-version `v33` · `sw.js` = `dream-delivery-v33` · 라이브 `index.html`/`sw.js` md5 로컬 일치
+  · **새 세션 동기화**: `fbcs_daylog_index` = 서버 값 그대로 8일(`2026-12-21 … 2026-12-13`) · d 문자열 없는 `daylog/2026-12-21`(최상위 items 23건)도 로컬에 들어옴 · `daylog/2026-12-19` 28건 · 561,000원 그대로
+  · **날짜별 분리 (97 → 213)**: `📁 주소 보관함` `7일 · 213건` — 12/23(오늘) 95(펼침) · 12/19 28 · 12/18 17 · 12/17 15 · 더보기 `12/16 · 12/14 · 12/13 (58건)` → 7일 전부: 12/16 7 · 12/14 30 · 12/13 21
+  · **달력 팝업**: `2026년 12월` · 31칸 · 배지 13:21 · 14:30 · 16:7 · 17:15 · 18:17 · 19:28 · 23:95 · today/sel = 12-23
+  · **12/19 전환**: `12/19 (토)` · 배너 · 요약 `아침 포장 28명 · 상품 28개 · 총 561,000원` · 칩 `전체 28`/`📦 12/19 보관` · 카드 28장(`라시타 Moo Koy 32,000원` · `📦 12/19 보관`) · 12/19 묶음 펼침/오늘 묶음 접힘 · 11:50 안내 숨김 · 하단 바 A4
+  · **오늘로 ↩️ 복귀** · 요약 `아침 포장 45명 · 상품 99개 · 총 1,258,900원` 그대로 · 탭 배지 복귀 · 🖨️ A4 미리보기 열기/닫기(v32 유지)
+  · **자물쇠 전환**: 🔑 3535 → 사장님 날짜 바 · 12/19 📦 아침 포장 28장 · 🏢 실제 작업 → 오늘 복귀 + 안내 · 🔒 잠금 → 직원
+  · 390px 넘침 0 · 콘솔/페이지 오류 0 · **쓰기 시도 0건**(차단 0) · **운영 Firestore 전/후 스냅샷 완전 동일** (`dream-delivery` items 239 · cs 3 · kv 9 · daylog 8 · `dream-sales` sales 609 · keep 188 · kv 18 · config/main)
+  · 스크린샷: `work/dd_v33_build/shots/live_v33_today.png` · `live_v33_calendar.png` · `live_v33_past_1219.png` (보너스 `live_v33_today_all.png` · `live_v33_past_1219_full.png`)
+
 ### 데이터 규칙 (그대로 유지)
 
 - 새 저장 키는 만들지 않았습니다 — 기존 `fbcs_item_*` 문서에 `ownerAt`(사장 확인 시각)만 더합니다.
@@ -764,6 +810,7 @@ _src/addon.css        덧붙임 스타일
 _src/addon-body.html  잠금 화면 · 설정 화면
 build.py              index.html 빌드 (python3 build.py)
 _tests/role_split.py  직원·사장 화면 점검 (Firebase 막고 이 기기만 · Playwright · 한/태/영 · 390/320px)
+_tests/date_v33.py  v33 점검 — 날짜 바·달력 팝업·보관함 날짜 묶음·지난 날짜 보관본·fbcs_daylog_index 동기화 단위 검사 (로컬 · 가짜 Firestore)
 _tests/owner_unify_v25.py  v25 점검 — 합배송 보류 제거(복구·삭제) · 사장님 모든 보드 카드 원본/AI 2칸 통일
 _tests/hidden_sync_v26.py  v26 점검 — 🗑️ 삭제·↩️ 복구 fbcs_hidden 서버 동기화(가짜 Firebase SDK 로 setDoc 관찰) · 사장 PIN 변경 dd_pin_ok
 _tests/live_v25.py    v25 라이브 읽기 전용 확인 (배포본 md5 · 화면 · Firestore 무변경)
