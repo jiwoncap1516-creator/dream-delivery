@@ -4,7 +4,7 @@
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
    데이터는 기기(localStorage)에도 먼저 저장되고, 공용 저장소(Firebase Firestore)는
    바깥 오리진이라 이 워커가 건드리지 않는다. Firebase SDK(www.gstatic.com)만 따로 캐시한다. */
-const CACHE = 'dream-delivery-v29';   /* v29: 🤖 AI 테스트 큰 화면 — CS 검토 보드(cs_review) 큰 카드 · 두 갈래 배지(🤖 AI가 직접 대답 / 🚨 사장님 메모) · 요약 칩 6개 · 대화 캡처 클릭 확대 · 답변 복사/페북 열기/검토완료(이 기기) · 실제 발송 없음 */
+const CACHE = 'dream-delivery-v30';   /* v30: 📦 아침 포장 통합 보드 — 드림 정산 당일 고객 분류표(읽기 전용) · sb_ai_tags 연동 · 🤖 AI 큰 체크 3줄(입금확인/발송요청/CS필요) · 카드 큰 워터마크(발송/킵요청) · ✅ 포장완료 | 📦 킵 · 직원 탭 4개 · 기존 v29 기능 그대로 */
 const ASSETS = [
   './',
   './index.html',

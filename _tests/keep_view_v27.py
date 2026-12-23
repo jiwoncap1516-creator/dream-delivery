@@ -145,6 +145,8 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     attach_err(pg, 'staff')
     unlock(pg, '1515')
+    pg.click('#dStaffTabs [data-board="input"]')     # v30 — 택배 입력은 별도 탭
+    pg.wait_for_timeout(300)
     pg.fill('#dFb', '테스트손님')
     pg.fill('#dRaw', '경기도 평택시 목천로 74-24 1층\n010-1234-5678')
     pg.set_input_files('#dFile', IMG)
@@ -156,7 +158,7 @@ with sync_playwright() as p:
     ok('IndexedDB(dd_pending_v1) 에 주소 사진 1 · 입금 캡처 1 임시저장', db and db.get('addr') == 1 and db.get('slip') == 1, db)
 
     # 발송 요청 보드 열어 둔 채 새로고침 (탭 유지)
-    pg.click('#ddRole .d-tile[data-board="ship"]')
+    pg.click('#ddRole #dStaffTabs [data-board="ship"]')
     pg.wait_for_timeout(450)
     pg.screenshot(path=os.path.join(SHOTS, 'v27_keep_before_reload_staff.png'))
     reload_keep(pg, 'staff1')
@@ -164,12 +166,12 @@ with sync_playwright() as p:
     ok('입력값 복원 — 페북 아이디 · 주소 글', pg.input_value('#dFb') == '테스트손님' and '목천로 74-24' in pg.input_value('#dRaw'), (pg.input_value('#dFb'), pg.input_value('#dRaw')))
     pg.wait_for_function("document.querySelectorAll('#dShots img').length === 1 && document.querySelectorAll('#dSlipShots img').length === 1", timeout=8000)
     ok('올리던 사진 복원 — 주소 사진 1 · 입금 캡처 1 (IndexedDB)', True)
-    ok('열어 둔 보드 탭(발송 요청) 복원', pg.evaluate("document.querySelector('#ddRole .d-tile[data-board=ship]').classList.contains('on') && !!document.querySelector('#dLbody_ship')"))
+    ok('열어 둔 보드 탭(발송 요청) 복원', pg.evaluate("document.querySelector('#ddRole #dStaffTabs [data-board=ship]').classList.contains('on') && !!document.querySelector('#dLbody_ship')"))
     pg.screenshot(path=os.path.join(SHOTS, 'v27_keep_after_reload_staff.png'))
 
     # CS 모달 열어 두 번째 손님까지 보고 새로고침
     print('\n[A2] CS 확인 모달 보다가 새로고침')
-    pg.click('#ddRole .d-tile[data-board="cs"]')
+    pg.click('#ddRole #dStaffTabs [data-board="cs"]')
     pg.wait_for_selector('#dRScrim .d-sheet.csx', timeout=8000)
     pg.wait_for_timeout(400)
     pg.click('#dRProg .csx-pa[data-act="csx-next"]')
@@ -211,7 +213,7 @@ with sync_playwright() as p:
 
     # 반송·교환 빠른등록 칸 + 사진 유지
     print('\n[A4] 반송·교환 빠른등록 칸 + 사진')
-    pg.click('#ddRole .d-tile[data-board="cs"]')
+    pg.click('#ddRole #dStaffTabs [data-board="cs"]')
     pg.wait_for_selector('#dRScrim .d-sheet.csx', timeout=8000)
     pg.wait_for_timeout(300)
     pg.click('#dRTabs .csx-tab[data-tab="ret"]')
@@ -289,6 +291,8 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     attach_err(pg, 'staff-clear')
     unlock(pg, '1515')
+    pg.click('#dStaffTabs [data-board="input"]')
+    pg.wait_for_timeout(300)
     pg.fill('#dFb', '새손님')
     pg.fill('#dRaw', '경기도 평택시 테스트로 1')
     pg.set_input_files('#dFile', IMG)

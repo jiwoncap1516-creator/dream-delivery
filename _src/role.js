@@ -63,6 +63,27 @@
       arch_arm: '한 번 더 누르면 복구', arch_empty: '저장된 송장이 없어요',
       empty_cs: '지금 확인할 CS가 없어요', empty_keep: '킵 요청이 없어요', empty_ship: '발송 요청이 없어요',
       empty_pay: '입금 확인할 건이 없어요', lock: '잠금 (비밀번호 다시 넣기)', gear: '설정',
+      /* ── v30 (2026-12-23): 📦 아침 포장 통합 보드 ── */
+      p30_tab_pack: '아침 포장', p30_tab_cs: 'CS', p30_tab_ship: '발송 요청', p30_tab_input: '택배 입력',
+      p30_sum: '아침 포장 <b>{n}</b>명 · 상품 <b>{m}</b>개 · 총 <b class="won">{w}</b>원',
+      p30_f_all: '전체', p30_f_done: '🤖 AI 체크완료', p30_f_warn: '⚠️ 확인필요',
+      p30_f_ship: '📦 발송요청', p30_f_cs: '💬 CS필요',
+      p30_guide: '직원 택배 입력란은 <b>별도 탭 유지</b> · 발송요청 건 택배정보 <b>AI 자동 수집</b>',
+      p30_cnt: '<b>총</b> {n}개', p30_won: '원', p30_src_tt: '틱톡', p30_src_fb: '페이스북',
+      p30_ai_head: '🤖 AI 큰 체크', p30_ai_sub: '아침 8시 자동 · 눌러서 바꿔요',
+      p30_pay_on: '✅ 입금확인', p30_pay_off: '⚠️ 입금확인필요',
+      p30_pay_on_s: 'AI 입금완료', p30_pay_off_s: 'AI 입금 확인 필요',
+      p30_ship_t: '📦 발송요청', p30_ship_on_s: 'AI 발송요청', p30_ship_off_s: '킵요청 · 발송 보류',
+      p30_cs_t: '💬 CS필요', p30_cs_on_s: 'AI 확인 필요', p30_cs_off_s: '없음',
+      p30_st_paid: '🤖 AI 입금완료', p30_st_need: '⚠️ 입금확인필요',
+      p30_fee: '상품 <b>{a}</b>원 + 택배비 <b>{b}</b>원', p30_fee_free: '상품 <b>{a}</b>원 + 택배비 <b>무료</b>',
+      p30_pack: '✅ 포장완료', p30_packed: '✅ 포장완료됨', p30_keep: '📦 킵',
+      p30_wm_ship: '발송', p30_wm_keep: '킵요청',
+      p30_foot: '아침 8시 <b>AI가 미리 체크</b>해 둔 카드예요 · 직원은 큰 체크를 눌러서 고치고 <b>✅ 포장완료</b> / <b>📦 킵</b>만 누르면 돼요',
+      p30_empty: '이 필터에 맞는 고객이 없어요', p30_none: '오늘 포장할 고객이 없어요',
+      p30_loading: '드림 정산 고객 분류표를 불러오는 중…',
+      p30_err: '드림 정산 고객 분류표를 불러오지 못했어요 — 연결을 확인해 주세요',
+      p30_reload: '🔄 다시 불러오기',
       day_n: '일째', back: '← 돌아가기', no_name: '(이름 없음)', no_addr: '주소 없음',
       amount_ph: '금액', photo_n: '장', src_photo: '주소 사진', big_photo: '크게 보기',
       box_n: '박스', q_more: '더 보기',
@@ -248,6 +269,26 @@
       arch_arm: 'กดอีกครั้งเพื่อกู้', arch_empty: 'ยังไม่มีใบปะหน้าที่บันทึกไว้',
       empty_cs: 'ไม่มี CS ที่ต้องตรวจตอนนี้', empty_keep: 'ไม่มีลูกค้าฝากเก็บ', empty_ship: 'ไม่มีลูกค้าขอส่ง',
       empty_pay: 'ไม่มีรายการให้ตรวจการโอน', lock: 'ล็อก (ใส่รหัสใหม่)', gear: 'ตั้งค่า',
+      p30_tab_pack: 'แพ็คเช้า', p30_tab_cs: 'CS', p30_tab_ship: 'ขอส่ง', p30_tab_input: 'กรอกพัสดุ',
+      p30_sum: 'แพ็คเช้า <b>{n}</b> คน · สินค้า <b>{m}</b> ชิ้น · รวม <b class="won">{w}</b> วอน',
+      p30_f_all: 'ทั้งหมด', p30_f_done: '🤖 AI ตรวจครบ', p30_f_warn: '⚠️ ต้องตรวจ',
+      p30_f_ship: '📦 ขอส่ง', p30_f_cs: '💬 ดูแล CS',
+      p30_guide: 'ช่องกรอกพัสดุของพนักงาน <b>แยกแท็บไว้เหมือนเดิม</b> · รายการขอส่ง ข้อมูลพัสดุ <b>AI เก็บอัตโนมัติ</b>',
+      p30_cnt: 'ทั้งหมด {n} ชิ้น', p30_won: ' วอน', p30_src_tt: 'ติ๊กต็อก', p30_src_fb: 'Facebook',
+      p30_ai_head: '🤖 AI ตรวจหลัก', p30_ai_sub: 'อัตโนมัติ 8 โมงเช้า · แตะเพื่อเปลี่ยน',
+      p30_pay_on: '✅ ยืนยันการโอน', p30_pay_off: '⚠️ ต้องตรวจการโอน',
+      p30_pay_on_s: 'AI โอนแล้ว', p30_pay_off_s: 'AI ต้องตรวจการโอน',
+      p30_ship_t: '📦 ขอส่ง', p30_ship_on_s: 'AI ขอส่ง', p30_ship_off_s: 'ขอฝากเก็บ · งดส่ง',
+      p30_cs_t: '💬 ดูแล CS', p30_cs_on_s: 'AI ต้องตรวจ', p30_cs_off_s: 'ไม่มี',
+      p30_st_paid: '🤖 AI โอนแล้ว', p30_st_need: '⚠️ ต้องตรวจการโอน',
+      p30_fee: 'สินค้า <b>{a}</b> วอน + ค่าส่ง <b>{b}</b> วอน', p30_fee_free: 'สินค้า <b>{a}</b> วอน + ค่าส่ง <b>ฟรี</b>',
+      p30_pack: '✅ แพ็คเสร็จ', p30_packed: '✅ แพ็คเสร็จแล้ว', p30_keep: '📦 ฝากเก็บ',
+      p30_wm_ship: 'ส่ง', p30_wm_keep: 'ฝากเก็บ',
+      p30_foot: 'การ์ดที่ <b>AI ตรวจไว้ตอน 8 โมงเช้า</b> · พนักงานแตะช่องตรวจใหญ่เพื่อแก้ แล้วกด <b>✅ แพ็คเสร็จ</b> / <b>📦 ฝากเก็บ</b> ได้เลย',
+      p30_empty: 'ไม่มีลูกค้าที่ตรงกับตัวกรองนี้', p30_none: 'วันนี้ไม่มีลูกค้าที่ต้องแพ็ค',
+      p30_loading: 'กำลังโหลดตารางลูกค้าของ Dream Sales…',
+      p30_err: 'โหลดตารางลูกค้าของ Dream Sales ไม่ได้ — ตรวจการเชื่อมต่อ',
+      p30_reload: '🔄 โหลดใหม่',
       day_n: 'วัน', back: '← ย้อนกลับ', no_name: '(ไม่มีชื่อ)', no_addr: 'ไม่มีที่อยู่',
       amount_ph: 'จำนวนเงิน', photo_n: 'รูป', src_photo: 'รูปที่อยู่', big_photo: 'ดูใหญ่',
       box_n: 'กล่อง', q_more: 'ดูเพิ่ม',
@@ -430,6 +471,26 @@
       arch_arm: 'Tap again to restore', arch_empty: 'No saved invoices yet',
       empty_cs: 'No CS to check', empty_keep: 'No keep requests', empty_ship: 'No ship requests',
       empty_pay: 'No payment to check', lock: 'Lock (enter PIN again)', gear: 'Settings',
+      p30_tab_pack: 'Morning pack', p30_tab_cs: 'CS', p30_tab_ship: 'Ship', p30_tab_input: 'Parcel input',
+      p30_sum: 'Morning pack <b>{n}</b> people · <b>{m}</b> items · <b class="won">{w}</b> KRW',
+      p30_f_all: 'All', p30_f_done: '🤖 AI checked', p30_f_warn: '⚠️ Needs check',
+      p30_f_ship: '📦 Ship request', p30_f_cs: '💬 Needs CS',
+      p30_guide: 'Staff parcel input <b>stays on its own tab</b> · for ship requests parcel info is <b>filled in by AI</b>',
+      p30_cnt: '<b>Total</b> {n}', p30_won: ' KRW', p30_src_tt: 'TikTok', p30_src_fb: 'Facebook',
+      p30_ai_head: '🤖 AI big check', p30_ai_sub: 'Auto at 8 AM · tap to change',
+      p30_pay_on: '✅ Payment OK', p30_pay_off: '⚠️ Check payment',
+      p30_pay_on_s: 'AI: paid', p30_pay_off_s: 'AI: payment to check',
+      p30_ship_t: '📦 Ship request', p30_ship_on_s: 'AI: ship requested', p30_ship_off_s: 'Keep request · on hold',
+      p30_cs_t: '💬 CS needed', p30_cs_on_s: 'AI: needs check', p30_cs_off_s: 'None',
+      p30_st_paid: '🤖 AI paid', p30_st_need: '⚠️ Check payment',
+      p30_fee: 'Items <b>{a}</b> KRW + shipping <b>{b}</b> KRW', p30_fee_free: 'Items <b>{a}</b> KRW + shipping <b>free</b>',
+      p30_pack: '✅ Packed', p30_packed: '✅ Packed done', p30_keep: '📦 Keep',
+      p30_wm_ship: 'SHIP', p30_wm_keep: 'KEEP',
+      p30_foot: 'Cards <b>pre-checked by AI at 8 AM</b> · staff just fix the big checks and tap <b>✅ Packed</b> / <b>📦 Keep</b>',
+      p30_empty: 'No customers match this filter', p30_none: 'No customers to pack today',
+      p30_loading: 'Loading the Dream Sales customer list…',
+      p30_err: 'Could not load the Dream Sales customer list — check the connection',
+      p30_reload: '🔄 Reload',
       day_n: 'days', back: '← Back', no_name: '(no name)', no_addr: 'No address',
       amount_ph: 'Amount', photo_n: 'photos', src_photo: 'address photo', big_photo: 'View large',
       box_n: 'boxes', q_more: 'more',
@@ -1258,6 +1319,40 @@
   /* ── 동작 (data-act) ──────────────────────────────────── */
   function drAct(act, id, el) {
     var c = id ? drFind(id) : null;
+    /* ── 📦 v30 아침 포장 통합 보드 — 탭 · 필터 · AI 큰 체크 · 포장완료 · 킵 ──
+       (카드 버튼은 data-id 가 아니라 data-key=data-key(group key) 를 쓴다) */
+    if (act === 'stab') {                 /* 직원 탭: pack | ship | input (다시 누르면 아침 포장으로) */
+      var sb30 = el.getAttribute('data-board') || 'pack';
+      STAB = (sb30 === 'pack' || STAB === sb30) ? 'pack' : sb30;
+      OPEN = {};
+      drRefresh();
+      if (STAB === 'pack') p30Load(false);
+      return;
+    }
+    if (act === 'p30f') {                 /* 필터 칩: all | done | warn | ship | cs */
+      var f30 = el.getAttribute('data-f') || 'all';
+      P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(f30) >= 0) ? f30 : 'all';
+      drRefresh();
+      return;
+    }
+    if (act === 'p30chk' || act === 'p30pack' || act === 'p30keep') {
+      var k30 = el.getAttribute('data-key') || '';
+      var g30 = p30Find(k30);
+      if (!g30) return;
+      var st30 = p30StateOf(g30, p30Idx());
+      if (act === 'p30chk') {
+        var w30 = el.getAttribute('data-k');
+        if (w30 === 'pay' || w30 === 'ship' || w30 === 'cs') st30[w30] = !st30[w30];
+      } else if (act === 'p30pack') {
+        st30.packed = !st30.packed;
+      } else if (act === 'p30keep') {
+        st30.ship = !st30.ship;          /* 📦 킵 = 발송요청 체크 해제 ↔ 다시 누르면 발송요청 */
+      }
+      p30Save(g30.key, st30);
+      drRefresh();
+      return;
+    }
+    if (act === 'p30reload') { p30Load(true); drRefresh(); return; }
     /* ── 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (v20) ───────────── */
     if (act === 'rcs') {                 /* 💬 CS 확인 타일 → 큰 팝업 열기/닫기 */
       RPOP = !RPOP; RHELP = false; RDONE = false;
@@ -2531,13 +2626,30 @@
     return h;
   }
 
-  /* ── 직원 화면 ─────────────────────────────────────────── */
+  /* ── 직원 화면 (v30 · 2026-12-23) ─────────────────────────
+     첫 진입 = 📦 아침 포장 통합 보드 (드림 정산 당일 고객 분류표 + 아침 8시 AI 체크 sb_ai_tags)
+     탭 4개: 📦 아침 포장 · 💬 CS 확인(큰 팝업) · 🚚 발송 요청(v29 보드 그대로) · ✍️ 택배 입력(별도 탭)
+     가운데 📦 킵 요청 보드는 통합 보드 안으로 합쳤다 (발송요청 체크 OFF = 킵요청 · 📦 킵 버튼). */
   function drStaffBody() {
-    return '<nav class="d-tiles" role="tablist">' + drTileBtns('tab', STAB) + '</nav>' +
+    return '<nav class="p30-tabs" id="dStaffTabs" role="tablist">' + drStaffTabs() + '</nav>' +
       '<div id="dUndoWrap">' + drUndoBar() + '</div>' +          /* v28 — 직원도 방금 지운 카드를 바로 ↩️ 복구 */
-      '<p class="d-hint"' + (STAB ? ' hidden' : '') + '>' + R('hint_staff') + '</p>' +
-      drArchRow() +
-      '<div id="dStaffLists"></div>' + drInputBox();
+      '<div id="dStaffArch">' + drArchRow() + '</div>' +
+      '<div id="dStaffPack"></div>' +                            /* v30 — 아침 포장 통합 보드 */
+      '<div id="dStaffLists" hidden></div>' +                    /* v29 — 발송 요청 · CS 목록 (열었을 때) */
+      '<div id="dStaffInput" hidden>' + drInputBox() + '</div>'; /* v29 — ✍️ 직원 택배 입력란 (별도 탭) */
+  }
+
+  /* v30 직원 탭 — 📦 아침 포장 | 💬 CS n | 🚚 발송 요청 n | ✍️ 택배 입력 */
+  function drStaffTabs() {
+    var b = STAB || 'pack';
+    var csOn = RPOP || b === 'cs';
+    function tab(key, act, lab, num, on) {
+      return '<button type="button" class="p30-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="' + act + '" data-board="' + key + '">' + lab + (num === null ? '' : ' <b>' + num + '</b>') + '</button>';
+    }
+    return tab('pack', 'stab', '📦 ' + R('p30_tab_pack'), null, b === 'pack' && !RPOP) +
+      tab('cs', 'rcs', '💬 ' + R('p30_tab_cs'), drCsN(), csOn) +
+      tab('ship', 'stab', '🚚 ' + R('p30_tab_ship'), drStaffShip().length, b === 'ship' && !RPOP) +
+      tab('input', 'stab', '✍️ ' + R('p30_tab_input'), null, b === 'input' && !RPOP);
   }
 
   /* 📁 주소 보관함 — 작은 폴더 버튼 하나만. 누를 때만 큰 팝업으로 열린다 (v21) */
@@ -2585,9 +2697,9 @@
   }
 
   function drStaffLists() {
+    /* v30 — 직원 화면의 📦 킵 요청 보드는 통합 보드 안으로 합쳤다 (keep 목록은 사장 화면에 그대로 있다) */
     var map = [
       ['cs', 'l_cs', 'empty_cs', drCs()],
-      ['keep', 'l_keep', 'empty_keep', drKeep()],
       ['ship', 'l_ship', 'empty_ship', drStaffShip()]
     ];
     return drBoardLists(map, STAB, 'staff');
@@ -3502,7 +3614,7 @@
       if (!RPOP && !ARPOP) SAVED.scrollY = sy;
       var v = {
         v: 1, role: ROLE, at: Date.now(),
-        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB,
+        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f,
         rpop: RPOP, rtab: RTAB, rhelp: RHELP, rreg: RREG, rfilt: RFILT, rtype: RTYPE, rdone: RDONE,
         cur: CSX.cur, page: CSX.page, curId: csxCurId(),
         hs: (CSX.hs && CSX.hs.id) ? CSX.hs : null, notice: CSX.notice,
@@ -3521,7 +3633,12 @@
     var v = null;
     try { v = JSON.parse(localStorage.getItem(DDVIEWK) || 'null'); } catch (e) { v = null; }
     if (!v || v.role !== ROLE) return null;
-    STAB = v.stab || ''; OTAB = v.otab || ''; OVIEW = v.oview === 'ai' ? 'ai' : 'work'; OSUB = v.osub || '';
+    /* v30 — 직원 탭은 pack | ship | cs | input 만 (예전 'keep' · '' 는 아침 포장으로) */
+    STAB = (ROLE === 'staff')
+      ? ((['pack', 'ship', 'cs', 'input'].indexOf(v.stab) >= 0) ? v.stab : 'pack')
+      : (v.stab || '');
+    P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(v.p30f) >= 0) ? v.p30f : 'all';
+    OTAB = v.otab || ''; OVIEW = v.oview === 'ai' ? 'ai' : 'work'; OSUB = v.osub || '';
     RPOP = !!v.rpop;
     RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(v.rtab) >= 0) ? v.rtab : 'wait';
     RHELP = !!v.rhelp; RREG = !!v.rreg; RFILT = v.rfilt || ''; RTYPE = v.rtype || 'return'; RDONE = !!v.rdone;
@@ -3604,34 +3721,24 @@
     });
 
     if (ROLE === 'staff') {
-      var n = { cs: drCsN(), keep: drKeep().length, ship: drStaffShip().length };
+      /* v30 — 탭 4개(📦 아침 포장 · 💬 CS · 🚚 발송 요청 · ✍️ 택배 입력) + 아침 포장 통합 보드 */
+      if (!STAB) STAB = 'pack';
+      var tabsS = $('dStaffTabs');
+      if (tabsS) tabsS.innerHTML = drStaffTabs();
+      var packS = $('dStaffPack'), shipS = $('dStaffLists'), inS = $('dStaffInput'), archS = $('dStaffArch');
+      var onPack = (STAB === 'pack'), onShip = (STAB === 'ship' || STAB === 'cs');
+      if (packS) {
+        packS.hidden = !onPack;
+        if (onPack) packS.innerHTML = drPackBoard();
+      }
+      if (shipS) {
+        shipS.hidden = !onShip;
+        shipS.innerHTML = onShip ? drStaffLists() : '';
+      }
+      if (inS) inS.hidden = (STAB !== 'input');
+      if (archS) archS.hidden = (STAB === 'input');
       var ab0 = root.querySelector('.d-archbtn b');
       if (ab0) ab0.textContent = String(drArchRows().length);
-      Array.prototype.forEach.call(root.querySelectorAll('.d-tile'), function (b) {
-        var k = b.getAttribute('data-board');
-        var on = (k === 'cs') ? (RPOP || STAB === 'cs') : (k === STAB);
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-expanded', on ? 'true' : 'false');
-        var tn = b.querySelector('.tn');
-        if (tn && n[k] !== undefined) tn.textContent = String(n[k]);
-        var tl = b.querySelector('.tl');
-        if (tl) tl.textContent = R('b_' + k);
-        /* 💬 CS 확인 모서리의 ● 중요 N 코랄 배지 (v20) */
-        if (k === 'cs') {
-          var fl = b.querySelector('.d-tflag');
-          var hc = rHotN();
-          if (hc) {
-            if (!fl) { fl = document.createElement('span'); fl.className = 'd-tflag'; b.appendChild(fl); }
-            fl.innerHTML = '<i></i>' + drEsc(R('r_hot')) + ' ' + hc;
-          } else if (fl && fl.parentNode) {
-            fl.parentNode.removeChild(fl);
-          }
-        }
-      });
-      var hint = root.querySelector('.d-hint');
-      if (hint) { hint.hidden = !!(STAB || RPOP); hint.textContent = R('hint_staff'); }
-      var lh = $('dStaffLists');
-      if (lh) lh.innerHTML = drStaffLists();
       var uwS = $('dUndoWrap');
       if (uwS) uwS.innerHTML = drUndoBar();   /* v28 — 직원 화면도 방금 지운/처리한 건 ↩️ 복구 줄 */
     } else {
@@ -3864,7 +3971,7 @@
     ROLE = (role === 'owner') ? 'owner' : 'staff';
     document.body.classList.add('dd-role-on');
     document.documentElement.setAttribute('data-dd-role', ROLE);
-    STAB = '';                     /* 첫 화면은 늘 접힘 — 3개 타일만 (지원님 컨펌 시안) */
+    STAB = 'pack';                 /* v30 — 직원 첫 화면은 📦 아침 포장 통합 보드 */
     OTAB = '';
     PICKL = {};
     OPEN = {};
@@ -3877,6 +3984,7 @@
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
     drBuild();
     drPendRestore();               /* v27 — 올리던 사진(IndexedDB) 복원 */
+    if (ROLE === 'staff') p30Load(false);   /* v30 — 드림 정산 당일 고객 분류표 읽기 (읽기 전용) */
     if (rv && rv.scrollY && !RPOP) setTimeout(function () { try { window.scrollTo(0, rv.scrollY || 0); } catch (e) {} }, 80);
   }
   window.DD_ROLE_ENTER = drEnter;
@@ -3964,6 +4072,344 @@
       var foot = setCard.querySelector('.ddset-foot');
       if (foot) setCard.appendChild(foot);
     }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     📦 v30 — 아침 포장 통합 보드 (2026-12-23 지원님 승인 #38728)
+     ───────────────────────────────────────────────────────────────────────
+     · 자료: `드림 정산` 의 당일 고객 분류표를 Firestore 에서 **읽기만** 해서 보여 준다.
+         shops/dream-sales/sales  판매 줄 (d JSON — date·no·amount·fb·tt·paid·packed …)
+         shops/dream-sales/keep   고객별 킵 장부 items[] (판매표에 없는 상품)
+         shops/dream-sales/kv     sb_daylog_index · sb_cls_index · sb_cls_day_* · sb_ai_tags · sb_hold_by_fb
+       → dream-sales `buildGroups()` 와 같은 규칙(오늘 판매 + 마감 안 된 날의 미포장 상품 + 킵 장부)으로 묶는다.
+       → `sb_ai_tags`(아침 8시 AI 체크)가 있으면 3줄 체크의 기본값으로 쓴다.
+           tag 'paid' → 입금확인 ON · 'check'/'none' → OFF · delivery true → 발송요청 ON · cs true → CS필요 ON
+       → AI 태그가 없을 때 기본값: 입금확인 = 판매 줄이 모두 paid 일 때만 ON
+                                  발송요청 = 주소(드림택배 items)가 있는 손님 ON (보류 hold 면 OFF)
+                                  CS필요 = 드림택배 CS 보드에 열린 건이 있으면 ON
+     · 직원이 누른 값은 이 기기 + Firestore kv 에 **고객·날짜마다 1개** 로 저장:
+         localStorage `fbcs_p30|<YYYY-MM-DD>|<고객 key>` = {pay,ship,cs,packed,at}
+       (cloud.js 가 fbcs_* → shops/dream-delivery/kv 로 올린다. 기존 items·cs·daylog 는 건드리지 않는다)
+     · 카드 큰 워터마크: 발송요청 ON → 청록 `발송` · OFF(킵) → 앰버 `킵요청` (실시간 교체)
+     · 하단 버튼: ✅ 포장완료(토글) | 📦 킵(발송요청 체크 해제)
+     ═══════════════════════════════════════════════════════════════════════ */
+  var P30 = { ok: false, loading: false, err: false, day: '', groups: [], at: 0, f: 'all', seq: 0 };
+  var P30_PRE = 'fbcs_p30|';
+
+  function p30N(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function p30Won(n) { try { return Number(n || 0).toLocaleString('ko-KR'); } catch (e) { return String(Math.round(Number(n) || 0)); } }
+  function p30SaleVal(x) {
+    if (!x || x.canceled) return 0;
+    return Math.max(0, Math.max(0, p30N(x.amount)) - Math.max(0, p30N(x.refundAmount)));
+  }
+  function p30Active(x) { return !!x && !x.canceled && (!p30N(x.amount) || p30SaleVal(x) > 0); }
+  function p30KeyOf(o) {
+    var fb = String((o && o.fb) || '').trim();
+    if (fb && fb !== '-') return 'fb:' + fb.toLowerCase();
+    var tt = String((o && o.tt) || '').trim();
+    return 'tt:' + tt.toLowerCase();
+  }
+  function p30NormTag(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim().toLowerCase().replace(/\s+/g, '');
+    if (!s) return '';
+    if (s === 'paid' || s === '입금완료' || s === 'deposit_ok' || s === 'deposit' || s === 'ok' || s === '🤖ai입금완료') return 'paid';
+    if (s === 'check' || s === 'confirm' || s === 'need_check' || s === '입금확인필요' || s === '확인필요' || s === 'warn' || s === '⚠️ai입금확인필요') return 'check';
+    if (s === 'delivery' || s === 'ship' || s === '택배요청' || s === '배송요청' || s === '📦택배요청') return 'delivery';
+    if (s === 'none' || s === 'unpaid' || s === '미입금' || s === 'no_deposit' || s === 'nodep' || s === '🤖ai입금없음') return 'none';
+    return '';
+  }
+  function p30AiOf(g, mi) {
+    if (!mi || typeof mi !== 'object') return null;
+    var fb = String(g.fb || '').trim(), tt = String(g.tt || '').trim();
+    var cands = [g.key];
+    if (fb && fb !== '-') { cands.push(fb); cands.push(fb.toLowerCase()); cands.push('fb:' + fb.toLowerCase()); }
+    if (tt && tt !== '-') { cands.push(tt); cands.push(tt.toLowerCase()); cands.push('tt:' + tt.toLowerCase()); }
+    var e = null;
+    for (var i = 0; i < cands.length && !e; i++) { if (mi[cands[i]]) e = mi[cands[i]]; }
+    if (!e) return null;
+    var tag = '', delivery = false, note = '', cs = false;
+    if (typeof e === 'string') tag = p30NormTag(e);
+    else if (typeof e === 'object') {
+      tag = p30NormTag(e.tag != null ? e.tag : (e.status != null ? e.status : (e.aiTag != null ? e.aiTag : e.aiStatus)));
+      delivery = (e.delivery === true || e.delivery === 'true' || e.delivery === 'ship' || p30NormTag(e.delivery) === 'delivery' || tag === 'delivery');
+      cs = (e.cs === true || e.csNeed === true);
+      note = String(e.note != null ? e.note : (e.text != null ? e.text : (e.memo != null ? e.memo : '')) || '').trim();
+    }
+    if (tag === 'delivery') { delivery = true; tag = ''; }
+    return { tag: tag, delivery: delivery, note: note, cs: cs };
+  }
+  /* Firestore 판매·킵·kv 문서 → dream-sales 고객 분류표와 같은 묶음 */
+  function p30Build(salesDocs, keepDocs, kvDocs) {
+    var day = todayStr();
+    var kv = {};
+    (kvDocs || []).forEach(function (d) {
+      if (!d) return;
+      var k = (typeof d.k === 'string') ? d.k : d._id;
+      var v = d.v;
+      if (typeof k !== 'string' || v === undefined) return;
+      if (typeof v === 'string') { try { kv[k] = JSON.parse(v); } catch (e) { kv[k] = v; } }
+      else kv[k] = v;
+    });
+    var daylogIdx = Array.isArray(kv['sb_daylog_index']) ? kv['sb_daylog_index'] : [];
+    var clsIdx = Array.isArray(kv['sb_cls_index']) ? kv['sb_cls_index'] : [];
+    var closedDay = {}, closedId = {};
+    daylogIdx.forEach(function (d) { if (d && d < day) closedDay[d] = 1; });
+    clsIdx.forEach(function (tok) {
+      var p = String(tok || '').split('|');
+      if (!p[0]) return;
+      closedDay[p[0]] = 1;
+      var rec = kv['sb_cls_day_' + p[0] + '_r' + (p[1] || '1')];
+      ((rec && rec.ids) || []).forEach(function (i) { closedId[i] = 1; });
+    });
+    function closedCarry(x, id) {
+      if (id && closedId[id]) return true;
+      return !!(x && x.date && x.date < day && closedDay[x.date]);
+    }
+    var sales = [];
+    (salesDocs || []).forEach(function (d) {
+      if (!d) return;
+      var rec = null;
+      if (typeof d.d === 'string') { try { rec = JSON.parse(d.d); } catch (e) { rec = null; } }
+      if (!rec || typeof rec !== 'object') return;
+      if (!rec.id) rec.id = d._id || '';
+      if (!rec.date && d.date) rec.date = d.date;
+      sales.push(rec);
+    });
+    var groups = {}, order = [];
+    function touch(o) {
+      var key = p30KeyOf(o);
+      if (!groups[key]) { groups[key] = { key: key, fb: o.fb || '-', tt: o.tt || '-', items: [], sum: 0 }; order.push(key); }
+      var g = groups[key];
+      if (o.fb && (!g.fb || g.fb === '-')) g.fb = o.fb;
+      if (o.tt && (!g.tt || g.tt === '-')) g.tt = o.tt;
+      return g;
+    }
+    function add(o) {
+      var g = touch(o);
+      g.items.push({ id: o.id || o.saleId || '', no: (o.no === null || o.no === undefined) ? '' : String(o.no), amount: p30N(o.amount), paid: o.paid === 'paid' });
+      g.sum += p30SaleVal(o);
+    }
+    sales.forEach(function (x) { if (p30Active(x) && (x.date || day) === day) add(x); });
+    var seen = {};
+    sales.forEach(function (x) { if (x.id) seen[x.id] = 1; });
+    sales.forEach(function (x) {
+      if (!p30Active(x) || x.packed) return;
+      if ((x.date || day) === day) return;
+      if (closedCarry(x, x.id)) return;
+      add(x);
+    });
+    (keepDocs || []).forEach(function (d) {
+      if (!d) return;
+      var rec = null;
+      if (typeof d.v === 'string') { try { rec = JSON.parse(d.v); } catch (e) { rec = null; } }
+      else if (d.v && typeof d.v === 'object') rec = d.v;
+      if (!rec) return;
+      (rec.items || []).forEach(function (it) {
+        if (!p30Active(it) || !it.saleId || seen[it.saleId]) return;
+        if (closedCarry(it, it.saleId)) return;
+        add(it);
+      });
+    });
+    var aiMap = (kv['sb_ai_tags'] && typeof kv['sb_ai_tags'] === 'object' && !Array.isArray(kv['sb_ai_tags'])) ? kv['sb_ai_tags'] : {};
+    var holdMap = (kv['sb_hold_by_fb'] && typeof kv['sb_hold_by_fb'] === 'object' && !Array.isArray(kv['sb_hold_by_fb'])) ? kv['sb_hold_by_fb'] : {};
+    var list = order.map(function (k) {
+      var g = groups[k];
+      var shipFee = g.sum >= 100000 ? 0 : 5000;
+      return { key: k, fb: g.fb, tt: g.tt, items: g.items, sum: g.sum, shipFee: shipFee, total: g.sum + shipFee,
+               ai: p30AiOf(g, aiMap), hold: !!holdMap[k] };
+    });
+    return { day: day, groups: list };
+  }
+
+  /* 드림 정산 저장소 읽기 전용으로 불러오기 (60초 안에 불러온 적이 있으면 그대로) */
+  function p30Load(force) {
+    if (P30.loading) return;
+    if (!force && P30.ok && Date.now() - P30.at < 60000) return;
+    var DDC = window.DDCloud;
+    if (!DDC || typeof DDC.readShopColl !== 'function') { P30.err = true; try { drRefresh(); } catch (e) {} return; }
+    P30.loading = true; P30.err = false;
+    var seq = ++P30.seq;
+    if (ROLE === 'staff' && (STAB || 'pack') === 'pack') { var ps = $('dStaffPack'); if (ps && !P30.ok) ps.innerHTML = drPackBoard(); }
+    Promise.all([
+      DDC.readShopColl('dream-sales', 'sales'),
+      DDC.readShopColl('dream-sales', 'keep'),
+      DDC.readShopColl('dream-sales', 'kv')
+    ]).then(function (res) {
+      if (seq !== P30.seq) return;
+      P30.loading = false;
+      if (!res || !res[0] || !res[1] || !res[2]) { P30.err = true; }
+      else {
+        P30.err = false;
+        var built = p30Build(res[0], res[1], res[2]);
+        P30.day = built.day; P30.groups = built.groups; P30.at = Date.now(); P30.ok = true;
+      }
+      try { drRefresh(); } catch (e) {}
+    }).catch(function () {
+      if (seq !== P30.seq) return;
+      P30.loading = false; P30.err = true;
+      try { drRefresh(); } catch (e) {}
+    });
+  }
+
+  function p30Find(key) {
+    for (var i = 0; i < P30.groups.length; i++) if (P30.groups[i].key === key) return P30.groups[i];
+    return null;
+  }
+  function p30SavedKey(day, key) { return P30_PRE + day + '|' + key; }
+  function p30ReadSaved(day, key) {
+    var raw = null;
+    try { raw = localStorage.getItem(p30SavedKey(day, key)); } catch (e) { raw = null; }
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : null; } catch (e) { return null; }
+  }
+  function p30Save(key, st) {
+    var raw = JSON.stringify({ pay: st.pay ? 1 : 0, ship: st.ship ? 1 : 0, cs: st.cs ? 1 : 0, packed: st.packed ? 1 : 0, at: Date.now() });
+    try {
+      if (typeof window.lsSet === 'function') window.lsSet(p30SavedKey(P30.day, key), raw);
+      else localStorage.setItem(p30SavedKey(P30.day, key), raw);
+    } catch (e) {}
+  }
+  /* 드림택배 items(주소·보류) · CS 보드(열린 CS) 를 손님 이름으로 찾기 위한 표 */
+  function p30Idx() {
+    var by = {}, cs = {};
+    try {
+      all().forEach(function (c) {
+        [c.fb, c.tt].forEach(function (x) {
+          var k = String(x || '').trim().toLowerCase();
+          if (!k || k === '-') return;
+          var e = by[k] || (by[k] = { addr: false, hold: false });
+          if (String(c.address || '').trim()) e.addr = true;
+          if (c.hold) e.hold = true;
+        });
+      });
+    } catch (e) {}
+    try {
+      drCs().forEach(function (c) {
+        if (c.doneAt) return;
+        [c.fb, c.tt].forEach(function (x) {
+          var k = String(x || '').trim().toLowerCase();
+          if (k && k !== '-') cs[k] = 1;
+        });
+      });
+    } catch (e) {}
+    return { by: by, cs: cs };
+  }
+  function p30Default(g, idx) {
+    var fbl = String(g.fb || '').trim().toLowerCase(), ttl = String(g.tt || '').trim().toLowerCase();
+    var mi = (fbl && idx.by[fbl]) || (ttl && idx.by[ttl]) || null;
+    var ai = g.ai || null;
+    var pay = (ai && ai.tag) ? (ai.tag === 'paid')
+      : (g.items.length > 0 && g.items.every(function (x) { return !!x.paid; }));
+    var held = !!g.hold || !!(mi && mi.hold);
+    var ship = (ai && ai.delivery === true) ? true : (held ? false : !!(mi && mi.addr));
+    var cs = !!(idx.cs[fbl] || idx.cs[ttl] || (ai && ai.cs));
+    return { pay: !!pay, ship: !!ship, cs: cs };
+  }
+  function p30StateOf(g, idx) {
+    var def = p30Default(g, idx);
+    var sv = p30ReadSaved(P30.day, g.key);
+    return {
+      pay: (sv && sv.pay !== undefined) ? !!sv.pay : def.pay,
+      ship: (sv && sv.ship !== undefined) ? !!sv.ship : def.ship,
+      cs: (sv && sv.cs !== undefined) ? !!sv.cs : def.cs,
+      packed: sv ? !!sv.packed : false,
+      manual: !!sv
+    };
+  }
+
+  function p30Chk(g, k, on, title, sub) {
+    return '<button type="button" class="p30-chk ' + k + (on ? ' on' : '') + '" data-act="p30chk" data-key="' + drEsc(g.key) + '" data-k="' + k + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
+      '<span class="p30-cb" aria-hidden="true">✓</span>' +
+      '<span class="p30-chb"><span class="p30-cht">' + drEsc(title) + '</span><span class="p30-chv">' + drEsc(sub) + '</span></span></button>';
+  }
+  function p30Card(r) {
+    var g = r.g, st = r.st;
+    var nm = (g.fb && g.fb !== '-') ? g.fb : ((g.tt && g.tt !== '-') ? g.tt : R('no_name'));
+    var hasTt = !!(g.tt && g.tt !== '-');
+    var src = hasTt ? (R('p30_src_tt') + ' <b>' + drEsc(g.tt) + '</b>') : (R('p30_src_fb') + ' <b>' + drEsc(g.fb) + '</b>');
+    var parts = [st.pay ? R('p30_st_paid') : R('p30_st_need')];
+    if (st.cs) parts.push(R('p30_cs_t'));
+    if (st.ship) parts.push(R('p30_ship_t'));
+    var pill = parts.join(' · ');
+    var warnCls = (!st.pay || st.cs) ? ' warn' : '';
+    var items = '';
+    g.items.forEach(function (x) {
+      items += '<div class="p30-item"><span class="p30-no">#' + drEsc(x.no || '-') + '</span><span class="p30-price">' + p30Won(x.amount) + drEsc(R('p30_won')) + '</span></div>';
+    });
+    var fee = g.shipFee > 0
+      ? R('p30_fee').replace('{a}', p30Won(g.sum)).replace('{b}', p30Won(g.shipFee))
+      : R('p30_fee_free').replace('{a}', p30Won(g.sum));
+    var mode = st.ship ? 'ship' : 'keep';
+    var wmTxt = st.ship ? R('p30_wm_ship') : R('p30_wm_keep');
+    return '<article class="p30-card" data-key="' + drEsc(g.key) + '" data-mode="' + mode + '">' +
+      '<div class="p30-wm" aria-hidden="true"><span>' + drEsc(wmTxt) + '</span></div>' +
+      '<div class="p30-chead"><h3 class="p30-name">' + drEsc(nm) + '</h3>' +
+        '<div class="p30-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
+      '<div class="p30-badges"><span class="p30-cnt">' + R('p30_cnt').replace('{n}', g.items.length) + '</span>' +
+        '<span class="p30-src' + (hasTt && drHasThai(g.tt) ? ' th' : '') + '">' + src + '</span>' +
+        '<span class="p30-state' + warnCls + '">' + drEsc(pill) + '</span></div>' +
+      '<div class="p30-items">' + items + '</div>' +
+      '<div class="p30-fee">' + fee + '</div>' +
+      '<div class="p30-ai"><div class="p30-aih"><span class="p30-ait">' + drEsc(R('p30_ai_head')) + '</span><span class="p30-ais">' + drEsc(R('p30_ai_sub')) + '</span></div>' +
+        p30Chk(g, 'pay', st.pay, (st.pay ? R('p30_pay_on') : R('p30_pay_off')), (st.pay ? R('p30_pay_on_s') : R('p30_pay_off_s'))) +
+        p30Chk(g, 'ship', st.ship, R('p30_ship_t'), (st.ship ? R('p30_ship_on_s') : R('p30_ship_off_s'))) +
+        p30Chk(g, 'cs', st.cs, R('p30_cs_t'), (st.cs ? R('p30_cs_on_s') : R('p30_cs_off_s'))) +
+      '</div>' +
+      '<div class="p30-actions">' +
+        '<button type="button" class="p30-pack' + (st.packed ? ' packed' : '') + '" data-act="p30pack" data-key="' + drEsc(g.key) + '" aria-pressed="' + (st.packed ? 'true' : 'false') + '">' + drEsc(st.packed ? R('p30_packed') : R('p30_pack')) + '</button>' +
+        '<button type="button" class="p30-keep' + (!st.ship ? ' on' : '') + '" data-act="p30keep" data-key="' + drEsc(g.key) + '" aria-pressed="' + (!st.ship ? 'true' : 'false') + '">' + drEsc(R('p30_keep')) + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function drPackBoard() {
+    if (!P30.ok && P30.err) {
+      return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_err')) + '</div>' +
+        '<button type="button" class="p30-retry" data-act="p30reload">' + drEsc(R('p30_reload')) + '</button></div>';
+    }
+    if (!P30.ok) return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_loading')) + '</div></div>';
+    var idx = p30Idx();
+    var rows = P30.groups.map(function (g) {
+      var st = p30StateOf(g, idx);
+      return { g: g, st: st, done: st.pay && st.ship && !st.cs, warn: (!st.pay || st.cs) };
+    });
+    var counts = { all: rows.length, done: 0, warn: 0, ship: 0, cs: 0 };
+    var totItems = 0, totAmt = 0;
+    rows.forEach(function (r) {
+      if (r.done) counts.done++;
+      if (r.warn) counts.warn++;
+      if (r.st.ship) counts.ship++;
+      if (r.st.cs) counts.cs++;
+      totItems += r.g.items.length;
+      totAmt += r.g.total;
+    });
+    var f = P30.f || 'all';
+    var show = rows.filter(function (r) {
+      if (f === 'done') return r.done;
+      if (f === 'warn') return r.warn;
+      if (f === 'ship') return r.st.ship;
+      if (f === 'cs') return r.st.cs;
+      return true;
+    });
+    function chip(key, lab) {
+      return '<button type="button" class="p30-chip' + (f === key ? ' on' : '') + '" data-act="p30f" data-f="' + key + '" role="tab" aria-selected="' + (f === key ? 'true' : 'false') + '">' + lab + ' <b>' + counts[key] + '</b></button>';
+    }
+    var h = '<div class="p30-board">' +
+      '<header class="p30-top" id="p30Top">' +
+        '<div class="p30-sum">' + R('p30_sum').replace('{n}', counts.all).replace('{m}', totItems).replace('{w}', p30Won(totAmt)) + '</div>' +
+        '<div class="p30-chips">' +
+          '<div class="p30-chipsrow">' + chip('all', R('p30_f_all')) + chip('done', R('p30_f_done')) + chip('warn', R('p30_f_warn')) + '</div>' +
+          '<div class="p30-chipsrow">' + chip('ship', R('p30_f_ship')) + chip('cs', R('p30_f_cs')) + '</div>' +
+        '</div>' +
+      '</header>' +
+      '<div class="p30-guide"><span class="g-ico" aria-hidden="true">📝</span><span>' + R('p30_guide') + '</span></div>' +
+      '<div class="p30-cards">';
+    if (!rows.length) h += '<div class="p30-empty">' + drEsc(R('p30_none')) + '</div>';
+    else if (!show.length) h += '<div class="p30-empty">' + drEsc(R('p30_empty')) + '</div>';
+    else show.forEach(function (r) { h += p30Card(r); });
+    h += '</div>' +
+      '<div class="p30-foot">' + R('p30_foot') + '</div>' +
+      '</div>';
+    return h;
   }
 
   /* ── 처음 ─────────────────────────────────────────────── */

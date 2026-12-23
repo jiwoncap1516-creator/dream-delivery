@@ -442,6 +442,41 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   · 스크린샷: `work/dd_cs_cleanup_20261222/shots/live_v29_ai_top.png` · `live_v29_ai_card.png` · `live_v29_ai_reply.png` · `live_v29_cs_board.png`
   · `work/morning-dispatch/push_ai_dispatch.py` 는 아침 스캔 때 기존 `json.cs_review` 를 이어 붙이게 고쳤습니다(덮어쓰지 않게)
 
+### 📦 v30 — 아침 포장 통합 보드 (2026-12-23 · 지원님 승인 #38728 · 시안 `_dream_delivery_v30_preview_r2` 그대로)
+
+직원(1515) **첫 화면**이 `드림 정산` 의 **당일 고객 분류표**를 읽어와 하나하나 포장할 수 있는 **📦 아침 포장 통합 보드**로 바뀌었습니다.
+기존 v29 기능(직원 택배 입력란 · CS 큰 팝업 · 🤖 AI 테스트 큰 화면 · CJ 송장 엑셀 · 사장 3535 화면)은 **그대로**입니다.
+
+| 부분 | v30 |
+| --- | --- |
+| 직원 탭 4개 | **📦 아침 포장**(첫 화면) · **💬 CS n**(큰 팝업) · **🚚 발송 요청 n**(v29 보드 그대로) · **✍️ 택배 입력**(✍️ 택배 정보 넣기 입력란 = 별도 탭) |
+| 상단 고정 요약·필터 | `아침 포장 N명 · 상품 N개 · 총 N원` + 필터 칩 `전체 / 🤖 AI 체크완료 / ⚠️ 확인필요 / 📦 발송요청 / 💬 CS필요` (각 개수) |
+| 안내 1줄 | `📝 직원 택배 입력란은 별도 탭 유지 · 발송요청 건 택배정보 AI 자동 수집` |
+| 큰 고객 카드 | 고객 이름(20px) · 총액(21px) · `총 N개` 초록 배지 · 큰 `#상품번호`+가격(20px) · 상품+택배비 줄(10만 원 이상은 무료) |
+| 🤖 AI 큰 체크 3줄 | `입금확인` / `발송요청` / `CS필요` — 터치로 수동 변경 → 이 기기+Firestore kv 에 바로 저장 |
+| 카드 큰 워터마크 | `overflow:hidden` · `pointer-events:none` · 대각선 −14° — **발송요청 ON → 청록 `발송`(164px) / OFF → 앰버 `킵요청`(122px)** 실시간 교체 |
+| 하단 버튼 | `✅ 포장완료`(누르면 `✅ 포장완료됨` 토글) \| `📦 킵`(발송요청 체크 해제 ↔ 다시 누르면 발송요청 · 앰버 활성) — 기존 `📩 택배정보 요청` 버튼 없음 |
+| 가운데 `📦 킵 요청` 보드 | 통합 보드 안으로 합침(발송요청 OFF = 킵요청). 직원 탭에서 `킵 요청` 보드 제거 — 데이터·사장 화면 보드는 그대로 |
+
+#### 자료 — 드림 정산은 **읽기만** · 새 상태는 `fbcs_p30|날짜|고객key`
+
+- `DDCloud.readShopColl(shop, coll)` (`cloud.js`, 신규 · 읽기 전용 `getDocs`)로 `shops/dream-sales/{sales, keep, kv}` 를 읽어 옵니다.
+- `p30Build()` 는 dream-sales `buildGroups()` 와 같은 규칙: **오늘 판매 + 마감 안 된 날(daylog·분류표 인덱스에 없는 날 · packed 아닌 것)의 상품 + 킵 장부 상품**. (2026-12-23 기준 드림 정산 고객 분류표와 같은 45명 · 99개 · 1,258,900원 확인)
+- **`sb_ai_tags`(아침 8시 AI 체크) 연동**: `tag:'paid'` → 입금확인 ON · `check`/`none` → OFF · `delivery:true` → 발송요청 ON · `cs:true` → CS필요 ON.
+  AI 태그가 없을 때 기본값: 입금확인 = 판매 줄이 모두 `paid` 일 때만 · 발송요청 = 드림택배 items 에 **주소가 있는 손님 ON**(보류 `hold` · `sb_hold_by_fb` 면 OFF) · CS필요 = 드림택배 CS 보드에 열린 CS 가 있으면 ON.
+- **수동 저장**: `localStorage['fbcs_p30|<YYYY-MM-DD>|<고객 key>'] = {pay,ship,cs,packed,at}` — `fbcs_*` 라 cloud.js 가 `shops/dream-delivery/kv/<key>` 로 올립니다(고객·날짜마다 1개 → 다른 기기에서 다른 손님을 눌러도 덮어쓰지 않음). 기존 `items` · `cs` · `daylog` · `fbcs_hidden` 은 건드리지 않습니다.
+- 필터 · 탭은 기존 화면 유지(`dd_view_v1`)에 함께 저장 — 새로고침 뒤에도 그대로. 예전 `keep`/`''` 탭은 `pack`(아침 포장)으로 옵니다.
+
+#### 검증
+
+- `_tests/pack_v30.py` **69/69 통과 · 콘솔 오류 0** (Firebase·행안부·OpenAI 가로채 · `DDCloud.readShopColl` 만 가짜 문서로 바꿔 끼움 — 운영 Firestore 무접속)
+  · 탭 4개 · 요약 9명/13개/236,000원 · 분류표 규칙(마감된 날·packed 제외 · 킵 장부 포함) · sb_ai_tags(paid/check/delivery/cs) · 주소·hold·열린 CS 기본값
+  · 워터마크 스타일(pointer-events none · overflow hidden · 청록/앰버 · 164/122px · −14°) · 필터 5개 · AI 큰 체크 3줄 토글과 워터마크 실시간 교체 · ✅ 포장완료 · 📦 킵 · 저장 키 · 새로고침 유지
+  · v29 회귀(발송 요청 보드 · 택배 입력 별도 탭 + 입력값 유지 · CS 큰 팝업 · CJ 송장 엑셀 내려받기 · 사장 3535 화면 · 🤖 AI 테스트 탭) · 390/320px 넘침·잘림 0 · 한·태·영(사전 키 동일 · 태국어·영어에 한국어 0) · 불러오기 실패 → 🔄 다시 불러오기 · 빈 목록
+- 회귀: `_tests/hidden_sync_v26.py` **37/37**(직원 발송 요청 탭 셀렉터만 v30 탭으로 수정) · `_tests/keep_view_v27.py` **18/18**(직원 탭·입력 탭 셀렉터만 수정) · `_tests/ai_review_v29.py` 31/32(사장 화면, 기존과 동일 — D+ 날짜 경과 1건만)
+  · v27 이전 직원 3타일 전용 검사(`cs_board_v27.py` 등)는 새 화면에서 3타일 선택자가 없어 그대로는 돌지 않습니다(기능은 `pack_v30.py` 에서 확인).
+- `sw.js` 캐시 `dream-delivery-v30`.
+
 ### 데이터 규칙 (그대로 유지)
 
 - 새 저장 키는 만들지 않았습니다 — 기존 `fbcs_item_*` 문서에 `ownerAt`(사장 확인 시각)만 더합니다.

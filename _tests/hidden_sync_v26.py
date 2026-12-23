@@ -348,7 +348,7 @@ with sync_playwright() as p:
     unlock(ps, '1515')
     st = ps.evaluate("({ state: DDCloud.state(), role: document.querySelector('#ddRole').getAttribute('data-role') })")
     ok('직원 모드 · live', st['state'] == 'live' and st['role'] == 'staff', st)
-    ps.click('#ddRole .d-tile[data-board="ship"]')
+    ps.click('#ddRole #dStaffTabs [data-board="ship"]')   # v30 탭(발송 요청)
     ps.wait_for_timeout(600)
     ok('🚚 발송 요청에 s1 카드', ps.eval_on_selector_all('#dLbody_ship .d-who[data-id="s1"]', 'e => e.length') == 1)
     ps.locator('#dLbody_ship .d-who[data-id="s1"] .d-who-head').click()

@@ -590,8 +590,43 @@
     });
   }
 
+  /* ── 다른 앱 저장소 읽기 (읽기 전용 · v30) ───────────────────
+     · 📦 아침 포장 통합 보드가 `드림 정산` 의 당일 고객 분류표를 읽어 온다.
+         readShopColl('dream-sales', 'sales' | 'keep' | 'kv')
+     · 읽기만 한다(get collection) — 이 경로로는 아무것도 쓰지 않는다.
+     · 로그인·설정이 끝날 때까지(CL.booted) 잠깐 기다렸다가(최대 10초),
+       오프라인이거나 실패하면 null 을 돌려준다. */
+  function readShopColl(shop, coll) {
+    var t0 = Date.now();
+    var ready = new Promise(function (resolve) {
+      (function tick() {
+        if (CL.booted && CL.db && CL.fs) { resolve(true); return; }
+        if (CL.booted && !CL.db) { resolve(false); return; }
+        if (Date.now() - t0 > 10000) { resolve(false); return; }
+        setTimeout(tick, 120);
+      })();
+    });
+    return ready.then(function (ok) {
+      if (!ok || !CL.db || !CL.fs) return null;
+      var ref = CL.fs.collection.apply(null, [CL.db, 'shops', String(shop), String(coll)]);
+      return CL.fs.getDocs(ref).then(function (qs) {
+        var out = [];
+        qs.forEach(function (d) {
+          var o = Object.assign({}, d.data() || {});
+          o._id = d.id;
+          out.push(o);
+        });
+        return out;
+      });
+    }).catch(function (e) {
+      console.warn('[dd] readShopColl', shop, coll, e && e.message);
+      return null;
+    });
+  }
+
   /* ── 바깥에 알려 주는 것 ──────────────────────────────── */
   window.DDCloud = {
+    readShopColl: readShopColl,
     paint: function () { setCloud(CL.state); },
     install: install,
     canInstall: function () { return !!installEvt; },
