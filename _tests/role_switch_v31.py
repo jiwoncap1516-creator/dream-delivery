@@ -347,8 +347,8 @@ def main():
         pin_ok_after = pg.evaluate("localStorage.getItem('dd_pin_ok') || ''")
         ok('dd_pin_ok 가 사장님 해시 → 직원 해시로 바뀜 (새로고침해도 직원)',
            bool(pin_ok_after) and pin_ok_after != pin_ok_before, (pin_ok_before[:8], pin_ok_after[:8]))
-        ok('아래 바 = 직원 바 (오늘 송장 등록 완료 · CJ 송장 엑셀)',
-           len(s2['bar']) == 2 and '오늘 송장 등록 완료' in s2['bar'][0] and 'CJ 송장 엑셀' in s2['bar'][1], s2['bar'])
+        ok('아래 바 = 직원 바 (v32 · 📦 아침 포장 = 🖨️ A4 출력 · 공유 1개)',
+           len(s2['bar']) == 1 and 'A4 출력' in s2['bar'][0], s2['bar'])
 
         print('\n[A-5] 새로고침 → 직원 유지 (게이트 안 뜸)')
         pg.reload(wait_until='domcontentloaded')

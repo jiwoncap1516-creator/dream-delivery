@@ -498,16 +498,18 @@ def main():
         pg.click('#ddRole .d-seg b[data-l="ko"]')
         pg.wait_for_timeout(700)
 
-        print('\n[F-3] CJ 송장 엑셀 내려받기 (v29 그대로)')
+        print('\n[F-3] 🤖 AI 엑셀 만들기 내려받기 (v32 · ✍️ 택배 입력 탭 아래 바 · 예전 CJ 송장 엑셀 그대로)')
         try:
+            pg.click('#dStaffTabs [data-board="input"]')
+            pg.wait_for_timeout(400)
             with pg.expect_download(timeout=20000) as dl:
                 pg.click('#ddRole .d-bar [data-act="cj"]')
             dd = dl.value
             fn = dd.suggested_filename
             dd.save_as(os.path.join(SHOTS, 'v30_local_cj.xlsx'))
-            ok('📥 CJ 송장 엑셀 버튼 → .xlsx 내려받기 (THAICJ…)', fn.endswith('.xlsx') and 'THAICJ' in fn, fn)
+            ok('🤖 AI 엑셀 만들기 버튼 → .xlsx 내려받기 (THAICJ…)', fn.endswith('.xlsx') and 'THAICJ' in fn, fn)
         except Exception as e:
-            ok('📥 CJ 송장 엑셀 버튼 → .xlsx 내려받기 (THAICJ…)', False, str(e)[:160])
+            ok('🤖 AI 엑셀 만들기 버튼 → .xlsx 내려받기 (THAICJ…)', False, str(e)[:160])
         ctx.close()
 
         # ══════════════ 320px ══════════════

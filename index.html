@@ -3152,6 +3152,78 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .p30-price{font-size:18px;}
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   v32 (2026-12-23 · 지원님 승인 #39418) — 📦 아침 포장 🖨️ A4 출력 · 공유
+   승인 시안(_dream_delivery_v32_preview) 그대로 · 드림 정산 A4 모달과 같은 형식
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole .d-bar > button.a4btn{font-size:15px;}
+#ddRole .d-bar > button.a4btn.open{box-shadow:0 12px 22px -14px rgba(8,78,71,.95), inset 0 2px 8px rgba(0,0,0,.18);}
+
+#ddRole .a4-scrim{
+  position:fixed;left:0;right:0;top:var(--a4top,104px);bottom:var(--a4bot,76px);z-index:35;
+  background:rgba(24,18,8,.46);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:8px 12px 10px;
+}
+#ddRole .a4-modal{
+  width:100%;max-width:560px;max-height:100%;
+  background:var(--paper);border:1px solid #D6C8AE;border-radius:14px;
+  box-shadow:0 18px 48px rgba(0,0,0,.34);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+#ddRole .a4-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px 2px;display:flex;flex-direction:column;gap:10px;}
+#ddRole .a4-fig{margin:0;display:flex;flex-direction:column;}
+#ddRole .a4-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px 7px;}
+#ddRole .a4-cap-t{font-size:12.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .a4-dl{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--teal);text-decoration:none;border:1px solid rgba(12,106,95,.4);border-radius:999px;padding:3px 8px;white-space:nowrap;background:#FFFDF9;}
+#ddRole .a4-msg{padding:26px 10px;text-align:center;font-size:13px;font-weight:800;color:var(--sub);}
+#ddRole .a4sheet{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 11px 8px;box-shadow:0 2px 6px rgba(0,0,0,.05);color:#111;}
+#ddRole .a4sh-head{display:flex;align-items:flex-start;gap:8px;}
+#ddRole .a4sh-title{flex:1 1 auto;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.4px;color:#111;line-height:1.25;}
+#ddRole .a4sh-meta{flex:0 0 auto;text-align:right;font-size:8px;font-weight:500;color:#333;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .a4sh-rule{height:0;border-top:1.6px solid #111;margin:5px 0;}
+#ddRole .a4sh-sum{font-size:8.2px;font-weight:700;color:#111;line-height:1.45;letter-spacing:-.15px;}
+#ddRole .a4sh-tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px;border:1px solid #222;}
+#ddRole .a4sh-tbl th{background:#efefef;color:#111;font-size:8.2px;font-weight:800;text-align:left;padding:3.5px 4px;border-bottom:1px solid #222;border-right:1px solid #cfcfcf;white-space:nowrap;}
+#ddRole .a4sh-tbl th.r{text-align:right;}
+#ddRole .a4sh-tbl th:last-child{border-right:0;}
+#ddRole .a4sh-tbl td{font-size:8.6px;font-weight:500;color:#111;padding:3.5px 4px;line-height:1.28;border-bottom:1px solid #d9d9d9;border-right:1px solid #e3e3e3;vertical-align:middle;overflow-wrap:anywhere;}
+#ddRole .a4sh-tbl td:last-child{border-right:0;}
+#ddRole .a4sh-tbl tr:last-child td{border-bottom:0;}
+#ddRole .a4sh-tbl .c-nm{font-weight:800;}
+#ddRole .a4sh-tbl .c-nm.th{font-family:"Noto Sans Thai",var(--dsans);font-weight:700;}
+#ddRole .a4sh-tbl .c-no{font-size:7.8px;color:#222;font-variant-numeric:tabular-nums;}
+#ddRole .a4sh-tbl .c-amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .a4sh-tbl .c-pay{font-size:8.2px;font-weight:700;color:#7a4b06;white-space:nowrap;}
+#ddRole .a4sh-tbl .c-st{font-size:8.2px;font-weight:800;white-space:nowrap;}
+#ddRole .a4sh-tbl .c-st.ship{color:var(--teal);}
+#ddRole .a4sh-tbl .c-st.keep{color:#9a6208;}
+#ddRole .a4sh-tbl tfoot td{background:#efefef;border-top:1px solid #222;padding:0;}
+#ddRole .a4-tot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px;font-size:8.4px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#111;}
+#ddRole .a4-tot .s{font-weight:500;font-size:8px;color:#333;}
+#ddRole .a4sh-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:7.2px;font-weight:500;color:#444;white-space:nowrap;}
+#ddRole .a4-acts{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line);background:var(--card);}
+#ddRole .a4-acts .btn{flex:1 1 0;min-width:0;height:44px;border-radius:12px;font-family:var(--dsans);font-size:13.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
+#ddRole .a4-acts .primary{border:0;color:#FFF8E9;background:linear-gradient(158deg,#13796C,var(--teal-d));box-shadow:0 10px 18px -12px rgba(8,78,71,.95);}
+#ddRole .a4-acts .second{background:var(--card);color:var(--teal-d);border:1.5px solid rgba(12,106,95,.35);}
+#ddRole .a4-acts .btn:active{transform:translateY(1px);}
+@media (max-width:360px){
+  #ddRole .a4-acts .btn{font-size:12px;}
+  #ddRole .a4sh-tbl td{font-size:8px;}
+  #ddRole .a4sh-tbl th{font-size:7.8px;}
+}
+
+/* 🖨️ 인쇄 (PC) — 만든 A4 PNG 만 A4 한 장씩 인쇄 */
+#dA4PrintArea{display:none;}
+@media print{
+  body.dd-a4-print{background:#fff !important;padding:0 !important;margin:0 !important;}
+  body.dd-a4-print > *{display:none !important;}
+  body.dd-a4-print > #dA4PrintArea{display:block !important;}
+  body.dd-a4-print > #dA4PrintArea img{display:block;width:100%;height:auto;page-break-after:always;break-after:page;}
+  body.dd-a4-print > #dA4PrintArea img:last-child{page-break-after:auto;break-after:auto;}
+  @page{size:A4 portrait;margin:8mm;}
+}
+
 </style>
 </head>
 <body>
@@ -10647,7 +10719,7 @@ body.dd-sheet-on{overflow:hidden;}
       paste_t: '주소 사진 · 글 붙여넣기', paste_s: '눌러서 사진 고르기 · 길게 눌러 붙여넣기',
       raw_ph: '고객이 준 주소 글을 여기에 붙여넣기 (이름 · 전화 · 주소)',
       slip: '＋ 입금 캡처 (선택)', add: '보드에 추가',
-      bar_done: '✅ 오늘 송장 등록 완료', bar_excel: '📥 CJ 송장 엑셀',
+      bar_done: '✅ 오늘 송장 등록 완료', bar_excel: '🤖 AI 엑셀 만들기',
       m_pack: '아침 포장', m_pack_s: '발송 · 킵요청 보드',
       m_work: '🏢 실제 작업', m_work_s: '사장 확인 · 송장', m_ai: '🤖 AI 테스트', m_ai_s: '직원 보드와 비교',
       /* ── v31 (2026-12-23): 상단 🔒 잠금 / 🔑 사장님 1탭 전환 (드림 정산과 같은 UX) ── */
@@ -10696,6 +10768,18 @@ body.dd-sheet-on{overflow:hidden;}
       p30_loading: '드림 정산 고객 분류표를 불러오는 중…',
       p30_err: '드림 정산 고객 분류표를 불러오지 못했어요 — 연결을 확인해 주세요',
       p30_reload: '🔄 다시 불러오기',
+      /* ── v32 (2026-12-23): 📦 아침 포장 🖨️ A4 출력 · 공유 ── */
+      bar_a4: '🖨️ A4 출력 · 공유',
+      a4_title: '아침 포장 목록', a4_bundle: '묶음 {i}/{n}', a4_cap: '묶음 {i}/{n} · {d}',
+      a4_today: '오늘 ({d})', a4_printed: '출력 {t}',
+      a4_sum: '고객 {n}명 · 상품 {m}건 · 📦 발송 {s} · 📦 킵요청 {k} · ⚠️ 입금확인필요 {u} · 합계 {w}원',
+      a4_h_cust: '고객', a4_h_no: '상품번호', a4_h_sum: '합계', a4_h_pay: '입금', a4_h_st: '발송/킵요청',
+      a4_paid: '입금확인', a4_unpaid: '미입금', a4_st_ship: '📦 발송', a4_st_keep: '📦 킵요청',
+      a4_tot: '합계 ({n}명 · {i}/{p} 묶음)', a4_all: '전체 {n}명 {w}원',
+      a4_brand: '드림스튜디오빈티지 · TikTok @dreamstudiovtg20',
+      a4_save: '📥 PNG 저장·공유', a4_print: '🖨️ 인쇄 (PC)',
+      a4_saved: '📥 A4 묶음 {n}장을 PNG로 저장했어요', a4_printing: '🖨️ 인쇄 화면을 열었어요',
+      a4_loading: '아침 포장 목록을 불러오는 중…', a4_empty: '오늘 포장할 고객이 없어요',
       day_n: '일째', back: '← 돌아가기', no_name: '(이름 없음)', no_addr: '주소 없음',
       amount_ph: '금액', photo_n: '장', src_photo: '주소 사진', big_photo: '크게 보기',
       box_n: '박스', q_more: '더 보기',
@@ -10861,7 +10945,7 @@ body.dd-sheet-on{overflow:hidden;}
       paste_t: 'วางรูปที่อยู่ · ข้อความ', paste_s: 'แตะเพื่อเลือกรูป · กดค้างเพื่อวาง',
       raw_ph: 'วางข้อความที่อยู่จากลูกค้าที่นี่ (ชื่อ · เบอร์ · ที่อยู่)',
       slip: '＋ สลิปโอน (ไม่บังคับ)', add: 'เพิ่มลงบอร์ด',
-      bar_done: '✅ ลงใบปะหน้าวันนี้เสร็จ', bar_excel: '📥 Excel ใบปะหน้า CJ',
+      bar_done: '✅ ลงใบปะหน้าวันนี้เสร็จ', bar_excel: '🤖 สร้างไฟล์ Excel ด้วย AI',
       m_pack: 'แพ็คเช้า', m_pack_s: 'ส่ง · บอร์ดฝากเก็บ',
       m_work: '🏢 งานจริง', m_work_s: 'เจ้าของตรวจ · ใบปะหน้า', m_ai: '🤖 ทดสอบ AI', m_ai_s: 'เทียบกับบอร์ดพนักงาน',
       /* ── v31: ล็อก / เจ้าของ 1 แตะ (เหมือน Dream Sales) ── */
@@ -10909,6 +10993,17 @@ body.dd-sheet-on{overflow:hidden;}
       p30_loading: 'กำลังโหลดตารางลูกค้าของ Dream Sales…',
       p30_err: 'โหลดตารางลูกค้าของ Dream Sales ไม่ได้ — ตรวจการเชื่อมต่อ',
       p30_reload: '🔄 โหลดใหม่',
+      bar_a4: '🖨️ พิมพ์ A4 · แชร์',
+      a4_title: 'รายการแพ็คเช้า', a4_bundle: 'ชุด {i}/{n}', a4_cap: 'ชุด {i}/{n} · {d}',
+      a4_today: 'วันนี้ ({d})', a4_printed: 'พิมพ์ {t}',
+      a4_sum: 'ลูกค้า {n} คน · สินค้า {m} ชิ้น · 📦 ส่ง {s} · 📦 ฝากเก็บ {k} · ⚠️ ต้องตรวจการโอน {u} · รวม {w} วอน',
+      a4_h_cust: 'ลูกค้า', a4_h_no: 'เลขสินค้า', a4_h_sum: 'รวม', a4_h_pay: 'โอน', a4_h_st: 'ส่ง/ฝากเก็บ',
+      a4_paid: 'โอนแล้ว', a4_unpaid: 'ยังไม่โอน', a4_st_ship: '📦 ส่ง', a4_st_keep: '📦 ฝากเก็บ',
+      a4_tot: 'รวม ({n} คน · ชุด {i}/{p})', a4_all: 'ทั้งหมด {n} คน {w} วอน',
+      a4_brand: 'Dream Studio Vintage · TikTok @dreamstudiovtg20',
+      a4_save: '📥 บันทึก PNG · แชร์', a4_print: '🖨️ พิมพ์ (PC)',
+      a4_saved: '📥 บันทึก A4 {n} ชุดเป็น PNG แล้ว', a4_printing: '🖨️ เปิดหน้าต่างพิมพ์แล้ว',
+      a4_loading: 'กำลังโหลดรายการแพ็คเช้า…', a4_empty: 'วันนี้ไม่มีลูกค้าที่ต้องแพ็ค',
       day_n: 'วัน', back: '← ย้อนกลับ', no_name: '(ไม่มีชื่อ)', no_addr: 'ไม่มีที่อยู่',
       amount_ph: 'จำนวนเงิน', photo_n: 'รูป', src_photo: 'รูปที่อยู่', big_photo: 'ดูใหญ่',
       box_n: 'กล่อง', q_more: 'ดูเพิ่ม',
@@ -11071,7 +11166,7 @@ body.dd-sheet-on{overflow:hidden;}
       paste_t: 'Address photo · paste text', paste_s: 'Tap to pick a photo · long-press to paste',
       raw_ph: "Paste the customer's address text here (name · phone · address)",
       slip: '＋ Payment capture (optional)', add: 'Add to board',
-      bar_done: '✅ Today’s invoices done', bar_excel: '📥 CJ invoice Excel',
+      bar_done: '✅ Today’s invoices done', bar_excel: '🤖 AI Excel maker',
       m_pack: 'Morning pack', m_pack_s: 'Ship · Keep board',
       m_work: '🏢 Real work', m_work_s: 'Owner check · invoice', m_ai: '🤖 AI test', m_ai_s: 'Compare with staff board',
       /* ── v31: lock / owner 1-tap (same as Dream Sales) ── */
@@ -11119,6 +11214,17 @@ body.dd-sheet-on{overflow:hidden;}
       p30_loading: 'Loading the Dream Sales customer list…',
       p30_err: 'Could not load the Dream Sales customer list — check the connection',
       p30_reload: '🔄 Reload',
+      bar_a4: '🖨️ A4 print · share',
+      a4_title: 'Morning pack list', a4_bundle: 'Set {i}/{n}', a4_cap: 'Set {i}/{n} · {d}',
+      a4_today: 'Today ({d})', a4_printed: 'Printed {t}',
+      a4_sum: 'Customers {n} · Items {m} · 📦 Ship {s} · 📦 Keep {k} · ⚠️ Payment to check {u} · Total {w} KRW',
+      a4_h_cust: 'Customer', a4_h_no: 'Item no.', a4_h_sum: 'Total', a4_h_pay: 'Paid', a4_h_st: 'Ship / Keep',
+      a4_paid: 'Paid', a4_unpaid: 'Unpaid', a4_st_ship: '📦 Ship', a4_st_keep: '📦 Keep',
+      a4_tot: 'Total ({n} people · set {i}/{p})', a4_all: 'All {n} people {w} KRW',
+      a4_brand: 'Dream Studio Vintage · TikTok @dreamstudiovtg20',
+      a4_save: '📥 Save PNG · share', a4_print: '🖨️ Print (PC)',
+      a4_saved: '📥 Saved {n} A4 set(s) as PNG', a4_printing: '🖨️ Print dialog opened',
+      a4_loading: 'Loading the morning pack list…', a4_empty: 'No customers to pack today',
       day_n: 'days', back: '← Back', no_name: '(no name)', no_addr: 'No address',
       amount_ph: 'Amount', photo_n: 'photos', src_photo: 'address photo', big_photo: 'View large',
       box_n: 'boxes', q_more: 'more',
@@ -11952,6 +12058,7 @@ body.dd-sheet-on{overflow:hidden;}
        · 사장님 → `🔒 잠금`: 직원(1515) 모드로 바로. dd_pin_ok 도 직원 해시로 바꿔 새로고침해도 직원으로 남는다.
        · 직원 → `🔑 사장님`: PIN 게이트를 열고 3535 를 넣으면 사장님 모드로 바로. */
     if (act === 'rwlock') {
+      A4P = false;
       if (ROLE === 'owner') {
         if (window.DDCloud && typeof window.DDCloud.lockToStaff === 'function') {
           window.DDCloud.lockToStaff();
@@ -11967,12 +12074,23 @@ body.dd-sheet-on{overflow:hidden;}
        (카드 버튼은 data-id 가 아니라 data-key=data-key(group key) 를 쓴다) */
     if (act === 'stab') {                 /* 직원 탭: pack | ship | input (다시 누르면 아침 포장으로) */
       var sb30 = el.getAttribute('data-board') || 'pack';
+      A4P = false;
       STAB = (sb30 === 'pack' || STAB === sb30) ? 'pack' : sb30;
       OPEN = {};
       drRefresh();
       if (STAB === 'pack') p30Load(false);
       return;
     }
+    /* ── 🖨️ v32 아침 포장 A4 출력 · 공유 — 열기/닫기 · PNG 저장·공유 · 인쇄 ── */
+    if (act === 'a4open') {
+      A4P = !A4P;
+      if (A4P && !P30.ok) p30Load(false);
+      drRefresh();
+      return;
+    }
+    if (act === 'a4close') { A4P = false; drRefresh(); return; }
+    if (act === 'a4save') { drA4Save(); return; }
+    if (act === 'a4print') { drA4Print(); return; }
     if (act === 'p30f') {                 /* 필터 칩: all | done | warn | ship | cs */
       var f30 = el.getAttribute('data-f') || 'all';
       P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(f30) >= 0) ? f30 : 'all';
@@ -11999,7 +12117,7 @@ body.dd-sheet-on{overflow:hidden;}
     if (act === 'p30reload') { p30Load(true); drRefresh(); return; }
     /* ── 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (v20) ───────────── */
     if (act === 'rcs') {                 /* 💬 CS 확인 타일 → 큰 팝업 열기/닫기 */
-      RPOP = !RPOP; RHELP = false; RDONE = false;
+      RPOP = !RPOP; RHELP = false; RDONE = false; A4P = false;
       if (RPOP) {                        /* 뒤에는 클린 첫 화면 · v27 보드는 답장 대기부터 */
         STAB = ''; OTAB = ''; OPEN = {};
         RTAB = 'wait'; CSX.notice = null; CSX.hs = null; CSX.zoom = null;
@@ -12513,6 +12631,7 @@ body.dd-sheet-on{overflow:hidden;}
     if (act === 'sub') { OSUB = el.getAttribute('data-sub'); drRefresh(); return; }
     if (act === 'oview') {
       var v = el.getAttribute('data-view');
+      A4P = false;
       OVIEW = (v === 'ai') ? 'ai' : (v === 'pack' ? 'pack' : 'work');
       if (OVIEW !== 'work') OSUB = '';
       drRefresh();
@@ -14167,13 +14286,26 @@ body.dd-sheet-on{overflow:hidden;}
     return h;
   }
 
-  /* ── 아래 고정 바 ─────────────────────────────────────── */
+  /* ── 아래 고정 바 — v32 (2026-12-23 · 지원님 승인 #39418) 탭마다 다르다 ──
+     · 📦 아침 포장 (직원 · 사장님) → 🖨️ A4 출력 · 공유 1개만 (전체 너비 · A4 미리보기 열기/닫기)
+     · 💬 CS · 🚚 발송 요청 (중간 탭) → 없음 (숨김)
+     · ✍️ 택배 입력 (마지막 탭) → ✅ 오늘 송장 등록 완료 | 🤖 AI 엑셀 만들기 (기존 CJ 송장 엑셀 기능 그대로)
+     · 사장님 🏢 실제 작업 · 🤖 AI 테스트 → 기존 그대로 (📥 엑셀파일생성+공유 · 🌙 오늘 마감) */
   function drBar() {
+    function a4only() {
+      return '<div class="d-bar">' +
+        '<button type="button" class="primary a4btn' + (A4P ? ' open' : '') + '" data-act="a4open" aria-expanded="' + (A4P ? 'true' : 'false') + '">' + R('bar_a4') + '</button></div>';
+    }
     if (ROLE === 'staff') {
+      if (RPOP) return '';                                  /* 💬 CS 큰 팝업이 떠 있으면 아래 바 숨김 */
+      var sb = STAB || 'pack';
+      if (sb === 'pack') return a4only();
+      if (sb === 'cs' || sb === 'ship') return '';          /* 중간 탭은 아래 바 숨김 */
       return '<div class="d-bar">' +
         '<button type="button" class="primary" data-act="close-day">' + R('bar_done') + '</button>' +
         '<button type="button" class="second" data-act="cj">' + R('bar_excel') + '</button></div>';
     }
+    if (OVIEW === 'pack') return a4only();                  /* 사장님도 📦 아침 포장 탭에선 A4 출력 · 공유 */
     var n = drShip().length;
     return '<div class="d-bar">' +
       '<button type="button" class="primary" data-act="cj">' + R('bar_cj') + (n ? ' ' + n + R('arch_n') : '') + '</button>' +
@@ -14279,7 +14411,7 @@ body.dd-sheet-on{overflow:hidden;}
       if (!RPOP && !ARPOP) SAVED.scrollY = sy;
       var v = {
         v: 1, role: ROLE, at: Date.now(),
-        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f,
+        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f, a4: A4P,
         rpop: RPOP, rtab: RTAB, rhelp: RHELP, rreg: RREG, rfilt: RFILT, rtype: RTYPE, rdone: RDONE,
         cur: CSX.cur, page: CSX.page, curId: csxCurId(),
         hs: (CSX.hs && CSX.hs.id) ? CSX.hs : null, notice: CSX.notice,
@@ -14304,6 +14436,8 @@ body.dd-sheet-on{overflow:hidden;}
       : (v.stab || '');
     P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(v.p30f) >= 0) ? v.p30f : 'all';
     OTAB = v.otab || ''; OVIEW = (v.oview === 'ai' || v.oview === 'pack') ? v.oview : 'work'; OSUB = v.osub || '';
+    /* v32 — A4 미리보기를 열어 둔 채 새로고침되면 그대로 (아침 포장 탭일 때만) */
+    A4P = !!v.a4 && ((ROLE === 'staff' && STAB === 'pack') || (ROLE === 'owner' && OVIEW === 'pack'));
     RPOP = !!v.rpop;
     RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(v.rtab) >= 0) ? v.rtab : 'wait';
     RHELP = !!v.rhelp; RREG = !!v.rreg; RFILT = v.rfilt || ''; RTYPE = v.rtype || 'return'; RDONE = !!v.rdone;
@@ -14427,11 +14561,15 @@ body.dd-sheet-on{overflow:hidden;}
         }
       }
     }
-    /* 아래 바 */
+    /* 아래 바 — v32 탭마다 다른 바 (없는 탭도 있다 → 없으면 새로 넣는다) */
     var old = root.querySelector('.d-bar');
-    if (old) old.outerHTML = drBar();
+    var nb = drBar();
+    if (old) { if (nb) old.outerHTML = nb; else old.parentNode.removeChild(old); }
+    else if (nb) root.insertAdjacentHTML('beforeend', nb);
     /* 🚨 반송 · 교환 · 오배송 · 수거 큰 팝업 (열려 있으면 내용만 맞춘다) */
     drSheetPaint();
+    /* 🖨️ v32 — 아침 포장 A4 미리보기 (열려 있으면 내용만 맞춘다) */
+    drA4Paint();
     drViewSave();          /* v27 — 지금 화면(탭·모달·입력값)을 기기에 기억 */
   }
 
@@ -14510,6 +14648,11 @@ body.dd-sheet-on{overflow:hidden;}
         var v = String(t.value || '').trim();
         save(t.getAttribute('data-pay'), { amount: v === '' ? null : Number(v) });
       }
+    });
+    /* v32 — A4 미리보기: 화면 크기가 바뀌면 위치 다시 · ESC 로 닫기 */
+    window.addEventListener('resize', function () { if (A4P) { try { a4Place(); } catch (e) {} } });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && A4P && !RPOP) { A4P = false; drRefresh(); }
     });
     drWireInput();
   }
@@ -14647,7 +14790,7 @@ body.dd-sheet-on{overflow:hidden;}
     RFILT = ''; RTYPE = 'return';
     RTAB = 'wait'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
     CSX.cur = { wait: 0, hold: 0, done: 0 }; CSX.notice = null; CSX.hs = null; CSX.zoom = null; CSX.page = {}; CSX.regFb = ''; CSX.regMemo = '';
-    ASEL = {}; AOPEN = {};
+    ASEL = {}; AOPEN = {}; A4P = false;
     built = '';
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
     if (ROLE === 'owner' && fromPack) OVIEW = 'pack';   /* v31 — 사장님도 직원과 같은 📦 아침 포장 보드로 바로 */
@@ -14797,16 +14940,18 @@ body.dd-sheet-on{overflow:hidden;}
     var e = null;
     for (var i = 0; i < cands.length && !e; i++) { if (mi[cands[i]]) e = mi[cands[i]]; }
     if (!e) return null;
-    var tag = '', delivery = false, note = '', cs = false;
+    var tag = '', delivery = false, note = '', cs = false, keep = false;
     if (typeof e === 'string') tag = p30NormTag(e);
     else if (typeof e === 'object') {
       tag = p30NormTag(e.tag != null ? e.tag : (e.status != null ? e.status : (e.aiTag != null ? e.aiTag : e.aiStatus)));
       delivery = (e.delivery === true || e.delivery === 'true' || e.delivery === 'ship' || p30NormTag(e.delivery) === 'delivery' || tag === 'delivery');
       cs = (e.cs === true || e.csNeed === true);
+      /* v32 — AI 가 `keep:true`(킵 · ฝากถุง · ฝากไว้) 로 읽은 손님은 발송이 아니라 킵요청 */
+      keep = (e.keep === true || e.keep === 'true' || e.keep === 1 || e.keep === 'keep' || e.keep === 'yes');
       note = String(e.note != null ? e.note : (e.text != null ? e.text : (e.memo != null ? e.memo : '')) || '').trim();
     }
     if (tag === 'delivery') { delivery = true; tag = ''; }
-    return { tag: tag, delivery: delivery, note: note, cs: cs };
+    return { tag: tag, delivery: delivery, note: note, cs: cs, keep: keep };
   }
   /* Firestore 판매·킵·kv 문서 → dream-sales 고객 분류표와 같은 묶음 */
   function p30Build(salesDocs, keepDocs, kvDocs) {
@@ -14973,7 +15118,9 @@ body.dd-sheet-on{overflow:hidden;}
     var pay = (ai && ai.tag) ? (ai.tag === 'paid')
       : (g.items.length > 0 && g.items.every(function (x) { return !!x.paid; }));
     var held = !!g.hold || !!(mi && mi.hold);
-    var ship = (ai && ai.delivery === true) ? true : (held ? false : !!(mi && mi.addr));
+    /* v32 — AI 킵요청(ai.keep === true)이면 주소가 있어도 발송이 아니라 킵요청(ship = false) */
+    var ship = (ai && ai.keep === true) ? false
+      : ((ai && ai.delivery === true) ? true : (held ? false : !!(mi && mi.addr)));
     var cs = !!(idx.cs[fbl] || idx.cs[ttl] || (ai && ai.cs));
     return { pay: !!pay, ship: !!ship, cs: cs };
   }
@@ -15082,6 +15229,449 @@ body.dd-sheet-on{overflow:hidden;}
       '<div class="p30-foot">' + R('p30_foot') + '</div>' +
       '</div>';
     return h;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     v32 (2026-12-23 · 지원님 승인 #39418) — 📦 아침 포장 🖨️ A4 출력 · 공유
+     · 아래 바 `🖨️ A4 출력 · 공유` → 아침 포장 보드를 15명씩 `묶음 1/N` 으로 나눈 A4 미리보기
+     · 열: 고객 | 상품번호 | 합계 | 입금 | 발송/킵요청  (드림 정산 A4 형식 그대로)
+     · `📥 PNG 저장·공유` = 장마다 1240×1754 PNG 저장(폰은 공유 시트) · `🖨️ 인쇄 (PC)` = window.print()
+     ═══════════════════════════════════════════════════════════════════ */
+  var A4P = false;                   /* A4 미리보기 열림 */
+  var A4C = { key: '', pages: [], stamp: '' };   /* 마지막으로 만든 묶음 PNG (같은 내용이면 다시 안 만든다) */
+  var A4W = 1240, A4H = 1754, A4M = 56;
+  var A4_FONT = '"Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans Thai",sans-serif';
+
+  function a4Font(ctx, size, weight) { ctx.font = (weight || 500) + ' ' + Math.round(size) + 'px ' + A4_FONT; }
+  /* 한 칸에 들어가게 글자를 잘라 줄로 나눔 (마지막 줄은 …) — 드림 정산 A4 와 같은 규칙 */
+  function a4Cut(ctx, text, maxW, maxLines) {
+    var str = String(text == null ? '' : text);
+    var out = [], line = '', i = 0;
+    for (; i < str.length; i++) {
+      var ch = str[i];
+      if (line && ctx.measureText(line + ch).width > maxW) {
+        if (out.length === maxLines - 1) break;
+        out.push(line);
+        line = ch;
+      } else line += ch;
+    }
+    if (i >= str.length) out.push(line);
+    else {
+      var tail = line;
+      while (tail && ctx.measureText(tail + '…').width > maxW) tail = tail.slice(0, -1);
+      out.push(tail + '…');
+    }
+    return out.length ? out : [''];
+  }
+  /* 표 하나: 들어가는 가장 큰 글자 크기를 고르고, 넘치면 아랫줄부터 자름 */
+  function a4Table(ctx, cols, rows, footCells, x, top, w, bottom) {
+    var PAD = 12;
+    var space = bottom - top;
+    function layout(fs) {
+      var lineH = Math.round(fs * 1.34);
+      var padY = Math.round(fs * 0.42);
+      var widths = cols.map(function (c) { return Math.round(w * c.f); });
+      widths[widths.length - 1] += w - widths.reduce(function (s, v) { return s + v; }, 0);
+      a4Font(ctx, fs * 0.9, 800);
+      var headH = lineH + padY * 2;
+      a4Font(ctx, fs, 500);
+      var laid = rows.map(function (r) {
+        var lines = 1;
+        var cells = r.map(function (val, i) {
+          var ls = a4Cut(ctx, val, widths[i] - PAD * 2, 2);
+          if (ls.length > lines) lines = ls.length;
+          return ls;
+        });
+        return { cells: cells, h: Math.max(lineH * lines + padY * 2, Math.round(fs * 2.1)) };
+      });
+      a4Font(ctx, fs * 0.95, 800);
+      var footH = footCells ? lineH + padY * 2 : 0;
+      if (laid.length && laid.length <= 40) {
+        var target = Math.min(Math.floor((space - headH - footH) / laid.length), Math.round(fs * 3.4), 130);
+        if (target > 0) laid.forEach(function (r) { if (target > r.h) r.h = target; });
+      }
+      var totalH = headH + footH + laid.reduce(function (s, r) { return s + r.h; }, 0);
+      return { fs: fs, lineH: lineH, padY: padY, widths: widths, headH: headH, footH: footH, rows: laid, totalH: totalH };
+    }
+    var sizes = [30, 27, 24, 22, 20, 18, 16, 14, 13];
+    var L = layout(sizes[0]);
+    for (var i = 0; i < sizes.length; i++) {
+      L = layout(sizes[i]);
+      if (top + L.totalH <= bottom) break;
+    }
+    var shown = L.rows, omitted = 0;
+    if (top + L.totalH > bottom) {
+      var avail = bottom - top - L.headH - L.footH;
+      var acc = 0, n = 0;
+      while (n < L.rows.length && acc + L.rows[n].h <= avail - L.lineH * 2) { acc += L.rows[n].h; n++; }
+      shown = L.rows.slice(0, n);
+      omitted = L.rows.length - n;
+    }
+    var xs = [], cx = x;
+    L.widths.forEach(function (wd) { xs.push(cx); cx += wd; });
+    var y = top;
+    function hline(y0, color) {
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y0 + 0.5);
+      ctx.lineTo(x + w, y0 + 0.5);
+      ctx.stroke();
+    }
+    function txOf(c, i2) { return (c.al === 'right') ? (xs[i2] + L.widths[i2] - PAD) : (xs[i2] + PAD); }
+    ctx.fillStyle = '#eeeeee';
+    ctx.fillRect(x, y, w, L.headH);
+    a4Font(ctx, L.fs * 0.9, 800);
+    ctx.fillStyle = '#111111';
+    cols.forEach(function (c, i3) {
+      ctx.textAlign = c.al === 'right' ? 'right' : 'left';
+      ctx.fillText(c.k, txOf(c, i3), y + L.headH / 2);
+    });
+    y += L.headH;
+    ctx.lineWidth = 2;
+    hline(y, '#111111');
+    a4Font(ctx, L.fs, 500);
+    shown.forEach(function (r) {
+      cols.forEach(function (c, i4) {
+        ctx.textAlign = c.al === 'right' ? 'right' : 'left';
+        var tx = txOf(c, i4);
+        var lines = r.cells[i4];
+        var blockTop = y + (r.h - lines.length * L.lineH) / 2;
+        lines.forEach(function (ln, k2) { ctx.fillText(ln, tx, blockTop + L.lineH * (k2 + 0.5)); });
+      });
+      y += r.h;
+      ctx.lineWidth = 1;
+      hline(y, '#d5d5d5');
+    });
+    if (footCells) {
+      ctx.fillStyle = '#f4f4f4';
+      ctx.fillRect(x, y, w, L.footH);
+      a4Font(ctx, L.fs * 0.95, 800);
+      ctx.fillStyle = '#111111';
+      footCells.forEach(function (val, i5) {
+        if (i5 >= cols.length) return;
+        ctx.textAlign = cols[i5].al === 'right' ? 'right' : 'left';
+        var ls = a4Cut(ctx, val, L.widths[i5] - PAD * 2, 1);
+        ctx.fillText(ls[0], txOf(cols[i5], i5), y + L.footH / 2);
+      });
+      y += L.footH;
+      ctx.lineWidth = 2;
+      hline(y, '#111111');
+    }
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#111111';
+    ctx.strokeRect(x + 1, top + 1, w - 2, y - top - 2);
+    return { y: y, omitted: omitted };
+  }
+
+  function a4Stamp() {
+    var d = new Date();
+    var hh = (d.getHours() < 10 ? '0' : '') + d.getHours();
+    var mm = (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
+    return (P30.day || todayStr()) + ' ' + hh + ':' + mm;
+  }
+  /* 지금 아침 포장 보드(필터 상관없이 전체) → A4 줄 · 15명씩 묶음 */
+  function a4Model() {
+    var idx = p30Idx();
+    var rows = P30.groups.map(function (g) { return { g: g, st: p30StateOf(g, idx) }; });
+    var m = { day: P30.day || todayStr(), rows: rows, n: rows.length, items: 0, ship: 0, keep: 0, unpaid: 0, total: 0, pages: [] };
+    rows.forEach(function (r) {
+      m.items += r.g.items.length;
+      if (r.st.ship) m.ship++; else m.keep++;
+      if (!r.st.pay) m.unpaid++;
+      m.total += r.g.total;
+    });
+    var pagesN = Math.max(1, Math.ceil(m.n / 15));
+    var size = Math.max(1, Math.ceil(m.n / pagesN));
+    for (var i = 0; i < pagesN; i++) m.pages.push(rows.slice(i * size, (i + 1) * size));
+    return m;
+  }
+  function a4Nm(g) { return (g.fb && g.fb !== '-') ? g.fb : ((g.tt && g.tt !== '-') ? g.tt : R('no_name')); }
+  function a4No(g) {
+    var a = g.items.map(function (x) { return x.no; }).filter(function (x) { return x !== '' && x !== null && x !== undefined; });
+    return a.length ? a.join(' · ') : '-';
+  }
+  function a4Sum(m) {
+    return R('a4_sum').replace('{n}', m.n).replace('{m}', m.items).replace('{s}', m.ship)
+      .replace('{k}', m.keep).replace('{u}', m.unpaid).replace('{w}', p30Won(m.total));
+  }
+  function a4Title(m, pi, pagesN) {
+    var t = L3('드림택배', 'ดรีม พัสดุ', 'Dream Delivery') + ' · ' + R('a4_title');
+    if (pagesN > 1) t += ' · ' + R('a4_bundle').replace('{i}', pi + 1).replace('{n}', pagesN);
+    return t;
+  }
+  function a4FileName(m, pi) {
+    var ymd = String(m.day || '').replace(/-/g, '');
+    var n = m.pages.length;
+    return '드림택배_아침포장_A4_' + ymd + (n > 1 ? '_' + (pi + 1) + 'of' + n : '') + '.png';
+  }
+  /* A4 한 장(묶음)을 1240×1754 PNG 로 — 드림 정산 A4 와 같은 그림 */
+  function a4CanvasPage(m, rows, pi, stamp) {
+    var pagesN = m.pages.length;
+    var cv = document.createElement('canvas');
+    cv.width = A4W; cv.height = A4H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, A4W, A4H);
+    ctx.textBaseline = 'middle';
+    var M = A4M, W = A4W - M * 2;
+    var y = M;
+    a4Font(ctx, 38, 800);
+    ctx.fillStyle = '#111111';
+    ctx.textAlign = 'left';
+    ctx.fillText(a4Title(m, pi, pagesN), M, y + 18);
+    a4Font(ctx, 19, 500);
+    ctx.fillStyle = '#333333';
+    ctx.textAlign = 'right';
+    ctx.fillText(R('a4_today').replace('{d}', m.day), A4W - M, y + 4);
+    ctx.fillText(R('a4_printed').replace('{t}', stamp), A4W - M, y + 30);
+    y += 54;
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(M, y);
+    ctx.lineTo(M + W, y);
+    ctx.stroke();
+    y += 18;
+    a4Font(ctx, 20, 700);
+    ctx.fillStyle = '#111111';
+    ctx.textAlign = 'left';
+    var sumLines = a4Cut(ctx, a4Sum(m), W, 3);
+    sumLines.forEach(function (ln, k) { ctx.fillText(ln, M, y + 12 + k * 29); });
+    y += sumLines.length * 29 + 14;
+    var cols = [
+      { k: R('a4_h_cust'), f: 0.34, al: 'left' },
+      { k: R('a4_h_no'), f: 0.25, al: 'left' },
+      { k: R('a4_h_sum'), f: 0.15, al: 'right' },
+      { k: R('a4_h_pay'), f: 0.11, al: 'left' },
+      { k: R('a4_h_st'), f: 0.15, al: 'left' }
+    ];
+    var trows = rows.map(function (r) {
+      return [a4Nm(r.g), a4No(r.g), p30Won(r.g.total),
+        r.st.pay ? R('a4_paid') : R('a4_unpaid'),
+        r.st.ship ? R('a4_st_ship') : R('a4_st_keep')];
+    });
+    var pSum = 0;
+    rows.forEach(function (r) { pSum += r.g.total; });
+    var foot = [
+      R('a4_tot').replace('{n}', rows.length).replace('{i}', pi + 1).replace('{p}', pagesN),
+      R('a4_all').replace('{n}', m.n).replace('{w}', p30Won(m.total)),
+      p30Won(pSum) + R('p30_won'), '', ''
+    ];
+    var bottom = A4H - M - 44;
+    var res = a4Table(ctx, cols, trows, foot, M, y, W, bottom);
+    if (res.omitted > 0) {
+      a4Font(ctx, 14, 700);
+      ctx.fillStyle = '#b42318';
+      ctx.textAlign = 'right';
+      ctx.fillText('+' + res.omitted, M + W, res.y + 12);
+    }
+    a4Font(ctx, 17, 500);
+    ctx.fillStyle = '#444444';
+    ctx.textAlign = 'left';
+    ctx.fillText(R('a4_brand'), M, A4H - M - 10);
+    ctx.textAlign = 'right';
+    ctx.fillText(stamp, A4W - M, A4H - M - 10);
+    return cv;
+  }
+  function a4Pages(m) {
+    var key = [m.day, m.n, m.items, m.ship, m.total, LANG].join('|');
+    if (A4C.key === key && A4C.pages.length) return A4C.pages;
+    a4Revoke();
+    var stamp = a4Stamp();
+    var out = [];
+    m.pages.forEach(function (rows, i) {
+      var url = '', blob = null;
+      try {
+        var durl = a4CanvasPage(m, rows, i, stamp).toDataURL('image/png');
+        var bin = atob(durl.split(',')[1] || '');
+        var u8 = new Uint8Array(bin.length);
+        for (var j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
+        blob = new Blob([u8], { type: 'image/png' });
+        url = URL.createObjectURL(blob);
+      } catch (e) { blob = null; url = ''; }
+      out.push({ url: url, blob: blob, name: a4FileName(m, i), label: (i + 1) + '/' + m.pages.length });
+    });
+    A4C = { key: key, pages: out, stamp: stamp };
+    return out;
+  }
+  function a4Revoke() {
+    try {
+      (A4C.pages || []).forEach(function (pg) {
+        if (pg.url && pg.url.indexOf('blob:') === 0) { try { URL.revokeObjectURL(pg.url); } catch (e) {} }
+      });
+    } catch (e2) {}
+  }
+  /* 미리보기 종이(화면) — 승인 시안 그대로 (고객 | 상품번호 | 합계 | 입금 | 발송/킵요청) */
+  function a4Sheet(m, rows, pi, stamp) {
+    var pagesN = m.pages.length;
+    var h = '<div class="a4sheet">' +
+      '<div class="a4sh-head"><div class="a4sh-title">' + drEsc(a4Title(m, pi, pagesN)) + '</div>' +
+      '<div class="a4sh-meta">' + drEsc(R('a4_today').replace('{d}', m.day)) + '<br />' + drEsc(R('a4_printed').replace('{t}', stamp)) + '</div></div>' +
+      '<div class="a4sh-rule"></div>' +
+      '<div class="a4sh-sum">' + drEsc(a4Sum(m)) + '</div>' +
+      '<table class="a4sh-tbl"><colgroup><col /><col style="width:22%" /><col style="width:13%" /><col style="width:12%" /><col style="width:16%" /></colgroup>' +
+      '<thead><tr><th>' + drEsc(R('a4_h_cust')) + '</th><th>' + drEsc(R('a4_h_no')) + '</th><th class="r">' + drEsc(R('a4_h_sum')) + '</th><th>' + drEsc(R('a4_h_pay')) + '</th><th>' + drEsc(R('a4_h_st')) + '</th></tr></thead><tbody>';
+    var pSum = 0;
+    rows.forEach(function (r) {
+      pSum += r.g.total;
+      var nm = a4Nm(r.g);
+      h += '<tr><td class="c-nm' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</td>' +
+        '<td class="c-no">' + drEsc(a4No(r.g)) + '</td>' +
+        '<td class="c-amt">' + p30Won(r.g.total) + '</td>' +
+        '<td class="c-pay">' + drEsc(r.st.pay ? R('a4_paid') : R('a4_unpaid')) + '</td>' +
+        '<td class="c-st ' + (r.st.ship ? 'ship' : 'keep') + '">' + drEsc(r.st.ship ? R('a4_st_ship') : R('a4_st_keep')) + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td colspan="5"><div class="a4-tot"><span>' +
+      drEsc(R('a4_tot').replace('{n}', rows.length).replace('{i}', pi + 1).replace('{p}', pagesN)) + '</span>' +
+      '<span class="s">' + drEsc(R('a4_all').replace('{n}', m.n).replace('{w}', p30Won(m.total))) + '</span>' +
+      '<span>' + p30Won(pSum) + drEsc(R('p30_won')) + '</span></div></td></tr></tfoot></table>' +
+      '<div class="a4sh-foot"><span>' + drEsc(R('a4_brand')) + '</span><span>' + drEsc(stamp) + '</span></div>' +
+      '</div>';
+    return h;
+  }
+  /* 미리보기 위치: 탭 바로 아래 ~ 아래 고정 바 위 (탭·아래 바는 그대로 보이고 누를 수 있다) */
+  function a4Place() {
+    var sc = $('dA4Scrim');
+    if (!sc) return;
+    var root = $('ddRole');
+    var nav = root ? root.querySelector(ROLE === 'owner' ? '#dModes' : '#dStaffTabs') : null;
+    var top = 8, bh = 76;
+    try {
+      if (nav) { var r = nav.getBoundingClientRect(); if (r.height) top = Math.max(8, Math.round(r.bottom + 4)); }
+    } catch (e) {}
+    try {
+      var bar = root ? root.querySelector('.d-bar') : null;
+      if (bar) { var b = bar.getBoundingClientRect(); if (b.height) bh = Math.round(b.height); }
+    } catch (e2) {}
+    try { sc.style.top = top + 'px'; sc.style.bottom = bh + 'px'; } catch (e3) {}
+  }
+  function drA4Paint() {
+    var root = $('ddRole');
+    if (!root) return;
+    var cur = $('dA4Scrim');
+    var on = !!(A4P && ROLE && ((ROLE === 'staff' && (STAB || 'pack') === 'pack') || (ROLE === 'owner' && OVIEW === 'pack')));
+    if (!on) {
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      A4P = false;
+      return;
+    }
+    var fresh = false;
+    if (!cur || cur.parentNode !== root) {
+      cur = document.createElement('div');
+      cur.className = 'd-scrim a4-scrim';
+      cur.id = 'dA4Scrim';
+      cur.addEventListener('click', function (ev) { if (ev.target === cur) { A4P = false; drRefresh(); } });
+      root.appendChild(cur);
+      fresh = true;
+    }
+    var prevTop = 0;
+    var prevBody = cur.querySelector('.a4-body');
+    if (prevBody) prevTop = prevBody.scrollTop || 0;
+    var h = '<section class="a4-modal" role="dialog" aria-modal="true" aria-label="' + drEsc(R('bar_a4')) + '">' +
+      '<div class="a4-body" id="dA4Body">';
+    if (!P30.ok) {
+      h += '<div class="a4-msg">' + drEsc(R('a4_loading')) + '</div>';
+    } else {
+      var m = a4Model();
+      if (!m.n) h += '<div class="a4-msg">' + drEsc(R('a4_empty')) + '</div>';
+      else {
+        var pages = a4Pages(m);
+        var stamp = A4C.stamp || a4Stamp();
+        m.pages.forEach(function (rows, i) {
+          var pg = pages[i] || { url: '', name: '' };
+          var cap = R('a4_cap').replace('{i}', i + 1).replace('{n}', m.pages.length).replace('{d}', m.day);
+          h += '<figure class="a4-fig">' +
+            '<figcaption class="a4-cap"><span class="a4-cap-t">' + drEsc(cap) + '</span>' +
+            '<a class="a4-dl" href="' + drEsc(pg.url) + '" download="' + drEsc(pg.name) + '">📥 ' + (i + 1) + '/' + m.pages.length + '</a></figcaption>' +
+            a4Sheet(m, rows, i, stamp) + '</figure>';
+        });
+      }
+    }
+    h += '</div>' +
+      '<div class="a4-acts">' +
+      '<button type="button" class="btn primary" data-act="a4save">' + drEsc(R('a4_save')) + '</button>' +
+      '<button type="button" class="btn second" data-act="a4print">' + drEsc(R('a4_print')) + '</button>' +
+      '</div></section>';
+    cur.innerHTML = h;
+    var nb2 = $('dA4Body');
+    if (nb2 && (fresh || prevTop)) nb2.scrollTop = fresh ? 0 : prevTop;
+    a4Place();
+  }
+  function a4Download(pg) {
+    try {
+      var a = document.createElement('a');
+      a.href = pg.url;
+      a.download = pg.name;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { a.parentNode && a.parentNode.removeChild(a); } catch (e) {} }, 5000);
+    } catch (e) {}
+  }
+  function a4FileOf(pg) {
+    try {
+      if (pg && pg.blob) return new File([pg.blob], pg.name, { type: 'image/png' });
+      var bin = atob(String(pg.url || '').split(',')[1] || '');
+      var u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return new File([u8], pg.name, { type: 'image/png' });
+    } catch (e) { return null; }
+  }
+  /* 📥 PNG 저장·공유 — 실제 PNG 파일 (폰은 공유 시트 · PC 는 내려받기 폴더) */
+  function drA4Save() {
+    if (!P30.ok) { toast(R('a4_loading')); return; }
+    var m = a4Model();
+    if (!m.n) { toast(R('a4_empty')); return; }
+    var pages = a4Pages(m);
+    if (!pages.length) { toast(R('a4_empty')); return; }
+    var files = [], canShare = false;
+    try {
+      pages.forEach(function (pg) { var f = a4FileOf(pg); if (f) files.push(f); });
+      canShare = !!(files.length === pages.length && navigator.share && navigator.canShare && navigator.canShare({ files: files }));
+    } catch (e) { canShare = false; }
+    if (canShare) {
+      try {
+        navigator.share({ files: files, title: pages.length > 1 ? (a4Title(m, 0, pages.length)) : pages[0].name }).then(function () {
+          toast(R('a4_saved').replace('{n}', pages.length));
+        }, function (err) {
+          if (err && (err.name === 'AbortError' || err.code === 20)) return;
+          pages.forEach(function (pg, i) { setTimeout(function () { a4Download(pg); }, i * 450); });
+        });
+        return;
+      } catch (e2) {}
+    }
+    pages.forEach(function (pg, i) { setTimeout(function () { a4Download(pg); }, i * 450); });
+    toast(R('a4_saved').replace('{n}', pages.length));
+  }
+  /* 🖨️ 인쇄 (PC) — 만든 PNG 를 A4 한 장씩 인쇄 영역에 넣고 window.print() */
+  function drA4Print() {
+    if (!P30.ok) { toast(R('a4_loading')); return; }
+    var m = a4Model();
+    if (!m.n) { toast(R('a4_empty')); return; }
+    var pages = a4Pages(m);
+    if (!pages.length) { toast(R('a4_empty')); return; }
+    var area = $('dA4PrintArea');
+    if (!area) {
+      area = document.createElement('div');
+      area.id = 'dA4PrintArea';
+      document.body.appendChild(area);
+    }
+    area.innerHTML = pages.map(function (pg) { return '<img src="' + drEsc(pg.url) + '" alt="" />'; }).join('');
+    try { document.body.classList.add('dd-a4-print'); } catch (e) {}
+    var done = false;
+    function fin() {
+      if (done) return;
+      done = true;
+      try { document.body.classList.remove('dd-a4-print'); } catch (e2) {}
+      setTimeout(function () { try { area.innerHTML = ''; } catch (e3) {} }, 600);
+    }
+    try { window.addEventListener('afterprint', fin, { once: true }); } catch (e4) {}
+    try {
+      window.print();
+      toast(R('a4_printing'));
+    } catch (e5) {}
+    fin();
   }
 
   /* ── 처음 ─────────────────────────────────────────────── */
