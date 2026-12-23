@@ -14,6 +14,8 @@
 지원님 지시(#16281 · #16333 "직원은 간단하게 3보드, 사장은 택배 검수")대로 화면을 두 개로 나눴습니다.
 디자인은 확정된 시안(`work/_delivery_design_preview/staff_preview.html` · `owner_preview.html`) 그대로입니다.
 
+> 2026-12-23 **v30·v31** 이후: 직원 첫 화면은 **📦 아침 포장** 통합 보드(탭 4개), 사장님은 탭 3개(**📦 아침 포장** · **🏢 실제 작업** · **🤖 AI 테스트**)이고, 맨 위 **모드 줄**(`🔒 잠금` / `🔑 사장님`)로 1탭 전환합니다. 아래 표는 12-16 당시 화면 기록입니다.
+
 ### 직원용 — `1515`
 
 | 부분 | 내용 |
@@ -511,6 +513,14 @@ python3 work/dream-delivery-pwa/tools/push_cs_captures.py --manifest downloads/f
   · 직원 택배 입력 탭에서 `🔑 사장님` → 3535 → 사장님 `🏢 실제 작업`
   · 390/320px 가로 넘침 0 · 잘림 0 · 한/태/영 사전 키 동일 · 태국어·영어 모드 줄·탭 한국어 0
 - 회귀: `_tests/pack_v30.py` **70/70** (사장님 검사만 v31 탭 3개 + 사장님 📦 아침 포장 보드로 수정) · `owner_unify_v25.py` **93/93** · `hidden_sync_v26.py` **37/37** · `keep_view_v27.py` **18/18** · `cs_board_v27.py` 98/99 · `ai_review_v29.py` 31/32 (둘 다 날짜가 지나며 생기는 D+ 1건씩 — v30 때와 같은 상태)
+- 라이브(`https://jiwoncap1516-creator.github.io/dream-delivery/?v=31`) 실제 클릭 검증: `work/dd_v31_build/live_v31.py` **28/28**
+  · `sw.js` 캐시 `dream-delivery-v31` · `index.html`/`sw.js` md5 로컬 일치
+  · 직원 1515: 모드 줄 `🔒 직원 모드` · `🔑 사장님` · 옛 헤더 🔒 없음 · 탭 4개 · 실제 보드 **45명 · 상품 99개 · 총 1,258,900원** (발송 31 · 킵 14)
+  · `🔑 사장님` → PIN 게이트(`사장님 비밀번호 4자리`) → 1111 「비밀번호가 달라요」 → **3535 사장님 즉시** · 모드 줄 `🔓 사장님 모드` · `🔒 잠금` · 탭 3개 · 사장님 보드 = 직원과 **같은 45장** · 워터마크 토글(되돌림)
+  · 사장님 `🏢 실제 작업`: 칩 3 · 타일 3 · 서브 탭 3 · 👀 사장 확인 **106장** · 아래 바(엑셀파일생성+공유 · 오늘 마감) · `🤖 AI 테스트`(#dAiHost · #mode-ai) 그대로
+  · `🔒 잠금` 1탭 → 게이트 없이 직원 즉시 · `dd_pin_ok` 직원 해시로 바뀜 · 새로고침 → 직원 유지
+  · 390px 넘침 0 · 콘솔/페이지 오류 0 · **운영 Firestore 쓰기 0** (토글 저장 차단 5건 모두 Write/channel) · 전/후 스냅샷 완전 동일 (`dream-delivery` items 239 · cs 3 · kv 7 · daylog 8 · `dream-sales` sales 609 · keep 188 · kv 17 · config/main)
+  · 스크린샷: `work/dd_v31_build/shots/live_v31_staff_lock.png` · `live_v31_owner_lock.png` (보너스 `live_v31_owner_work.png`)
 
 ### 데이터 규칙 (그대로 유지)
 
