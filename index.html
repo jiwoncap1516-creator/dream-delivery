@@ -1559,6 +1559,23 @@ body.dd-role-on > .addjump{display:none !important;}
 }
 #ddRole .d-lock{font-size:13px;}
 
+/* ── v31 — 상단 모드 줄 (🏪 드림 정산과 같은 🔒 잠금 / 🔑 사장님 1탭 전환) ── */
+#ddRole .d-rolebar{
+  display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;
+  background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:14px;box-shadow:var(--dshadow);
+}
+#ddRole .d-rolebar.own{background:linear-gradient(150deg,rgba(251,242,220,.95),rgba(255,253,248,.9));border-color:rgba(168,123,34,.28);}
+#ddRole .d-rb-txt{font-size:11px;font-weight:800;color:var(--sub);line-height:1.35;min-width:0;}
+#ddRole .d-rolebar.own .d-rb-txt{color:#8A5F1B;}
+#ddRole .d-rb-txt b{font-weight:900;}
+#ddRole .d-rb-btn{
+  margin-left:auto;flex:0 0 auto;appearance:none;cursor:pointer;font-family:var(--dsans);
+  font-size:11.5px;font-weight:900;color:var(--sub);min-height:34px;white-space:nowrap;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#FFFDF9;
+}
+#ddRole .d-rolebar.own .d-rb-btn{color:#8A5F1B;border-color:rgba(168,123,34,.35);}
+#ddRole .d-rb-btn:active{transform:translateY(1px);}
+
 /* ── 연결 줄 (기존 #cloudBar 를 그대로 옮겨 옴) ────────────── */
 #ddRole .cloudbar{
   display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--sub);
@@ -1718,7 +1735,7 @@ body.dd-role-on > .addjump{display:none !important;}
 #ddRole .d-add:active{transform:translateY(1px);}
 
 /* ── 사장: 실제 작업 / AI 테스트 ────────────────── */
-#ddRole .d-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+#ddRole .d-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 #ddRole .d-mode{
   appearance:none;cursor:pointer;text-align:left;font-family:var(--dsans);
   border:1px solid var(--line);background:var(--card);border-radius:16px;
@@ -1868,6 +1885,7 @@ body.dd-role-on > .addjump{display:none !important;}
 #ddRole .d-aihost[hidden],
 #ddRole #dChips[hidden],
 #ddRole #dSubs[hidden],
+#ddRole #dOwnerPack[hidden],
 #ddRole #dOwnerPane[hidden]{display:none !important;}
 #ddRole .d-aihost .aip{background:var(--card);border:1px solid var(--line);border-radius:16px;
   box-shadow:var(--dshadow);padding:12px;}
@@ -1994,6 +2012,9 @@ body.dd-role-on > .addjump{display:none !important;}
   #ddRole .d-seg{padding:2px;gap:1px;}
   #ddRole .d-gear,#ddRole .d-lock{width:28px;height:28px;font-size:12px;}
   #ddRole .d-hd-r{gap:4px;}
+  #ddRole .d-rolebar{padding:8px 8px 8px 10px;gap:6px;}
+  #ddRole .d-rb-txt{font-size:10.5px;}
+  #ddRole .d-rb-btn{font-size:11px;padding:6px 10px;min-height:32px;}
 }
 @media (max-width:360px){
   #ddRole .d-tile{padding:11px 4px 10px;border-radius:16px;}
@@ -2003,9 +2024,12 @@ body.dd-role-on > .addjump{display:none !important;}
   #ddRole .d-bar{gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));}
   #ddRole .d-bar > button{font-size:13px;height:50px;border-radius:13px;}
   #ddRole .d-subs button{font-size:11.5px;height:42px;}
-  #ddRole .d-mode{padding:10px 11px;}
-  #ddRole .d-mode b{font-size:12.5px;}
-  #ddRole .d-mode span{font-size:9.5px;}
+  #ddRole .d-modes{gap:6px;}
+  #ddRole .d-mode{padding:9px 8px;border-radius:14px;}
+  #ddRole .d-mode b{font-size:11.5px;letter-spacing:-.3px;}
+  #ddRole .d-mode span{font-size:8.5px;letter-spacing:-.3px;}
+  #ddRole .d-rb-txt{font-size:10px;}
+  #ddRole .d-rb-btn{font-size:10.5px;padding:6px 9px;min-height:32px;}
   #ddRole .d-hd-t h1{font-size:17px;}
   #ddRole .d-hint{font-size:10.5px;}
   #ddRole .d-big{height:46px;font-size:12px;gap:4px;border-radius:12px;}
@@ -4057,6 +4081,29 @@ body.dd-sheet-on{overflow:hidden;}
     }
   }
 
+  /* v31 — 상단 자물쇠: 사장님 → 직원 1탭 전환 (드림 정산과 같은 UX)
+     · dd_pin_ok 를 직원 해시로 바꿔 둠 → 새로고침해도 직원(1515)으로 남는다.
+     · 사장님(3535)으로 돌아갈 때는 상단 🔑 사장님 → PIN 게이트에서 3535. */
+  function lockToStaff() {
+    var staffT = CL.pinHash || lsGet('dd_pin_local') || '';
+    var p = staffT ? Promise.resolve(staffT)
+      : sha256Hex('ddpw:1515').then(function (h) { lsPut('dd_pin_local', h); return h; });
+    p.then(function (h) {
+      lsPut('dd_pin_ok', h);
+      lsPut('dd_role', 'staff');
+      enterRole('staff');
+      try { refresh(); } catch (e) {}
+    }).catch(function () {});
+  }
+
+  /* v31 — 상단 🔑 사장님: PIN 게이트를 다시 열어 사장님(3535)·직원(1515) 중 새 번호로 들어간다 */
+  function openGate(subText) {
+    showGate(!CL.on && !CL.db);
+    var sub = document.getElementById('pinSub');
+    if (sub && subText) sub.textContent = subText;
+    gateReady();
+  }
+
   function changePin(a, b, role, cb) {
     if (typeof role === 'function') { cb = role; role = 'staff'; }
     var owner = (role === 'owner');
@@ -4168,6 +4215,8 @@ body.dd-sheet-on{overflow:hidden;}
     canInstall: function () { return !!installEvt; },
     isStandalone: isStandalone,
     changePin: changePin,
+    lockToStaff: lockToStaff,
+    openGate: openGate,
     role: function () { return lsGet('dd_role') || 'staff'; },
     state: function () { return CL.state; },
     ready: function () { return CL.on; },
@@ -10599,7 +10648,15 @@ body.dd-sheet-on{overflow:hidden;}
       raw_ph: '고객이 준 주소 글을 여기에 붙여넣기 (이름 · 전화 · 주소)',
       slip: '＋ 입금 캡처 (선택)', add: '보드에 추가',
       bar_done: '✅ 오늘 송장 등록 완료', bar_excel: '📥 CJ 송장 엑셀',
+      m_pack: '아침 포장', m_pack_s: '발송 · 킵요청 보드',
       m_work: '🏢 실제 작업', m_work_s: '사장 확인 · 송장', m_ai: '🤖 AI 테스트', m_ai_s: '직원 보드와 비교',
+      /* ── v31 (2026-12-23): 상단 🔒 잠금 / 🔑 사장님 1탭 전환 (드림 정산과 같은 UX) ── */
+      rb_owner: '🔓 <b>사장님 모드</b> — 택배 최종 확인 · 송장 승인',
+      rb_staff: '🔒 <b>직원 모드</b> — 📦 아침 포장 · CS · 발송 요청',
+      rb_lock: '🔒 잠금', rb_ownerbtn: '🔑 사장님',
+      rb_lock_aria: '직원 모드로 잠그기', rb_owner_aria: '사장님 비밀번호 넣고 사장님 모드로',
+      rb_gate_sub: '사장님 비밀번호 4자리',
+      rb_to_staff: '🔒 직원 모드로 바꿨어요', rb_to_owner: '🔓 사장님 모드 — 택배 최종 확인(검수) 가능',
       c_review: '사장 확인 대기', c_ship: '송장 대상', c_pay: '입금 미확인',
       sec_review: '👀 사장 확인', sec_right: '원본 ↔ 송장 주소',
       p_src: '📄 고객이 보낸 원본', p_dst: '✅ 송장에 들어갈 주소',
@@ -10805,7 +10862,15 @@ body.dd-sheet-on{overflow:hidden;}
       raw_ph: 'วางข้อความที่อยู่จากลูกค้าที่นี่ (ชื่อ · เบอร์ · ที่อยู่)',
       slip: '＋ สลิปโอน (ไม่บังคับ)', add: 'เพิ่มลงบอร์ด',
       bar_done: '✅ ลงใบปะหน้าวันนี้เสร็จ', bar_excel: '📥 Excel ใบปะหน้า CJ',
+      m_pack: 'แพ็คเช้า', m_pack_s: 'ส่ง · บอร์ดฝากเก็บ',
       m_work: '🏢 งานจริง', m_work_s: 'เจ้าของตรวจ · ใบปะหน้า', m_ai: '🤖 ทดสอบ AI', m_ai_s: 'เทียบกับบอร์ดพนักงาน',
+      /* ── v31: ล็อก / เจ้าของ 1 แตะ (เหมือน Dream Sales) ── */
+      rb_owner: '🔓 <b>โหมดเจ้าของ</b> — ตรวจรับพัสดุขั้นสุดท้าย · อนุมัติใบปะหน้า',
+      rb_staff: '🔒 <b>โหมดพนักงาน</b> — 📦 แพ็คเช้า · CS · ขอส่ง',
+      rb_lock: '🔒 ล็อก', rb_ownerbtn: '🔑 เจ้าของ',
+      rb_lock_aria: 'ล็อกเป็นโหมดพนักงาน', rb_owner_aria: 'ใส่รหัสเจ้าของเพื่อเข้าโหมดเจ้าของ',
+      rb_gate_sub: 'รหัสเจ้าของ 4 หลัก',
+      rb_to_staff: '🔒 เปลี่ยนเป็นโหมดพนักงานแล้ว', rb_to_owner: '🔓 โหมดเจ้าของ — ตรวจรับพัสดุขั้นสุดท้ายได้',
       c_review: 'รอเจ้าของตรวจ', c_ship: 'รอออกใบปะหน้า', c_pay: 'ยังไม่ยืนยันโอน',
       sec_review: '👀 เจ้าของตรวจ', sec_right: 'ต้นฉบับ ↔ ที่อยู่ในใบปะหน้า',
       p_src: '📄 ต้นฉบับจากลูกค้า', p_dst: '✅ ที่อยู่สำหรับใบปะหน้า',
@@ -11007,7 +11072,15 @@ body.dd-sheet-on{overflow:hidden;}
       raw_ph: "Paste the customer's address text here (name · phone · address)",
       slip: '＋ Payment capture (optional)', add: 'Add to board',
       bar_done: '✅ Today’s invoices done', bar_excel: '📥 CJ invoice Excel',
+      m_pack: 'Morning pack', m_pack_s: 'Ship · Keep board',
       m_work: '🏢 Real work', m_work_s: 'Owner check · invoice', m_ai: '🤖 AI test', m_ai_s: 'Compare with staff board',
+      /* ── v31: lock / owner 1-tap (same as Dream Sales) ── */
+      rb_owner: '🔓 <b>Owner mode</b> — final parcel check · invoice approval',
+      rb_staff: '🔒 <b>Staff mode</b> — 📦 Morning pack · CS · Ship requests',
+      rb_lock: '🔒 Lock', rb_ownerbtn: '🔑 Owner',
+      rb_lock_aria: 'Lock to staff mode', rb_owner_aria: 'Enter owner PIN for owner mode',
+      rb_gate_sub: 'Owner PIN (4 digits)',
+      rb_to_staff: '🔒 Switched to staff mode', rb_to_owner: '🔓 Owner mode — final parcel check is open',
       c_review: 'Waiting for owner', c_ship: 'To invoice', c_pay: 'Payment unchecked',
       sec_review: '👀 Owner check', sec_right: 'Original ↔ invoice address',
       p_src: '📄 What the customer sent', p_dst: '✅ Address for the invoice',
@@ -11195,8 +11268,9 @@ body.dd-sheet-on{overflow:hidden;}
   var STAB = '';                 /* 직원: 열린 보드 '' (접힘) | cs | keep | ship — 2026-12-16 첫 화면은 늘 접힘 */
   var OTAB = '';                 /* 사장: 열린 보드 '' (접힘) | cs | keep | ship */
   var PICKL = {};                /* 🤖 피클 답변 시키기 안내를 펼친 카드 */
-  var OVIEW = 'work';            /* 사장: work | ai */
+  var OVIEW = 'work';            /* 사장: pack | work | ai (v31 — 사장님도 📦 아침 포장 보드) */
   var OSUB = '';                 /* 사장: '' | cs | pay | arch */
+  var RBSW = '';                 /* v31 — 역할 전환 직후 보여 줄 화면: 'pack' 이면 사장님이 📦 아침 포장 보드로 바로 */
   var OPEN = {};                 /* 펼친 카드 id */
   var EDIT = {};                 /* 수정 중인 카드 {name,address,zip,phone,msg} */
   var QOPEN = {};                /* 원본 글 펼침 */
@@ -11874,6 +11948,21 @@ body.dd-sheet-on{overflow:hidden;}
   /* ── 동작 (data-act) ──────────────────────────────────── */
   function drAct(act, id, el) {
     var c = id ? drFind(id) : null;
+    /* ── 🔒 v31 상단 자물쇠 — 사장님 ↔ 직원 1탭 전환 (드림 정산과 같은 UX) ──
+       · 사장님 → `🔒 잠금`: 직원(1515) 모드로 바로. dd_pin_ok 도 직원 해시로 바꿔 새로고침해도 직원으로 남는다.
+       · 직원 → `🔑 사장님`: PIN 게이트를 열고 3535 를 넣으면 사장님 모드로 바로. */
+    if (act === 'rwlock') {
+      if (ROLE === 'owner') {
+        if (window.DDCloud && typeof window.DDCloud.lockToStaff === 'function') {
+          window.DDCloud.lockToStaff();
+          try { toast(R('rb_to_staff')); } catch (e) {}
+        }
+      } else if (window.DDCloud && typeof window.DDCloud.openGate === 'function') {
+        RBSW = ((STAB || 'pack') === 'pack' && !RPOP) ? 'pack' : '';   /* 아침 포장을 보다 왔으면 사장님도 그 보드로 */
+        window.DDCloud.openGate(R('rb_gate_sub'));
+      }
+      return;
+    }
     /* ── 📦 v30 아침 포장 통합 보드 — 탭 · 필터 · AI 큰 체크 · 포장완료 · 킵 ──
        (카드 버튼은 data-id 가 아니라 data-key=data-key(group key) 를 쓴다) */
     if (act === 'stab') {                 /* 직원 탭: pack | ship | input (다시 누르면 아침 포장으로) */
@@ -12424,9 +12513,10 @@ body.dd-sheet-on{overflow:hidden;}
     if (act === 'sub') { OSUB = el.getAttribute('data-sub'); drRefresh(); return; }
     if (act === 'oview') {
       var v = el.getAttribute('data-view');
-      OVIEW = (v === 'ai') ? 'ai' : 'work';
-      if (OVIEW !== 'ai') OSUB = '';
+      OVIEW = (v === 'ai') ? 'ai' : (v === 'pack' ? 'pack' : 'work');
+      if (OVIEW !== 'work') OSUB = '';
       drRefresh();
+      if (OVIEW === 'pack') p30Load(false);   /* v31 — 사장님도 📦 아침 포장 보드 (드림 정산 읽기 전용) */
       return;
     }
     if (act === 'cj') {
@@ -13174,9 +13264,16 @@ body.dd-sheet-on{overflow:hidden;}
       '<b data-l="ko"' + (LANG === 'ko' ? ' class="on"' : '') + '>한국어</b>' +
       '<b data-l="th"' + (LANG === 'th' ? ' class="on"' : '') + '>ไทย</b>' +
       '<b data-l="en"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</b></div>' +
-      (owner ? '<button type="button" class="d-gear" data-act="gear" aria-label="' + drEsc(R('gear')) + '" title="' + drEsc(R('gear')) + '">⚙️</button>'
-        : '<button type="button" class="d-lock" data-act="lock" aria-label="' + drEsc(R('lock')) + '" title="' + drEsc(R('lock')) + '">🔒</button>') +
+      (owner ? '<button type="button" class="d-gear" data-act="gear" aria-label="' + drEsc(R('gear')) + '" title="' + drEsc(R('gear')) + '">⚙️</button>' : '') +
       '</div></header>' +
+      /* v31 — 🏪 드림 정산과 같은 모드 줄: 왼쪽 = 지금 모드 안내, 오른쪽 = 1탭 자물쇠
+         · 사장님 → `🔒 잠금` 누르면 직원 모드로 바로 (새로고침해도 직원 유지)
+         · 직원 → `🔑 사장님` 누르면 PIN 게이트 → 3535 넣으면 사장님 모드로 바로 */
+      '<div class="d-rolebar' + (owner ? ' own' : '') + '" id="dRoleBar">' +
+      '<span class="d-rb-txt" id="dRoleTxt">' + R(owner ? 'rb_owner' : 'rb_staff') + '</span>' +
+      '<button type="button" class="d-rb-btn" id="dRoleBtn" data-act="rwlock" aria-label="' +
+      drEsc(R(owner ? 'rb_lock_aria' : 'rb_owner_aria')) + '">' + R(owner ? 'rb_lock' : 'rb_ownerbtn') + '</button>' +
+      '</div>' +
       '<div id="dCloudSlot"></div>';
     return h;
   }
@@ -13687,11 +13784,15 @@ body.dd-sheet-on{overflow:hidden;}
 
   /* ── 사장 화면 ─────────────────────────────────────────── */
   function drOwnerBody() {
-    var h = '<nav class="d-modes">' +
+    /* v31 — 사장님도 `📦 아침 포장` 통합 보드를 첫 탭으로 바로 볼 수 있다 (직원과 같은 보드 · 핵심 차이는 택배 최종 확인(검수) 권한) */
+    var h = '<nav class="d-modes" id="dModes">' +
+      '<button type="button" class="d-mode' + (OVIEW === 'pack' ? ' on' : '') + '" data-act="oview" data-view="pack">' +
+      '<b>📦 ' + R('m_pack') + '</b><span>' + R('m_pack_s') + '</span></button>' +
       '<button type="button" class="d-mode' + (OVIEW === 'work' ? ' on' : '') + '" data-act="oview" data-view="work">' +
       '<b>' + R('m_work') + '</b><span>' + R('m_work_s') + '</span></button>' +
       '<button type="button" class="d-mode' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai">' +
       '<b>' + R('m_ai') + '</b><span>' + R('m_ai_s') + '</span></button></nav>' +
+      '<div id="dOwnerPack" hidden></div>' +
       '<div class="d-chips" id="dChips"></div>' +
       '<div id="dUndoWrap">' + drUndoBar() + '</div>' +
       '<nav class="d-tiles" id="dOTiles"></nav>' +
@@ -13704,7 +13805,7 @@ body.dd-sheet-on{overflow:hidden;}
     return h;
   }
 
-  /* 사장 화면 내용 채우기 (요약 칩 · 검수 보드/서브 탭 · AI 테스트) */
+  /* 사장 화면 내용 채우기 (요약 칩 · 검수 보드/서브 탭 · AI 테스트 · 📦 아침 포장) */
   function drPaintOwner() {
     var root = $('ddRole');
     if (!root) return;
@@ -13712,12 +13813,19 @@ body.dd-sheet-on{overflow:hidden;}
     var tiles = $('dOTiles'), hint = $('dOHint'), lists = $('dOLists');
     var rev = drReview().length, shp = drShip().length, pay = drPayList().length;
     var aiMode = (OVIEW === 'ai');
-    var showBoards = !aiMode && !OSUB;
+    var packMode = (OVIEW === 'pack');
+    var showBoards = !aiMode && !packMode && !OSUB;
     if (chips) {
-      chips.hidden = aiMode;
+      chips.hidden = aiMode || packMode;
       chips.innerHTML = '<span class="d-chip hot"><b>' + rev + '</b> ' + R('c_review') + '</span>' +
         '<span class="d-chip"><b>' + shp + '</b> ' + R('c_ship') + '</span>' +
         '<span class="d-chip warn"><b>' + pay + '</b> ' + R('c_pay') + '</span>';
+    }
+    var opack = $('dOwnerPack');
+    if (opack) {
+      opack.hidden = !packMode;
+      if (packMode) opack.innerHTML = drPackBoard();   /* v31 — 직원과 같은 📦 아침 포장 통합 보드 (읽기 전용 자료 + 내 기기 저장) */
+      else opack.innerHTML = '';
     }
     if (tiles) {
       tiles.hidden = !showBoards;      if (showBoards) tiles.innerHTML = drTileBtns('otab', OTAB);
@@ -13739,11 +13847,11 @@ body.dd-sheet-on{overflow:hidden;}
       ], OTAB, 'owner') : '';
     }
     if (pane) {
-      pane.hidden = aiMode;
-      if (!aiMode) pane.innerHTML = OSUB ? drSubPane(OSUB) : drReviewBoard();
+      pane.hidden = aiMode || packMode;
+      if (!aiMode && !packMode) pane.innerHTML = OSUB ? drSubPane(OSUB) : drReviewBoard();
     }
     if (subs) {
-      subs.hidden = aiMode || !!OSUB;
+      subs.hidden = aiMode || packMode || !!OSUB;
       subs.innerHTML = '<button type="button" data-act="sub" data-sub="cs">' + R('s_cs') + ' <b>' + drCs().length + '</b></button>' +
         '<button type="button" class="' + (pay ? 'warn' : '') + '" data-act="sub" data-sub="pay">' + R('s_pay') + ' <b>' + pay + '</b></button>' +
         '<button type="button" data-act="sub" data-sub="arch">' + R('s_arch') + '</button>';
@@ -14195,7 +14303,7 @@ body.dd-sheet-on{overflow:hidden;}
       ? ((['pack', 'ship', 'cs', 'input'].indexOf(v.stab) >= 0) ? v.stab : 'pack')
       : (v.stab || '');
     P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(v.p30f) >= 0) ? v.p30f : 'all';
-    OTAB = v.otab || ''; OVIEW = v.oview === 'ai' ? 'ai' : 'work'; OSUB = v.osub || '';
+    OTAB = v.otab || ''; OVIEW = (v.oview === 'ai' || v.oview === 'pack') ? v.oview : 'work'; OSUB = v.osub || '';
     RPOP = !!v.rpop;
     RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(v.rtab) >= 0) ? v.rtab : 'wait';
     RHELP = !!v.rhelp; RREG = !!v.rreg; RFILT = v.rfilt || ''; RTYPE = v.rtype || 'return'; RDONE = !!v.rdone;
@@ -14525,11 +14633,14 @@ body.dd-sheet-on{overflow:hidden;}
 
   /* ── 역할 들어가기 ────────────────────────────────────── */
   function drEnter(role) {
+    var fromPack = (RBSW === 'pack');   /* v31 — 직원 📦 아침 포장을 보다가 🔑 사장님으로 들어오면 그 보드 그대로 */
+    RBSW = '';
     ROLE = (role === 'owner') ? 'owner' : 'staff';
     document.body.classList.add('dd-role-on');
     document.documentElement.setAttribute('data-dd-role', ROLE);
     STAB = 'pack';                 /* v30 — 직원 첫 화면은 📦 아침 포장 통합 보드 */
-    OTAB = '';
+    OTAB = ''; OSUB = '';
+    OVIEW = 'work';                /* v31 — 사장님 기본 화면은 실제 작업(사장 확인 검수) 그대로 */
     PICKL = {};
     OPEN = {};
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
@@ -14539,10 +14650,12 @@ body.dd-sheet-on{overflow:hidden;}
     ASEL = {}; AOPEN = {};
     built = '';
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
+    if (ROLE === 'owner' && fromPack) OVIEW = 'pack';   /* v31 — 사장님도 직원과 같은 📦 아침 포장 보드로 바로 */
     drBuild();
     drPendRestore();               /* v27 — 올리던 사진(IndexedDB) 복원 */
-    if (ROLE === 'staff') p30Load(false);   /* v30 — 드림 정산 당일 고객 분류표 읽기 (읽기 전용) */
+    if (ROLE === 'staff' || OVIEW === 'pack') p30Load(false);   /* v30 · v31 — 드림 정산 당일 고객 분류표 읽기 (읽기 전용) */
     if (rv && rv.scrollY && !RPOP) setTimeout(function () { try { window.scrollTo(0, rv.scrollY || 0); } catch (e) {} }, 80);
+    if (ROLE === 'owner' && fromPack) { try { toast(R('rb_to_owner')); } catch (e) {} }
   }
   window.DD_ROLE_ENTER = drEnter;
   window.DD_ROLE_REFRESH = drRefresh;
@@ -14786,7 +14899,9 @@ body.dd-sheet-on{overflow:hidden;}
     if (!DDC || typeof DDC.readShopColl !== 'function') { P30.err = true; try { drRefresh(); } catch (e) {} return; }
     P30.loading = true; P30.err = false;
     var seq = ++P30.seq;
-    if (ROLE === 'staff' && (STAB || 'pack') === 'pack') { var ps = $('dStaffPack'); if (ps && !P30.ok) ps.innerHTML = drPackBoard(); }
+    var ps = (ROLE === 'staff' && (STAB || 'pack') === 'pack') ? $('dStaffPack')
+      : ((ROLE === 'owner' && OVIEW === 'pack') ? $('dOwnerPack') : null);   /* v31 — 사장님도 같은 보드 */
+    if (ps && !P30.ok) ps.innerHTML = drPackBoard();
     Promise.all([
       DDC.readShopColl('dream-sales', 'sales'),
       DDC.readShopColl('dream-sales', 'keep'),

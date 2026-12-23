@@ -521,6 +521,29 @@
     }
   }
 
+  /* v31 — 상단 자물쇠: 사장님 → 직원 1탭 전환 (드림 정산과 같은 UX)
+     · dd_pin_ok 를 직원 해시로 바꿔 둠 → 새로고침해도 직원(1515)으로 남는다.
+     · 사장님(3535)으로 돌아갈 때는 상단 🔑 사장님 → PIN 게이트에서 3535. */
+  function lockToStaff() {
+    var staffT = CL.pinHash || lsGet('dd_pin_local') || '';
+    var p = staffT ? Promise.resolve(staffT)
+      : sha256Hex('ddpw:1515').then(function (h) { lsPut('dd_pin_local', h); return h; });
+    p.then(function (h) {
+      lsPut('dd_pin_ok', h);
+      lsPut('dd_role', 'staff');
+      enterRole('staff');
+      try { refresh(); } catch (e) {}
+    }).catch(function () {});
+  }
+
+  /* v31 — 상단 🔑 사장님: PIN 게이트를 다시 열어 사장님(3535)·직원(1515) 중 새 번호로 들어간다 */
+  function openGate(subText) {
+    showGate(!CL.on && !CL.db);
+    var sub = document.getElementById('pinSub');
+    if (sub && subText) sub.textContent = subText;
+    gateReady();
+  }
+
   function changePin(a, b, role, cb) {
     if (typeof role === 'function') { cb = role; role = 'staff'; }
     var owner = (role === 'owner');
@@ -632,6 +655,8 @@
     canInstall: function () { return !!installEvt; },
     isStandalone: isStandalone,
     changePin: changePin,
+    lockToStaff: lockToStaff,
+    openGate: openGate,
     role: function () { return lsGet('dd_role') || 'staff'; },
     state: function () { return CL.state; },
     ready: function () { return CL.on; },
