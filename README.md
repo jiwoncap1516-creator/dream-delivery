@@ -9,6 +9,21 @@
 - 저장소: Firebase Firestore `dream-karrot-shop` 프로젝트의 `shops/dream-delivery/**`
   (드림 정산·당근 앱과 같은 프로젝트, 경로만 분리 · 무료 Spark 요금제, 카드 등록 없음)
 
+## 🔧 v36 — 머리 우측 작은 🔒 잠금 · ✕ 닫기 → 큰 ☰ 메뉴 (2026-12-24)
+
+지원님 요청 그대로 **딱 2가지 UI만** 바꿨습니다 (그 외 화면·기능·디자인 변경 0).
+`?v=36` · `<meta name="app-version" content="v36">` · `<html data-app-version="v36">` · `sw.js` = `dream-delivery-v36`.
+
+| 부분 | v36 |
+| --- | --- |
+| 머리 🔒 | 헤더 오른쪽 끝 `⚙️` 바로 옆 **작은 원형 🔒 (30×30)** — `data-act="lock"` (기존 잠금 핸들러 그대로: `dd_pin_ok` 지우고 새로고침 → 잠금 화면). 1탭으로 잠금 화면을 열어 사장(`3535`) / 직원(`1515`) 전환. `title`/`aria-label` = `사장·직원 전환 (잠금)` (th `สลับเจ้าของ·พนักงาน (ล็อก)` · en `Switch owner · staff (lock)`). 사장·직원 공통 |
+| ☰ 메뉴 | 기존 `✕ 닫기` 버튼을 **딥그린 `#0b5b52` · 흰 글씨 · 40px 높이 · 14.5px · 800** 의 큰 `☰ 메뉴` 로 변경 (ko `☰ 메뉴` · th `☰ เมนู` · en `☰ Menu`). 대상: 직원 아침포장 · CS · 택배입력 · 킵 · 발송요청, 사장 킵 · 발송요청 상단 오른쪽. `data-act`/`data-go` 는 그대로라 탭하면 허브/① 택배포장으로 복귀 |
+
+- 검증: `_tests/v35.py` 회귀 **107/107** · `_tests/v36.py` **36/36** (390/320px · 🔒 겹침 0 · 넘침 0 · 버튼 스타일 실측 · th/en · 🔒→잠금→1515→직원→🔒→3535→사장)
+- 라이브 `work/dd_v36_build/live_v36.py` **43/43** (390×844 · 새 세션 · 운영 Firestore 쓰기 시도 0 · `dream-delivery` 전/후 스냅샷 동일 · 콘솔/페이지 오류 0)
+  · 라이브 md5 = 로컬 · `sw.js` = `dream-delivery-v36`
+  · 스크린샷: `work/dd_v36_shots/v36_live_01_owner_pack.png` · `v36_live_02_staff_hub.png` · `v36_live_03_staff_pack.png` (+ `v36_live_04_lock_screen.png` · `06_owner_keep` · `07_owner_ship` · `08_staff_input` · `09_staff_keep` · `10_staff_ship`)
+
 ## 🆕 v35 — 날짜별 초단순 · 3축 + 보조 버튼 · 킵 검색 · 발송요청 · 직원 허브 (2026-12-24)
 
 지원님이 승인한 시안 5장(`work/dd_v35_mockup/01~05_*.png`) 그대로 옮겼습니다.
