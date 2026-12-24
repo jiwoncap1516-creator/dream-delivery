@@ -243,10 +243,10 @@ def main():
         attach(pg, 'meta')
         pg.goto(URL, wait_until='domcontentloaded')
         meta = pg.evaluate("(document.querySelector('meta[name=\"app-version\"]') || {}).content || ''")
-        ok('index.html app-version = v35', meta == 'v35', meta)
-        ok('★ <html data-app-version="v35">', pg.evaluate("document.documentElement.getAttribute('data-app-version')") == 'v35', pg.evaluate("document.documentElement.getAttribute('data-app-version')"))
+        ok('index.html app-version = v36', meta == 'v36', meta)
+        ok('★ <html data-app-version="v36">', pg.evaluate("document.documentElement.getAttribute('data-app-version')") == 'v36', pg.evaluate("document.documentElement.getAttribute('data-app-version')"))
         sw = pg.evaluate("fetch('./sw.js', {cache:'no-store'}).then(r=>r.text()).then(t=>(t.match(/dream-delivery-v\\d+/)||[''])[0])")
-        ok('sw.js 캐시 = dream-delivery-v35', sw == 'dream-delivery-v35', sw)
+        ok('sw.js 캐시 = dream-delivery-v36', sw == 'dream-delivery-v36', sw)
         d = pg.evaluate("""() => {
           const D = window.DD_DICT; const ko = Object.keys(D.ko).sort(), th = Object.keys(D.th).sort(), en = Object.keys(D.en).sort();
           const bad = [];
@@ -519,8 +519,8 @@ def main():
           foot: (document.querySelector('#dOwnerMain .v35-kfoot') || {}).innerText.replace(/\\n/g, ' | '),
           bar: document.querySelectorAll('#ddRole .d-bar').length })""")
         print('   keep:', ks0['head'], '| ph', ks0['ph'])
-        ok('킵 버튼 → 🔖 킵 검색 화면 · ✕ 닫기 · 검색창 `페북 · 틱톡 아이디 검색`',
-           ks0['on'] and '킵 검색' in ks0['head'] and '닫기' in ks0['head'] and ks0['ph'] == '페북 · 틱톡 아이디 검색', ks0)
+        ok('킵 버튼 → 🔖 킵 검색 화면 · ☰ 메뉴 · 검색창 `페북 · 틱톡 아이디 검색`',
+           ks0['on'] and '킵 검색' in ks0['head'] and '메뉴' in ks0['head'] and ks0['ph'] == '페북 · 틱톡 아이디 검색', ks0)
         ok('하단 `최근 1달(30일) 이력만 보관 · 자동 삭제` · `메인 화면엔 안 떠요`', '최근 1달(30일) 이력만 보관 · 자동 삭제' in ks0['foot'] and '메인 화면엔 안 떠요' in ks0['foot'], ks0['foot'])
         pg.fill('#dKSQ', 'ก้อย')
         pg.wait_for_timeout(500)
@@ -544,7 +544,7 @@ def main():
         ok('✕ 지우기 → 검색어 비움 · 안내 문구', pg.evaluate("document.getElementById('dKSQ').value") == '' and '구매 이력이 보여요' in txt(pg, '#dKsRes'))
         pg.click('#dOwnerMain .v35-xbtn')
         pg.wait_for_timeout(400)
-        ok('✕ 닫기 → ① 택배포장 화면으로', pg.evaluate("!document.querySelector('#dOwnerMain .v35-search') && document.querySelectorAll('#dOwnerMain .v35-pcard').length === 3"))
+        ok('☰ 메뉴 → ① 택배포장 화면으로', pg.evaluate("!document.querySelector('#dOwnerMain .v35-search') && document.querySelectorAll('#dOwnerMain .v35-pcard').length === 3"))
 
         # ══════════ 7. 🚚 발송요청 — 주소 비노출 ══════════
         print('\n[7] 🚚 발송요청 — 주소 절대 비노출 · 구매정보만')
@@ -665,11 +665,11 @@ def main():
           sum: (document.querySelector('#dStaffPack .v35-packsum') || {}).innerText.replace(/\\n/g, ' | ') || '',
           sub: (document.querySelector('#dStaffPack .v35-subrow') || {}).innerText.replace(/\\n/g, ' | ') || '',
           bar: document.querySelectorAll('#ddRole .d-bar').length })""")
-        ok('① 아침포장 → 그 날짜 분류표 3명 (이월 없음) · A4 버튼 바 없음', spk['cards'] == 3 and '포장 3명' in spk['sum'] and '닫기' in spk['sub'] and spk['bar'] == 0, spk)
+        ok('① 아침포장 → 그 날짜 분류표 3명 (이월 없음) · A4 버튼 바 없음', spk['cards'] == 3 and '포장 3명' in spk['sum'] and '메뉴' in spk['sub'] and spk['bar'] == 0, spk)
         shot(pg, '05_staff_pack.png')
         pg.click('#dStaffPack .v35-xbtn')
         pg.wait_for_timeout(400)
-        ok('✕ 닫기 → 직원 허브', pg.evaluate("!document.getElementById('dStaffHub').hidden"))
+        ok('☰ 메뉴 → 직원 허브', pg.evaluate("!document.getElementById('dStaffHub').hidden"))
         # ② CS
         pg.click('#dStaffHub .big[data-go="cs"]')
         pg.wait_for_timeout(600)

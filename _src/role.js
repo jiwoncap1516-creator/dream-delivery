@@ -292,7 +292,8 @@
       v35_cal: '달력',
       v35_aux_keep: '🔖 킵', v35_aux_ship: '🚚 발송요청', v35_aux_arch: '📁 보관함', v35_aux_ai: '🤖 AI',
       v35_th_keep: 'ฝากเก็บ', v35_th_ship: 'ขอส่ง', v35_th_arch: 'คลัง',
-      v35_close: '✕ 닫기',
+      v35_close: '☰ 메뉴',
+      hd_lock_aria: '사장·직원 전환 (잠금)',
       v35_search_ph: '페북 · 틱톡 아이디 검색',
       v35_res: '검색 결과', v35_ppl: '{n}명', v35_times: '총 {n}회',
       v35_keep_head: '🔖 킵 검색',
@@ -593,7 +594,8 @@
       v35_cal: 'ปฏิทิน',
       v35_aux_keep: '🔖 ฝากเก็บ', v35_aux_ship: '🚚 ขอส่ง', v35_aux_arch: '📁 คลัง', v35_aux_ai: '🤖 AI',
       v35_th_keep: 'ฝากเก็บ', v35_th_ship: 'ขอส่ง', v35_th_arch: 'คลัง',
-      v35_close: '✕ ปิด',
+      v35_close: '☰ เมนู',
+      hd_lock_aria: 'สลับเจ้าของ·พนักงาน (ล็อก)',
       v35_search_ph: 'ค้นหาไอดี Facebook · TikTok',
       v35_res: 'ผลการค้นหา', v35_ppl: '{n} คน', v35_times: 'รวม {n} ครั้ง',
       v35_keep_head: '🔖 ค้นหาฝากเก็บ',
@@ -894,7 +896,8 @@
       v35_cal: 'Calendar',
       v35_aux_keep: '🔖 Keep', v35_aux_ship: '🚚 Ship request', v35_aux_arch: '📁 Archive', v35_aux_ai: '🤖 AI',
       v35_th_keep: 'ฝากเก็บ', v35_th_ship: 'ขอส่ง', v35_th_arch: 'คลัง',
-      v35_close: '✕ Close',
+      v35_close: '☰ Menu',
+      hd_lock_aria: 'Switch owner · staff (lock)',
       v35_search_ph: 'Search FB · TikTok ID',
       v35_res: 'Results', v35_ppl: '{n}', v35_times: '{n} purchases',
       v35_keep_head: '🔖 Keep search',
@@ -3338,6 +3341,8 @@
       '<b data-l="th"' + (LANG === 'th' ? ' class="on"' : '') + '>ไทย</b>' +
       '<b data-l="en"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</b></div>' +
       '<button type="button" class="d-gear" data-act="gear" aria-label="' + drEsc(R('gear')) + '" title="' + drEsc(R('gear')) + '">⚙️</button>' +
+      /* v36 — 우측 끝 작은 🔒 잠금: 1탭으로 잠금 화면(비밀번호 다시 넣기) → 사장 3535 / 직원 1515 전환 */
+      '<button type="button" class="d-lock v35-lock" data-act="lock" aria-label="' + drEsc(R('hd_lock_aria')) + '" title="' + drEsc(R('hd_lock_aria')) + '">🔒</button>' +
       '</div></header>' +
       /* v35 — 상단 모드 배너·연결 줄 없음 (설정 ⚙️ 안에서 역할·잠금을 바꾼다) */
       drDateBar();

@@ -2102,6 +2102,8 @@ body.dd-sheet-on{overflow:hidden;}
 #ddRole .v35-hd .d-seg{padding:2px;gap:1px;}
 #ddRole .v35-hd .d-seg b{font-size:9.5px;font-weight:800;padding:4px 6px;}
 #ddRole .v35-hd .d-gear{width:30px;height:30px;font-size:14px;}
+#ddRole .v35-hd .d-lock{width:30px;height:30px;font-size:13px;flex:0 0 auto;}
+#ddRole .v35-hd .d-gear,#ddRole .v35-hd .d-lock{padding:0;line-height:1;}
 
 /* ── 📅 달력 날짜 바: [📅 달력 2026/12/24 (목) ▾] [어제] [오늘] ── */
 #ddRole .v35-datebar{gap:6px;padding:5px;height:50px;border-radius:14px;}
@@ -2135,13 +2137,17 @@ body.dd-sheet-on{overflow:hidden;}
 #ddRole .auxb .th{font-family:"Noto Sans Thai",var(--dsans);font-size:10px;font-weight:700;opacity:.85;}
 
 /* ── 내용 머리 줄 · 닫기 · 날짜 표시 ─────────────────────── */
-#ddRole .v35-subrow{display:flex;align-items:center;gap:6px;padding:0 2px;min-height:24px;}
+#ddRole .v35-subrow{display:flex;align-items:center;gap:6px;padding:0 2px;min-height:40px;}
 #ddRole .v35-subrow .big{font-size:14.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 #ddRole .v35-subrow .big b{color:var(--teal-d);}
 #ddRole .v35-subrow .rt{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:4px;}
-#ddRole .v35-xbtn{flex:0 0 auto;margin-left:auto;height:24px;padding:0 9px;border-radius:999px;cursor:pointer;
-  border:1px solid var(--line);background:rgba(255,253,249,.7);color:var(--sub);
-  font-family:var(--dsans);font-size:10.5px;font-weight:900;white-space:nowrap;}
+/* v36 — ✕ 닫기 → ☰ 메뉴: 폰에서 한눈에 띄게 크고 진한 딥그린 버튼 (터치 영역 40px) */
+#ddRole .v35-xbtn{flex:0 0 auto;margin-left:auto;min-height:40px;height:40px;padding:0 14px;border-radius:12px;cursor:pointer;
+  border:1px solid #0b5b52;background:#0b5b52;color:#fff;
+  font-family:var(--dsans);font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  box-shadow:0 8px 16px -10px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.16);}
+#ddRole .v35-xbtn:active{transform:translateY(1px);}
 #ddRole .v35-subrow .rt .v35-xbtn{margin-left:0;}
 #ddRole .v35-dpill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
   background:rgba(255,253,249,.7);color:var(--sub);border:1px solid var(--line);font-size:10px;font-weight:900;white-space:nowrap;}
