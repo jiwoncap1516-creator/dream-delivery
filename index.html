@@ -3,7 +3,7 @@
 <!-- 2026-12-13 22:4x: 📄 CJ 송장 탭 개편 — 상단 🌙 오늘 송장 마감 저장 → 날짜별 보관함(fbcs_daylog_*),
      🧹 새 작업 시작(2단계 확인) 옆 ↩️ 복구, 오늘 (진행중)·오늘 마감 ✓·지난 날짜 칩으로 그날 송장 보기,
      📂 날짜·기간 검색 + 상세 ▾ + 이 날 복구. 예전 💾 저장 내역(fbcs_cj_archives)과 고객 22건은 그대로. -->
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-app-version="v35">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -729,7 +729,7 @@
   .shot-tag.k-cs{background:rgba(154,98,8,.9);}
   .btn.danger{background:var(--red);border-color:var(--red);color:#fff;}
 </style>
-<meta name="app-version" content="v34" />
+<meta name="app-version" content="v35" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#0d6b60" />
 <meta name="description" content="드림스튜디오빈티지 페북 주문·CS·택배 보드 — 사장 확인 · 직원 등록 · CJ 송장 엑셀 · 날짜별 보관함 · 여러 기기 실시간 공유" />
@@ -3567,6 +3567,292 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .d-axis .ax-s{font-size:10px;}
   #ddRole .v34b{font-size:13.5px;height:43px;}
   #ddRole .csimp-b{font-size:14px;height:44px;}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v35 (2026-12-24 · 지원님 승인 시안 work/dd_v35_mockup 01~05)
+   날짜별 초단순 · 3축 크게 + 보조 작은 버튼 · ② 사장주소확인 카드 ·
+   ③ CS 4종 · ④ 킵 검색 · 🚚 발송요청 · ⑤ 직원 허브
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole [hidden]{display:none !important;}
+#ddRole .d-wrap{padding:10px 12px 28px;gap:6px;}
+
+/* ── 머리 · 언어 · 설정 ───────────────────────────────── */
+#ddRole .v35-hd{display:flex;align-items:center;gap:9px;padding:0 1px;height:40px;}
+#ddRole .v35-hd .d-logo{width:38px;height:38px;border-radius:13px;font-size:19px;}
+#ddRole .v35-hd .d-hd-t h1{font-size:21px;line-height:1;letter-spacing:-.2px;}
+#ddRole .v35-hd .d-hd-s{margin-top:4px;gap:5px;font-size:11px;font-weight:800;}
+#ddRole .v35-hd .d-role{padding:1px 6px;font-size:10px;font-weight:900;}
+#ddRole .v35-hd .d-hd-r{gap:5px;}
+#ddRole .v35-hd .d-seg{padding:2px;gap:1px;}
+#ddRole .v35-hd .d-seg b{font-size:9.5px;font-weight:800;padding:4px 6px;}
+#ddRole .v35-hd .d-gear{width:30px;height:30px;font-size:14px;}
+
+/* ── 📅 달력 날짜 바: [📅 달력 2026/12/24 (목) ▾] [어제] [오늘] ── */
+#ddRole .v35-datebar{gap:6px;padding:5px;height:50px;border-radius:14px;}
+#ddRole .v35-datecur{min-height:40px;height:40px;padding:0 10px;gap:5px;border-radius:11px;
+  font-size:13.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;}
+#ddRole .v35-datecur .cal{font-size:13px;flex:0 0 auto;}
+#ddRole .v35-datecur .dl{flex:0 0 auto;font-size:10.5px;font-weight:900;padding:1px 5px;border-radius:6px;
+  background:rgba(12,106,95,.14);color:var(--teal-d);}
+#ddRole .v35-datecur #dDateLbl{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-datecur .car{margin-left:auto;flex:0 0 auto;font-size:10px;opacity:.8;}
+#ddRole .v35-datebar .dd-dateq{min-height:40px;height:40px;padding:0 12px;border-radius:11px;font-size:12.5px;font-weight:900;}
+
+/* ── ① ② ③ 3축 (크게, 64px) ─────────────────────────── */
+#ddRole .v35-axes{gap:6px;}
+#ddRole .v35-axes .d-axis{height:64px;padding:0 8px;border-radius:16px;border:1px solid var(--line);
+  justify-content:center;gap:3px;background:var(--card);box-shadow:var(--dshadow);}
+#ddRole .v35-axes .d-axis .ax-t{gap:4px;font-size:14px;font-weight:900;letter-spacing:-.45px;white-space:nowrap;}
+#ddRole .v35-axes .d-axis .ax-n{width:19px;height:19px;font-size:10.5px;}
+#ddRole .v35-axes .d-axis .ax-s{gap:3px;font-size:10px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .v35-axes .d-axis .ax-dot{width:6px;height:6px;}
+#ddRole .v35-axes .d-axis.on{background:linear-gradient(158deg,#13796C 0%,var(--teal-d) 100%);border-color:transparent;
+  box-shadow:0 14px 26px -16px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.2);}
+
+/* ── 보조 작은 버튼 줄 (킵 · 발송요청 · 보관함 · AI) ───────── */
+#ddRole .v35-aux{display:flex;gap:6px;}
+#ddRole .auxb{flex:1 1 0;min-width:0;height:27px;padding:0 4px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,253,249,.66);color:var(--sub);
+  font-family:var(--dsans);font-size:10.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;}
+#ddRole .auxb.on{background:var(--teal-soft);border-color:var(--teal-line);color:var(--teal-d);}
+#ddRole .auxb .th{font-family:"Noto Sans Thai",var(--dsans);font-size:10px;font-weight:700;opacity:.85;}
+
+/* ── 내용 머리 줄 · 닫기 · 날짜 표시 ─────────────────────── */
+#ddRole .v35-subrow{display:flex;align-items:center;gap:6px;padding:0 2px;min-height:24px;}
+#ddRole .v35-subrow .big{font-size:14.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-subrow .big b{color:var(--teal-d);}
+#ddRole .v35-subrow .rt{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:4px;}
+#ddRole .v35-xbtn{flex:0 0 auto;margin-left:auto;height:24px;padding:0 9px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,253,249,.7);color:var(--sub);
+  font-family:var(--dsans);font-size:10.5px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-subrow .rt .v35-xbtn{margin-left:0;}
+#ddRole .v35-dpill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
+  background:rgba(255,253,249,.7);color:var(--sub);border:1px solid var(--line);font-size:10px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-roll{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  background:var(--teal-soft);border:1px solid var(--teal-line);color:var(--teal-d);font-size:10.5px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-msg{padding:16px 12px;border-radius:14px;background:rgba(255,253,249,.7);border:1px dashed var(--line);
+  text-align:center;font-size:12.5px;font-weight:800;color:var(--sub);line-height:1.4;}
+#ddRole .v35-retry{appearance:none;cursor:pointer;margin-left:6px;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);font-size:14px;}
+#ddRole .v35-packempty{padding:18px 12px;border-radius:14px;background:rgba(255,253,249,.6);border:1px dashed var(--line);
+  text-align:center;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px;line-height:1.4;}
+#ddRole .v35-hintline{padding:14px 4px;font-size:12px;font-weight:800;color:var(--sub);line-height:1.45;letter-spacing:-.2px;}
+
+/* ── ① 택배포장 — 그 날짜 고객 분류표만 ─────────────────── */
+#ddRole .v35-packsum{display:flex;align-items:center;gap:6px;padding:0 2px;min-height:26px;}
+#ddRole .v35-packsum .big{font-size:14.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-packsum .big b{color:var(--teal-d);font-weight:900;}
+#ddRole .v35-packsum .big .won{color:var(--green);}
+#ddRole .v35-packlist{display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-pcard{background:var(--card);border:1px solid #E2D7C1;border-radius:16px;box-shadow:var(--dshadow);
+  padding:9px 10px;display:flex;flex-direction:column;gap:5px;}
+#ddRole .pc-head{display:flex;align-items:center;gap:7px;min-width:0;}
+#ddRole .pchk{flex:0 0 auto;width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #D6C8AE;background:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;cursor:pointer;font-family:var(--dsans);}
+#ddRole .pchk.on{background:var(--teal);border-color:var(--teal);}
+#ddRole .pchk.off{cursor:default;opacity:.6;}
+#ddRole .pc-name{margin:0;font-size:19px;line-height:1.12;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .pc-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .pc-amt{margin-left:auto;flex:0 0 auto;font-size:19px;line-height:1.1;font-weight:900;letter-spacing:-.35px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .pc-amt small{font-size:12px;font-weight:900;margin-left:1px;}
+#ddRole .pc-badges{display:flex;align-items:center;gap:5px;min-width:0;padding-left:29px;}
+#ddRole .pc-cnt{flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;
+  background:var(--green);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;}
+#ddRole .pc-src{min-width:0;padding:0 8px;height:23px;display:inline-flex;align-items:center;gap:3px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-d);font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;}
+#ddRole .pc-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#ddRole .pc-src.th span{font-family:"Noto Sans Thai",var(--dsans);font-weight:700;}
+#ddRole .pc-src b{font-weight:900;flex:0 0 auto;}
+#ddRole .pc-state{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:999px;
+  background:#FCEFD5;border:1px solid #E8C98A;color:#7C4F06;font-size:10.5px;font-weight:900;white-space:nowrap;}
+#ddRole .pc-state.ok{background:var(--green-soft);border-color:#BFE0CB;color:var(--green);}
+#ddRole .pc-items{display:flex;flex-direction:column;gap:4px;padding-left:29px;}
+#ddRole .pc-item{display:flex;align-items:center;gap:7px;min-width:0;background:var(--sunken);border-radius:10px;padding:4px 7px;min-height:30px;}
+#ddRole .pc-no{flex:0 0 auto;display:inline-grid;place-items:center;min-width:36px;height:22px;padding:0 6px;border-radius:7px;
+  background:#2A2115;color:#FFF8E9;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;}
+#ddRole .pc-price{flex:0 0 auto;font-size:14.5px;font-weight:900;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .pc-fee{margin-left:auto;min-width:0;font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .pc-fee b{color:var(--ink);font-weight:800;}
+
+/* ── ② 사장주소확인 — 카드 (원본 사진 | AI 분석) + 확인·수정·삭제 ── */
+#ddRole .v35-ocrds{display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-ocard{background:var(--card);border:1px solid #E2D7C1;border-radius:18px;box-shadow:var(--dshadow);
+  padding:11px;display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-ocard .oc-head{display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .v35-ocard .oc-name{margin:0;font-size:20px;line-height:1.1;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .v35-ocard .oc-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-ocard .thpill{flex:0 1 auto;min-width:0;padding:2px 7px;border-radius:999px;background:var(--teal-soft);color:var(--teal-d);
+  font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-ocard .thpill.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-ocard .oc-time{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--sub);font-variant-numeric:tabular-nums;}
+#ddRole .v35-ocard .oc-meta{margin-top:-3px;font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.1px;}
+#ddRole .v35-ocard .oc-addr{font-size:14.5px;line-height:1.3;font-weight:900;letter-spacing:-.3px;overflow-wrap:anywhere;word-break:keep-all;}
+#ddRole .v35-ocar .v35-ocbd .d-badges,
+#ddRole .v35-ocbd .d-badges{display:flex;flex-wrap:wrap;gap:5px;padding:0;}
+#ddRole .v35-ocbd .d-badge{font-size:9.5px;padding:2px 7px 3px;}
+#ddRole .v35-media{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch;}
+#ddRole .v35-media .mcol{border-radius:13px;padding:7px 7px 8px;display:flex;flex-direction:column;gap:5px;min-width:0;}
+#ddRole .v35-media .mcol.src{background:var(--sunken);border:1px solid #E5D9C2;}
+#ddRole .v35-media .mcol.ai{background:#E9F3EF;border:1px solid var(--teal-line);}
+#ddRole .v35-media .mh{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .v35-media .mh .st{margin-left:auto;font-size:9.5px;font-weight:900;color:var(--green);}
+#ddRole .v35-media .mh .st.t{color:var(--teal-d);}
+#ddRole .v35-media .photo{display:block;width:100%;height:86px;object-fit:cover;object-position:50% 42%;border-radius:8px;border:1px solid #D9CBB0;background:#fff;cursor:zoom-in;}
+#ddRole .v35-media .nophoto{display:grid;place-items:center;width:100%;height:86px;border-radius:8px;border:1px dashed #CDBE9F;
+  background:rgba(255,255,255,.55);color:var(--sub);font-size:11px;font-weight:800;text-align:center;}
+#ddRole .v35-media .srcname{font-size:10.8px;line-height:1.25;font-weight:900;overflow-wrap:anywhere;}
+#ddRole .v35-media .srcname small{display:block;font-size:10px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;}
+#ddRole .v35-media .arow{display:grid;grid-template-columns:31px minmax(0,1fr);gap:3px;font-size:10.6px;line-height:1.28;align-items:start;}
+#ddRole .v35-media .arow b{font-weight:800;color:var(--sub);font-size:10px;padding-top:1px;white-space:nowrap;}
+#ddRole .v35-media .arow span{font-weight:800;overflow-wrap:anywhere;word-break:keep-all;}
+#ddRole .v35-media .arow .chips{display:flex;flex-wrap:wrap;gap:3px;}
+#ddRole .v35-media .bg{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border-radius:999px;
+  font-size:10.5px;font-weight:900;white-space:nowrap;border:1px solid transparent;letter-spacing:-.1px;}
+#ddRole .v35-media .bg.tiny{height:18px;padding:0 6px;font-size:9.5px;}
+#ddRole .v35-media .bg.amber{background:#FCEFD5;color:#7C4F06;border-color:#E8C98A;}
+#ddRole .v35-media .bg.red{background:var(--red-soft);color:#8E2C1F;border-color:#E9BDB3;}
+#ddRole .v35-media .bg.ok{background:var(--green-soft);color:var(--green);border-color:#BFE0CB;}
+#ddRole .v35-obtns{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:6px;}
+#ddRole .v35-obtns .obtn{appearance:none;cursor:pointer;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-family:var(--dsans);font-size:13.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;border:1.5px solid transparent;padding:0 4px;}
+#ddRole .v35-obtns .obtn.confirm{color:#fff;border-color:#11552f;background:linear-gradient(180deg,#1c7d5a 0%,#156649 100%);box-shadow:0 8px 16px -12px rgba(17,85,47,.9);}
+#ddRole .v35-obtns .obtn.edit{border-color:#E0D3BC;background:#EFE7D8;color:#3E3628;}
+#ddRole .v35-obtns .obtn.del{border-color:#EFC9C1;background:#FBEDEA;color:#8E2C1F;}
+#ddRole .v35-obtns .obtn.del.arm{border-color:var(--red);background:var(--red);color:#fff;font-size:11.5px;white-space:normal;line-height:1.15;}
+#ddRole .v35-ocard .d-ed{margin-top:2px;}
+
+/* ── ③ CS 확인 — 중요 CS 4종 필터 + 카드 ─────────────────── */
+#ddRole .fchips{display:flex;flex-direction:column;gap:5px;padding:0 1px;}
+#ddRole .frow{display:grid;gap:5px;}
+#ddRole .frow.r3{grid-template-columns:1.1fr 1fr 1fr;}
+#ddRole .frow.r2{grid-template-columns:1fr 1fr;}
+#ddRole .fchip{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);font-family:var(--dsans);font-size:12px;font-weight:900;letter-spacing:-.25px;white-space:nowrap;}
+#ddRole .fchip b{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;}
+#ddRole .fchip.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 12px -8px rgba(13,107,96,.9);}
+#ddRole .fchip.on b{color:#fff;}
+#ddRole .fchip.zero{color:var(--sub);opacity:.78;}
+#ddRole .fchip .sw{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+#ddRole .fchip .sw.wrong{background:#B13A2A;}
+#ddRole .fchip .sw.refund{background:#9A6208;}
+#ddRole .fchip .sw.late{background:var(--teal);}
+#ddRole .fchip .sw.change{background:var(--green);}
+#ddRole .v35-cslist{display:flex;flex-direction:column;gap:7px;margin-top:1px;}
+#ddRole .v35-csempty{padding:18px 12px;border-radius:14px;background:rgba(255,253,249,.6);border:1px dashed var(--line);
+  text-align:center;font-size:12.5px;font-weight:800;color:var(--sub);}
+#ddRole .v35-cscard{background:var(--card);border:1px solid #E2D7C1;border-radius:17px;box-shadow:var(--dshadow);padding:10px 11px;display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-cscard .cs-head{display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .v35-cscard .cstype{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 9px;border-radius:999px;
+  font-size:11px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;border:1px solid transparent;}
+#ddRole .v35-cscard .cstype.wrong{background:#FBEAE4;color:#8E2C1F;border-color:#E9BDB3;}
+#ddRole .v35-cscard .cstype.refund{background:#FCEFD5;color:#7C4F06;border-color:#E8C98A;}
+#ddRole .v35-cscard .cstype.late{background:var(--teal-soft);color:var(--teal-d);border-color:var(--teal-line);}
+#ddRole .v35-cscard .cstype.change{background:var(--green-soft);color:var(--green);border-color:#BFE0CB;}
+#ddRole .v35-cscard .cs-name{margin:0;font-size:17.5px;line-height:1.15;font-weight:900;letter-spacing:-.3px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .v35-cscard .cs-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-cscard .cs-time{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:900;color:var(--sub);font-variant-numeric:tabular-nums;}
+#ddRole .v35-cscard .cs-meta{margin-top:-2px;font-size:11px;font-weight:800;color:var(--sub);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-cscard .cs-msg{border-radius:11px;padding:7px 9px;display:flex;flex-direction:column;gap:2px;
+  background:var(--sunken);border:1px solid #E5D9C2;}
+#ddRole .v35-cscard .cs-msg.wrong{background:#FCEEEA;border-color:#F0CDC5;}
+#ddRole .v35-cscard .cs-msg.refund{background:#FDF3DF;border-color:#EED6A8;}
+#ddRole .v35-cscard .cs-msg.late{background:#EAF4F2;border-color:#C4DED8;}
+#ddRole .v35-cscard .cs-msg.change{background:#ECF5EF;border-color:#C7E1D1;}
+#ddRole .v35-cscard .cs-msg b{font-size:13px;font-weight:900;letter-spacing:-.25px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .v35-cscard .cs-msg small{font-family:"Noto Sans Thai",var(--dsans);font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.4;overflow-wrap:anywhere;}
+#ddRole .v35-cscard .cs-act{display:flex;gap:6px;}
+#ddRole .v35-cscard .cs-done{flex:1 1 auto;height:40px;border-radius:12px;border:1.5px solid #11552f;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#1c7d5a 0%,#156649 100%);box-shadow:0 8px 16px -12px rgba(17,85,47,.9);
+  font-family:var(--dsans);font-size:13.5px;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
+#ddRole .v35-cscard .cs-reply{flex:0 0 auto;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--sub);font-family:var(--dsans);font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;}
+#ddRole .v35-csnote{margin-top:3px;padding:9px 11px;border-radius:14px;background:var(--teal-soft);border:1px solid var(--teal-line);display:flex;flex-direction:column;gap:3px;}
+#ddRole .v35-csnote .n1{font-size:12px;font-weight:900;letter-spacing:-.25px;color:var(--teal-d);line-height:1.35;}
+#ddRole .v35-csnote .n2{font-size:10.5px;font-weight:800;letter-spacing:-.15px;color:var(--sub);line-height:1.35;}
+
+/* ── ④ 킵 검색 · 🚚 발송요청 (검색창 1개 + 결과 카드) ───────── */
+#ddRole .v35-search{display:flex;align-items:center;gap:7px;height:46px;padding:0 13px;border-radius:14px;
+  background:var(--card);border:1.5px solid var(--teal-line);box-shadow:var(--dshadow);}
+#ddRole .v35-search .ico{font-size:15px;flex:0 0 auto;}
+#ddRole .v35-search input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;height:40px;
+  font-family:var(--dsans);font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+#ddRole .v35-search input::placeholder{color:var(--sub);font-weight:800;opacity:1;}
+#ddRole .v35-search input::-webkit-search-cancel-button{display:none;}
+#ddRole .v35-search .clear{margin-left:auto;flex:0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--sunken);
+  color:var(--sub);display:grid;place-items:center;font-size:10px;font-weight:900;cursor:pointer;}
+#ddRole .v35-search input:placeholder-shown + .clear{display:none;}
+#ddRole .rescap{display:flex;align-items:center;gap:5px;padding:2px 2px 0;font-size:11.5px;font-weight:900;color:var(--sub);letter-spacing:-.2px;}
+#ddRole .rescap .rt{margin-left:auto;font-weight:800;color:var(--sub);}
+#ddRole .v35-kcard{background:var(--card);border:1px solid #E2D7C1;border-radius:18px;box-shadow:var(--dshadow);padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:2px;}
+#ddRole .v35-kcard .khead{display:flex;align-items:center;gap:8px;min-width:0;}
+#ddRole .v35-kcard .kava{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal-soft);border:1px solid var(--teal-line);font-size:16px;font-weight:700;color:var(--teal-d);}
+#ddRole .v35-kcard .kava.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-kcard .kwho{min-width:0;flex:1 1 auto;}
+#ddRole .v35-kcard .kname{margin:0;font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.3px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .v35-kcard .kname.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-kcard .ksub{margin-top:2px;font-size:10.5px;font-weight:800;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-kcard .kcnt{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  background:var(--green);color:#fff;font-size:12px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-kcard .kdiv{border:0;border-top:1px dashed #D6C8AE;margin:1px 0;width:100%;}
+#ddRole .v35-kcard .khist{display:flex;flex-direction:column;gap:7px;}
+#ddRole .v35-kcard .krow{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 8px;border-radius:11px;background:var(--sunken);}
+#ddRole .v35-kcard .kdate{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line);color:var(--teal-d);font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .v35-kcard .kitem{flex:1 1 auto;min-width:0;text-align:right;font-size:14px;font-weight:900;letter-spacing:-.25px;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.3;}
+#ddRole .v35-kcard .kitem i{font-style:normal;color:#D6C8AE;margin:0 1px;}
+#ddRole .v35-kcard .kitem small{font-size:11px;font-weight:900;color:var(--sub);margin-left:2px;}
+#ddRole .v35-payrow{display:flex;align-items:center;gap:6px;}
+#ddRole .v35-pay{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:900;white-space:nowrap;border:1px solid transparent;}
+#ddRole .v35-pay.ok{background:var(--green-soft);border-color:#BFE0CB;color:var(--green);}
+#ddRole .v35-pay.need{background:#FCEFD5;border-color:#E8C98A;color:#7C4F06;}
+#ddRole .v35-payrow .v35-dpill{margin-left:auto;}
+#ddRole .v35-kfoot{text-align:center;display:flex;flex-direction:column;gap:3px;padding:14px 0 4px;}
+#ddRole .v35-kfoot .f1{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:-.2px;}
+#ddRole .v35-kfoot .f2{font-size:10px;font-weight:800;color:var(--sub);opacity:.85;letter-spacing:-.15px;}
+
+/* ── ⑤ 직원 허브 — 큰 버튼 3개(122px) + 보조 3개 + 그날 요약 ── */
+#ddRole .v35-bigs{display:flex;flex-direction:column;gap:8px;}
+#ddRole .v35-bigs .big{appearance:none;cursor:pointer;width:100%;text-align:left;display:flex;align-items:center;gap:11px;
+  padding:0 13px;min-height:122px;border-radius:20px;border:1px solid #E2D7C1;background:var(--card);box-shadow:var(--dshadow);
+  font-family:var(--dsans);color:var(--ink);}
+#ddRole .v35-bigs .big:active{transform:translateY(1px);}
+#ddRole .v35-bigs .bnum{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal-d);font-size:19px;font-weight:900;font-style:normal;}
+#ddRole .v35-bigs .bmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;}
+#ddRole .v35-bigs .bt{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1.12;white-space:nowrap;display:flex;align-items:center;gap:5px;}
+#ddRole .v35-bigs .bs{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.15px;white-space:nowrap;display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-bigs .bcnt{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-d);border:1px solid var(--teal-line);font-size:14.5px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .v35-bigs .bcnt.hot{background:#FBEAE4;color:#8E2C1F;border-color:#E9BDB3;}
+#ddRole .v35-bigs .bcnt .rd{width:7px;height:7px;border-radius:50%;background:#D1432D;flex:0 0 auto;}
+#ddRole .v35-bigs .chev{flex:0 0 auto;margin-left:2px;font-size:17px;font-weight:900;color:#D6C8AE;}
+#ddRole .v35-today{margin-top:2px;padding:10px 12px;border-radius:15px;background:rgba(255,253,249,.72);border:1px dashed #D6C8AE;
+  display:flex;flex-direction:column;gap:3px;}
+#ddRole .v35-today .th1{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:-.2px;}
+#ddRole .v35-today .th2{font-size:13.5px;font-weight:900;letter-spacing:-.3px;line-height:1.35;word-break:keep-all;}
+#ddRole .v35-today .th2 b{color:var(--teal-d);}
+#ddRole .v35-today .th2 .won{color:var(--green);}
+
+/* ── 아래 바 (v35): 오른쪽 버튼을 밝은 카드로 (시안과 같이) ── */
+#ddRole .d-bar .second{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+
+@media (max-width:360px){
+  #ddRole .v35-axes .d-axis{padding:0 6px;}
+  #ddRole .v35-axes .d-axis .ax-t{font-size:12px;letter-spacing:-.5px;}
+  #ddRole .v35-axes .d-axis .ax-s{font-size:9.5px;}
+  #ddRole .v35-datecur{font-size:12px;padding:0 7px;}
+  #ddRole .pc-name,#ddRole .pc-amt{font-size:17px;}
+  #ddRole .v35-ocard .oc-name{font-size:18px;}
+  #ddRole .v35-obtns .obtn{font-size:12px;height:40px;}
+  #ddRole .v35-bigs .big{min-height:104px;}
+  #ddRole .v35-bigs .bt{font-size:19px;}
+  #ddRole .v35-bigs .bs{font-size:11px;}
+  #ddRole .v35-cscard .cs-done{font-size:12px;}
+  #ddRole .v35-kcard .kname{font-size:17px;}
 }
 
 </style>
@@ -11415,7 +11701,7 @@ body.dd-sheet-on{overflow:hidden;}
   /* ── 글자 (한국어 · ไทย · English) ─────────────────────────── */
   var D = {
     ko: {
-      role_staff: '직원용', role_owner: '사장님', today: '오늘',
+      role_staff: '직원', role_owner: '사장님', today: '오늘',
       b_cs: 'CS 확인', b_keep: '킵 요청', b_ship: '발송 요청',
       l_cs: '💬 CS 확인', l_keep: '📦 킵 요청 고객', l_ship: '🚚 발송 요청 고객',
       people: '명', tap_hint: '카드를 누르면 전체 내용',
@@ -11683,7 +11969,41 @@ body.dd-sheet-on{overflow:hidden;}
       dd_past_badge: '📦 {d} 보관', dd_boxes: '📦 {n}박스', dd_past_t: '📦 {d} 보관 주소',
       dd_past_empty: '{d}에는 보관된 주소가 없어요',
       a4_st_arch: '📦 보관', a4_none: '—',
-      a4_sum_past: '고객 {n}명 · 상품 {m}건 · 합계 {w}원 · 📦 {d} 보관본'
+      a4_sum_past: '고객 {n}명 · 상품 {m}건 · 합계 {w}원 · 📦 {d} 보관본',
+      /* ── v35 (2026-12-24): 날짜별 초단순 · 3축 + 보조 버튼 · 킵 검색 · 발송요청 · 직원 허브 ── */
+      v35_cal: '달력',
+      v35_aux_keep: '🔖 킵', v35_aux_ship: '🚚 발송요청', v35_aux_arch: '📁 보관함', v35_aux_ai: '🤖 AI',
+      v35_th_keep: 'ฝากเก็บ', v35_th_ship: 'ขอส่ง', v35_th_arch: 'คลัง',
+      v35_close: '✕ 닫기',
+      v35_search_ph: '페북 · 틱톡 아이디 검색',
+      v35_res: '검색 결과', v35_ppl: '{n}명', v35_times: '총 {n}회',
+      v35_keep_head: '🔖 킵 검색',
+      v35_keep_hint: '페북 · 틱톡 아이디를 넣으면 최근 1달 구매 이력이 보여요',
+      v35_keep_foot1: '최근 1달(30일) 이력만 보관 · 자동 삭제',
+      v35_keep_foot2: '킵은 여기서 찾을 때만 보여요 · 메인 화면엔 안 떠요',
+      v35_none_res: '검색 결과가 없어요',
+      v35_loading: '불러오는 중…', v35_ld_err: '불러오지 못했어요 — 연결을 확인해 주세요',
+      v35_ship_head: '🚚 발송요청',
+      v35_ship_empty: '{d} · 발송요청 없음',
+      v35_ship_note: '주소는 여기 안 보여요 · 구매정보만',
+      v35_pack_empty: '{d} · 판매 없음 · 포장 0명',
+      v35_sum: '포장 <b>{n}명</b> · 상품 <b>{m}개</b> · <span class="won">총 <b>{w}원</b></span>',
+      v35_cs_wrong: '오배송', v35_cs_refund: '환불', v35_cs_late: '배송 연착', v35_cs_change: '교환',
+      v35_cs_imp: '중요 CS <b>{n}건</b>', v35_rollover: '이월 0',
+      v35_cs_note1: '🌅 놓친 중요 CS는 아침 8시 보고에서 따로 알려드려요',
+      v35_cs_note2: '일반 CS · 지난 건은 화면에 안 띄우고 보관함에만 저장돼요',
+      v35_cs_empty: '중요 CS가 없어요',
+      v35_cs_msg: '💬 메시지',
+      v35_reg_none: '{d} · 등록 없음',
+      v35_ord_no: '주문 #{n}',
+      v35_hub_pack: '📦 아침포장', v35_hub_cs: '💬 CS', v35_hub_input: '✍️ 택배입력',
+      v35_hub_pack_s: 'แพ็คเช้า · วันนี้ {n} คน', v35_hub_cs_s: 'ตรวจ CS · วันนี้ {n} รายการ', v35_hub_input_s: 'กรอกพัสดุ · วันนี้',
+      v35_hub_today: '오늘 {d} · 이 날짜 것만',
+      v35_hub_n: '{n}명', v35_hub_cs_n: '{n}건',
+      v35_ph_name: '이름', v35_ph_tel: '전화', v35_ph_addr: '주소', v35_ph_pay: '입금', v35_ph_req: '요청',
+      v35_src_photo: '사진', v35_ai_done: '완료', v35_ai_wait: '—',
+      v35_nophoto: '주소 사진 없음',
+      v35_pack_chk_aria: '포장완료 표시'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -11950,7 +12270,41 @@ body.dd-sheet-on{overflow:hidden;}
       dd_past_badge: '📦 เก็บไว้ {d}', dd_boxes: '📦 {n} กล่อง', dd_past_t: '📦 ที่อยู่ที่เก็บไว้ {d}',
       dd_past_empty: 'วันที่ {d} ไม่มีที่อยู่ที่เก็บไว้',
       a4_st_arch: '📦 เก็บไว้', a4_none: '—',
-      a4_sum_past: 'ลูกค้า {n} คน · สินค้า {m} รายการ · รวม {w} วอน · 📦 สำเนา {d}'
+      a4_sum_past: 'ลูกค้า {n} คน · สินค้า {m} รายการ · รวม {w} วอน · 📦 สำเนา {d}',
+      /* ── v35 ── */
+      v35_cal: 'ปฏิทิน',
+      v35_aux_keep: '🔖 ฝากเก็บ', v35_aux_ship: '🚚 ขอส่ง', v35_aux_arch: '📁 คลัง', v35_aux_ai: '🤖 AI',
+      v35_th_keep: 'ฝากเก็บ', v35_th_ship: 'ขอส่ง', v35_th_arch: 'คลัง',
+      v35_close: '✕ ปิด',
+      v35_search_ph: 'ค้นหาไอดี Facebook · TikTok',
+      v35_res: 'ผลการค้นหา', v35_ppl: '{n} คน', v35_times: 'รวม {n} ครั้ง',
+      v35_keep_head: '🔖 ค้นหาฝากเก็บ',
+      v35_keep_hint: 'ใส่ไอดี Facebook · TikTok เพื่อดูประวัติการซื้อ 1 เดือนล่าสุด',
+      v35_keep_foot1: 'เก็บเฉพาะประวัติ 30 วันล่าสุด · ลบอัตโนมัติ',
+      v35_keep_foot2: 'ฝากเก็บแสดงที่นี่ที่เดียว · ไม่ขึ้นหน้าหลัก',
+      v35_none_res: 'ไม่พบผลการค้นหา',
+      v35_loading: 'กำลังโหลด…', v35_ld_err: 'โหลดไม่สำเร็จ — ตรวจการเชื่อมต่อ',
+      v35_ship_head: '🚚 ขอส่ง',
+      v35_ship_empty: '{d} · ไม่มีคำขอส่ง',
+      v35_ship_note: 'ไม่แสดงที่อยู่ที่นี่ · แสดงเฉพาะข้อมูลซื้อ',
+      v35_pack_empty: '{d} · ไม่มียอดขาย · แพ็ค 0 คน',
+      v35_sum: 'แพ็ค <b>{n} คน</b> · สินค้า <b>{m} ชิ้น</b> · <span class="won">รวม <b>{w} วอน</b></span>',
+      v35_cs_wrong: 'ส่งผิด', v35_cs_refund: 'คืนเงิน', v35_cs_late: 'ส่งล่าช้า', v35_cs_change: 'เปลี่ยนสินค้า',
+      v35_cs_imp: 'CS สำคัญ <b>{n}</b>', v35_rollover: 'ยกมา 0',
+      v35_cs_note1: '🌅 CS สำคัญที่พลาดไป จะแจ้งในรายงานเช้า 8 โมง',
+      v35_cs_note2: 'CS ทั่วไป · วันที่ผ่านมา ไม่แสดงในหน้าจอ · เก็บในคลังเท่านั้น',
+      v35_cs_empty: 'ไม่มี CS สำคัญ',
+      v35_cs_msg: '💬 ข้อความ',
+      v35_reg_none: '{d} · ไม่มีรายการลงทะเบียน',
+      v35_ord_no: 'ออเดอร์ #{n}',
+      v35_hub_pack: '📦 แพ็คเช้า', v35_hub_cs: '💬 CS', v35_hub_input: '✍️ กรอกพัสดุ',
+      v35_hub_pack_s: 'แพ็คเช้า · วันนี้ {n} คน', v35_hub_cs_s: 'ตรวจ CS · วันนี้ {n} รายการ', v35_hub_input_s: 'กรอกพัสดุ · วันนี้',
+      v35_hub_today: 'วันนี้ {d} · เฉพาะวันนี้',
+      v35_hub_n: '{n} คน', v35_hub_cs_n: '{n} รายการ',
+      v35_ph_name: 'ชื่อ', v35_ph_tel: 'เบอร์', v35_ph_addr: 'ที่อยู่', v35_ph_pay: 'โอน', v35_ph_req: 'คำขอ',
+      v35_src_photo: 'รูป', v35_ai_done: 'สำเร็จ', v35_ai_wait: '—',
+      v35_nophoto: 'ไม่มีรูปที่อยู่',
+      v35_pack_chk_aria: 'ทำเครื่องหมายแพ็คแล้ว'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -12217,7 +12571,41 @@ body.dd-sheet-on{overflow:hidden;}
       dd_past_badge: '📦 Archived {d}', dd_boxes: '📦 {n} boxes', dd_past_t: '📦 Archived addresses {d}',
       dd_past_empty: 'No archived addresses for {d}',
       a4_st_arch: '📦 Archived', a4_none: '—',
-      a4_sum_past: 'Customers {n} · Items {m} · Total {w} KRW · 📦 {d} archive'
+      a4_sum_past: 'Customers {n} · Items {m} · Total {w} KRW · 📦 {d} archive',
+      /* ── v35 ── */
+      v35_cal: 'Calendar',
+      v35_aux_keep: '🔖 Keep', v35_aux_ship: '🚚 Ship request', v35_aux_arch: '📁 Archive', v35_aux_ai: '🤖 AI',
+      v35_th_keep: 'ฝากเก็บ', v35_th_ship: 'ขอส่ง', v35_th_arch: 'คลัง',
+      v35_close: '✕ Close',
+      v35_search_ph: 'Search FB · TikTok ID',
+      v35_res: 'Results', v35_ppl: '{n}', v35_times: '{n} purchases',
+      v35_keep_head: '🔖 Keep search',
+      v35_keep_hint: 'Type a FB · TikTok ID to see the last month of purchases',
+      v35_keep_foot1: 'Only the last 30 days kept · auto-removed',
+      v35_keep_foot2: 'Keep shows only here · never on the main screen',
+      v35_none_res: 'No results',
+      v35_loading: 'Loading…', v35_ld_err: 'Could not load — check the connection',
+      v35_ship_head: '🚚 Ship requests',
+      v35_ship_empty: '{d} · No ship requests',
+      v35_ship_note: 'Addresses are not shown here · purchase info only',
+      v35_pack_empty: '{d} · No sales · 0 to pack',
+      v35_sum: 'Pack <b>{n}</b> · Items <b>{m}</b> · <span class="won">Total <b>{w} KRW</b></span>',
+      v35_cs_wrong: 'Wrong delivery', v35_cs_refund: 'Refund', v35_cs_late: 'Late delivery', v35_cs_change: 'Exchange',
+      v35_cs_imp: 'Critical CS <b>{n}</b>', v35_rollover: 'Carried over 0',
+      v35_cs_note1: '🌅 Missed critical CS shows in the 8 AM report',
+      v35_cs_note2: 'General CS · past days stay off screen and are kept in archive only',
+      v35_cs_empty: 'No critical CS',
+      v35_cs_msg: '💬 Message',
+      v35_reg_none: '{d} · None registered',
+      v35_ord_no: 'Order #{n}',
+      v35_hub_pack: '📦 Morning pack', v35_hub_cs: '💬 CS', v35_hub_input: '✍️ Parcel input',
+      v35_hub_pack_s: 'แพ็คเช้า · Today {n}', v35_hub_cs_s: 'ตรวจ CS · Today {n}', v35_hub_input_s: 'กรอกพัสดุ · Today',
+      v35_hub_today: 'Today {d} · this date only',
+      v35_hub_n: '{n}', v35_hub_cs_n: '{n}',
+      v35_ph_name: 'Name', v35_ph_tel: 'Phone', v35_ph_addr: 'Address', v35_ph_pay: 'Paid', v35_ph_req: 'Request',
+      v35_src_photo: 'Photo', v35_ai_done: 'Done', v35_ai_wait: '—',
+      v35_nophoto: 'No address photo',
+      v35_pack_chk_aria: 'Mark packed'
     }
   };
   function R(k) {
@@ -12269,6 +12657,15 @@ body.dd-sheet-on{overflow:hidden;}
   var ARGALL = false;            /* 지난 날짜 더 보기 */
   var ARG_SHOWN = 4;             /* 기본은 최근 4일 묶음(오늘 + 3일)만 */
 
+  /* ── v35 (2026-12-24 · 승인 시안 work/dd_v35_mockup) — 날짜별 초단순 · 3축 + 보조 버튼 ──
+     · AUX = 사장 보조 화면: '' | 'keep'(킵 검색) | 'ship'(발송요청)
+     · KSQ/SHQ = 킵 검색 · 발송요청 검색어
+     · KS = 드림 정산 판매(sales)+킵(keep) 문서를 읽어 만든 『최근 30일 구매 이력』(읽기 전용 · 원본 삭제 없음) */
+  var AUX = '';
+  var KSQ = '';
+  var SHQ = '';
+  var KS = { ok: false, loading: false, err: false, at: 0, cust: [], byKey: {}, from: '' };
+
   function drShift(ds, n) {
     var p = String(ds || '').split('-').map(Number);
     var t = new Date(p[0], p[1] - 1, p[2] + n);
@@ -12276,6 +12673,7 @@ body.dd-sheet-on{overflow:hidden;}
   }
   function drVdLabel(ds) { return mmdd(ds) + ' (' + wdName(ds) + ')'; }           /* 12/23 (수) */
   function drVdFull(ds) { return String(ds || '').replace(/-/g, '/') + ' (' + wdName(ds) + ')'; }   /* 2026/12/23 (수) */
+  function drDateCurLbl(ds) { return drVdFull(ds); }        /* v35 — 상단 날짜 바: 2026/12/24 (목) */
   function drHeadSub() {
     return '<span class="d-role' + (ROLE === 'owner' ? ' own' : '') + '">' + R(ROLE === 'owner' ? 'role_owner' : 'role_staff') + '</span>' +
       (VD ? drEsc(drVdLabel(VD)) : (R('today') + ' ' + drToday()));
@@ -12327,22 +12725,36 @@ body.dd-sheet-on{overflow:hidden;}
      · 오배송: rkind 'wrong' 이거나 내용에 오배송·다른 집·분실
      · 오입금: 미입금/false 이거나 내용에 슬립·입금 확인·송금(โอน/สลิป)
      · 해결(done) 된 건은 중요 CS가 아니다 → 익일 정리 대상. */
-  function drCsImpKind(c) {
+  /* ── v35 — 중요 CS = 오배송 · 환불 · 배송 연착 · 교환 (시안 ③ · 지원님 확정) ──
+     · 선택한 날짜 것만 표시(이월 0). 일반 CS · 지난 날짜 건은 화면에 안 띄우고 보관함(데이터)에만 저장(삭제 0건).
+     · 기존 오입금 등 예전 분류 CS 문서는 지우지 않고 그대로 보존(화면에서만 분리). */
+  var V35_CSK = ['wrong', 'refund', 'late', 'change'];
+  function drCsKind35(c) {
     if (!c || c.cs === 'done' || c.doneAt) return '';
     var txt = [c.issue, c.raw, c.note].join(' ');
-    if (c.rkind === 'wrong' || /오배송|ส่งผิด|ผิดบ้าน|ผิดคน|ผิดที่|분실|ไม่ได้รับ/.test(txt)) return 'wrong';
-    var pd = String(c.paid === null || c.paid === undefined ? '' : c.paid);
-    if (c.paid === false || /미입금|unpaid|ยังไม่โอน|입금\s*전|입금\s*미확인/.test(pd) ||
-        /오입금|미입금|슬립|สลิป|입금\s*(확인|오류|전|미확인)|송금|โอนเงิน|โอนแล้ว/i.test(txt)) return 'pay';
+    if (c.rkind === 'wrong' || /오배송|ส่งผิด|ผิดบ้าน|ผิดคน|ผิดที่|ของคนอื่น|ได้เสื้อของคนอื่น|ได้ของคนอื่น/.test(txt)) return 'wrong';
+    if (/환불|คืนเงิน|คืนยอด|ขอยกเลิก|ยกเลิก.*คืน|입금\s*후\s*취소|refund/i.test(txt)) return 'refund';
+    if (c.rkind === 'change' || /교환|เปลี่ยนสินค้า|เปลี่ยนตัว|ขอเปลี่ยน/.test(txt)) return 'change';
+    if (/배송\s*연착|연착|지연|늦어|미도착|아직.{0,6}(안|못)\s*(왔|받)|언제\s*(도착|와|올|มาถึง)|ตามสถานะพัสดุ|สถานะพัสดุ|เช็คของ|운송장\s*조회|조회\s*후\s*답장|ยังไม่ได้รับ|ถึงวันไหน|물건이 언제/.test(txt)) return 'late';
     return '';
   }
-  function drCsImpList() {
-    return csRecords().filter(function (c) { return !!drCsImpKind(c); });
+  function drCsDay35(c) { return drOfDay(c, ['csAt', 'addedAt', 'holdAt']); }
+  function drCsImpList35(day) {
+    day = day || drOwnerDay();
+    return csRecords().filter(function (c) { return !!drCsKind35(c) && drCsDay35(c) === day; });
   }
+  function drCsKindN35(day) {
+    var m = { wrong: 0, refund: 0, late: 0, change: 0, all: 0 };
+    drCsImpList35(day).forEach(function (c) { var k = drCsKind35(c); if (m[k] !== undefined) m[k]++; m.all++; });
+    return m;
+  }
+  /* 예전 이름(다른 코드 호환) — v35 분류로 통일 */
+  function drCsImpKind(c) { return drCsKind35(c); }
+  function drCsImpList() { return drCsImpList35(drOwnerDay()); }
   function drCsGenToday() {
     var t = todayStr();
     return csRecords().filter(function (c) {
-      return !drCsImpKind(c) && c.cs !== 'done' && !c.doneAt && drDayKey(c.csAt || c.addedAt) === t;
+      return !drCsKind35(c) && c.cs !== 'done' && !c.doneAt && drCsDay35(c) === t;
     });
   }
 
@@ -13007,14 +13419,12 @@ body.dd-sheet-on{overflow:hidden;}
     d = String(d || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
     var today = todayStr();
-    /* v34 — 사장(3535)은 그 날짜의 포장 분류표(드림 정산)만 있어도 열 수 있다 (daylog 가 없어도) */
-    if (d !== today && !getDaylog(d) && ROLE !== 'owner') { toast(R('dd_no_rec').replace('{d}', drVdLabel(d))); return; }
+    /* v35 — 날짜별 초단순: 어느 날짜든 고를 수 있다(판매·정산서가 있는 날은 분류표, 없는 날은 ‘판매 없음’ 한 줄) */
     VD = (d === today) ? '' : d;
     CALOPEN = false;
     A4P = false;
     ARGOPEN = {}; ARGALLD = {}; ARGALL = false;
     P30.f = 'all';
-    if (VD && ROLE !== 'owner' && STAB === 'cs') STAB = 'pack';   /* 직원: 지난 날짜 = 보관본만 */
     drRefresh();
     drViewSave();
     if (!silent) toast(R('dd_switched').replace('{d}', drVdLabel(d)));
@@ -13025,7 +13435,7 @@ body.dd-sheet-on{overflow:hidden;}
     var today = todayStr();
     var cur = VD || today;
     var lbl = $('dDateLbl');
-    if (lbl) lbl.textContent = drVdLabel(cur);
+    if (lbl) lbl.textContent = drDateCurLbl(cur);
     var yb = $('dYdayBtn');
     if (yb) yb.classList.toggle('on', cur === drShift(today, -1));
     var tb = $('dTodayBtn');
@@ -13489,7 +13899,8 @@ body.dd-sheet-on{overflow:hidden;}
       'date-today': 1, 'date-yday': 1, ag: 1, agmore: 1, agall: 1,
       'csx-tab': 1, 'csx-prev': 1, 'csx-next': 1, 'csx-zoom-close': 1, 'csx-zoom-prev': 1, 'csx-zoom-next': 1,
       'csx-hold-cancel': 1, 'csx-hold-ok': 1,
-      'oseg': 1, 'ocs-f': 1, 'cs-hold-undo': 1, 'ai-go-date': 1
+      'oseg': 1, 'ocs-f': 1, 'cs-hold-undo': 1, 'ai-go-date': 1,
+      'v35aux': 1, 'v35ai': 1, 'v35ksclear': 1, 'v35shclear': 1, 'staffgo': 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -13702,11 +14113,70 @@ body.dd-sheet-on{overflow:hidden;}
       var v = el.getAttribute('data-view');
       A4P = false;
       OVIEW = (v === 'ai') ? 'ai' : (v === 'pack' ? 'pack' : (v === 'cs' ? 'cs' : 'work'));
+      AUX = '';                         /* v35 — 축을 누르면 보조 화면(킵·발송요청)은 닫힌다 */
       if (OVIEW !== 'work') OSUB = '';
       if (OVIEW !== 'work' && OVIEW !== 'cs') OTAB = '';
       if (OVIEW !== 'cs') OCSF = '';
       drRefresh();
-      if (OVIEW === 'pack') p30Load(false);   /* v34 — 사장님 택배포장(아침 포장): 선택한 날짜 기준 */
+      if (OVIEW === 'pack') p30Load(false);   /* v35 — 사장님 택배포장: 선택한 날짜 기준 */
+      return;
+    }
+    /* ── v35 보조 버튼 — 🔖 킵 검색 · 🚚 발송요청 (사장: AUX / 직원: STAB) ── */
+    if (act === 'v35aux') {
+      var ax0 = el.getAttribute('data-aux') || '';
+      var axv = (ax0 === 'keep' || ax0 === 'ship') ? ax0 : '';
+      A4P = false; OPEN = {};
+      if (ROLE === 'staff') {
+        STAB = axv || 'hub';
+      } else {
+        AUX = (axv && AUX === axv) ? '' : axv;
+        if (AUX) OVIEW = (OVIEW === 'ai') ? 'pack' : OVIEW;
+      }
+      drRefresh();
+      if (axv) ksLoad(false);
+      return;
+    }
+    if (act === 'v35ai') {               /* 🤖 AI — 보조 화면 닫고 AI 테스트 탭 (다시 누르면 ① 택배포장) */
+      A4P = false;
+      AUX = '';
+      OVIEW = (OVIEW === 'ai') ? 'pack' : 'ai';
+      drRefresh();
+      return;
+    }
+    if (act === 'v35ksclear') {
+      KSQ = '';
+      drRefresh();
+      setTimeout(function () { var e0 = $('dKSQ'); if (e0) { try { e0.focus(); } catch (e1) {} } }, 40);
+      return;
+    }
+    if (act === 'v35shclear') {
+      SHQ = '';
+      drRefresh();
+      setTimeout(function () { var e0 = $('dSHQ'); if (e0) { try { e0.focus(); } catch (e1) {} } }, 40);
+      return;
+    }
+    if (act === 'staffgo') {             /* 직원 허브 ↔ 아침포장 · CS · 택배입력 (hub 로 돌아오기) */
+      var g0 = el.getAttribute('data-go') || 'hub';
+      A4P = false; OPEN = {};
+      STAB = (['hub', 'pack', 'cs', 'input', 'keep', 'ship'].indexOf(g0) >= 0) ? g0 : 'hub';
+      drRefresh();
+      if (STAB === 'keep' || STAB === 'ship') ksLoad(false);
+      return;
+    }
+    if (act === 'v35msg') {              /* ③ CS 카드 💬 메시지 — CS 답장 큰 보드에서 그 손님을 바로 연다 */
+      if (!c) return;
+      RPOP = true; RHELP = false; RDONE = false; A4P = false;
+      CSX.zoom = null; CSX.hs = null; CSX.notice = null; CSX.ho = null; OPEN = {};
+      var wl0 = csxWaitList(), hl0 = csxHoldList(), i0 = -1;
+      for (var a0 = 0; a0 < wl0.length; a0++) if (wl0[a0].id === c.id) { i0 = a0; break; }
+      if (i0 >= 0) { RTAB = 'wait'; CSX.cur.wait = i0; }
+      else {
+        i0 = -1;
+        for (var b0 = 0; b0 < hl0.length; b0++) if (hl0[b0].id === c.id) { i0 = b0; break; }
+        if (i0 >= 0) { RTAB = 'hold'; CSX.cur.hold = i0; }
+        else RTAB = 'ret';
+      }
+      drRefresh();
       return;
     }
     /* ── v34 사장 ② 사장주소확인 안의 목록 전환 (사장 확인 | 발송 요청 | 보류 | 입금) ── */
@@ -14523,64 +14993,49 @@ body.dd-sheet-on{overflow:hidden;}
     drSheetPaint();
   });
 
-  /* ── 머리 ─────────────────────────────────────────────── */
-  /* v33 — 상단 📅 날짜 바 (드림 정산 v39 날짜 바와 같은 형식): [📅 12/23 (수) ▾] [어제] [오늘] */
+  /* ── 머리 · 날짜 바 (v35 · 승인 시안 01~05) ─────────────────
+     [📅 달력 YYYY/MM/DD (요일) ▾] [어제] [오늘] — 화면마다 날짜를 꼭 보여 준다 */
   function drDateBar() {
     var today = todayStr();
     var cur = VD || today;
-    return '<div class="dd-datebar" id="dDateBar" role="group" aria-label="' + drEsc(R('dd_datebar_aria')) + '">' +
-      '<button type="button" class="dd-datecur" id="dDateBtn" data-act="calopen" aria-haspopup="dialog" aria-expanded="' + (CALOPEN ? 'true' : 'false') + '">' +
-        '📅 <span id="dDateLbl">' + drEsc(drVdLabel(cur)) + '</span> <span class="car">▾</span></button>' +
+    return '<div class="dd-datebar v35-datebar" id="dDateBar" role="group" aria-label="' + drEsc(R('dd_datebar_aria')) + '">' +
+      '<button type="button" class="dd-datecur v35-datecur" id="dDateBtn" data-act="calopen" aria-haspopup="dialog" aria-expanded="' + (CALOPEN ? 'true' : 'false') + '">' +
+        '<span class="cal">📅</span><span class="dl">' + drEsc(R('v35_cal')) + '</span><span id="dDateLbl">' + drEsc(drDateCurLbl(cur)) + '</span><span class="car">▾</span></button>' +
       '<button type="button" class="dd-dateq' + (cur === drShift(today, -1) ? ' on' : '') + '" id="dYdayBtn" data-act="date-yday">' + drEsc(R('dd_yday')) + '</button>' +
       '<button type="button" class="dd-dateq' + (!VD ? ' on' : '') + '" id="dTodayBtn" data-act="date-today">' + drEsc(R('dd_today')) + '</button>' +
     '</div>';
   }
-  /* 지난 날짜 보관본 배너 — YYYY/MM/DD (요일) 보관본을 보고 있어요 · 모든 탭이 이 날짜 기준 [오늘로 ↩️] */
-  function drPastBar() {
-    if (!VD) return '';
-    return '<div class="dd-past" id="dPastBar">' +
-      '<span class="pt">📅 <b>' + drEsc(drVdFull(VD)) + '</b> ' + drEsc(R('dd_past_txt')) + '</span>' +
-      '<button type="button" data-act="date-today">' + drEsc(R('dd_to_today')) + '</button></div>';
-  }
+  /* 지난 날짜 배너 — v35 에서는 날짜 바에 날짜가 크게 있어 따로 띄우지 않는다 */
+  function drPastBar() { return ''; }
 
   function drHead() {
     var owner = ROLE === 'owner';
-    var h = '<header class="d-hd">' +
+    var h = '<header class="d-hd v35-hd">' +
       '<span class="d-logo">📦</span>' +
-      '<div class="d-hd-t"><h1>' + L3('드림 택배', 'ดรีม พัสดุ', 'Dream Delivery') + '</h1>' +
+      '<div class="d-hd-t"><h1>' + L3('드림택배', 'ดรีมพัสดุ', 'Dream Delivery') + '</h1>' +
       '<div class="d-hd-s">' + drHeadSub() + '</div></div>' +
       '<div class="d-hd-r">' +
       '<div class="d-seg" role="group" aria-label="Language">' +
       '<b data-l="ko"' + (LANG === 'ko' ? ' class="on"' : '') + '>한국어</b>' +
       '<b data-l="th"' + (LANG === 'th' ? ' class="on"' : '') + '>ไทย</b>' +
       '<b data-l="en"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</b></div>' +
-      (owner ? '<button type="button" class="d-gear" data-act="gear" aria-label="' + drEsc(R('gear')) + '" title="' + drEsc(R('gear')) + '">⚙️</button>' : '') +
+      '<button type="button" class="d-gear" data-act="gear" aria-label="' + drEsc(R('gear')) + '" title="' + drEsc(R('gear')) + '">⚙️</button>' +
       '</div></header>' +
-      /* v31 — 🏪 드림 정산과 같은 모드 줄: 왼쪽 = 지금 모드 안내, 오른쪽 = 1탭 자물쇠
-         · 사장님 → `🔒 잠금` 누르면 직원 모드로 바로 (새로고침해도 직원 유지)
-         · 직원 → `🔑 사장님` 누르면 PIN 게이트 → 3535 넣으면 사장님 모드로 바로 */
-      '<div class="d-rolebar' + (owner ? ' own' : '') + '" id="dRoleBar">' +
-      '<span class="d-rb-txt" id="dRoleTxt">' + R(owner ? 'rb_owner' : 'rb_staff') + '</span>' +
-      '<button type="button" class="d-rb-btn" id="dRoleBtn" data-act="rwlock" aria-label="' +
-      drEsc(R(owner ? 'rb_lock_aria' : 'rb_owner_aria')) + '">' + R(owner ? 'rb_lock' : 'rb_ownerbtn') + '</button>' +
-      '</div>' +
-      '<div id="dCloudSlot"></div>' +
-      drDateBar();          /* v33 — 헤더 아래 📅 날짜 바 · 달력 팝업 열기 */
+      /* v35 — 상단 모드 배너·연결 줄 없음 (설정 ⚙️ 안에서 역할·잠금을 바꾼다) */
+      drDateBar();
     return h;
   }
 
-  /* ── 직원 화면 (v30 · 2026-12-23) ─────────────────────────
-     첫 진입 = 📦 아침 포장 통합 보드 (드림 정산 당일 고객 분류표 + 아침 8시 AI 체크 sb_ai_tags)
-     탭 4개: 📦 아침 포장 · 💬 CS 확인(큰 팝업) · 🚚 발송 요청(v29 보드 그대로) · ✍️ 택배 입력(별도 탭)
-     가운데 📦 킵 요청 보드는 통합 보드 안으로 합쳤다 (발송요청 체크 OFF = 킵요청 · 📦 킵 버튼). */
+  /* ── 직원 화면 (v35 · 승인 시안 05) ─────────────────────────
+     첫 진입 = 직원 허브: 큰 버튼 3개(① 아침포장 · ② CS · ③ 택배입력) + 보조 3개(킵 · 발송요청 · 보관함)
+     · 모두 100% 날짜별 (이월 없음) · 잡다한 안내문 0 */
   function drStaffBody() {
-    return '<nav class="p30-tabs" id="dStaffTabs" role="tablist">' + drStaffTabs() + '</nav>' +
-      '<div id="dPastBar">' + drPastBar() + '</div>' +          /* v33 — 지난 날짜 보관본 배너 */
-      '<div id="dUndoWrap">' + drUndoBar() + '</div>' +          /* v28 — 직원도 방금 지운 카드를 바로 ↩️ 복구 */
-      '<div id="dStaffArch">' + drArchSec() + '</div>' +         /* v33 — 📁 주소 보관함 날짜별 묶음(아코디언) */
-      '<div id="dStaffPack"></div>' +                            /* v30 — 아침 포장 통합 보드 */
-      '<div id="dStaffLists" hidden></div>' +                    /* v29 — 발송 요청 · CS 목록 (열었을 때) */
-      '<div id="dStaffInput" hidden><div class="dd-pastnote" id="dPastInputNote" hidden></div>' + drInputBox() + '</div>'; /* v29 — ✍️ 직원 택배 입력란 (별도 탭) */
+    return '<div id="dUndoWrap">' + drUndoBar() + '</div>' +
+      '<div id="dStaffHub"></div>' +
+      '<div id="dStaffPack" hidden></div>' +
+      '<div id="dStaffCs" hidden></div>' +
+      '<div id="dStaffAux" hidden></div>' +
+      '<div id="dStaffInput" hidden><div class="v35-subrow"><span class="big">' + R('v35_hub_input') + '</span><span class="rt"><button type="button" class="v35-xbtn" data-act="staffgo" data-go="hub">' + drEsc(R('v35_close')) + '</button></span></div><div class="dd-pastnote" id="dPastInputNote" hidden></div>' + drInputBox() + '</div>';
   }
 
   /* v30 직원 탭 — 📦 아침 포장 | 💬 CS n (중요 ● n) | 🚚 발송 요청 n | ✍️ 택배 입력
@@ -15216,137 +15671,473 @@ body.dd-sheet-on{overflow:hidden;}
     return h;
   }
 
-  /* ── 사장 화면 (v34 · 2026-12-24 지원님 확정) ───────────────────────────
-     3축 + AI: ① 택배포장(아침 포장 보드) · ② 사장주소확인 · ③ CS 확인(중요 CS만) · 🤖 AI 테스트
-     · 모든 탭에 선택한 날짜를 표기하고 그 날짜 자료만 보여 준다 (이월 중첩 없음).
-     · 기본(오늘)은 오늘 등록된 건만 · 지난 날짜는 보관본(daylog)을 읽기 전용으로. */
+  /* ── 사장 화면 (v35 · 2026-12-24 지원님 승인 시안 work/dd_v35_mockup) ─────────
+     · 3축 크게: ① 택배포장 · ② 사장주소확인 · ③ CS 확인
+     · 보조 작은 버튼: 🔖 킵(검색) · 🚚 발송요청(주소 비노출) · 📁 보관함(팝업) · 🤖 AI
+     · 모든 탭 100% 날짜별 (이월·누적 0) — 선택한 날짜(VD||오늘) 것만 보여 준다. */
   function drAxPackN() {
     var cur = drOwnerDay();
-    if (P30.ok && P30.own && P30.day === cur) {
-      if (P30.groups.length || !VD) return { n: P30.groups.length, own: true };
-      return { n: drPastRows(VD).length, own: false };   /* v34 — 판매 없는 지난 날짜는 보관본 42명 */
-    }
-    if (VD) return { n: drPastRows(VD).length, own: false };
-    return { n: -1, own: false };
+    if (P30.ok && P30.own && P30.day === cur) return { n: P30.groups.length, ok: true };
+    return { n: -1, ok: false };
   }
   function drOwnerAxes() {
     var cur = drOwnerDay(), today = todayStr();
     var isToday = (cur === today);
     var pk = drAxPackN();
     var n1 = pk.n < 0 ? '…' : String(pk.n);
-    var sub1 = isToday ? R('ax_pack_today').replace('{n}', n1)
-      : (mmdd(cur) + ' · ' + (pk.own ? (n1 + R('ax_people')) : R('ax_archive_s').replace('{n}', n1)));
-    var sub2 = VD ? R('ax_archive_s').replace('{n}', String(drPastRows(VD).length))
-      : R('ax_review_s').replace('{n}', String(drReview().length));
-    var ic = { w: 0, p: 0 };
-    try { csRecords().forEach(function (c) { var k = drCsImpKind(c); if (k === 'wrong') ic.w++; else if (k === 'pay') ic.p++; }); } catch (e) {}
-    var csSub = (ic.w + ic.p)
-      ? '<i class="ax-dot" aria-hidden="true"></i>' + (ic.w ? R('ax_wrong').replace('{n}', ic.w) : '') +
-        ((ic.w && ic.p) ? ' · ' : '') + (ic.p ? R('ax_pay').replace('{n}', ic.p) : '')
-      : R('ax_cs_none');
+    var sub1 = isToday ? R('ax_pack_today').replace('{n}', n1) : (mmdd(cur) + ' · ' + n1 + R('ax_people'));
+    var sub2 = R('ax_review_s').replace('{n}', String(drReview().length));
+    var cn = 0;
+    try { cn = drCsKindN35(cur).all; } catch (e) { cn = 0; }
+    var csSub = cn ? '<i class="ax-dot" aria-hidden="true"></i>' + drEsc(L3('중요 ', 'สำคัญ ', 'Critical ') + cn) : drEsc(R('ax_cs_none'));
     function btn(view, num, lab, sub, html) {
-      return '<button type="button" class="d-axis ax' + num + (OVIEW === view ? ' on' : '') + '" data-act="oview" data-view="' + view +
-        '" aria-pressed="' + (OVIEW === view ? 'true' : 'false') + '">' +
+      var on = (OVIEW === view && !AUX);
+      return '<button type="button" class="d-axis ax' + num + (on ? ' on' : '') + '" data-act="oview" data-view="' + view +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
         '<span class="ax-t"><i class="ax-n">' + num + '</i>' + drEsc(lab) + '</span>' +
         '<span class="ax-s">' + (html || drEsc(sub)) + '</span></button>';
     }
-    var h = btn('pack', '1', R('ax_pack'), sub1) +
+    return btn('pack', '1', R('ax_pack'), sub1) +
       btn('work', '2', R('ax_review'), sub2) +
-      btn('cs', '3', R('ax_cs'), csSub, csSub) +
-      '<button type="button" class="d-aitab' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai"><b>🤖 ' +
-      drEsc(String(R('m_ai')).replace('🤖 ', '')) + '</b></button>';
+      btn('cs', '3', R('ax_cs'), csSub, csSub);
+  }
+  /* 보조 작은 버튼 줄 — 사장: 킵 · 발송요청 · 보관함 · AI / 직원: 킵 · 발송요청 · 보관함(태국어 병기) */
+  function drAuxButtons(role) {
+    var own = (role === 'owner');
+    var st = own ? AUX : ((STAB === 'keep' || STAB === 'ship') ? STAB : '');
+    var aiOn = own && OVIEW === 'ai' && !AUX;
+    var th = function (k) { return own ? '' : (' <span class="th">' + drEsc(R(k)) + '</span>'); };
+    function b(key, icon, lab, on) {
+      return '<button type="button" class="auxb' + (on ? ' on' : '') + '" data-act="v35aux" data-aux="' + key +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + ' ' + drEsc(lab) + th('v35_th_' + key) + '</button>';
+    }
+    var h = b('keep', '🔖', L3('킵', 'ฝากเก็บ', 'Keep'), st === 'keep') +
+      b('ship', '🚚', L3('발송요청', 'ขอส่ง', 'Ship request'), st === 'ship') +
+      '<button type="button" class="auxb" data-act="arch">📁 ' + drEsc(L3('보관함', 'คลัง', 'Archive')) + th('v35_th_arch') + '</button>';
+    if (own) h += '<button type="button" class="auxb' + (aiOn ? ' on' : '') + '" data-act="v35ai" aria-pressed="' + (aiOn ? 'true' : 'false') + '">🤖 AI</button>';
     return h;
   }
-  /* v34 — 모든 탭 상단 날짜 줄 (선택한 날짜를 명확히) */
-  function drOwnerDayRow() {
-    var curDay = drOwnerDay(), today = todayStr();
-    var isToday = (curDay === today);
-    var lbl = drVdLabel(curDay);
-    if (OVIEW === 'pack') {
-      var hasG = !!(P30.ok && P30.own && P30.day === curDay && P30.groups.length);
-      return '<div class="d-dayline">📅 <b>' + drEsc(drDayLabel(curDay)) + '</b> · ' +
-        drEsc(R(isToday ? 'day_pack_only_t' : (hasG ? 'day_pack_list_t' : 'day_pack_arch_t'))) + '</div>';
-    }
-    if (OVIEW === 'cs') {
-      return '<div class="d-dayline">' + drEsc(R('day_cs_head').replace('{d}', lbl)) + '</div>';
-    }
-    if (OVIEW === 'work') {
-      if (VD) {
-        return '<div class="d-dayline">📅 <b>' + drEsc(R('rev_arch_head').replace('{d}', drVdFull(VD)).replace('{n}', String(drPastRows(VD).length))) + '</b></div>' +
-          '<div class="d-legend">' + drEsc(R('rev_arch_note')) + '</div>';
-      }
-      var list = drOwnerAllToday(), w = 0;
-      list.forEach(function (c) { if (drWarnN(c) > 0 || c.paid === false || !String(c.address || '').trim()) w++; });
-      return '<div class="d-dayline">📅 <b>' + drEsc(R('today') + ' ' + lbl) + '</b> · <b>' + list.length + R('arch_n') + '</b>' +
-        '<span class="d-daywarn">' + drEsc(R('day_warn').replace('{n}', String(w))) + '</span>' +
-        '<span class="d-dayold">' + drEsc(R('day_note')) + '</span></div>' +
-        '<div class="d-legend">' + drEsc(R('legend_warn')) + '</div>';
-    }
-    return '';
+
+  /* ── ① 택배포장 (v35) — 선택한 날짜에 실제 판매·정산서가 작성된 고객 분류표만 ──
+     · 이월·킵·보류·미분류 안내문 0 · 필터 칩 0 · AI 큰 체크 0 · 워터마크 0
+     · 방송 안 한 날(매출 0건): "MM/DD (요일) · 판매 없음 · 포장 0명" 한 줄만 */
+  function drPack35Html() {
+    var cur = drOwnerDay();
+    if (P30.err) return '<div class="v35-msg">' + drEsc(R('v35_ld_err')) + ' <button type="button" class="v35-retry" data-act="p30reload">↻</button></div>';
+    if (!P30.ok || P30.day !== cur) return '<div class="v35-msg">' + drEsc(R('v35_loading')) + '</div>';
+    var idx = p30Idx();
+    var rows = P30.groups.map(function (g) { return { g: g, st: p30StateOf(g, idx) }; });
+    if (!rows.length) return '<div class="v35-packempty">' + drEsc(R('v35_pack_empty').replace('{d}', drVdLabel(cur))) + '</div>';
+    var totItems = 0, totAmt = 0;
+    rows.forEach(function (r) { totItems += r.g.items.length; totAmt += r.g.total; });
+    var h = '<div class="v35-packsum"><span class="big">' + R('v35_sum').replace('{n}', String(rows.length)).replace('{m}', String(totItems)).replace('{w}', p30Won(totAmt)) + '</span>' +
+      '<span class="v35-dpill">📅 ' + drEsc(drVdLabel(cur)) + '</span></div>' +
+      '<div class="v35-packlist">';
+    rows.forEach(function (r) { h += v35PackCard(r.g, r.st); });
+    h += '</div>';
+    return h;
   }
-  function drOwnerSegs() {
-    var seg = OSUB === 'pay' ? 'pay' : (OTAB === 'ship' ? 'ship' : (OTAB === 'keep' ? 'keep' : 'rev'));
-    function b(k, lab, n) {
-      return '<button type="button" class="d-segbtn' + (seg === k ? ' on' : '') + '" data-act="oseg" data-seg="' + k +
-        '" aria-pressed="' + (seg === k ? 'true' : 'false') + '">' + drEsc(lab) + ' <b>' + n + '</b></button>';
-    }
-    return b('rev', R('seg_review'), drReview().length) +
-      b('ship', R('seg_ship'), drStaffShip().length) +
-      b('keep', R('seg_keep'), drKeep().length) +
-      b('pay', R('seg_pay'), drPayList().length);
+  function v35PackCard(g, st) {
+    var nm = (g.fb && g.fb !== '-') ? g.fb : ((g.tt && g.tt !== '-') ? g.tt : R('no_name'));
+    var hasTt = !!(g.tt && g.tt !== '-');
+    var canChk = !VD;     /* 오늘만 포장완료 표시 가능 (지난 날짜는 읽기 전용) */
+    var chk = canChk
+      ? '<button type="button" class="pchk' + (st.packed ? ' on' : '') + '" data-act="p30pack" data-key="' + drEsc(g.key) + '" role="checkbox" aria-checked="' + (st.packed ? 'true' : 'false') + '" aria-label="' + drEsc(R('v35_pack_chk_aria')) + '">' + (st.packed ? '✓' : '') + '</button>'
+      : '<span class="pchk off" aria-hidden="true"></span>';
+    var pay = st.pay ? ('<span class="pc-state ok">' + drEsc(R('p30_pay_on')) + '</span>')
+      : ('<span class="pc-state">' + drEsc(R('p30_pay_off')) + '</span>');
+    var h = '<article class="v35-pcard" data-key="' + drEsc(g.key) + '">' +
+      '<div class="pc-head">' + chk + '<h3 class="pc-name' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</h3>' +
+        '<div class="pc-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
+      '<div class="pc-badges"><span class="pc-cnt">' + drEsc(String(R('p30_cnt')).replace(/\{n\}/, String(g.items.length)).replace(/<[^>]+>/g, '')) + '</span>' +
+        '<span class="pc-src' + (hasTt && drHasThai(g.tt) ? ' th' : '') + '"><b>' + (hasTt ? R('p30_src_tt') : R('p30_src_fb')) + '</b><span>' + drEsc(hasTt ? g.tt : g.fb) + '</span></span>' +
+        pay + '</div>' +
+      '<div class="pc-items">';
+    g.items.forEach(function (x, i) {
+      var fee = (i === 0)
+        ? (g.shipFee > 0 ? R('p30_fee').replace('{a}', p30Won(x.amount)).replace('{b}', p30Won(g.shipFee))
+          : R('p30_fee_free').replace('{a}', p30Won(x.amount)))
+        : ('상품 <b>' + p30Won(x.amount) + drEsc(R('p30_won')) + '</b>');
+      h += '<div class="pc-item"><span class="pc-no">#' + drEsc(x.no || '-') + '</span>' +
+        '<span class="pc-price">' + p30Won(x.amount) + drEsc(R('p30_won')) + '</span>' +
+        '<span class="pc-fee">' + fee + '</span></div>';
+    });
+    h += '</div></article>';
+    return h;
   }
-  /* v34 — ③ CS 확인: 중요 CS(오배송 · 오입금)만 · [보류] 1탭 즉시 + 선택 한 줄 메모 + 되돌리기 */
-  function drOwnCsCard(c) {
-    var k = drCsImpKind(c);
-    var name = csxName(c);
-    var sp = csxSplit(c);
-    var held = !!c.csHold;
-    var amt = Number(c.amount);
-    var tag = k === 'wrong' ? ('🚚 ' + R('cs_imp_wrong'))
-      : ('💰 ' + R('cs_imp_pay') + ((isFinite(amt) && amt > 0) ? ' ' + won(amt) : ''));
-    var ph = csxPhotos(c);
-    var h = '<article class="csimp-card' + (held ? ' held' : '') + '" data-id="' + drEsc(c.id) + '" data-kind="' + k + '">' +
-      '<div class="csimp-top"><span class="csimp-fb">페북</span><b>' + drEsc(name) + '</b>' +
-        '<span class="csimp-bg ' + (k === 'wrong' ? 'w' : 'p') + '">' + drEsc(tag) + '</span></div>' +
-      '<div class="csimp-sub">' + drEsc(csxAt(c.csAt || c.addedAt)) + ' · D+' + csxAge(c) + ' · ' + drEsc(held ? R('cs_imp_held') : R('cs_t_wait')) + '</div>' +
-      (ph.length ? '<img class="csimp-ph" src="' + drEsc(ph[0].src) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(ph[0].src) + '" />' : '') +
-      '<div class="csimp-msg">' + drEsc(sp.ko) + (sp.th ? '<i>' + drEsc(sp.th) + '</i>' : '') + '</div>' +
-      (held ? '<div class="csimp-memo">' + (String(c.csHoldNote || '').trim() ? '📝 ' + drEsc(c.csHoldNote) : '<span class="none">' + drEsc(R('hold1_memo_ph')) + '</span>') + '</div>' : '') +
-      '<div class="csimp-btns">' + (held
-        ? '<button type="button" class="csimp-b back" data-act="cs-imp-back" data-id="' + drEsc(c.id) + '">' + drEsc(R('cs_imp_back')) + '</button>'
-        : '<button type="button" class="csimp-b hold" data-act="cs-imp-hold" data-id="' + drEsc(c.id) + '">' + drEsc(R('cs_imp_hold_btn')) + '</button>') +
-        '<button type="button" class="csimp-b done" data-act="cs-imp-done" data-id="' + drEsc(c.id) + '">' + drEsc(R('cs_imp_done_btn')) + '</button></div>' +
+
+  /* ── ② 사장주소확인 (v35) — 선택한 날짜 등록 건만 · 카드 [원본 사진 | AI 분석] + ✅ 확인 처리 · ✏️ 수정 · 🗑️ 삭제 ── */
+  function v35PayChip(c) {
+    if (c.paid === true) return '<span class="bg ok tiny">' + drEsc(R('v_paid')) + '</span>';
+    if (c.paid === false) return '<span class="bg red tiny">' + drEsc(R('v_unpaid')) + (c.amount ? ' ' + won(c.amount) : '') + '</span>';
+    return '<span class="bg amber tiny">' + drEsc(R('v_check')) + '</span>';
+  }
+  function drRevCard35(c) {
+    var nm = String(c.name || c.fb || '').trim() || R('no_name');
+    var fb = String(c.fb || '').trim();
+    var pill = (fb && fb !== nm) ? '<span class="thpill' + (drHasThai(fb) ? ' th' : '') + '">' + drEsc(fb) + '</span>' : '';
+    var addr = String(c.address || '').trim();
+    var photos = drPhotos(c).filter(function (p) { return p.kind === 'addr' || p.kind === 'cs'; });
+    if (!photos.length) photos = drPhotos(c);
+    var map = (c.aiRead && c.aiRead.result) ? c.aiRead.result : {};
+    var aiName = String(c.name || map.name || c.fb || '-');
+    var aiPhone = String(c.phone || map.phone || DEF_PHONE);
+    var aiAddr = addr || String(map.address || '');
+    var badges = drBadgeHtml(c, 'rev') || '';
+    var h = '<article class="ocard v35-ocard" data-id="' + drEsc(c.id) + '" data-kind="rev">' +
+      '<div class="oc-head"><h3 class="oc-name' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</h3>' + pill +
+        '<span class="oc-time">' + drEsc(drWhen(c)) + '</span></div>' +
+      '<div class="oc-meta">' + drEsc(String(c.phone || DEF_PHONE)) + (c.zip ? ' · ' + drEsc(String(c.zip)) : '') + '</div>' +
+      '<div class="oc-addr">' + drEsc(addr || R('no_addr')) + '</div>' +
+      (badges ? '<div class="v35-ocbd">' + badges + '</div>' : '') +
+      '<div class="media v35-media">' +
+        '<section class="mcol src" aria-label="' + drEsc(L3('원본 사진', 'รูปต้นฉบับ', 'Original photo')) + '">' +
+          '<div class="mh">📄 ' + drEsc(L3('원본', 'ต้นฉบับ', 'Original')) + ' <span class="st">' + drEsc(R('v35_src_photo')) + '</span></div>' +
+          (photos.length ? '<img class="photo" src="' + drEsc(thumbOf(c, photos[0].src)) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(photos[0].src) + '" />'
+            : '<div class="nophoto">' + drEsc(R('v35_nophoto')) + '</div>') +
+          '<div class="srcname">' + drEsc(nm) + '<small>' + drEsc(String(c.phone || DEF_PHONE).replace(/[^0-9]/g, '')) + '</small></div></section>' +
+        '<section class="mcol ai" aria-label="' + drEsc(L3('AI 분석', 'AI วิเคราะห์', 'AI read')) + '">' +
+          '<div class="mh">🤖 ' + drEsc(L3('AI 분석', 'AI วิเคราะห์', 'AI read')) + ' <span class="st t">' + drEsc(c.aiRead ? R('v35_ai_done') : R('v35_ai_wait')) + '</span></div>' +
+          '<div class="arow"><b>' + drEsc(R('v35_ph_name')) + '</b><span>' + drEsc(aiName) + '</span></div>' +
+          '<div class="arow"><b>' + drEsc(R('v35_ph_tel')) + '</b><span>' + drEsc(aiPhone) + '</span></div>' +
+          '<div class="arow"><b>' + drEsc(R('v35_ph_addr')) + '</b><span>' + drEsc(aiAddr || '-') + '</span></div>' +
+          '<div class="arow"><b>' + drEsc(R('v35_ph_pay')) + '</b><span class="chips">' + v35PayChip(c) + '</span></div>' +
+          (c.msg ? '<div class="arow"><b>' + drEsc(R('v35_ph_req')) + '</b><span>' + drEsc(String(c.msg)) + '</span></div>' : '') +
+        '</section></div>' +
+      '<div class="obtns v35-obtns">' +
+        '<button type="button" class="obtn confirm" data-act="owner-ok" data-id="' + drEsc(c.id) + '">' + drEsc(R('own_ok_btn')) + '</button>' +
+        '<button type="button" class="obtn edit" data-act="edit" data-id="' + drEsc(c.id) + '">' + drEsc(R('own_edit_btn')) + '</button>' +
+        '<button type="button" class="obtn del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
+          (DEL[c.id] ? drEsc(R('del_arm')) : drEsc(R('own_del_btn'))) + '</button>' +
+      '</div>' +
+      (EDIT[c.id] ? drEditor(c) : '') +
       '</article>';
     return h;
   }
-  function drOwnerCsPane() {
-    var curDay = drOwnerDay();
-    var imp = drCsImpList();
-    var w = 0, p = 0;
-    imp.forEach(function (c) { if (drCsImpKind(c) === 'wrong') w++; else p++; });
-    var show = imp.filter(function (c) { return !OCSF || drCsImpKind(c) === OCSF; });
-    show.sort(function (a, b) { return csxTs(a.csAt || a.addedAt) - csxTs(b.csAt || b.addedAt); });
-    var gen = drCsGenToday();
-    var h = '<section class="d-csimp" id="dCsImp" aria-label="' + drEsc(R('ax_cs')) + '">' +
-      '<div class="csimp-hd"><span class="csimp-ttl">💬 ' + drEsc(R('ax_cs')) + '</span>' +
-        '<span class="csimp-pill">' + drEsc(R('cs_imp_legend')) + '</span></div>' +
-      '<div class="csimp-tabs">' +
-        '<button type="button" class="csimp-tab' + (OCSF === 'pay' ? ' on red' : '') + '" data-act="ocs-f" data-f="pay" aria-pressed="' + (OCSF === 'pay' ? 'true' : 'false') + '">💰 ' + drEsc(R('cs_imp_pay')) + ' <b>' + p + '</b></button>' +
-        '<button type="button" class="csimp-tab' + (OCSF === 'wrong' ? ' on' : '') + '" data-act="ocs-f" data-f="wrong" aria-pressed="' + (OCSF === 'wrong' ? 'true' : 'false') + '">🚚 ' + drEsc(R('cs_imp_wrong')) + ' <b>' + w + '</b></button>' +
-        '<span class="csimp-rest">' + drEsc(R(gen.length ? 'day_cs_gen' : 'day_cs_gen0').replace('{n}', String(gen.length))) + '</span></div>' +
-      (CSX.ho ? '<div class="csx-notice hold hnow d-holdbar" role="status">' + csxHoBarHtml() + '</div>' : '') +
-      (VD ? '<div class="csimp-note">' + drEsc(R('cs_imp_past')) + '</div>' : '') +
-      '<div class="csimp-list">';
-    if (!show.length) {
-      h += '<div class="csimp-empty"><div class="big">✅</div><b>' + drEsc(R('cs_imp_empty_t')) + '</b><span>' + drEsc(R('cs_imp_empty_s')) + '</span></div>';
-    } else show.forEach(function (c) { h += drOwnCsCard(c); });
-    h += '</div>' +
-      '<div class="nextday"><div class="nd-t">' + drEsc(R('nextday_t')) + '</div>' +
-        '<div class="nd-r"><b class="k">' + drEsc(R('nextday_keep')) + '</b> 오배송 · 오입금 <i>|</i> <b class="c">' + drEsc(R('nextday_clear')) + '</b> 일반 송장 · 킵 요청 · 일반/처리완료 CS</div>' +
-        '<div class="nd-s">📖 ' + drEsc(R('day_cs_keep')) + ' · ' + drEsc(R('nextday_keepnote')) + '</div></div>' +
-      '</section>';
+  function drRev35Html() {
+    var cur = drOwnerDay(), today = todayStr();
+    var list = drReview();
+    var lbl = drVdLabel(cur);
+    var head = '<div class="v35-subrow"><span class="big">' + drEsc((cur === today ? R('today') + ' ' : '') + lbl) + ' · <b>' + list.length + drEsc(R('arch_n')) + '</b></span></div>';
+    if (!list.length) return head + '<div class="v35-packempty">' + drEsc(R('v35_reg_none').replace('{d}', lbl)) + '</div>';
+    var h = head + '<div class="v35-ocrds">';
+    list.forEach(function (c) { h += drRevCard35(c); });
+    h += '</div>';
     return h;
   }
+
+  /* ── ③ CS 확인 (v35) — 중요 CS 4종(오배송 · 환불 · 배송 연착 · 교환) · 선택한 날짜 것만(이월 0) ──
+     · 일반 CS · 지난 날짜 건은 화면에 안 띄우고 보관함(데이터)에만 저장(삭제 0건) */
+  var V35_CS_META = {
+    wrong: { icon: '🚚', key: 'v35_cs_wrong' },
+    refund: { icon: '💰', key: 'v35_cs_refund' },
+    late: { icon: '🕒', key: 'v35_cs_late' },
+    change: { icon: '🔁', key: 'v35_cs_change' }
+  };
+  function drCsCard35(c) {
+    var k = drCsKind35(c);
+    var meta = V35_CS_META[k] || V35_CS_META.wrong;
+    var name = csxName(c);
+    var sp = csxSplit(c);
+    var amt = Number(c.amount);
+    var d = drCsDay35(c);
+    var metaTxt = drEsc(R('csx_plat')) + ' · ' + drEsc(drVdLabel(d)) + ((isFinite(amt) && amt > 0) ? ' · ' + drEsc(won(amt)) : '');
+    var h = '<article class="cscard v35-cscard k-' + k + '" data-id="' + drEsc(c.id) + '" data-kind="' + k + '">' +
+      '<div class="cs-head"><span class="cstype ' + k + '">' + meta.icon + ' ' + drEsc(R(meta.key)) + '</span>' +
+        '<h3 class="cs-name' + (drHasThai(name) ? ' th' : '') + '">' + drEsc(name) + '</h3>' +
+        '<span class="cs-time">' + drEsc(drWhen(c)) + '</span></div>' +
+      '<div class="cs-meta">' + metaTxt + '</div>' +
+      '<div class="cs-msg ' + k + '"><b>' + drEsc(sp.ko) + '</b>' + (sp.th ? '<small>' + drEsc(sp.th) + '</small>' : '') + '</div>' +
+      '<div class="cs-act">' +
+        '<button type="button" class="cs-done" data-act="cs-imp-done" data-id="' + drEsc(c.id) + '">' + drEsc(R('csx_btn_done')) + '</button>' +
+        '<button type="button" class="cs-reply" data-act="v35msg" data-id="' + drEsc(c.id) + '">' + drEsc(R('v35_cs_msg')) + '</button>' +
+      '</div></article>';
+    return h;
+  }
+  function drCsV35Html() {
+    var cur = drOwnerDay();
+    var m = drCsKindN35(cur);
+    var list = drCsImpList35(cur);
+    var show = list.filter(function (c) { return !OCSF || drCsKind35(c) === OCSF; });
+    show.sort(function (a, b) { return csxTs(a.csAt || a.addedAt) - csxTs(b.csAt || b.addedAt); });
+    var lbl = drVdLabel(cur);
+    function chip(f, lab, n, sw) {
+      var on = (OCSF === f);
+      return '<button type="button" class="fchip' + (on ? ' on' : '') + ((n === 0 && !on) ? ' zero' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') +
+        '" data-act="ocs-f" data-f="' + f + '">' + (sw ? '<i class="sw ' + sw + '"></i>' : '') + drEsc(lab) + ' <b>' + n + '</b></button>';
+    }
+    var h = '<div class="v35-subrow"><span class="big">' + drEsc((cur === todayStr() ? R('today') + ' ' : '') + lbl) + ' · ' + R('v35_cs_imp').replace('{n}', String(m.all)) + '</span>' +
+        '<span class="v35-roll">' + drEsc(R('v35_rollover')) + '</span></div>' +
+      '<div class="fchips" role="tablist" aria-label="' + drEsc(R('ax_cs')) + '">' +
+        '<div class="frow r3">' + chip('', R('p30_f_all'), m.all, '') + chip('wrong', R('v35_cs_wrong'), m.wrong, 'wrong') + chip('refund', R('v35_cs_refund'), m.refund, 'refund') + '</div>' +
+        '<div class="frow r2">' + chip('late', R('v35_cs_late'), m.late, 'late') + chip('change', R('v35_cs_change'), m.change, 'change') + '</div>' +
+      '</div>' +
+      '<div class="cslist v35-cslist">';
+    if (!show.length) h += '<div class="v35-csempty">' + drEsc(R('v35_cs_empty')) + '</div>';
+    else show.forEach(function (c) { h += drCsCard35(c); });
+    h += '</div>' +
+      '<div class="csnote v35-csnote"><div class="n1">' + drEsc(R('v35_cs_note1')) + '</div><div class="n2">' + drEsc(R('v35_cs_note2')) + '</div></div>';
+    return h;
+  }
+  /* (예전 v34 함수 — 다른 코드가 부를 때를 위해 남겨 둔다) */
+  function drOwnCsCard(c) { return drCsCard35(c); }
+  function drOwnerCsPane() { return drCsV35Html(); }
+
+  /* ── v35 — 최근 30일 구매 이력 (킵 검색 · 발송요청 공용) ─────────────
+     · 원천: dream-sales/sales · keep 문서 (읽기 전용 GET). 원본은 절대 지우지 않는다.
+     · 30일이 지난 이력은 읽기 필터에서 빼 보여 주지 않는다 (보관 30일 · 자동 삭제 규칙). */
+  function ksLoad(force) {
+    if (KS.loading) return;
+    if (!force && KS.ok && Date.now() - KS.at < 60000) return;
+    var DDC = window.DDCloud;
+    if (!DDC || typeof DDC.readShopColl !== 'function') { KS.err = true; try { drRefresh(); } catch (e) {} return; }
+    KS.loading = true; KS.err = false;
+    Promise.all([
+      DDC.readShopColl('dream-sales', 'sales'),
+      DDC.readShopColl('dream-sales', 'keep')
+    ]).then(function (res) {
+      KS.loading = false;
+      if (!res || !res[0] || !res[1]) KS.err = true;
+      else {
+        var b = ksBuild(res[0], res[1], todayStr());
+        KS.cust = b.cust; KS.byKey = b.byKey; KS.from = b.from; KS.at = Date.now(); KS.ok = true; KS.err = false;
+      }
+      try { drRefresh(); } catch (e2) {}
+    }).catch(function () {
+      KS.loading = false; KS.err = true;
+      try { drRefresh(); } catch (e2) {}
+    });
+  }
+  function ksBuild(salesDocs, keepDocs, today) {
+    var from = drShift(today, -29);
+    var rows = [], seen = {};
+    function addRec(x) {
+      if (!x || x.canceled) return;
+      var amt = Number(x.amount) || 0, ref = Math.max(0, Number(x.refundAmount) || 0);
+      var val = Math.max(0, amt - ref);
+      if (amt && val <= 0) return;                        /* 전액 환불 줄은 제외 */
+      var date = String(x.date || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      if (date < from || date > today) return;            /* 최근 30일만 (읽기 필터) */
+      var id = String(x.id || x.saleId || '');
+      if (id) { if (seen[id]) return; seen[id] = 1; }
+      var fb = String(x.fb || '').trim(), tt = String(x.tt || '').trim();
+      if (fb === '-') fb = '';
+      if (tt === '-') tt = '';
+      var key = fb ? ('fb:' + fb.toLowerCase()) : (tt ? ('tt:' + tt.toLowerCase()) : '');
+      if (!key) return;
+      rows.push({ key: key, fb: fb, tt: tt, date: date, no: (x.no === null || x.no === undefined) ? '' : String(x.no),
+        amount: amt, val: val, paid: (x.paid === 'paid' || x.paid === true), id: id });
+    }
+    (salesDocs || []).forEach(function (d) {
+      if (!d) return;
+      var rec = null;
+      if (typeof d.d === 'string') { try { rec = JSON.parse(d.d); } catch (e) { rec = null; } }
+      if (!rec || typeof rec !== 'object') return;
+      if (!rec.id) rec.id = d._id || '';
+      if (!rec.date && d.date) rec.date = d.date;
+      addRec(rec);
+    });
+    (keepDocs || []).forEach(function (d) {
+      if (!d) return;
+      var rec = null;
+      if (typeof d.v === 'string') { try { rec = JSON.parse(d.v); } catch (e) { rec = null; } }
+      else if (d.v && typeof d.v === 'object') rec = d.v;
+      if (!rec) return;
+      (rec.items || []).forEach(function (it) { addRec(Object.assign({}, it, { id: it.saleId || it.id || '' })); });
+    });
+    var map = {}, order = [];
+    rows.forEach(function (r) {
+      var c = map[r.key];
+      if (!c) { c = map[r.key] = { key: r.key, fb: r.fb, tt: r.tt, rows: [], days: {}, dateList: [], n: 0, total: 0, last: '' }; order.push(r.key); }
+      if (r.fb && !c.fb) c.fb = r.fb;
+      if (r.tt && !c.tt) c.tt = r.tt;
+      c.rows.push(r); c.n++; c.total += (r.val || r.amount);
+      if (r.date > c.last) c.last = r.date;
+      var g = c.days[r.date];
+      if (!g) g = c.days[r.date] = { date: r.date, rows: [] };
+      g.rows.push(r);
+    });
+    var cust = order.map(function (k) { return map[k]; });
+    cust.forEach(function (c) {
+      c.dateList = Object.keys(c.days).sort().reverse().map(function (d) {
+        var g = c.days[d];
+        g.rows.sort(function (a, b) { return (Number(a.no) || 0) - (Number(b.no) || 0); });
+        return g;
+      });
+      c.name = c.fb || c.tt || '';
+      c.hasTt = !!c.tt;
+      c.src = c.hasTt ? R('p30_src_tt') : R('p30_src_fb');
+      c.srcId = c.hasTt ? c.tt : c.fb;
+    });
+    cust.sort(function (a, b) { return a.last < b.last ? 1 : (a.last > b.last ? -1 : (b.n - a.n)); });
+    return { cust: cust, byKey: map, from: from };
+  }
+  function ksHit(c, q) {
+    var n = drFlat(q);
+    if (!n) return true;
+    return drFlat([c.fb, c.tt, c.name].join(' ')).indexOf(n) >= 0;
+  }
+  function ksAva(name) {
+    var s = String(name || '').trim();
+    return drEsc(s ? s.charAt(0) : '?');
+  }
+  function ksRowsHtml(c, onlyDate) {
+    var h = '';
+    var list = (c && c.dateList) ? c.dateList : [];
+    if (onlyDate) list = list.filter(function (g) { return g.date === onlyDate; });
+    list.forEach(function (g) {
+      var parts = g.rows.map(function (r) {
+        return '#' + drEsc(r.no || '-') + ' ' + p30Won(r.val || r.amount) + drEsc(R('p30_won'));
+      });
+      h += '<div class="krow"><span class="kdate">📅 ' + drEsc(drVdLabel(g.date)) + '</span>' +
+        '<span class="kitem">' + parts.join(' <i>·</i> ') + (g.rows.length > 1 ? ' <small>×' + g.rows.length + '</small>' : '') + '</span></div>';
+    });
+    return h;
+  }
+
+  /* ── ④ 킵 검색 (v35 신규) — 보조 [킵] 버튼을 누를 때만 열린다 ──
+     검색창 1개 + 고객별 『총 N회』 + 날짜별 구매 상품(주문번호·금액) 목록만 */
+  function drKeepSearchHtml() {
+    var h = '<div class="v35-subrow"><span class="big">' + drEsc(R('v35_keep_head')) + '</span>' +
+      '<button type="button" class="v35-xbtn" data-act="v35aux" data-aux="">' + drEsc(R('v35_close')) + '</button></div>' +
+      '<label class="searchbox v35-search"><span class="ico" aria-hidden="true">🔍</span>' +
+      '<input id="dKSQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + drEsc(KSQ || '') + '" placeholder="' + drEsc(R('v35_search_ph')) + '" aria-label="' + drEsc(R('v35_search_ph')) + '" />' +
+      '<button type="button" class="clear" data-act="v35ksclear" aria-label="clear">✕</button>' +
+      '</label>' +
+      '<div id="dKsRes">' + drKeepResHtml() + '</div>' +
+      '<div class="v35-kfoot"><div class="f1">' + drEsc(R('v35_keep_foot1')) + '</div><div class="f2">' + drEsc(R('v35_keep_foot2')) + '</div></div>';
+    return h;
+  }
+  function drKeepResHtml() {
+    if (KS.err) return '<div class="v35-msg">' + drEsc(R('v35_ld_err')) + '</div>';
+    if (!KS.ok) return '<div class="v35-msg">' + drEsc(R('v35_loading')) + '</div>';
+    var q = String(KSQ || '').trim();
+    if (!q) return '<div class="v35-hintline">' + drEsc(R('v35_keep_hint')) + '</div>';
+    var hit = KS.cust.filter(function (c) { return ksHit(c, q); }).slice(0, 30);
+    var h = '<div class="rescap"><span>' + drEsc(R('v35_res')) + '</span><span class="rt">' + drEsc(R('v35_ppl').replace('{n}', String(hit.length))) + '</span></div>';
+    if (!hit.length) return h + '<div class="v35-packempty">' + drEsc(R('v35_none_res')) + '</div>';
+    hit.forEach(function (c) {
+      h += '<article class="kcard v35-kcard">' +
+        '<div class="khead"><span class="kava' + (drHasThai(c.name) ? ' th' : '') + '" aria-hidden="true">' + ksAva(c.name) + '</span>' +
+          '<div class="kwho"><h3 class="kname' + (drHasThai(c.name) ? ' th' : '') + '">' + drEsc(c.name) + '</h3>' +
+          '<div class="ksub">' + drEsc(c.src) + ' · ' + drEsc(c.srcId) + '</div></div>' +
+          '<span class="kcnt">' + drEsc(R('v35_times').replace('{n}', String(c.n))) + '</span></div>' +
+        '<hr class="kdiv" />' +
+        '<div class="khist">' + ksRowsHtml(c, '') + '</div>' +
+        '</article>';
+    });
+    return h;
+  }
+
+  /* 검색어를 칠 때 — 입력칸은 그대로 두고 결과 본문만 다시 그린다 (커서 유지) */
+  function drPaintKsRes() {
+    var el = $('dKsRes');
+    if (el) el.innerHTML = drKeepResHtml();
+  }
+  function drPaintShipRes() {
+    var el = $('dShRes');
+    if (el) el.innerHTML = drShipResHtml();
+  }
+
+  /* ── 🚚 발송요청 (v35 신규) — 주소를 화면에 절대 노출하지 않는다 ──
+     고객별 구매정보(날짜 · 상품(주문번호·금액) · 횟수 · 입금상태)만 검색/확인
+     (주소는 AI 송장 비교·검수용 내부 데이터로만 유지) */
+  function v35ShipRows() {
+    var cur = drOwnerDay();
+    if (!P30.ok || P30.day !== cur) return null;
+    var idx = p30Idx();
+    return P30.groups.map(function (g) { return { g: g, st: p30StateOf(g, idx) }; })
+      .filter(function (r) { return r.st.ship; });
+  }
+  function drShipReqHtml() {
+    var h = '<div class="v35-subrow"><span class="big">' + drEsc(R('v35_ship_head')) + '</span>' +
+      '<button type="button" class="v35-xbtn" data-act="v35aux" data-aux="">' + drEsc(R('v35_close')) + '</button></div>' +
+      '<label class="searchbox v35-search"><span class="ico" aria-hidden="true">🔍</span>' +
+      '<input id="dSHQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + drEsc(SHQ || '') + '" placeholder="' + drEsc(R('v35_search_ph')) + '" aria-label="' + drEsc(R('v35_search_ph')) + '" />' +
+      '<button type="button" class="clear" data-act="v35shclear" aria-label="clear">✕</button>' +
+      '</label>' +
+      '<div id="dShRes">' + drShipResHtml() + '</div>' +
+      '<div class="v35-kfoot"><div class="f1">' + drEsc(R('v35_ship_note')) + '</div></div>';
+    return h;
+  }
+  function drShipResHtml() {
+    var cur = drOwnerDay();
+    if (P30.err) return '<div class="v35-msg">' + drEsc(R('v35_ld_err')) + '</div>';
+    if (!P30.ok || P30.day !== cur) return '<div class="v35-msg">' + drEsc(R('v35_loading')) + '</div>';
+    var rows = v35ShipRows() || [];
+    var q = String(SHQ || '').trim();
+    var hit = rows.filter(function (r) {
+      if (!q) return true;
+      var g = r.g;
+      return drFlat([g.fb, g.tt].join(' ')).indexOf(drFlat(q)) >= 0;
+    });
+    var h = '<div class="rescap"><span>' + drEsc(R('v35_res')) + '</span><span class="rt">' + drEsc(R('v35_ppl').replace('{n}', String(hit.length))) + '</span></div>';
+    if (!hit.length) return h + '<div class="v35-packempty">' + drEsc(R('v35_ship_empty').replace('{d}', drVdLabel(cur))) + '</div>';
+    hit.forEach(function (r) {
+      var g = r.g;
+      var nm = (g.fb && g.fb !== '-') ? g.fb : ((g.tt && g.tt !== '-') ? g.tt : R('no_name'));
+      var hasTt = !!(g.tt && g.tt !== '-');
+      var k = KS.byKey ? KS.byKey[g.key] : null;
+      var n = k ? k.n : g.items.length;
+      var krows = '';
+      if (k) krows = ksRowsHtml(k, '');
+      else {
+        var parts = g.items.map(function (x) { return '#' + drEsc(x.no || '-') + ' ' + p30Won(x.amount) + drEsc(R('p30_won')); });
+        krows = '<div class="krow"><span class="kdate">📅 ' + drEsc(drVdLabel(cur)) + '</span><span class="kitem">' + parts.join(' <i>·</i> ') + '</span></div>';
+      }
+      var pay = r.st.pay ? '<span class="v35-pay ok">' + drEsc(R('p30_pay_on')) + '</span>'
+        : '<span class="v35-pay need">' + drEsc(R('p30_pay_off')) + '</span>';
+      h += '<article class="kcard v35-kcard v35-srcard" data-key="' + drEsc(g.key) + '">' +
+        '<div class="khead"><span class="kava' + (drHasThai(nm) ? ' th' : '') + '" aria-hidden="true">' + ksAva(nm) + '</span>' +
+          '<div class="kwho"><h3 class="kname' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</h3>' +
+          '<div class="ksub">' + (hasTt ? (R('p30_src_tt') + ' · ' + drEsc(g.tt)) : (R('p30_src_fb') + ' · ' + drEsc(g.fb))) + '</div></div>' +
+          '<span class="kcnt">' + drEsc(R('v35_times').replace('{n}', String(n))) + '</span></div>' +
+        '<div class="v35-payrow">' + pay + '<span class="v35-dpill">📅 ' + drEsc(drVdLabel(cur)) + '</span></div>' +
+        '<hr class="kdiv" />' +
+        '<div class="khist">' + krows + '</div>' +
+        '</article>';
+    });
+    return h;
+  }
+
+  /* ── ⑤ 직원 모드 허브 (v35 · 승인 시안 05) ─────────────────────
+     큰 버튼 3개 세로(① 아침포장 · ② CS · ③ 택배입력) + 작은 보조 3개(킵 · 발송요청 · 보관함) + 그날 요약 */
+  function v35StaffSub(title) {
+    return '<div class="v35-subrow"><span class="big">' + drEsc(title) + '</span>' +
+      '<span class="rt"><button type="button" class="v35-xbtn" data-act="staffgo" data-go="hub">' + drEsc(R('v35_close')) + '</button></span></div>';
+  }
+  function drStaffHubHtml() {
+    var cur = drOwnerDay(), today = todayStr();
+    var pk = (P30.ok && P30.own && P30.day === cur) ? P30.groups.length : -1;
+    var cn = 0;
+    try { cn = drCsKindN35(cur).all; } catch (e) { cn = 0; }
+    var totItems = 0, totAmt = 0;
+    if (pk > 0 && P30.ok && P30.day === cur) P30.groups.forEach(function (g) { totItems += g.items.length; totAmt += g.total; });
+    var pn = pk < 0 ? '…' : String(pk);
+    var lbl = drVdLabel(cur);
+    var h = '<nav class="bigs v35-bigs" aria-label="' + drEsc(L3('직원 메뉴', 'เมนูพนักงาน', 'Staff menu')) + '">' +
+      '<button type="button" class="big" data-act="staffgo" data-go="pack">' +
+        '<i class="bnum">1</i><span class="bmain"><span class="bt">' + R('v35_hub_pack') + '</span>' +
+        '<span class="bs">' + drEsc(R('v35_hub_pack_s').replace('{n}', pn)) + '</span></span>' +
+        '<span class="bcnt">' + drEsc(R('v35_hub_n').replace('{n}', pn)) + '</span><span class="chev">›</span></button>' +
+      '<button type="button" class="big" data-act="staffgo" data-go="cs">' +
+        '<i class="bnum">2</i><span class="bmain"><span class="bt">' + R('v35_hub_cs') + '</span>' +
+        '<span class="bs">' + drEsc(R('v35_hub_cs_s').replace('{n}', String(cn))) + '</span></span>' +
+        '<span class="bcnt' + (cn ? ' hot' : '') + '">' + (cn ? '<i class="rd"></i>' : '') + drEsc(R('v35_hub_cs_n').replace('{n}', String(cn))) + '</span><span class="chev">›</span></button>' +
+      '<button type="button" class="big" data-act="staffgo" data-go="input">' +
+        '<i class="bnum">3</i><span class="bmain"><span class="bt">' + R('v35_hub_input') + '</span>' +
+        '<span class="bs">' + drEsc(R('v35_hub_input_s')) + '</span></span><span class="chev">›</span></button>' +
+      '</nav>' +
+      '<nav class="aux v35-aux" aria-label="' + drEsc(L3('보조 기능', 'เมนูเสริม', 'More')) + '">' + drAuxButtons('staff') + '</nav>' +
+      '<div class="today v35-today"><div class="th1">' + drEsc((cur === today ? R('today') + ' ' : '') + lbl + ' · ' + L3('이 날짜 것만', 'เฉพาะวันนี้', 'this date only')) + '</div>' +
+      '<div class="th2">' + R('v35_sum').replace('{n}', String(pk < 0 ? 0 : pk)).replace('{m}', String(totItems)).replace('{w}', p30Won(totAmt)) + '</div></div>';
+    return h;
+  }
+  /* (예전 v34 함수 이름 — 남겨 둔다) */
+  function drOwnerSegs() { return ''; }
+  function drOwnerDayRow() { return ''; }
+
   /* 🤖 AI 테스트 탭 날짜 줄 — 선택한 날짜와 AI 자료 날짜를 맞춘다 */
   function drAiDayHtml() {
     var curDay = drOwnerDay(), today = todayStr();
@@ -15364,88 +16155,43 @@ body.dd-sheet-on{overflow:hidden;}
   }
 
   function drOwnerBody() {
-    /* v34 — 사장님 3축(① 택배포장 · ② 사장주소확인 · ③ CS 확인) + 🤖 AI 테스트 */
-    return '<nav class="d-modes d-axes" id="dModes" aria-label="' + drEsc(L3('사장 메뉴', 'เมนูเจ้าของ', 'Owner menu')) + '">' + drOwnerAxes() + '</nav>' +
-      '<div id="dPastBar">' + drPastBar() + '</div>' +            /* v33 — 지난 날짜 보관본 배너 */
-      '<div id="dOwnerPack" hidden></div>' +
-      '<div class="d-chips" id="dChips"></div>' +
+    /* v35 — 3축(① 택배포장 · ② 사장주소확인 · ③ CS 확인) + 보조 작은 버튼(킵 · 발송요청 · 보관함 · AI) */
+    return '<nav class="d-modes d-axes v35-axes" id="dModes" aria-label="' + drEsc(L3('사장 메뉴', 'เมนูเจ้าของ', 'Owner menu')) + '">' + drOwnerAxes() + '</nav>' +
+      '<nav class="aux v35-aux" id="dAux" aria-label="' + drEsc(L3('보조 기능', 'เมนูเสริม', 'More')) + '">' + drAuxButtons('owner') + '</nav>' +
       '<div id="dUndoWrap">' + drUndoBar() + '</div>' +
-      '<div class="d-dayrow" id="dDayRow"></div>' +
-      '<nav class="d-segs" id="dOTiles"></nav>' +
-      '<div id="dOArch"></div>' +
-      '<div id="dOLists"></div>' +
-      '<div id="dOwnerPane"></div>' +
-      '<div id="dOwnerCs" hidden></div>' +
-      '<nav class="d-subs" id="dSubs" hidden></nav>' +
+      '<div id="dOwnerMain"></div>' +
       '<div id="dAiDay" class="d-aiday" hidden></div>' +
       '<div class="d-aihost" id="dAiHost" hidden></div>';
   }
 
-  /* 사장 화면 내용 채우기 (v34 — 3축 · 오늘 건만 · 모든 탭 날짜 표기) */
+  /* 사장 화면 내용 채우기 (v35 — 날짜별 초단순 · 보조 화면은 AUX) */
   function drPaintOwner() {
     var root = $('ddRole');
     if (!root) return;
-    var chips = $('dChips'), pane = $('dOwnerPane'), subs = $('dSubs'), host = $('dAiHost');
-    var tiles = $('dOTiles'), lists = $('dOLists'), csBox = $('dOwnerCs');
-    var aiMode = (OVIEW === 'ai');
-    var packMode = (OVIEW === 'pack');
-    var csMode = (OVIEW === 'cs');
-    var dayMode = !aiMode && !packMode && !csMode;
-    var curDay = drOwnerDay(), isPast = !!VD;
-    var rev = drReview().length, shp = drShip().length, pay = drPayList().length;
     var ax = $('dModes'); if (ax) ax.innerHTML = drOwnerAxes();
-    var dayRow = $('dDayRow');
-    if (dayRow) { dayRow.hidden = aiMode; dayRow.innerHTML = aiMode ? '' : drOwnerDayRow(); }
-    if (chips) {
-      chips.hidden = true;                 /* v34 — 복잡한 KPI 칩 없음 (날짜 줄 + 목록 전환으로 단순화) */
-      chips.innerHTML = '';
+    var aux = $('dAux'); if (aux) aux.innerHTML = drAuxButtons('owner');
+    var main = $('dOwnerMain'), host = $('dAiHost'), aid = $('dAiDay');
+    var aiMode = (OVIEW === 'ai' && !AUX);
+    if (main) {
+      main.hidden = aiMode;
+      if (aiMode) main.innerHTML = '';
+      else if (AUX === 'keep') main.innerHTML = drKeepSearchHtml();
+      else if (AUX === 'ship') main.innerHTML = drShipReqHtml();
+      else if (OVIEW === 'cs') main.innerHTML = drCsV35Html();
+      else if (OVIEW === 'work') main.innerHTML = drRev35Html();
+      else main.innerHTML = drPack35Html();
     }
-    var opack = $('dOwnerPack');
-    if (opack) {
-      opack.hidden = !packMode;
-      if (packMode) opack.innerHTML = drPackBoard();
-      else opack.innerHTML = '';
-    }
-    if (tiles) {
-      tiles.hidden = !dayMode || isPast;
-      tiles.innerHTML = (dayMode && !isPast) ? drOwnerSegs() : '';
-    }
-    var oarch = $('dOArch');
-    if (oarch) {
-      oarch.hidden = !dayMode || isPast;
-      oarch.innerHTML = (dayMode && !isPast) ? drArchRow() : '';
-    }
-    if (csBox) {
-      csBox.hidden = !csMode;
-      csBox.innerHTML = csMode ? drOwnerCsPane() : '';
-    }
-    if (lists) {
-      lists.innerHTML = (dayMode && !isPast && OTAB && OSUB !== 'pay') ? drBoardLists([
-        ['keep', 'l_keep', 'empty_keep', drKeep()],
-        ['ship', 'l_ship', 'empty_ship', drStaffShip()]
-      ], OTAB, 'owner') : '';
-    }
-    if (pane) {
-      pane.hidden = !dayMode;
-      if (!dayMode) pane.innerHTML = '';
-      else if (isPast) pane.innerHTML = drPastList(VD);
-      else if (OSUB === 'pay') pane.innerHTML = drSubPane('pay');
-      else if (OTAB) pane.innerHTML = '';
-      else pane.innerHTML = drReviewBoard();
-    }
-    if (subs) { subs.hidden = true; subs.innerHTML = ''; }
     if (host) {
       host.hidden = !aiMode;
       if (aiMode) drMountAi();
       else drUnmountAi();
     }
-    var aid = $('dAiDay');
     if (aid) {
       aid.hidden = !aiMode;
       aid.innerHTML = aiMode ? drAiDayHtml() : '';
     }
-    var uw = $('dUndoWrap');
-    if (uw) uw.innerHTML = drUndoBar();
+    /* 복구 줄은 내용을 다 그린 뒤에 (카드가 아직 화면에 있으면 숨김) */
+    var uw = $('dUndoWrap'); if (uw) uw.innerHTML = drUndoBar();
   }
 
   /* 🤖 AI 테스트 날짜 줄만 다시 (extra.js 가 자료 날짜를 알려 줄 때) */
@@ -15832,33 +16578,27 @@ body.dd-sheet-on{overflow:hidden;}
      · ✍️ 택배 입력 (마지막 탭) → ✅ 오늘 송장 등록 완료 | 🤖 AI 엑셀 만들기 (기존 CJ 송장 엑셀 기능 그대로)
      · 사장님 🏢 실제 작업 · 🤖 AI 테스트 → 기존 그대로 (📥 엑셀파일생성+공유 · 🌙 오늘 마감) */
   function drBar() {
-    function a4only() {
-      return '<div class="d-bar">' +
-        '<button type="button" class="primary a4btn' + (A4P ? ' open' : '') + '" data-act="a4open" aria-expanded="' + (A4P ? 'true' : 'false') + '">' + R('bar_a4') + '</button></div>';
-    }
+    /* v35 — 아래 고정 바: ① 택배포장·② 사장주소확인(오늘) = 📥 엑셀파일생성+공유 | 🌙 오늘 마감
+       · ③ CS 확인 · 보조 화면(킵·발송요청·AI) = 없음
+       · 지난 날짜 = 📅 오늘로 하나만
+       · 직원 = ✍️ 택배입력 화면에서만 ✅ 오늘 송장 등록 완료 | 🤖 AI 엑셀 만들기 */
     if (ROLE === 'staff') {
-      if (RPOP) return '';                                  /* 💬 CS 큰 팝업이 떠 있으면 아래 바 숨김 */
-      var sb = STAB || 'pack';
-      if (sb === 'pack') return a4only();
-      if (sb === 'cs' || sb === 'ship') return '';          /* 중간 탭은 아래 바 숨김 */
-      return '<div class="d-bar">' +
-        '<button type="button" class="primary" data-act="close-day">' + R('bar_done') + '</button>' +
-        '<button type="button" class="second" data-act="cj">' + R('bar_excel') + '</button></div>';
+      if (RPOP) return '';
+      if (STAB === 'input') {
+        return '<div class="d-bar">' +
+          '<button type="button" class="primary" data-act="close-day">' + R('bar_done') + '</button>' +
+          '<button type="button" class="second" data-act="cj">' + R('bar_excel') + '</button></div>';
+      }
+      return '';
     }
     if (ROLE === 'owner') {
-      var todayBar = function () {
-        return '<div class="d-bar">' +
-          '<button type="button" class="primary" data-act="date-today">' + R('dd_to_today') + '</button>' +
-          '<button type="button" class="second a4btn' + (A4P ? ' open' : '') + '" data-act="a4open">' + R('bar_a4') + '</button></div>';
-      };
-      if (OVIEW === 'cs') return '';                 /* v34 — ③ CS 확인은 아래 바 없음 */
-      if (OVIEW === 'pack') return VD ? todayBar() : a4only();
-      if (VD) return todayBar();                    /* v34 — 지난 날짜 보관본: 오늘로 ↩️ · A4 */
-      var n = drShip().length;
+      if (AUX || OVIEW === 'ai' || OVIEW === 'cs') return '';
+      if (VD) return '<div class="d-bar one"><button type="button" class="primary" data-act="date-today">' + R('dd_to_today') + '</button></div>';
       return '<div class="d-bar">' +
-        '<button type="button" class="primary" data-act="cj">' + R('bar_cj') + (n ? ' ' + n + R('arch_n') : '') + '</button>' +
+        '<button type="button" class="primary" data-act="cj">' + R('bar_cj') + '</button>' +
         '<button type="button" class="second" data-act="close-day">' + R('bar_close') + '</button></div>';
     }
+    return '';
   }
 
   /* ══════════════════════════════════════════════════════════════════════
@@ -15961,6 +16701,7 @@ body.dd-sheet-on{overflow:hidden;}
       var v = {
         v: 1, role: ROLE, at: Date.now(),
         stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f, a4: A4P, ocf: OCSF,
+        aux: AUX, ksq: KSQ, shq: SHQ,                              /* v35 — 보조 화면·검색어 */
         vd: VD, arg: ARGOPEN, argall: ARGALL, argd: ARGALLD,     /* v33 — 보고 있던 날짜·보관함 묶음 */
         rpop: RPOP, rtab: RTAB, rhelp: RHELP, rreg: RREG, rfilt: RFILT, rtype: RTYPE, rdone: RDONE,
         cur: CSX.cur, page: CSX.page, curId: csxCurId(),
@@ -15980,17 +16721,21 @@ body.dd-sheet-on{overflow:hidden;}
     var v = null;
     try { v = JSON.parse(localStorage.getItem(DDVIEWK) || 'null'); } catch (e) { v = null; }
     if (!v || v.role !== ROLE) return null;
-    /* v30 — 직원 탭은 pack | ship | cs | input 만 (예전 'keep' · '' 는 아침 포장으로) */
+    /* v35 — 직원: hub | pack | cs | input | keep | ship · 사장: ①②③ 축 + 보조(aux) */
     STAB = (ROLE === 'staff')
-      ? ((['pack', 'ship', 'cs', 'input'].indexOf(v.stab) >= 0) ? v.stab : 'pack')
+      ? ((['hub', 'pack', 'cs', 'input', 'keep', 'ship'].indexOf(v.stab) >= 0) ? v.stab : 'hub')
       : (v.stab || '');
     P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(v.p30f) >= 0) ? v.p30f : 'all';
-    OTAB = v.otab || ''; OVIEW = (v.oview === 'ai' || v.oview === 'pack' || v.oview === 'cs') ? v.oview : 'work'; OSUB = v.osub || '';
-    OCSF = (v.ocf === 'wrong' || v.ocf === 'pay') ? v.ocf : '';
+    OTAB = v.otab || '';
+    OVIEW = (v.oview === 'ai' || v.oview === 'pack' || v.oview === 'cs' || v.oview === 'work') ? v.oview : 'pack';
+    OSUB = v.osub || '';
+    OCSF = (['wrong', 'refund', 'late', 'change'].indexOf(v.ocf) >= 0) ? v.ocf : '';
+    AUX = (v.aux === 'keep' || v.aux === 'ship') ? v.aux : '';
+    KSQ = String(v.ksq || ''); SHQ = String(v.shq || '');
     /* v32 — A4 미리보기를 열어 둔 채 새로고침되면 그대로 (아침 포장 탭일 때만) */
-    A4P = !!v.a4 && ((ROLE === 'staff' && STAB === 'pack') || (ROLE === 'owner' && OVIEW === 'pack'));
-    /* v33 — 보고 있던 날짜 (지난 날짜는 그날 daylog 가 있을 때만 복원) */
-    VD = (v.vd && /^\d{4}-\d{2}-\d{2}$/.test(String(v.vd)) && v.vd !== todayStr() && getDaylog(v.vd)) ? String(v.vd) : '';
+    A4P = false;
+    /* v33 — 보고 있던 날짜 (지난 날짜는 그날 daylog 나 판매가 있을 때만 복원 — v35 는 판매 날짜도 허용) */
+    VD = (v.vd && /^\d{4}-\d{2}-\d{2}$/.test(String(v.vd)) && v.vd !== todayStr()) ? String(v.vd) : '';
     ARGOPEN = (v.arg && typeof v.arg === 'object') ? v.arg : {};
     ARGALLD = (v.argd && typeof v.argd === 'object') ? v.argd : {};
     ARGALL = !!v.argall;
@@ -16017,9 +16762,8 @@ body.dd-sheet-on{overflow:hidden;}
       for (var j = 0; j < wl.length; j++) if (String(wl[j].id) === String(CSX.hs.id)) okh = true;
       if (!okh || RTAB !== 'wait' || !RPOP) CSX.hs = null;
     }
-    if (VD) {                       /* v33 — 지난 날짜 보관본이면 CS 팝업은 닫아 두고 직원은 아침 포장으로 */
+    if (VD) {                       /* v35 — 지난 날짜를 보고 있으면 CS 답장 팝업은 닫아 둔다 (화면은 그 날짜 그대로) */
       RPOP = false;
-      if (ROLE === 'staff' && STAB === 'cs') STAB = 'pack';
     }
     return v;
   }
@@ -16069,59 +16813,57 @@ body.dd-sheet-on{overflow:hidden;}
 
     /* 머리(날짜·언어·역할)는 그대로 두고 언어 표시만 맞춘다 */
     var h1 = root.querySelector('.d-hd-t h1');
-    if (h1 && h1.textContent !== L3('드림 택배', 'ดรีม พัสดุ', 'Dream Delivery')) {
-      h1.textContent = L3('드림 택배', '드림 พัสดุ', 'Dream Delivery');
+    if (h1 && h1.textContent !== L3('드림택배', 'ดรีมพัสดุ', 'Dream Delivery')) {
+      h1.textContent = L3('드림택배', 'ดรีมพัสดุ', 'Dream Delivery');
     }
     var hs = root.querySelector('.d-hd-s');
     if (hs) hs.innerHTML = drHeadSub();
     Array.prototype.forEach.call(root.querySelectorAll('.d-seg b'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-l') === LANG);
     });
-    drDateBarPaint();      /* v33 — 📅 날짜 바 라벨·어제/오늘 강조 */
-    var pbS = $('dPastBar');
-    if (pbS) pbS.innerHTML = drPastBar();   /* v33 — 지난 날짜 보관본 배너 */
+    drDateBarPaint();      /* v35 — 📅 달력 YYYY/MM/DD (요일) ▾ · 어제 · 오늘 */
 
     if (ROLE === 'staff') {
-      /* v30 — 탭 4개(📦 아침 포장 · 💬 CS · 🚚 발송 요청 · ✍️ 택배 입력) + 아침 포장 통합 보드 */
-      if (!STAB) STAB = 'pack';
-      if (VD && STAB === 'cs') STAB = 'pack';
-      var tabsS = $('dStaffTabs');
-      if (tabsS) tabsS.innerHTML = drStaffTabs();
-      var packS = $('dStaffPack'), shipS = $('dStaffLists'), inS = $('dStaffInput'), archS = $('dStaffArch');
-      var onPack = (STAB === 'pack'), onShip = (STAB === 'ship' || (STAB === 'cs' && !VD));
-      if (archS) archS.innerHTML = drArchSec();    /* v33 — 📁 주소 보관함 날짜별 묶음 */
-      if (packS) {
-        packS.hidden = !onPack;
-        if (onPack) packS.innerHTML = drPackBoard();
-      }
-      if (shipS) {
-        shipS.hidden = !onShip;
-        shipS.innerHTML = onShip ? drStaffLists() : '';
-      }
+      /* v35 — 직원 허브(① 아침포장 · ② CS · ③ 택배입력) + 보조(킵 · 발송요청 · 보관함) · 100% 날짜별 */
+      if (['hub', 'pack', 'cs', 'input', 'keep', 'ship'].indexOf(STAB) < 0) STAB = 'hub';
+      var onHub = (STAB === 'hub'), onPack = (STAB === 'pack'), onCs = (STAB === 'cs'), onIn = (STAB === 'input');
+      var onKeep = (STAB === 'keep'), onShip = (STAB === 'ship');
+      var hubS = $('dStaffHub'), packS = $('dStaffPack'), csS = $('dStaffCs'), auxS = $('dStaffAux'), inS = $('dStaffInput');
+      if (hubS) { hubS.hidden = !onHub; hubS.innerHTML = onHub ? drStaffHubHtml() : ''; }
+      if (packS) { packS.hidden = !onPack; packS.innerHTML = onPack ? (v35StaffSub('📦 ' + R('v35_hub_pack')) + drPack35Html()) : ''; }
+      if (csS) { csS.hidden = !onCs; csS.innerHTML = onCs ? (v35StaffSub('💬 ' + R('p30_tab_cs')) + drCsV35Html()) : ''; }
+      if (auxS) { auxS.hidden = !(onKeep || onShip); auxS.innerHTML = onKeep ? drKeepSearchHtml() : (onShip ? drShipReqHtml() : ''); }
       if (inS) {
-        inS.hidden = (STAB !== 'input');
+        inS.hidden = !onIn;
         var pinS = $('dPastInputNote'), bxS = $('dBox');
         if (pinS) { pinS.hidden = !VD; pinS.textContent = VD ? ('📅 ' + R('dd_past_input')) : ''; }
         if (bxS) bxS.hidden = !!VD;
       }
-      if (archS) archS.hidden = (STAB === 'input');
       var uwS = $('dUndoWrap');
-      if (uwS) uwS.innerHTML = drUndoBar();   /* v28 — 직원 화면도 방금 지운/처리한 건 ↩️ 복구 줄 */
+      if (uwS) uwS.innerHTML = drUndoBar();
+      /* 🔄 필요한 자료: 드림 정산 고객 분류표(P30) · 최근 30일 구매 이력(KS) */
+      if ((onHub || onPack || onShip) && !P30.err) {
+        var tgps = p30Target();
+        if (!P30.loading && (!P30.ok || P30.day !== tgps.day || !!P30.own !== tgps.own)) p30Load(true);
+      }
+      if ((onKeep || onShip) && !KS.ok && !KS.loading && !KS.err) ksLoad(false);
     } else {
       Array.prototype.forEach.call(root.querySelectorAll('.d-mode'), function (b) {
         b.classList.toggle('on', b.getAttribute('data-view') === OVIEW);
       });
-      /* 수정 중인 칸에 커서가 있으면 그 값을 잠시 기억했다가 되돌려 놓는다 */      var act = document.activeElement;
+      /* 수정 중인 칸에 커서가 있으면 그 값을 잠시 기억했다가 되돌려 놓는다 */
+      var act = document.activeElement;
       var kf = act && act.getAttribute ? act.getAttribute('data-f') : null;
       var kfid = act && act.getAttribute ? act.getAttribute('data-id') : null;
       var kpos = null;
       try { if (kf && act && act.selectionStart !== null) kpos = act.selectionStart; } catch (e) {}
       drPaintOwner();
-      /* v34 — 사장님 택배포장: 선택 날짜의 분류표를 아직 안 불러왔으면 불러온다 */
-      if (OVIEW === 'pack' && !P30.err) {
+      /* v35 — ① 택배포장 · 🚚 발송요청: 선택한 날짜의 분류표(P30) · 최근 30일 이력(KS) */
+      if (((OVIEW === 'pack' && !AUX) || AUX === 'ship') && !P30.err) {
         var tgp = p30Target();
         if (!P30.loading && (!P30.ok || P30.day !== tgp.day || !!P30.own !== tgp.own)) p30Load(true);
       }
+      if ((AUX === 'keep' || AUX === 'ship') && !KS.ok && !KS.loading && !KS.err) ksLoad(false);
       if (kf && kf !== 'juso') {
         var back = root.querySelector('[data-f="' + kf + '"][data-id="' + kfid + '"]');
         if (back) {
@@ -16218,6 +16960,8 @@ body.dd-sheet-on{overflow:hidden;}
         else drPaintBody(qk);
         return;
       }
+      if (t.id === 'dKSQ') { KSQ = t.value || ''; drPaintKsRes(); drViewSaveSoon(); return; }   /* v35 — 킵 검색 */
+      if (t.id === 'dSHQ') { SHQ = t.value || ''; drPaintShipRes(); drViewSaveSoon(); return; }  /* v35 — 발송요청 검색 */
       var f = t.getAttribute('data-f');
       var id = t.getAttribute('data-id');
       if (f && id && EDIT[id] && f !== 'juso') { EDIT[id][f] = t.value; drViewSaveSoon(); }
@@ -16388,9 +17132,10 @@ body.dd-sheet-on{overflow:hidden;}
     ROLE = (role === 'owner') ? 'owner' : 'staff';
     document.body.classList.add('dd-role-on');
     document.documentElement.setAttribute('data-dd-role', ROLE);
-    STAB = 'pack';                 /* v30 — 직원 첫 화면은 📦 아침 포장 통합 보드 */
+    STAB = 'hub';                  /* v35 — 직원 첫 화면은 직원 허브(큰 버튼 3개) */
     OTAB = ''; OSUB = '';
-    OVIEW = 'work';                /* v31 — 사장님 기본 화면은 실제 작업(사장 확인 검수) 그대로 */
+    OVIEW = 'pack';                /* v35 — 사장님 기본 화면은 ① 택배포장 (시안 01) */
+    AUX = ''; KSQ = ''; SHQ = '';   /* v35 — 보조 화면·검색어 */
     PICKL = {};
     OPEN = {};
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
@@ -16401,10 +17146,10 @@ body.dd-sheet-on{overflow:hidden;}
     VD = ''; CALOPEN = false; CALM = ''; ARGOPEN = {}; ARGALLD = {}; ARGALL = false;   /* v33 — 날짜·달력 */
     built = '';
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
-    if (ROLE === 'owner' && fromPack) OVIEW = 'pack';   /* v31 — 사장님도 직원과 같은 📦 아침 포장 보드로 바로 */
+    if (ROLE === 'owner' && fromPack) OVIEW = 'pack';
     drBuild();
     drPendRestore();               /* v27 — 올리던 사진(IndexedDB) 복원 */
-    if (ROLE === 'staff' || OVIEW === 'pack' || ROLE === 'owner') p30Load(false);   /* v30 · v31 · v34 — 드림 정산 고객 분류표 읽기 (읽기 전용) */
+    p30Load(false);                /* v35 — 드림 정산 고객 분류표 읽기 (읽기 전용 · 선택한 날짜 기준) */
     if (rv && rv.scrollY && !RPOP) setTimeout(function () { try { window.scrollTo(0, rv.scrollY || 0); } catch (e) {} }, 80);
     if (ROLE === 'owner' && fromPack) { try { toast(R('rb_to_owner')); } catch (e) {} }
   }
@@ -16535,10 +17280,9 @@ body.dd-sheet-on{overflow:hidden;}
     }
     return '';
   }
-  /* v34 — 사장(3535)은 선택한 날짜만(onlyDay) · 직원(1515)은 기존 그대로(오늘 + 이월) */
+  /* v35 — 사장·직원 모두 선택한 날짜만(onlyDay) · 이월 없음 */
   function p30Target() {
-    if (ROLE === 'owner') return { day: VD || todayStr(), own: true };
-    return { day: todayStr(), own: false };
+    return { day: VD || todayStr(), own: true };
   }
 
   function p30N(v) { var n = Number(v); return isFinite(n) ? n : 0; }
@@ -16709,9 +17453,7 @@ body.dd-sheet-on{overflow:hidden;}
     if (!DDC || typeof DDC.readShopColl !== 'function') { P30.err = true; try { drRefresh(); } catch (e) {} return; }
     P30.loading = true; P30.err = false;
     var seq = ++P30.seq;
-    var ps = (ROLE === 'staff' && (STAB || 'pack') === 'pack') ? $('dStaffPack')
-      : ((ROLE === 'owner' && OVIEW === 'pack') ? $('dOwnerPack') : null);   /* v31 — 사장님도 같은 보드 */
-    if (ps && !P30.ok) ps.innerHTML = drPackBoard();
+    /* (v35 — 로딩 표시는 drPack35Html/drStaffHubHtml 이 직접 그린다) */
     Promise.all([
       DDC.readShopColl('dream-sales', 'sales'),
       DDC.readShopColl('dream-sales', 'keep'),

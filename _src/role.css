@@ -2083,3 +2083,289 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .v34b{font-size:13.5px;height:43px;}
   #ddRole .csimp-b{font-size:14px;height:44px;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v35 (2026-12-24 · 지원님 승인 시안 work/dd_v35_mockup 01~05)
+   날짜별 초단순 · 3축 크게 + 보조 작은 버튼 · ② 사장주소확인 카드 ·
+   ③ CS 4종 · ④ 킵 검색 · 🚚 발송요청 · ⑤ 직원 허브
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole [hidden]{display:none !important;}
+#ddRole .d-wrap{padding:10px 12px 28px;gap:6px;}
+
+/* ── 머리 · 언어 · 설정 ───────────────────────────────── */
+#ddRole .v35-hd{display:flex;align-items:center;gap:9px;padding:0 1px;height:40px;}
+#ddRole .v35-hd .d-logo{width:38px;height:38px;border-radius:13px;font-size:19px;}
+#ddRole .v35-hd .d-hd-t h1{font-size:21px;line-height:1;letter-spacing:-.2px;}
+#ddRole .v35-hd .d-hd-s{margin-top:4px;gap:5px;font-size:11px;font-weight:800;}
+#ddRole .v35-hd .d-role{padding:1px 6px;font-size:10px;font-weight:900;}
+#ddRole .v35-hd .d-hd-r{gap:5px;}
+#ddRole .v35-hd .d-seg{padding:2px;gap:1px;}
+#ddRole .v35-hd .d-seg b{font-size:9.5px;font-weight:800;padding:4px 6px;}
+#ddRole .v35-hd .d-gear{width:30px;height:30px;font-size:14px;}
+
+/* ── 📅 달력 날짜 바: [📅 달력 2026/12/24 (목) ▾] [어제] [오늘] ── */
+#ddRole .v35-datebar{gap:6px;padding:5px;height:50px;border-radius:14px;}
+#ddRole .v35-datecur{min-height:40px;height:40px;padding:0 10px;gap:5px;border-radius:11px;
+  font-size:13.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;}
+#ddRole .v35-datecur .cal{font-size:13px;flex:0 0 auto;}
+#ddRole .v35-datecur .dl{flex:0 0 auto;font-size:10.5px;font-weight:900;padding:1px 5px;border-radius:6px;
+  background:rgba(12,106,95,.14);color:var(--teal-d);}
+#ddRole .v35-datecur #dDateLbl{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-datecur .car{margin-left:auto;flex:0 0 auto;font-size:10px;opacity:.8;}
+#ddRole .v35-datebar .dd-dateq{min-height:40px;height:40px;padding:0 12px;border-radius:11px;font-size:12.5px;font-weight:900;}
+
+/* ── ① ② ③ 3축 (크게, 64px) ─────────────────────────── */
+#ddRole .v35-axes{gap:6px;}
+#ddRole .v35-axes .d-axis{height:64px;padding:0 8px;border-radius:16px;border:1px solid var(--line);
+  justify-content:center;gap:3px;background:var(--card);box-shadow:var(--dshadow);}
+#ddRole .v35-axes .d-axis .ax-t{gap:4px;font-size:14px;font-weight:900;letter-spacing:-.45px;white-space:nowrap;}
+#ddRole .v35-axes .d-axis .ax-n{width:19px;height:19px;font-size:10.5px;}
+#ddRole .v35-axes .d-axis .ax-s{gap:3px;font-size:10px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .v35-axes .d-axis .ax-dot{width:6px;height:6px;}
+#ddRole .v35-axes .d-axis.on{background:linear-gradient(158deg,#13796C 0%,var(--teal-d) 100%);border-color:transparent;
+  box-shadow:0 14px 26px -16px rgba(8,78,71,.95), inset 0 1px 0 rgba(255,255,255,.2);}
+
+/* ── 보조 작은 버튼 줄 (킵 · 발송요청 · 보관함 · AI) ───────── */
+#ddRole .v35-aux{display:flex;gap:6px;}
+#ddRole .auxb{flex:1 1 0;min-width:0;height:27px;padding:0 4px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,253,249,.66);color:var(--sub);
+  font-family:var(--dsans);font-size:10.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;}
+#ddRole .auxb.on{background:var(--teal-soft);border-color:var(--teal-line);color:var(--teal-d);}
+#ddRole .auxb .th{font-family:"Noto Sans Thai",var(--dsans);font-size:10px;font-weight:700;opacity:.85;}
+
+/* ── 내용 머리 줄 · 닫기 · 날짜 표시 ─────────────────────── */
+#ddRole .v35-subrow{display:flex;align-items:center;gap:6px;padding:0 2px;min-height:24px;}
+#ddRole .v35-subrow .big{font-size:14.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-subrow .big b{color:var(--teal-d);}
+#ddRole .v35-subrow .rt{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:4px;}
+#ddRole .v35-xbtn{flex:0 0 auto;margin-left:auto;height:24px;padding:0 9px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,253,249,.7);color:var(--sub);
+  font-family:var(--dsans);font-size:10.5px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-subrow .rt .v35-xbtn{margin-left:0;}
+#ddRole .v35-dpill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;
+  background:rgba(255,253,249,.7);color:var(--sub);border:1px solid var(--line);font-size:10px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-roll{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  background:var(--teal-soft);border:1px solid var(--teal-line);color:var(--teal-d);font-size:10.5px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-msg{padding:16px 12px;border-radius:14px;background:rgba(255,253,249,.7);border:1px dashed var(--line);
+  text-align:center;font-size:12.5px;font-weight:800;color:var(--sub);line-height:1.4;}
+#ddRole .v35-retry{appearance:none;cursor:pointer;margin-left:6px;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);font-size:14px;}
+#ddRole .v35-packempty{padding:18px 12px;border-radius:14px;background:rgba(255,253,249,.6);border:1px dashed var(--line);
+  text-align:center;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px;line-height:1.4;}
+#ddRole .v35-hintline{padding:14px 4px;font-size:12px;font-weight:800;color:var(--sub);line-height:1.45;letter-spacing:-.2px;}
+
+/* ── ① 택배포장 — 그 날짜 고객 분류표만 ─────────────────── */
+#ddRole .v35-packsum{display:flex;align-items:center;gap:6px;padding:0 2px;min-height:26px;}
+#ddRole .v35-packsum .big{font-size:14.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-packsum .big b{color:var(--teal-d);font-weight:900;}
+#ddRole .v35-packsum .big .won{color:var(--green);}
+#ddRole .v35-packlist{display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-pcard{background:var(--card);border:1px solid #E2D7C1;border-radius:16px;box-shadow:var(--dshadow);
+  padding:9px 10px;display:flex;flex-direction:column;gap:5px;}
+#ddRole .pc-head{display:flex;align-items:center;gap:7px;min-width:0;}
+#ddRole .pchk{flex:0 0 auto;width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #D6C8AE;background:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;cursor:pointer;font-family:var(--dsans);}
+#ddRole .pchk.on{background:var(--teal);border-color:var(--teal);}
+#ddRole .pchk.off{cursor:default;opacity:.6;}
+#ddRole .pc-name{margin:0;font-size:19px;line-height:1.12;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .pc-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .pc-amt{margin-left:auto;flex:0 0 auto;font-size:19px;line-height:1.1;font-weight:900;letter-spacing:-.35px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .pc-amt small{font-size:12px;font-weight:900;margin-left:1px;}
+#ddRole .pc-badges{display:flex;align-items:center;gap:5px;min-width:0;padding-left:29px;}
+#ddRole .pc-cnt{flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;
+  background:var(--green);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;}
+#ddRole .pc-src{min-width:0;padding:0 8px;height:23px;display:inline-flex;align-items:center;gap:3px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-d);font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;}
+#ddRole .pc-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#ddRole .pc-src.th span{font-family:"Noto Sans Thai",var(--dsans);font-weight:700;}
+#ddRole .pc-src b{font-weight:900;flex:0 0 auto;}
+#ddRole .pc-state{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:999px;
+  background:#FCEFD5;border:1px solid #E8C98A;color:#7C4F06;font-size:10.5px;font-weight:900;white-space:nowrap;}
+#ddRole .pc-state.ok{background:var(--green-soft);border-color:#BFE0CB;color:var(--green);}
+#ddRole .pc-items{display:flex;flex-direction:column;gap:4px;padding-left:29px;}
+#ddRole .pc-item{display:flex;align-items:center;gap:7px;min-width:0;background:var(--sunken);border-radius:10px;padding:4px 7px;min-height:30px;}
+#ddRole .pc-no{flex:0 0 auto;display:inline-grid;place-items:center;min-width:36px;height:22px;padding:0 6px;border-radius:7px;
+  background:#2A2115;color:#FFF8E9;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;}
+#ddRole .pc-price{flex:0 0 auto;font-size:14.5px;font-weight:900;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .pc-fee{margin-left:auto;min-width:0;font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .pc-fee b{color:var(--ink);font-weight:800;}
+
+/* ── ② 사장주소확인 — 카드 (원본 사진 | AI 분석) + 확인·수정·삭제 ── */
+#ddRole .v35-ocrds{display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-ocard{background:var(--card);border:1px solid #E2D7C1;border-radius:18px;box-shadow:var(--dshadow);
+  padding:11px;display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-ocard .oc-head{display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .v35-ocard .oc-name{margin:0;font-size:20px;line-height:1.1;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .v35-ocard .oc-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-ocard .thpill{flex:0 1 auto;min-width:0;padding:2px 7px;border-radius:999px;background:var(--teal-soft);color:var(--teal-d);
+  font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-ocard .thpill.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-ocard .oc-time{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--sub);font-variant-numeric:tabular-nums;}
+#ddRole .v35-ocard .oc-meta{margin-top:-3px;font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.1px;}
+#ddRole .v35-ocard .oc-addr{font-size:14.5px;line-height:1.3;font-weight:900;letter-spacing:-.3px;overflow-wrap:anywhere;word-break:keep-all;}
+#ddRole .v35-ocar .v35-ocbd .d-badges,
+#ddRole .v35-ocbd .d-badges{display:flex;flex-wrap:wrap;gap:5px;padding:0;}
+#ddRole .v35-ocbd .d-badge{font-size:9.5px;padding:2px 7px 3px;}
+#ddRole .v35-media{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch;}
+#ddRole .v35-media .mcol{border-radius:13px;padding:7px 7px 8px;display:flex;flex-direction:column;gap:5px;min-width:0;}
+#ddRole .v35-media .mcol.src{background:var(--sunken);border:1px solid #E5D9C2;}
+#ddRole .v35-media .mcol.ai{background:#E9F3EF;border:1px solid var(--teal-line);}
+#ddRole .v35-media .mh{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;}
+#ddRole .v35-media .mh .st{margin-left:auto;font-size:9.5px;font-weight:900;color:var(--green);}
+#ddRole .v35-media .mh .st.t{color:var(--teal-d);}
+#ddRole .v35-media .photo{display:block;width:100%;height:86px;object-fit:cover;object-position:50% 42%;border-radius:8px;border:1px solid #D9CBB0;background:#fff;cursor:zoom-in;}
+#ddRole .v35-media .nophoto{display:grid;place-items:center;width:100%;height:86px;border-radius:8px;border:1px dashed #CDBE9F;
+  background:rgba(255,255,255,.55);color:var(--sub);font-size:11px;font-weight:800;text-align:center;}
+#ddRole .v35-media .srcname{font-size:10.8px;line-height:1.25;font-weight:900;overflow-wrap:anywhere;}
+#ddRole .v35-media .srcname small{display:block;font-size:10px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;}
+#ddRole .v35-media .arow{display:grid;grid-template-columns:31px minmax(0,1fr);gap:3px;font-size:10.6px;line-height:1.28;align-items:start;}
+#ddRole .v35-media .arow b{font-weight:800;color:var(--sub);font-size:10px;padding-top:1px;white-space:nowrap;}
+#ddRole .v35-media .arow span{font-weight:800;overflow-wrap:anywhere;word-break:keep-all;}
+#ddRole .v35-media .arow .chips{display:flex;flex-wrap:wrap;gap:3px;}
+#ddRole .v35-media .bg{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border-radius:999px;
+  font-size:10.5px;font-weight:900;white-space:nowrap;border:1px solid transparent;letter-spacing:-.1px;}
+#ddRole .v35-media .bg.tiny{height:18px;padding:0 6px;font-size:9.5px;}
+#ddRole .v35-media .bg.amber{background:#FCEFD5;color:#7C4F06;border-color:#E8C98A;}
+#ddRole .v35-media .bg.red{background:var(--red-soft);color:#8E2C1F;border-color:#E9BDB3;}
+#ddRole .v35-media .bg.ok{background:var(--green-soft);color:var(--green);border-color:#BFE0CB;}
+#ddRole .v35-obtns{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:6px;}
+#ddRole .v35-obtns .obtn{appearance:none;cursor:pointer;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-family:var(--dsans);font-size:13.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;border:1.5px solid transparent;padding:0 4px;}
+#ddRole .v35-obtns .obtn.confirm{color:#fff;border-color:#11552f;background:linear-gradient(180deg,#1c7d5a 0%,#156649 100%);box-shadow:0 8px 16px -12px rgba(17,85,47,.9);}
+#ddRole .v35-obtns .obtn.edit{border-color:#E0D3BC;background:#EFE7D8;color:#3E3628;}
+#ddRole .v35-obtns .obtn.del{border-color:#EFC9C1;background:#FBEDEA;color:#8E2C1F;}
+#ddRole .v35-obtns .obtn.del.arm{border-color:var(--red);background:var(--red);color:#fff;font-size:11.5px;white-space:normal;line-height:1.15;}
+#ddRole .v35-ocard .d-ed{margin-top:2px;}
+
+/* ── ③ CS 확인 — 중요 CS 4종 필터 + 카드 ─────────────────── */
+#ddRole .fchips{display:flex;flex-direction:column;gap:5px;padding:0 1px;}
+#ddRole .frow{display:grid;gap:5px;}
+#ddRole .frow.r3{grid-template-columns:1.1fr 1fr 1fr;}
+#ddRole .frow.r2{grid-template-columns:1fr 1fr;}
+#ddRole .fchip{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);font-family:var(--dsans);font-size:12px;font-weight:900;letter-spacing:-.25px;white-space:nowrap;}
+#ddRole .fchip b{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;}
+#ddRole .fchip.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 12px -8px rgba(13,107,96,.9);}
+#ddRole .fchip.on b{color:#fff;}
+#ddRole .fchip.zero{color:var(--sub);opacity:.78;}
+#ddRole .fchip .sw{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+#ddRole .fchip .sw.wrong{background:#B13A2A;}
+#ddRole .fchip .sw.refund{background:#9A6208;}
+#ddRole .fchip .sw.late{background:var(--teal);}
+#ddRole .fchip .sw.change{background:var(--green);}
+#ddRole .v35-cslist{display:flex;flex-direction:column;gap:7px;margin-top:1px;}
+#ddRole .v35-csempty{padding:18px 12px;border-radius:14px;background:rgba(255,253,249,.6);border:1px dashed var(--line);
+  text-align:center;font-size:12.5px;font-weight:800;color:var(--sub);}
+#ddRole .v35-cscard{background:var(--card);border:1px solid #E2D7C1;border-radius:17px;box-shadow:var(--dshadow);padding:10px 11px;display:flex;flex-direction:column;gap:6px;}
+#ddRole .v35-cscard .cs-head{display:flex;align-items:center;gap:6px;min-width:0;}
+#ddRole .v35-cscard .cstype{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 9px;border-radius:999px;
+  font-size:11px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;border:1px solid transparent;}
+#ddRole .v35-cscard .cstype.wrong{background:#FBEAE4;color:#8E2C1F;border-color:#E9BDB3;}
+#ddRole .v35-cscard .cstype.refund{background:#FCEFD5;color:#7C4F06;border-color:#E8C98A;}
+#ddRole .v35-cscard .cstype.late{background:var(--teal-soft);color:var(--teal-d);border-color:var(--teal-line);}
+#ddRole .v35-cscard .cstype.change{background:var(--green-soft);color:var(--green);border-color:#BFE0CB;}
+#ddRole .v35-cscard .cs-name{margin:0;font-size:17.5px;line-height:1.15;font-weight:900;letter-spacing:-.3px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .v35-cscard .cs-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-cscard .cs-time{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:900;color:var(--sub);font-variant-numeric:tabular-nums;}
+#ddRole .v35-cscard .cs-meta{margin-top:-2px;font-size:11px;font-weight:800;color:var(--sub);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-cscard .cs-msg{border-radius:11px;padding:7px 9px;display:flex;flex-direction:column;gap:2px;
+  background:var(--sunken);border:1px solid #E5D9C2;}
+#ddRole .v35-cscard .cs-msg.wrong{background:#FCEEEA;border-color:#F0CDC5;}
+#ddRole .v35-cscard .cs-msg.refund{background:#FDF3DF;border-color:#EED6A8;}
+#ddRole .v35-cscard .cs-msg.late{background:#EAF4F2;border-color:#C4DED8;}
+#ddRole .v35-cscard .cs-msg.change{background:#ECF5EF;border-color:#C7E1D1;}
+#ddRole .v35-cscard .cs-msg b{font-size:13px;font-weight:900;letter-spacing:-.25px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .v35-cscard .cs-msg small{font-family:"Noto Sans Thai",var(--dsans);font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.4;overflow-wrap:anywhere;}
+#ddRole .v35-cscard .cs-act{display:flex;gap:6px;}
+#ddRole .v35-cscard .cs-done{flex:1 1 auto;height:40px;border-radius:12px;border:1.5px solid #11552f;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#1c7d5a 0%,#156649 100%);box-shadow:0 8px 16px -12px rgba(17,85,47,.9);
+  font-family:var(--dsans);font-size:13.5px;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
+#ddRole .v35-cscard .cs-reply{flex:0 0 auto;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--sub);font-family:var(--dsans);font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;}
+#ddRole .v35-csnote{margin-top:3px;padding:9px 11px;border-radius:14px;background:var(--teal-soft);border:1px solid var(--teal-line);display:flex;flex-direction:column;gap:3px;}
+#ddRole .v35-csnote .n1{font-size:12px;font-weight:900;letter-spacing:-.25px;color:var(--teal-d);line-height:1.35;}
+#ddRole .v35-csnote .n2{font-size:10.5px;font-weight:800;letter-spacing:-.15px;color:var(--sub);line-height:1.35;}
+
+/* ── ④ 킵 검색 · 🚚 발송요청 (검색창 1개 + 결과 카드) ───────── */
+#ddRole .v35-search{display:flex;align-items:center;gap:7px;height:46px;padding:0 13px;border-radius:14px;
+  background:var(--card);border:1.5px solid var(--teal-line);box-shadow:var(--dshadow);}
+#ddRole .v35-search .ico{font-size:15px;flex:0 0 auto;}
+#ddRole .v35-search input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;height:40px;
+  font-family:var(--dsans);font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+#ddRole .v35-search input::placeholder{color:var(--sub);font-weight:800;opacity:1;}
+#ddRole .v35-search input::-webkit-search-cancel-button{display:none;}
+#ddRole .v35-search .clear{margin-left:auto;flex:0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--sunken);
+  color:var(--sub);display:grid;place-items:center;font-size:10px;font-weight:900;cursor:pointer;}
+#ddRole .v35-search input:placeholder-shown + .clear{display:none;}
+#ddRole .rescap{display:flex;align-items:center;gap:5px;padding:2px 2px 0;font-size:11.5px;font-weight:900;color:var(--sub);letter-spacing:-.2px;}
+#ddRole .rescap .rt{margin-left:auto;font-weight:800;color:var(--sub);}
+#ddRole .v35-kcard{background:var(--card);border:1px solid #E2D7C1;border-radius:18px;box-shadow:var(--dshadow);padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:2px;}
+#ddRole .v35-kcard .khead{display:flex;align-items:center;gap:8px;min-width:0;}
+#ddRole .v35-kcard .kava{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal-soft);border:1px solid var(--teal-line);font-size:16px;font-weight:700;color:var(--teal-d);}
+#ddRole .v35-kcard .kava.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-kcard .kwho{min-width:0;flex:1 1 auto;}
+#ddRole .v35-kcard .kname{margin:0;font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.3px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .v35-kcard .kname.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .v35-kcard .ksub{margin-top:2px;font-size:10.5px;font-weight:800;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-kcard .kcnt{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  background:var(--green);color:#fff;font-size:12px;font-weight:900;white-space:nowrap;}
+#ddRole .v35-kcard .kdiv{border:0;border-top:1px dashed #D6C8AE;margin:1px 0;width:100%;}
+#ddRole .v35-kcard .khist{display:flex;flex-direction:column;gap:7px;}
+#ddRole .v35-kcard .krow{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 8px;border-radius:11px;background:var(--sunken);}
+#ddRole .v35-kcard .kdate{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line);color:var(--teal-d);font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .v35-kcard .kitem{flex:1 1 auto;min-width:0;text-align:right;font-size:14px;font-weight:900;letter-spacing:-.25px;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.3;}
+#ddRole .v35-kcard .kitem i{font-style:normal;color:#D6C8AE;margin:0 1px;}
+#ddRole .v35-kcard .kitem small{font-size:11px;font-weight:900;color:var(--sub);margin-left:2px;}
+#ddRole .v35-payrow{display:flex;align-items:center;gap:6px;}
+#ddRole .v35-pay{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:900;white-space:nowrap;border:1px solid transparent;}
+#ddRole .v35-pay.ok{background:var(--green-soft);border-color:#BFE0CB;color:var(--green);}
+#ddRole .v35-pay.need{background:#FCEFD5;border-color:#E8C98A;color:#7C4F06;}
+#ddRole .v35-payrow .v35-dpill{margin-left:auto;}
+#ddRole .v35-kfoot{text-align:center;display:flex;flex-direction:column;gap:3px;padding:14px 0 4px;}
+#ddRole .v35-kfoot .f1{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:-.2px;}
+#ddRole .v35-kfoot .f2{font-size:10px;font-weight:800;color:var(--sub);opacity:.85;letter-spacing:-.15px;}
+
+/* ── ⑤ 직원 허브 — 큰 버튼 3개(122px) + 보조 3개 + 그날 요약 ── */
+#ddRole .v35-bigs{display:flex;flex-direction:column;gap:8px;}
+#ddRole .v35-bigs .big{appearance:none;cursor:pointer;width:100%;text-align:left;display:flex;align-items:center;gap:11px;
+  padding:0 13px;min-height:122px;border-radius:20px;border:1px solid #E2D7C1;background:var(--card);box-shadow:var(--dshadow);
+  font-family:var(--dsans);color:var(--ink);}
+#ddRole .v35-bigs .big:active{transform:translateY(1px);}
+#ddRole .v35-bigs .bnum{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal-d);font-size:19px;font-weight:900;font-style:normal;}
+#ddRole .v35-bigs .bmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;}
+#ddRole .v35-bigs .bt{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1.12;white-space:nowrap;display:flex;align-items:center;gap:5px;}
+#ddRole .v35-bigs .bs{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.15px;white-space:nowrap;display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v35-bigs .bcnt{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-d);border:1px solid var(--teal-line);font-size:14.5px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#ddRole .v35-bigs .bcnt.hot{background:#FBEAE4;color:#8E2C1F;border-color:#E9BDB3;}
+#ddRole .v35-bigs .bcnt .rd{width:7px;height:7px;border-radius:50%;background:#D1432D;flex:0 0 auto;}
+#ddRole .v35-bigs .chev{flex:0 0 auto;margin-left:2px;font-size:17px;font-weight:900;color:#D6C8AE;}
+#ddRole .v35-today{margin-top:2px;padding:10px 12px;border-radius:15px;background:rgba(255,253,249,.72);border:1px dashed #D6C8AE;
+  display:flex;flex-direction:column;gap:3px;}
+#ddRole .v35-today .th1{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:-.2px;}
+#ddRole .v35-today .th2{font-size:13.5px;font-weight:900;letter-spacing:-.3px;line-height:1.35;word-break:keep-all;}
+#ddRole .v35-today .th2 b{color:var(--teal-d);}
+#ddRole .v35-today .th2 .won{color:var(--green);}
+
+/* ── 아래 바 (v35): 오른쪽 버튼을 밝은 카드로 (시안과 같이) ── */
+#ddRole .d-bar .second{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+
+@media (max-width:360px){
+  #ddRole .v35-axes .d-axis{padding:0 6px;}
+  #ddRole .v35-axes .d-axis .ax-t{font-size:12px;letter-spacing:-.5px;}
+  #ddRole .v35-axes .d-axis .ax-s{font-size:9.5px;}
+  #ddRole .v35-datecur{font-size:12px;padding:0 7px;}
+  #ddRole .pc-name,#ddRole .pc-amt{font-size:17px;}
+  #ddRole .v35-ocard .oc-name{font-size:18px;}
+  #ddRole .v35-obtns .obtn{font-size:12px;height:40px;}
+  #ddRole .v35-bigs .big{min-height:104px;}
+  #ddRole .v35-bigs .bt{font-size:19px;}
+  #ddRole .v35-bigs .bs{font-size:11px;}
+  #ddRole .v35-cscard .cs-done{font-size:12px;}
+  #ddRole .v35-kcard .kname{font-size:17px;}
+}
