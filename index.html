@@ -3,7 +3,7 @@
 <!-- 2026-12-13 22:4x: 📄 CJ 송장 탭 개편 — 상단 🌙 오늘 송장 마감 저장 → 날짜별 보관함(fbcs_daylog_*),
      🧹 새 작업 시작(2단계 확인) 옆 ↩️ 복구, 오늘 (진행중)·오늘 마감 ✓·지난 날짜 칩으로 그날 송장 보기,
      📂 날짜·기간 검색 + 상세 ▾ + 이 날 복구. 예전 💾 저장 내역(fbcs_cj_archives)과 고객 22건은 그대로. -->
-<html lang="ko" data-wide data-app-version="v36">
+<html lang="ko" data-wide data-app-version="v37">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -729,7 +729,7 @@
   .shot-tag.k-cs{background:rgba(154,98,8,.9);}
   .btn.danger{background:var(--red);border-color:var(--red);color:#fff;}
 </style>
-<meta name="app-version" content="v36" />
+<meta name="app-version" content="v37" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#0d6b60" />
 <meta name="description" content="드림스튜디오빈티지 페북 주문·CS·택배 보드 — 사장 확인 · 직원 등록 · CJ 송장 엑셀 · 날짜별 보관함 · 여러 기기 실시간 공유" />
@@ -3654,32 +3654,43 @@ body.dd-sheet-on{overflow:hidden;}
 #ddRole .v35-packlist{display:flex;flex-direction:column;gap:6px;}
 #ddRole .v35-pcard{background:var(--card);border:1px solid #E2D7C1;border-radius:16px;box-shadow:var(--dshadow);
   padding:9px 10px;display:flex;flex-direction:column;gap:5px;}
-#ddRole .pc-head{display:flex;align-items:center;gap:7px;min-width:0;}
+/* v37 — 체크 동그라미 위 `포장 완료` 라벨 · 틱톡 맨 위 / 페이스북 아래 · 이름 · 아이디 · #상품번호 · 가격 19px 통일 */
+#ddRole .pc-head{display:flex;align-items:flex-start;gap:7px;min-width:0;padding-top:12px;}
+#ddRole .pc-chk{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
 #ddRole .pchk{flex:0 0 auto;width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #D6C8AE;background:#fff;
   display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;cursor:pointer;font-family:var(--dsans);}
 #ddRole .pchk.on{background:var(--teal);border-color:var(--teal);}
 #ddRole .pchk.off{cursor:default;opacity:.6;}
-#ddRole .pc-name{margin:0;font-size:19px;line-height:1.12;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
-#ddRole .pc-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .pchk-lb{position:absolute;left:0;bottom:calc(100% + 1px);font-size:9.5px;line-height:1;font-weight:900;letter-spacing:-.2px;
+  color:#8E7E68;white-space:nowrap;pointer-events:none;}
+#ddRole .pchk-lb.thai{font-family:"Noto Sans Thai",var(--dsans);font-weight:800;letter-spacing:0;font-size:9px;}
+#ddRole .pc-chk.on .pchk-lb{color:#0b5b52;}
+#ddRole .pc-name{display:flex;align-items:flex-start;gap:4px;margin:0;font-size:19px;line-height:1.12;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .pc-name .pc-id{min-width:0;overflow-wrap:anywhere;}
+#ddRole .pc-name .pc-id.thai{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .pc-srctag{flex:0 0 auto;display:inline-flex;align-items:center;height:20px;margin-top:1px;padding:0 7px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-d);font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:-.2px;}
+#ddRole .pc-srctag.thai{font-family:"Noto Sans Thai",var(--dsans);font-weight:800;letter-spacing:0;}
 #ddRole .pc-amt{margin-left:auto;flex:0 0 auto;font-size:19px;line-height:1.1;font-weight:900;letter-spacing:-.35px;white-space:nowrap;font-variant-numeric:tabular-nums;}
 #ddRole .pc-amt small{font-size:12px;font-weight:900;margin-left:1px;}
-#ddRole .pc-badges{display:flex;align-items:center;gap:5px;min-width:0;padding-left:29px;}
+#ddRole .pc-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;padding-left:29px;}
 #ddRole .pc-cnt{flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;
   background:var(--green);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;}
-#ddRole .pc-src{min-width:0;padding:0 8px;height:23px;display:inline-flex;align-items:center;gap:3px;border-radius:999px;
-  background:var(--teal-soft);color:var(--teal-d);font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;}
-#ddRole .pc-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#ddRole .pc-src.th span{font-family:"Noto Sans Thai",var(--dsans);font-weight:700;}
-#ddRole .pc-src b{font-weight:900;flex:0 0 auto;}
+#ddRole .pc-fbpill{min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:12px;
+  background:var(--teal-soft);color:var(--teal-d);font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;}
+#ddRole .pc-fbpill em{font-style:normal;flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:-.2px;opacity:.9;}
+#ddRole .pc-fbpill b{font-weight:900;min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+#ddRole .pc-fbpill.thai{font-family:"Noto Sans Thai",var(--dsans);letter-spacing:0;}
+#ddRole .pc-fbpill.thai b{font-weight:700;}
 #ddRole .pc-state{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:999px;
   background:#FCEFD5;border:1px solid #E8C98A;color:#7C4F06;font-size:10.5px;font-weight:900;white-space:nowrap;}
 #ddRole .pc-state.ok{background:var(--green-soft);border-color:#BFE0CB;color:var(--green);}
 #ddRole .pc-items{display:flex;flex-direction:column;gap:4px;padding-left:29px;}
-#ddRole .pc-item{display:flex;align-items:center;gap:7px;min-width:0;background:var(--sunken);border-radius:10px;padding:4px 7px;min-height:30px;}
-#ddRole .pc-no{flex:0 0 auto;display:inline-grid;place-items:center;min-width:36px;height:22px;padding:0 6px;border-radius:7px;
-  background:#2A2115;color:#FFF8E9;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;}
-#ddRole .pc-price{flex:0 0 auto;font-size:14.5px;font-weight:900;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap;}
-#ddRole .pc-fee{margin-left:auto;min-width:0;font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .pc-item{display:flex;flex-wrap:wrap;row-gap:1px;align-items:center;gap:7px;min-width:0;background:var(--sunken);border-radius:10px;padding:5px 7px;min-height:30px;}
+#ddRole .pc-no{flex:0 0 auto;display:inline-grid;place-items:center;min-width:52px;height:32px;padding:0 8px;border-radius:9px;
+  background:#2A2115;color:#FFF8E9;font-size:19px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;}
+#ddRole .pc-price{flex:0 0 auto;font-size:19px;font-weight:900;letter-spacing:-.35px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .pc-fee{flex:1 0 100%;text-align:right;min-width:0;font-size:11px;font-weight:800;color:var(--sub);white-space:normal;letter-spacing:-.2px;overflow-wrap:anywhere;}
 #ddRole .pc-fee b{color:var(--ink);font-weight:800;}
 
 /* ── ② 사장주소확인 — 카드 (원본 사진 | AI 분석) + 확인·수정·삭제 ── */
@@ -3852,6 +3863,7 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .v35-axes .d-axis .ax-s{font-size:9.5px;}
   #ddRole .v35-datecur{font-size:12px;padding:0 7px;}
   #ddRole .pc-name,#ddRole .pc-amt{font-size:17px;}
+  #ddRole .pc-fbpill,#ddRole .pc-no,#ddRole .pc-price{font-size:17px;}
   #ddRole .v35-ocard .oc-name{font-size:18px;}
   #ddRole .v35-obtns .obtn{font-size:12px;height:40px;}
   #ddRole .v35-bigs .big{min-height:104px;}
@@ -12010,7 +12022,9 @@ body.dd-sheet-on{overflow:hidden;}
       v35_ph_name: '이름', v35_ph_tel: '전화', v35_ph_addr: '주소', v35_ph_pay: '입금', v35_ph_req: '요청',
       v35_src_photo: '사진', v35_ai_done: '완료', v35_ai_wait: '—',
       v35_nophoto: '주소 사진 없음',
-      v35_pack_chk_aria: '포장완료 표시'
+      v35_pack_chk_aria: '포장완료 표시',
+      /* ── v37 (2026-12-24): 체크 동그라미 위 `포장 완료` 라벨 ── */
+      v37_pack_done: '포장 완료'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -12312,7 +12326,8 @@ body.dd-sheet-on{overflow:hidden;}
       v35_ph_name: 'ชื่อ', v35_ph_tel: 'เบอร์', v35_ph_addr: 'ที่อยู่', v35_ph_pay: 'โอน', v35_ph_req: 'คำขอ',
       v35_src_photo: 'รูป', v35_ai_done: 'สำเร็จ', v35_ai_wait: '—',
       v35_nophoto: 'ไม่มีรูปที่อยู่',
-      v35_pack_chk_aria: 'ทำเครื่องหมายแพ็คแล้ว'
+      v35_pack_chk_aria: 'ทำเครื่องหมายแพ็คแล้ว',
+      v37_pack_done: 'แพ็คเสร็จ'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -12614,7 +12629,8 @@ body.dd-sheet-on{overflow:hidden;}
       v35_ph_name: 'Name', v35_ph_tel: 'Phone', v35_ph_addr: 'Address', v35_ph_pay: 'Paid', v35_ph_req: 'Request',
       v35_src_photo: 'Photo', v35_ai_done: 'Done', v35_ai_wait: '—',
       v35_nophoto: 'No address photo',
-      v35_pack_chk_aria: 'Mark packed'
+      v35_pack_chk_aria: 'Mark packed',
+      v37_pack_done: 'Packed'
     }
   };
   function R(k) {
@@ -15749,20 +15765,31 @@ body.dd-sheet-on{overflow:hidden;}
     return h;
   }
   function v35PackCard(g, st) {
-    var nm = (g.fb && g.fb !== '-') ? g.fb : ((g.tt && g.tt !== '-') ? g.tt : R('no_name'));
+    var hasFb = !!(g.fb && g.fb !== '-');
     var hasTt = !!(g.tt && g.tt !== '-');
+    var nm = hasFb ? g.fb : (hasTt ? g.tt : R('no_name'));
     var canChk = !VD;     /* 오늘만 포장완료 표시 가능 (지난 날짜는 읽기 전용) */
-    var chk = canChk
+    var chkBtn = canChk
       ? '<button type="button" class="pchk' + (st.packed ? ' on' : '') + '" data-act="p30pack" data-key="' + drEsc(g.key) + '" role="checkbox" aria-checked="' + (st.packed ? 'true' : 'false') + '" aria-label="' + drEsc(R('v35_pack_chk_aria')) + '">' + (st.packed ? '✓' : '') + '</button>'
       : '<span class="pchk off" aria-hidden="true"></span>';
+    /* v37 — 체크 동그라미 위 `포장 완료` 라벨 (평소 #8E7E68 → 완료 시 #0b5b52) · 태국어는 `.thai`( .th 숨김 규칙 회피 ) */
+    var chk = '<div class="pc-chk' + (st.packed ? ' on' : '') + '"><span class="pchk-lb' + (LANG === 'th' ? ' thai' : '') + '">' + drEsc(R('v37_pack_done')) + '</span>' + chkBtn + '</div>';
     var pay = st.pay ? ('<span class="pc-state ok">' + drEsc(R('p30_pay_on')) + '</span>')
       : ('<span class="pc-state">' + drEsc(R('p30_pay_off')) + '</span>');
+    /* v37 — 맨 위 굵은 자리 = 틱톡 아이디(앞에 `틱톡` 칩 10.5px) · 아래 배지 = 페이스북 <고객명> (틱톡 없으면 페북명만 맨 위 · 중복 배지 없음) */
+    var nameH, fbPill = '';
+    if (hasTt) {
+      nameH = '<h3 class="pc-name"><em class="pc-srctag' + (drHasThai(g.tt) ? ' thai' : '') + '">' + drEsc(R('p30_src_tt')) + '</em>' +
+        '<span class="pc-id' + (drHasThai(g.tt) ? ' thai' : '') + '">' + drEsc(g.tt) + '</span></h3>';
+      if (hasFb) fbPill = '<span class="pc-fbpill' + (drHasThai(g.fb) ? ' thai' : '') + '"><em>' + drEsc(R('p30_src_fb')) + '</em><b>' + drEsc(g.fb) + '</b></span>';
+    } else {
+      nameH = '<h3 class="pc-name"><span class="pc-id' + (drHasThai(nm) ? ' thai' : '') + '">' + drEsc(nm) + '</span></h3>';
+    }
     var h = '<article class="v35-pcard" data-key="' + drEsc(g.key) + '">' +
-      '<div class="pc-head">' + chk + '<h3 class="pc-name' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</h3>' +
+      '<div class="pc-head">' + chk + nameH +
         '<div class="pc-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
       '<div class="pc-badges"><span class="pc-cnt">' + drEsc(String(R('p30_cnt')).replace(/\{n\}/, String(g.items.length)).replace(/<[^>]+>/g, '')) + '</span>' +
-        '<span class="pc-src' + (hasTt && drHasThai(g.tt) ? ' th' : '') + '"><b>' + (hasTt ? R('p30_src_tt') : R('p30_src_fb')) + '</b><span>' + drEsc(hasTt ? g.tt : g.fb) + '</span></span>' +
-        pay + '</div>' +
+        fbPill + pay + '</div>' +
       '<div class="pc-items">';
     g.items.forEach(function (x, i) {
       var fee = (i === 0)

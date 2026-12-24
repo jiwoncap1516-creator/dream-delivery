@@ -243,10 +243,10 @@ def main():
         attach(pg, 'meta')
         pg.goto(URL, wait_until='domcontentloaded')
         meta = pg.evaluate("(document.querySelector('meta[name=\"app-version\"]') || {}).content || ''")
-        ok('index.html app-version = v36', meta == 'v36', meta)
-        ok('★ <html data-app-version="v36">', pg.evaluate("document.documentElement.getAttribute('data-app-version')") == 'v36', pg.evaluate("document.documentElement.getAttribute('data-app-version')"))
+        ok('index.html app-version = v37', meta == 'v37', meta)
+        ok('★ <html data-app-version="v37">', pg.evaluate("document.documentElement.getAttribute('data-app-version')") == 'v37', pg.evaluate("document.documentElement.getAttribute('data-app-version')"))
         sw = pg.evaluate("fetch('./sw.js', {cache:'no-store'}).then(r=>r.text()).then(t=>(t.match(/dream-delivery-v\\d+/)||[''])[0])")
-        ok('sw.js 캐시 = dream-delivery-v36', sw == 'dream-delivery-v36', sw)
+        ok('sw.js 캐시 = dream-delivery-v37', sw == 'dream-delivery-v37', sw)
         d = pg.evaluate("""() => {
           const D = window.DD_DICT; const ko = Object.keys(D.ko).sort(), th = Object.keys(D.th).sort(), en = Object.keys(D.en).sort();
           const bad = [];
@@ -299,6 +299,7 @@ def main():
           cards: document.querySelectorAll('#dOwnerMain .v35-pcard').length,
           c0: (() => { const c = document.querySelector('#dOwnerMain .v35-pcard'); if (!c) return null;
             return { name: (c.querySelector('.pc-name') || {}).innerText, amt: (c.querySelector('.pc-amt') || {}).innerText,
+              lb: ((c.querySelector('.pchk-lb') || {}).innerText || '').trim(),
               badges: Array.from(c.querySelectorAll('.pc-badges > span')).map(x => x.innerText.replace(/\\n/g, ' ').trim()),
               items: Array.from(c.querySelectorAll('.pc-item')).map(x => x.innerText.replace(/\\n/g, ' ').trim()),
               chk: !!c.querySelector('.pchk[data-act="p30pack"]') }; })(),
@@ -311,9 +312,9 @@ def main():
         print('   pack:', pk['sum'], '| cards', pk['cards'], '| c0', pk['c0'])
         ok('그날 요약 `포장 3명 · 상품 4개 · 총 67,000원` + 📅 12/24 (목)', '포장 3명' in pk['sum'] and '상품 4개' in pk['sum'] and '67,000원' in pk['sum'] and '12/24 (목)' in pk['sum'], pk['sum'])
         ok('오늘 판매 고객 3명 카드만 (어제 이월 0)', pk['cards'] == 3, pk['cards'])
-        ok('카드 = 이름 · 합계 · 총 N개 · 틱톡 id · ⚠️ 입금확인필요 · #번호/금액/상품+택배비',
-           pk['c0'] and pk['c0']['name'] == 'Na Eun' and '19,000' in pk['c0']['amt'] and '총 1개' in pk['c0']['badges'][0]
-           and '틱톡' in pk['c0']['badges'][1] and 'NAEun02' in pk['c0']['badges'][1] and '입금확인필요' in pk['c0']['badges'][2]
+        ok('카드 = 포장 완료 라벨 · 틱톡 아이디 · 페이스북 배지 · 합계 · 총 N개 · ⚠️ 입금확인필요 · #번호/금액/상품+택배비 (v37)',
+           pk['c0'] and '틱톡' in pk['c0']['name'] and 'NAEun02' in pk['c0']['name'] and '19,000' in pk['c0']['amt'] and pk['c0']['lb'] == '포장 완료'
+           and '총 1개' in pk['c0']['badges'][0] and '페이스북' in pk['c0']['badges'][1] and 'Na Eun' in pk['c0']['badges'][1] and '입금확인필요' in pk['c0']['badges'][2]
            and '#1' in pk['c0']['items'][0] and '14,000원' in pk['c0']['items'][0] and '상품 14,000원 + 택배비 5,000원' in pk['c0']['items'][0], pk['c0'])
         ok('필터 칩 0 · AI 큰 체크 0 · 워터마크 0 · 안내문 0 · 이월/미분류/보류/킵요청/보관본 문구 0',
            pk['chips'] == 0 and pk['wm'] == 0 and pk['guide'] == 0 and pk['foot'] == 0 and len(pk['leak']) == 0, pk)

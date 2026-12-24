@@ -2169,32 +2169,43 @@ body.dd-sheet-on{overflow:hidden;}
 #ddRole .v35-packlist{display:flex;flex-direction:column;gap:6px;}
 #ddRole .v35-pcard{background:var(--card);border:1px solid #E2D7C1;border-radius:16px;box-shadow:var(--dshadow);
   padding:9px 10px;display:flex;flex-direction:column;gap:5px;}
-#ddRole .pc-head{display:flex;align-items:center;gap:7px;min-width:0;}
+/* v37 — 체크 동그라미 위 `포장 완료` 라벨 · 틱톡 맨 위 / 페이스북 아래 · 이름 · 아이디 · #상품번호 · 가격 19px 통일 */
+#ddRole .pc-head{display:flex;align-items:flex-start;gap:7px;min-width:0;padding-top:12px;}
+#ddRole .pc-chk{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
 #ddRole .pchk{flex:0 0 auto;width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #D6C8AE;background:#fff;
   display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;cursor:pointer;font-family:var(--dsans);}
 #ddRole .pchk.on{background:var(--teal);border-color:var(--teal);}
 #ddRole .pchk.off{cursor:default;opacity:.6;}
-#ddRole .pc-name{margin:0;font-size:19px;line-height:1.12;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
-#ddRole .pc-name.th{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .pchk-lb{position:absolute;left:0;bottom:calc(100% + 1px);font-size:9.5px;line-height:1;font-weight:900;letter-spacing:-.2px;
+  color:#8E7E68;white-space:nowrap;pointer-events:none;}
+#ddRole .pchk-lb.thai{font-family:"Noto Sans Thai",var(--dsans);font-weight:800;letter-spacing:0;font-size:9px;}
+#ddRole .pc-chk.on .pchk-lb{color:#0b5b52;}
+#ddRole .pc-name{display:flex;align-items:flex-start;gap:4px;margin:0;font-size:19px;line-height:1.12;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0;}
+#ddRole .pc-name .pc-id{min-width:0;overflow-wrap:anywhere;}
+#ddRole .pc-name .pc-id.thai{font-family:"Noto Sans Thai",var(--dsans);}
+#ddRole .pc-srctag{flex:0 0 auto;display:inline-flex;align-items:center;height:20px;margin-top:1px;padding:0 7px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-d);font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:-.2px;}
+#ddRole .pc-srctag.thai{font-family:"Noto Sans Thai",var(--dsans);font-weight:800;letter-spacing:0;}
 #ddRole .pc-amt{margin-left:auto;flex:0 0 auto;font-size:19px;line-height:1.1;font-weight:900;letter-spacing:-.35px;white-space:nowrap;font-variant-numeric:tabular-nums;}
 #ddRole .pc-amt small{font-size:12px;font-weight:900;margin-left:1px;}
-#ddRole .pc-badges{display:flex;align-items:center;gap:5px;min-width:0;padding-left:29px;}
+#ddRole .pc-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;padding-left:29px;}
 #ddRole .pc-cnt{flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;
   background:var(--green);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;}
-#ddRole .pc-src{min-width:0;padding:0 8px;height:23px;display:inline-flex;align-items:center;gap:3px;border-radius:999px;
-  background:var(--teal-soft);color:var(--teal-d);font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;}
-#ddRole .pc-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#ddRole .pc-src.th span{font-family:"Noto Sans Thai",var(--dsans);font-weight:700;}
-#ddRole .pc-src b{font-weight:900;flex:0 0 auto;}
+#ddRole .pc-fbpill{min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:12px;
+  background:var(--teal-soft);color:var(--teal-d);font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.35px;overflow-wrap:anywhere;}
+#ddRole .pc-fbpill em{font-style:normal;flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:-.2px;opacity:.9;}
+#ddRole .pc-fbpill b{font-weight:900;min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+#ddRole .pc-fbpill.thai{font-family:"Noto Sans Thai",var(--dsans);letter-spacing:0;}
+#ddRole .pc-fbpill.thai b{font-weight:700;}
 #ddRole .pc-state{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:999px;
   background:#FCEFD5;border:1px solid #E8C98A;color:#7C4F06;font-size:10.5px;font-weight:900;white-space:nowrap;}
 #ddRole .pc-state.ok{background:var(--green-soft);border-color:#BFE0CB;color:var(--green);}
 #ddRole .pc-items{display:flex;flex-direction:column;gap:4px;padding-left:29px;}
-#ddRole .pc-item{display:flex;align-items:center;gap:7px;min-width:0;background:var(--sunken);border-radius:10px;padding:4px 7px;min-height:30px;}
-#ddRole .pc-no{flex:0 0 auto;display:inline-grid;place-items:center;min-width:36px;height:22px;padding:0 6px;border-radius:7px;
-  background:#2A2115;color:#FFF8E9;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;}
-#ddRole .pc-price{flex:0 0 auto;font-size:14.5px;font-weight:900;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap;}
-#ddRole .pc-fee{margin-left:auto;min-width:0;font-size:10px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .pc-item{display:flex;flex-wrap:wrap;row-gap:1px;align-items:center;gap:7px;min-width:0;background:var(--sunken);border-radius:10px;padding:5px 7px;min-height:30px;}
+#ddRole .pc-no{flex:0 0 auto;display:inline-grid;place-items:center;min-width:52px;height:32px;padding:0 8px;border-radius:9px;
+  background:#2A2115;color:#FFF8E9;font-size:19px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;}
+#ddRole .pc-price{flex:0 0 auto;font-size:19px;font-weight:900;letter-spacing:-.35px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#ddRole .pc-fee{flex:1 0 100%;text-align:right;min-width:0;font-size:11px;font-weight:800;color:var(--sub);white-space:normal;letter-spacing:-.2px;overflow-wrap:anywhere;}
 #ddRole .pc-fee b{color:var(--ink);font-weight:800;}
 
 /* ── ② 사장주소확인 — 카드 (원본 사진 | AI 분석) + 확인·수정·삭제 ── */
@@ -2367,6 +2378,7 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .v35-axes .d-axis .ax-s{font-size:9.5px;}
   #ddRole .v35-datecur{font-size:12px;padding:0 7px;}
   #ddRole .pc-name,#ddRole .pc-amt{font-size:17px;}
+  #ddRole .pc-fbpill,#ddRole .pc-no,#ddRole .pc-price{font-size:17px;}
   #ddRole .v35-ocard .oc-name{font-size:18px;}
   #ddRole .v35-obtns .obtn{font-size:12px;height:40px;}
   #ddRole .v35-bigs .big{min-height:104px;}

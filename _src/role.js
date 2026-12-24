@@ -322,7 +322,9 @@
       v35_ph_name: '이름', v35_ph_tel: '전화', v35_ph_addr: '주소', v35_ph_pay: '입금', v35_ph_req: '요청',
       v35_src_photo: '사진', v35_ai_done: '완료', v35_ai_wait: '—',
       v35_nophoto: '주소 사진 없음',
-      v35_pack_chk_aria: '포장완료 표시'
+      v35_pack_chk_aria: '포장완료 표시',
+      /* ── v37 (2026-12-24): 체크 동그라미 위 `포장 완료` 라벨 ── */
+      v37_pack_done: '포장 완료'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -624,7 +626,8 @@
       v35_ph_name: 'ชื่อ', v35_ph_tel: 'เบอร์', v35_ph_addr: 'ที่อยู่', v35_ph_pay: 'โอน', v35_ph_req: 'คำขอ',
       v35_src_photo: 'รูป', v35_ai_done: 'สำเร็จ', v35_ai_wait: '—',
       v35_nophoto: 'ไม่มีรูปที่อยู่',
-      v35_pack_chk_aria: 'ทำเครื่องหมายแพ็คแล้ว'
+      v35_pack_chk_aria: 'ทำเครื่องหมายแพ็คแล้ว',
+      v37_pack_done: 'แพ็คเสร็จ'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -926,7 +929,8 @@
       v35_ph_name: 'Name', v35_ph_tel: 'Phone', v35_ph_addr: 'Address', v35_ph_pay: 'Paid', v35_ph_req: 'Request',
       v35_src_photo: 'Photo', v35_ai_done: 'Done', v35_ai_wait: '—',
       v35_nophoto: 'No address photo',
-      v35_pack_chk_aria: 'Mark packed'
+      v35_pack_chk_aria: 'Mark packed',
+      v37_pack_done: 'Packed'
     }
   };
   function R(k) {
@@ -4061,20 +4065,31 @@
     return h;
   }
   function v35PackCard(g, st) {
-    var nm = (g.fb && g.fb !== '-') ? g.fb : ((g.tt && g.tt !== '-') ? g.tt : R('no_name'));
+    var hasFb = !!(g.fb && g.fb !== '-');
     var hasTt = !!(g.tt && g.tt !== '-');
+    var nm = hasFb ? g.fb : (hasTt ? g.tt : R('no_name'));
     var canChk = !VD;     /* 오늘만 포장완료 표시 가능 (지난 날짜는 읽기 전용) */
-    var chk = canChk
+    var chkBtn = canChk
       ? '<button type="button" class="pchk' + (st.packed ? ' on' : '') + '" data-act="p30pack" data-key="' + drEsc(g.key) + '" role="checkbox" aria-checked="' + (st.packed ? 'true' : 'false') + '" aria-label="' + drEsc(R('v35_pack_chk_aria')) + '">' + (st.packed ? '✓' : '') + '</button>'
       : '<span class="pchk off" aria-hidden="true"></span>';
+    /* v37 — 체크 동그라미 위 `포장 완료` 라벨 (평소 #8E7E68 → 완료 시 #0b5b52) · 태국어는 `.thai`( .th 숨김 규칙 회피 ) */
+    var chk = '<div class="pc-chk' + (st.packed ? ' on' : '') + '"><span class="pchk-lb' + (LANG === 'th' ? ' thai' : '') + '">' + drEsc(R('v37_pack_done')) + '</span>' + chkBtn + '</div>';
     var pay = st.pay ? ('<span class="pc-state ok">' + drEsc(R('p30_pay_on')) + '</span>')
       : ('<span class="pc-state">' + drEsc(R('p30_pay_off')) + '</span>');
+    /* v37 — 맨 위 굵은 자리 = 틱톡 아이디(앞에 `틱톡` 칩 10.5px) · 아래 배지 = 페이스북 <고객명> (틱톡 없으면 페북명만 맨 위 · 중복 배지 없음) */
+    var nameH, fbPill = '';
+    if (hasTt) {
+      nameH = '<h3 class="pc-name"><em class="pc-srctag' + (drHasThai(g.tt) ? ' thai' : '') + '">' + drEsc(R('p30_src_tt')) + '</em>' +
+        '<span class="pc-id' + (drHasThai(g.tt) ? ' thai' : '') + '">' + drEsc(g.tt) + '</span></h3>';
+      if (hasFb) fbPill = '<span class="pc-fbpill' + (drHasThai(g.fb) ? ' thai' : '') + '"><em>' + drEsc(R('p30_src_fb')) + '</em><b>' + drEsc(g.fb) + '</b></span>';
+    } else {
+      nameH = '<h3 class="pc-name"><span class="pc-id' + (drHasThai(nm) ? ' thai' : '') + '">' + drEsc(nm) + '</span></h3>';
+    }
     var h = '<article class="v35-pcard" data-key="' + drEsc(g.key) + '">' +
-      '<div class="pc-head">' + chk + '<h3 class="pc-name' + (drHasThai(nm) ? ' th' : '') + '">' + drEsc(nm) + '</h3>' +
+      '<div class="pc-head">' + chk + nameH +
         '<div class="pc-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
       '<div class="pc-badges"><span class="pc-cnt">' + drEsc(String(R('p30_cnt')).replace(/\{n\}/, String(g.items.length)).replace(/<[^>]+>/g, '')) + '</span>' +
-        '<span class="pc-src' + (hasTt && drHasThai(g.tt) ? ' th' : '') + '"><b>' + (hasTt ? R('p30_src_tt') : R('p30_src_fb')) + '</b><span>' + drEsc(hasTt ? g.tt : g.fb) + '</span></span>' +
-        pay + '</div>' +
+        fbPill + pay + '</div>' +
       '<div class="pc-items">';
     g.items.forEach(function (x, i) {
       var fee = (i === 0)
