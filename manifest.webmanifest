@@ -14,28 +14,28 @@
   "background_color": "#f5eee1",
   "categories": ["business", "productivity", "shopping"],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./icon-192.png?v=icon1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png?v=icon1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png?v=icon1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
     {
       "name": "사장 확인",
       "short_name": "사장 확인",
       "url": "./?tab=owner",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "./icon-192.png?v=icon1", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "CJ 송장 · 발송",
       "short_name": "송장",
       "url": "./?tab=ship",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "./icon-192.png?v=icon1", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "직원 등록",
       "short_name": "등록",
       "url": "./?tab=add",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "./icon-192.png?v=icon1", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
