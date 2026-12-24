@@ -15987,11 +15987,14 @@ body.dd-sheet-on{overflow:hidden;}
     var list = (c && c.dateList) ? c.dateList : [];
     if (onlyDate) list = list.filter(function (g) { return g.date === onlyDate; });
     list.forEach(function (g) {
-      var parts = g.rows.map(function (r) {
+      var all = g.rows.map(function (r) {
         return '#' + drEsc(r.no || '-') + ' ' + p30Won(r.val || r.amount) + drEsc(R('p30_won'));
       });
+      /* 한 날짜에 3건 이상이면 앞 2건만 + 『외 N개』 (긴 목록으로 화면이 번지지 않게) */
+      var parts = (all.length > 2) ? all.slice(0, 2) : all;
+      var more = (all.length > 2) ? (' <small>' + drEsc(L3('외 ' + (all.length - 2) + '개', 'และอีก ' + (all.length - 2), '+' + (all.length - 2) + ' more')) + '</small>') : '';
       h += '<div class="krow"><span class="kdate">📅 ' + drEsc(drVdLabel(g.date)) + '</span>' +
-        '<span class="kitem">' + parts.join(' <i>·</i> ') + (g.rows.length > 1 ? ' <small>×' + g.rows.length + '</small>' : '') + '</span></div>';
+        '<span class="kitem">' + parts.join(' <i>·</i> ') + more + (all.length > 1 ? ' <small>×' + all.length + '</small>' : '') + '</span></div>';
     });
     return h;
   }
@@ -16830,7 +16833,7 @@ body.dd-sheet-on{overflow:hidden;}
       var onKeep = (STAB === 'keep'), onShip = (STAB === 'ship');
       var hubS = $('dStaffHub'), packS = $('dStaffPack'), csS = $('dStaffCs'), auxS = $('dStaffAux'), inS = $('dStaffInput');
       if (hubS) { hubS.hidden = !onHub; hubS.innerHTML = onHub ? drStaffHubHtml() : ''; }
-      if (packS) { packS.hidden = !onPack; packS.innerHTML = onPack ? (v35StaffSub('📦 ' + R('v35_hub_pack')) + drPack35Html()) : ''; }
+      if (packS) { packS.hidden = !onPack; packS.innerHTML = onPack ? (v35StaffSub('📦 ' + R('v35_hub_pack').replace('📦 ', '')) + drPack35Html()) : ''; }
       if (csS) { csS.hidden = !onCs; csS.innerHTML = onCs ? (v35StaffSub('💬 ' + R('p30_tab_cs')) + drCsV35Html()) : ''; }
       if (auxS) { auxS.hidden = !(onKeep || onShip); auxS.innerHTML = onKeep ? drKeepSearchHtml() : (onShip ? drShipReqHtml() : ''); }
       if (inS) {
