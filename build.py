@@ -32,12 +32,13 @@ def main():
     css = read('addon.css')
     role_css = read('role.css')
     body_add = read('addon-body.html')
+    store = read('store.js')
     cloud = read('cloud.js')
     extra = read('extra.js')
     role = read('role.js')
 
     # ── 1. <head>: PWA 메타 · 아이콘 · 덧붙임 스타일 ──────────────────
-    head_add = f"""<meta name="app-version" content="v33" />
+    head_add = f"""<meta name="app-version" content="v34" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#0d6b60" />
 <meta name="description" content="드림스튜디오빈티지 페북 주문·CS·택배 보드 — 사장 확인 · 직원 등록 · CJ 송장 엑셀 · 날짜별 보관함 · 여러 기기 실시간 공유" />
@@ -146,7 +147,7 @@ def main():
     app_part = app_script + tail_part
 
     # ── 9. 클라우드 계층을 앱 본체 앞에 ────────────────────────────
-    cloud_block = '<script>\n' + cloud + '\n</script>\n'
+    cloud_block = '<script>\n' + store + '\n</script>\n<script>\n' + cloud + '\n</script>\n'
     html = head_part + cloud_block + app_part
 
     with open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8') as f:

@@ -2247,7 +2247,13 @@
     return n;
   }
   function readJSON(k, fb){
-    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }
+    try {
+      var v = localStorage.getItem(k); if (!v) return fb;
+      var o = JSON.parse(v);
+      /* v34 — 사진은 IndexedDB(DDStore)에 있고 localStorage 에는 자리표시만 있다 → 여기서 되돌린다 */
+      if (window.DDStore && o && typeof o === "object") o = window.DDStore.hydrate(k, o);
+      return o;
+    }
     catch (e) { return fb; }
   }
   function load(id){

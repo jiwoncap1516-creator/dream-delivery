@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Dream Delivery · 🗄️ 저장공간 분리 (v34 · 2026-12-24)
+   ───────────────────────────────────────────────────────────────────────────
+   · 문제: 사진 base64(약 3.9MB)가 고객 문서 JSON 안에 그대로 들어가
+     localStorage(같은 github.io 오리진 5MB 한도 공유)를 85%까지 채워 12/19부터 저장이 멈췄다.
+   · 해결: 값(JSON 문자열) 안의 사진 data URL(`data:image/...`, 300자 이상)은
+     **IndexedDB(`dd_media_v34` / store `photos`)** 로 따로 저장하고,
+     localStorage 에는 같은 자리에 `\u0001ddphoto:<경로>` 표시만 남긴 가벼운 JSON 을 둔다.
+     · 앱이 readJSON 으로 읽을 때 DDStore.hydrate(k, obj) 가 메모리 캐시(MEM)로 즉시 되돌린다(동기).
+     · 이미 localStorage 에 들어 있던 옛 사진은 부팅 때 1회 자동 이관 후 localStorage 에서 지운다.
+     · Firestore 로 올라가는 값(o.d)은 원본 그대로다 — cloud.js 가 원본 문자열을 넘긴다.
+     · 저장 실패는 절대 삼키지 않는다 — window.__ddStorageFail(cloud.js)이 콘솔 오류 + 상단 경고 띠를 띄운다.
+   ───────────────────────────────────────────────────────────────────────────
+   API:  DDStore.ready (Promise) · hydrate(k, obj) · put(k, raw) · lightOf(k, raw)
+         splitRaw(raw) · forget(k) · stats() · _mem · isReady()
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var DB_NAME = 'dd_media_v34';
+  var STORE = 'photos';
+  var TOKEN = '\u0001ddphoto:';      /* 사진이 있던 자리 표시 (원래 문자열로 되돌린다) */
+  var MINLEN = 120;                  /* 이보다 긴 data:image 문자열만 사진으로 본다 */
+
+  var MEM = {};                      /* k -> { '경로': dataURL }  동기 캐시 */
+  var dbp = null;
+  var ready = false;
+  var readyResolve = null;
+  var READY_P = new Promise(function (res) { readyResolve = res; });
+  var STAT = { migrated: 0, migratedBytes: 0, idbFail: 0 };
+
+  /* ── IndexedDB ─────────────────────────────────────────── */
+  function idbOpen() {
+    if (dbp) return dbp;
+    dbp = new Promise(function (res) {
+      try {
+        if (!window.indexedDB) { res(null); return; }
+        var rq = indexedDB.open(DB_NAME, 1);
+        rq.onupgradeneeded = function () {
+          try { if (!rq.result.objectStoreNames.contains(STORE)) rq.result.createObjectStore(STORE); } catch (e) {}
+        };
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { res(null); };
+        rq.onblocked = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+    return dbp;
+  }
+  function idbRun(mode, fn) {
+    return idbOpen().then(function (db) {
+      if (!db) return { ok: false, why: 'no-idb' };
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(STORE, mode);
+          var rq = fn(tx.objectStore(STORE));
+          tx.oncomplete = function () { res({ ok: true, val: rq ? rq.result : undefined }); };
+          tx.onerror = function () { res({ ok: false, why: 'tx' }); };
+          tx.onabort = function () { res({ ok: false, why: 'abort' }); };
+        } catch (e) { res({ ok: false, why: 'ex' }); }
+      });
+    }).catch(function () { return { ok: false, why: 'promise' }; });
+  }
+  function idbPut(k, photos) {
+    var val = { k: k, photos: photos, at: Date.now() };
+    return idbRun('readwrite', function (st) { return st.put(val, k); }).then(function (r) {
+      if (!r.ok) {
+        STAT.idbFail++;
+        console.error('[dd] IndexedDB 사진 저장 실패', k, r.why);
+        if (typeof window.__ddStorageFail === 'function') window.__ddStorageFail(k, { name: 'IndexedDB', message: r.why });
+      }
+      return r.ok;
+    });
+  }
+  function idbDel(k) { return idbRun('readwrite', function (st) { return st.delete(k); }); }
+  function idbAll() {
+    return idbOpen().then(function (db) {
+      if (!db) return [];
+      return new Promise(function (res) {
+        var out = [];
+        try {
+          var tx = db.transaction(STORE, 'readonly');
+          var rq = tx.objectStore(STORE).openCursor();
+          rq.onsuccess = function () {
+            var c = rq.result;
+            if (c) { out.push(c.value); c.continue(); } else res(out);
+          };
+          rq.onerror = function () { res(out); };
+        } catch (e) { res(out); }
+      });
+    }).catch(function () { return []; });
+  }
+
+  /* ── 나누기 / 되돌리기 ─────────────────────────────────── */
+  function walkSplit(v, path, photos) {
+    if (typeof v === 'string') {
+      if (v.length >= MINLEN && v.indexOf('data:image') >= 0) {
+        photos[path] = v;
+        return TOKEN + path;
+      }
+      return v;
+    }
+    if (Array.isArray(v)) {
+      for (var i = 0; i < v.length; i++) v[i] = walkSplit(v[i], path ? (path + '.' + i) : String(i), photos);
+      return v;
+    }
+    if (v && typeof v === 'object') {
+      for (var kk in v) {
+        if (Object.prototype.hasOwnProperty.call(v, kk)) {
+          v[kk] = walkSplit(v[kk], path ? (path + '.' + kk) : kk, photos);
+        }
+      }
+      return v;
+    }
+    return v;
+  }
+  function splitRaw(raw) {
+    if (raw === null || raw === undefined) return { light: raw, photos: null };
+    var s = String(raw);
+    if (s.indexOf('data:image') < 0) return { light: s, photos: null };   /* 빠른 길 — 사진 없음 */
+    var obj;
+    try { obj = JSON.parse(s); } catch (e) { return { light: s, photos: null }; }
+    var photos = {};
+    obj = walkSplit(obj, '', photos);
+    if (!Object.keys(photos).length) return { light: s, photos: null };
+    return { light: JSON.stringify(obj), photos: photos };
+  }
+  function walkRestore(v, photos) {
+    if (typeof v === 'string') {
+      if (v.indexOf(TOKEN) === 0) {
+        var p = v.slice(TOKEN.length);
+        return (photos && photos[p] !== undefined) ? photos[p] : v;
+      }
+      return v;
+    }
+    if (Array.isArray(v)) {
+      for (var i = 0; i < v.length; i++) v[i] = walkRestore(v[i], photos);
+      return v;
+    }
+    if (v && typeof v === 'object') {
+      for (var kk in v) {
+        if (Object.prototype.hasOwnProperty.call(v, kk)) v[kk] = walkRestore(v[kk], photos);
+      }
+      return v;
+    }
+    return v;
+  }
+  /* localStorage 에서 읽은 가벼운 객체에 사진을 되돌려 준다 (MEM 캐시 · 동기) */
+  function hydrate(k, obj) {
+    var ph = MEM[k];
+    if (!ph || !obj || typeof obj !== 'object') return obj;
+    return walkRestore(obj, ph);
+  }
+  /* Firestore 에서 온 원본 문자열과 localStorage 에 있는 가벼운 문자열이 같은지 비교용 */
+  function lightOf(k, raw) { return splitRaw(raw).light; }
+
+  /* ── 넣기 (localStorage 가벼운 값 + IndexedDB 사진) ─────── */
+  function rawSet(k, light) {
+    try { localStorage.setItem(k, light); return true; }
+    catch (e) {
+      if (typeof window.__ddStorageFail === 'function') window.__ddStorageFail(k, e);
+      return false;
+    }
+  }
+  function put(k, raw) {
+    var sp = splitRaw(raw);
+    if (sp.photos) {
+      MEM[k] = sp.photos;
+      idbPut(k, sp.photos);                        /* 비동기 저장 (실패하면 경고) */
+    } else if (raw !== null && raw !== undefined && String(raw).indexOf('data:image') < 0 && MEM[k]) {
+      delete MEM[k];                               /* 사진이 빠진 새 값 → 저장돼 있던 사진도 지운다 */
+      idbDel(k);
+    }
+    return rawSet(k, sp.light);
+  }
+  function forget(k) {
+    if (MEM[k]) delete MEM[k];
+    idbDel(k);
+  }
+
+  /* ── 옛 사진 1회 자동 이관 (localStorage → IndexedDB) ───── */
+  function migrate() {
+    var keys = [];
+    try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return; }
+    keys.forEach(function (k) {
+      if (!k) return;
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (e) { return; }
+      if (!v || v.indexOf('data:image') < 0) return;
+      var sp = splitRaw(v);
+      if (!sp.photos) return;
+      MEM[k] = sp.photos;
+      idbPut(k, sp.photos);
+      var before = v.length;
+      try {
+        localStorage.setItem(k, sp.light);
+        STAT.migrated++;
+        STAT.migratedBytes += Math.max(0, before - sp.light.length);
+      } catch (e) {
+        if (typeof window.__ddStorageFail === 'function') window.__ddStorageFail(k, e);
+      }
+    });
+  }
+
+  function refreshAll() {
+    try { if (typeof window.DD_REFRESH === 'function') window.DD_REFRESH(); } catch (e) {}
+    try { if (typeof window.DD_ROLE_REFRESH === 'function') window.DD_ROLE_REFRESH(); } catch (e) {}
+  }
+
+  function init() {
+    idbAll().then(function (rows) {
+      rows.forEach(function (r) {
+        if (!r || !r.k || !r.photos) return;
+        if (MEM[r.k]) return;                      /* 부팅 중 새로 들어온 값 우선 */
+        MEM[r.k] = r.photos;
+      });
+      migrate();
+      ready = true;
+      try { readyResolve(true); } catch (e) {}
+      setTimeout(refreshAll, 0);                   /* 사진 없이 먼저 그려졌으면 다시 그린다 */
+    }).catch(function () {
+      migrate();
+      ready = true;
+      try { readyResolve(false); } catch (e) {}
+      setTimeout(refreshAll, 0);
+    });
+  }
+
+  /* ── 실측용 ───────────────────────────────────────────── */
+  function stats() {
+    var lsChars = 0, lsKeys = 0, photoInLs = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        var v = localStorage.getItem(k) || '';
+        lsChars += k.length + v.length;
+        lsKeys++;
+        if (v.indexOf('data:image') >= 0) {
+          var st = v.replace(/data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+/g, '');
+          photoInLs += (v.length - st.length);
+        }
+      }
+    } catch (e) {}
+    var photoKeys = 0, photoCount = 0, photoBytes = 0;
+    Object.keys(MEM).forEach(function (k) {
+      photoKeys++;
+      var m = MEM[k];
+      Object.keys(m).forEach(function (p) { photoCount++; photoBytes += String(m[p]).length; });
+    });
+    return {
+      lsChars: lsChars, lsKeys: lsKeys,          /* localStorage 사용량 (문자 수 = 기존 4.47MB 와 같은 잣대) */
+      photoInLs: photoInLs,                      /* localStorage 에 아직 남은 사진 문자 수 (0 이면 분리 완료) */
+      photoKeys: photoKeys, photoCount: photoCount, photoBytes: photoBytes,
+      migrated: STAT.migrated, migratedBytes: STAT.migratedBytes, idbFail: STAT.idbFail,
+      ready: ready
+    };
+  }
+
+  window.DDStore = {
+    ready: READY_P,
+    isReady: function () { return ready; },
+    hydrate: hydrate,
+    put: put,
+    lightOf: lightOf,
+    splitRaw: splitRaw,
+    forget: forget,
+    stats: stats,
+    _mem: MEM,
+    _migrate: migrate
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

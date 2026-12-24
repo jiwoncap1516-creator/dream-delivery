@@ -40,8 +40,47 @@
 
   /* ── 작은 도구 ─────────────────────────────────────────── */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsPut(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  /* v34 — 저장 실패를 절대 삼키지 않는다: 콘솔 오류 + 화면 위 경고 띠 + 토스트.
+     사진·대용량 원본은 store.js(DDStore)가 IndexedDB 로 빼고 가벼운 값만 여기에 쓴다. */
+  function storageFail(k, e) {
+    console.error('[dd] localStorage 저장 실패 — 공간이 가득 찼을 수 있어요', k, e && (e.name + ': ' + e.message));
+    showStoreWarn();
+  }
+  function showStoreWarn() {
+    try {
+      var el = document.getElementById('ddStoreWarn');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'ddStoreWarn';
+        el.setAttribute('role', 'alert');
+        el.innerHTML = '<b>⚠️</b><span></span><button type="button" aria-label="close">✕</button>';
+        el.querySelector('button').addEventListener('click', function () { el.classList.remove('on'); });
+        (document.body || document.documentElement).appendChild(el);
+      }
+      var l = lang();
+      var msg = l === 'th' ? '⚠️ พื้นที่จัดเก็บในเครื่องเต็ม — บันทึกลงเครื่องไม่สำเร็จ (รูปภาพย้ายไป IndexedDB แล้ว)'
+        : (l === 'en' ? '⚠️ Device storage is full — could not save on this device (photos moved to IndexedDB)'
+          : '⚠️ 저장 공간이 가득 찼어요 — 이 기기에 저장하지 못했어요. 사진은 기기 저장소(IndexedDB)로 따로 보관 중이에요.');
+      el.querySelector('span').textContent = msg;
+      el.classList.add('on');
+      if (typeof window.DD_TOAST === 'function') window.DD_TOAST(msg);
+    } catch (e2) {}
+  }
+  window.__ddStorageFail = storageFail;
+  function lsPut(k, v) {
+    if (window.DDStore && typeof window.DDStore.put === 'function') {
+      try { return window.DDStore.put(k, v); } catch (e) { console.error('[dd] store put', k, e); }
+    }
+    try { localStorage.setItem(k, v); return true; } catch (e) { storageFail(k, e); return false; }
+  }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} if (window.DDStore && window.DDStore.forget) { try { window.DDStore.forget(k); } catch (e2) {} } }
+  /* Firestore 에서 온 원본 문자열(o.d/o.v)과 이 기기의 가벼운 문자열 비교 (사진은 IndexedDB 쪽) */
+  function lightOf(k, raw) {
+    if (window.DDStore && typeof window.DDStore.lightOf === 'function') {
+      try { return window.DDStore.lightOf(k, raw); } catch (e) {}
+    }
+    return raw;
+  }
 
   function devId() {
     var d = lsGet('dd_dev') || '';
@@ -249,7 +288,7 @@
         seen[k] = 1;
         if (CL.gone[k] && now - CL.gone[k] < 120000) return;
         if (o.by === CL.dev && now - (o.t || 0) < 4000) return;   /* 방금 내가 쓴 것 */
-        if (lsGet(k) !== o.d) {
+        if (lsGet(k) !== lightOf(k, o.d)) {
           lsPut(k, o.d);
           changed = true;
         }
@@ -325,7 +364,7 @@
           return;
         }
         if (t <= localT(k)) return;
-        if (lsGet(k) !== o.v) { lsPut(k, o.v); changed = true; }
+        if (lsGet(k) !== lightOf(k, o.v)) { lsPut(k, o.v); changed = true; }
         setLocalT(k, t);
       });
     } finally {

@@ -1908,6 +1908,9 @@
         AI.data = (typeof raw === 'string') ? JSON.parse(raw) : raw;
         AI.at = Date.now();
         AI.err = '';
+        /* v34 — AI 테스트 탭 날짜 표기용 (role.js 가 선택 날짜와 비교한다) */
+        window.__ddAiDate = String((AI.data && AI.data.date) || '');
+        if (typeof window.__ddAiDayRefresh === 'function') { try { window.__ddAiDayRefresh(); } catch (e0) {} }
       } catch (e) {
         AI.err = 'fail';
         AI.data = null;

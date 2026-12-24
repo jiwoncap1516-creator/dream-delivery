@@ -46,6 +46,34 @@
       bar_done: '✅ 오늘 송장 등록 완료', bar_excel: '🤖 AI 엑셀 만들기',
       m_pack: '아침 포장', m_pack_s: '발송 · 킵요청 보드',
       m_work: '🏢 실제 작업', m_work_s: '사장 확인 · 송장', m_ai: '🤖 AI 테스트', m_ai_s: '직원 보드와 비교',
+      /* ── v34 (2026-12-24): 사장 3축 · 모든 탭 날짜 표기·날짜별 정리 · [보류] 1탭 + 한 줄 메모 · 익일 정리 ── */
+      ax_pack: '택배포장', ax_review: '사장주소확인', ax_cs: 'CS 확인',
+      ax_pack_today: '오늘 {n}명', ax_people: '명', ax_review_s: '확인 {n}건', ax_archive_s: '보관 {n}명',
+      ax_wrong: '오배송 {n}', ax_pay: '오입금 {n}', ax_cs_none: '중요 CS 없음',
+      seg_review: '👀 사장 확인', seg_ship: '🚚 발송 요청', seg_keep: '📦 보류', seg_pay: '💰 입금',
+      day_warn: '⚠️ 확인 필요 {n}', day_note: '📅 날짜별 · 이전은 달력·보관함',
+      legend_warn: '⚠️ 빨간 경고 = 미입금 · 중복 · 지번 · 주소 불확실',
+      day_pack_only_t: '이 날짜 것만 (이월 없음)', day_pack_list_t: '그날 포장 분류표', day_pack_arch_t: '그날 보내기 보관본',
+      day_cs_head: '📅 {d} 기준 · 중요 CS만 (오배송 · 오입금)', day_cs_keep: '오배송 · 오입금은 해결될 때까지 매일 남아요',
+      day_cs_gen: '일반 CS {n} → 내일 정리', day_cs_gen0: '일반 CS → 내일 정리',
+      rev_arch_head: '📅 {d} 보관본 · {n}명', rev_arch_note: '지난 날짜 보관본(읽기 전용) · 오늘 것으로 돌아가려면 [오늘]',
+      own_ok_btn: '✅ 확인 처리', own_hold_btn: '⏸ 보류', own_edit_btn: '✏️ 수정', own_del_btn: '🗑️ 삭제', p_side_src: '사진',
+      hold1_toast: '⏸ 보류 처리됨 · 되돌리기', hold1_done: '⏸ {n}님 보류 처리됨',
+      hold1_memo_ph: '한 줄 메모 (선택) — 비워도 그대로 넘어가요', hold1_undo: '되돌리기',
+      hold1_undone: '↩️ 보류를 되돌렸어요', hold1_memo_saved: '📝 메모를 저장했어요', undo_hold_t: '방금 보류한',
+      cs_imp_wrong: '오배송', cs_imp_pay: '오입금', cs_imp_legend: '중요 CS만 · 오배송 · 오입금',
+      cs_imp_empty_t: '중요 CS(오배송 · 오입금)가 없어요', cs_imp_empty_s: '일반/처리완료 CS는 내일 아침 정리돼요',
+      cs_imp_held: '⏸️ 보류중', cs_imp_done_btn: '✅ 확인 완료', cs_imp_hold_btn: '⏸ 보류',
+      cs_imp_back: '↩️ 보류 해제', cs_imp_backed: '↩️ 보류를 풀고 다시 올렸어요', cs_imp_done_toast: '✅ {n}님 확인 완료',
+      cs_imp_past: '지난 날짜에는 그날 CS 기록이 보관되지 않아요 — 오배송 · 오입금 중요 CS만 남아요',
+      nextday_t: '🌙 내일 아침 자동 정리', nextday_keep: '남김', nextday_clear: '화면 비움',
+      nextday_rule: '남김: 오배송 · 오입금 | 화면 비움: 일반 송장 · 킵 요청 · 일반/처리완료 CS (보관함에 백업 후)',
+      nextday_keepnote: '🏷 킵 요청은 CS로 만들지 않아요 — 분류표의 작은 배지로만 표시',
+      p30_undated: '🗂 날짜 없는 이전 AI 태그 {n}건은 보관(미분류)으로 분리 — 이 날짜 화면에 섞지 않았어요',
+      p30_day_empty: '{d}에 등록된 포장 건이 없어요',
+      p30_prev_left: '📅 이전 날짜 미처리 {n}명 — 📅 달력에서 그 날짜를 고르면 보여요',
+      ai_day_head: '📅 {d} 기준', ai_day_none: '📅 {d}에는 AI 테스트 자료가 없어요 · 마지막 AI 자료 {a}',
+      ai_day_go: '그 날짜로 이동', ai_day_src: 'AI 테스트 자료 날짜 {a}',
       /* ── v31 (2026-12-23): 상단 🔒 잠금 / 🔑 사장님 1탭 전환 (드림 정산과 같은 UX) ── */
       rb_owner: '🔓 <b>사장님 모드</b> — 택배 최종 확인 · 송장 승인',
       rb_staff: '🔒 <b>직원 모드</b> — 📦 아침 포장 · CS · 발송 요청',
@@ -55,8 +83,7 @@
       rb_to_staff: '🔒 직원 모드로 바꿨어요', rb_to_owner: '🔓 사장님 모드 — 택배 최종 확인(검수) 가능',
       c_review: '사장 확인 대기', c_ship: '송장 대상', c_pay: '입금 미확인',
       sec_review: '👀 사장 확인', sec_right: '원본 ↔ 송장 주소',
-      p_src: '📄 고객이 보낸 원본', p_dst: '✅ 송장에 들어갈 주소',
-      f_name: '받는분', f_addr: '도로명', f_zip: '우편번호', f_phone: '전화', f_msg: '요청사항',
+      p_src: '📄 고객이 보낸 원본', p_dst: '✅ 송장에 들어갈 주소',      f_name: '받는분', f_addr: '도로명', f_zip: '우편번호', f_phone: '전화', f_msg: '요청사항',
       a_ok: '✅ 확인 — 송장으로 보내기', a_edit: '✏️ 수정', a_hold: '📦 합배송 보류',
       a_del: '🗑️ 삭제', del_arm: '한 번 더 누르면 지워요',
       s_cs: '💬 CS', s_pay: '💰 입금', s_arch: '📂 보관함',
@@ -290,6 +317,34 @@
       bar_done: '✅ ลงใบปะหน้าวันนี้เสร็จ', bar_excel: '🤖 สร้างไฟล์ Excel ด้วย AI',
       m_pack: 'แพ็คเช้า', m_pack_s: 'ส่ง · บอร์ดฝากเก็บ',
       m_work: '🏢 งานจริง', m_work_s: 'เจ้าของตรวจ · ใบปะหน้า', m_ai: '🤖 ทดสอบ AI', m_ai_s: 'เทียบกับบอร์ดพนักงาน',
+      /* ── v34: แกนเจ้าของ 3 อย่าง · ระบุวันทุกแท็บ · พัก 1 แตะ + โน้ตบรรทัดเดียว · เคลียร์เช้าวันถัดไป ── */
+      ax_pack: 'แพ็คพัสดุ', ax_review: 'เจ้าของตรวจที่อยู่', ax_cs: 'ตรวจ CS',
+      ax_pack_today: 'วันนี้ {n} คน', ax_people: ' คน', ax_review_s: 'ตรวจ {n}', ax_archive_s: 'คลัง {n}',
+      ax_wrong: 'ส่งผิด {n}', ax_pay: 'โอนผิด {n}', ax_cs_none: 'ไม่มี CS สำคัญ',
+      seg_review: '👀 เจ้าของตรวจ', seg_ship: '🚚 ขอส่ง', seg_keep: '📦 พักไว้', seg_pay: '💰 โอน',
+      day_warn: '⚠️ ต้องตรวจ {n}', day_note: '📅 ตามวัน · ย้อนหลังดูในปฏิทิน·คลัง',
+      legend_warn: '⚠️ สีแดง = ยังไม่โอน · ซ้ำ · ไม่มีถนน · ที่อยู่ไม่ชัด',
+      day_pack_only_t: 'เฉพาะวันนี้ (ไม่ยกยอด)', day_pack_list_t: 'ตารางแพ็คของวันนั้น', day_pack_arch_t: 'คลังส่งของวันนั้น',
+      day_cs_head: '📅 ณ {d} · เฉพาะ CS สำคัญ (ส่งผิด · โอนผิด)', day_cs_keep: 'ส่งผิด · โอนผิด จะอยู่จนกว่าแก้เสร็จ',
+      day_cs_gen: 'CS ทั่วไป {n} → พรุ่งนี้เคลียร์', day_cs_gen0: 'CS ทั่วไป → พรุ่งนี้เคลียร์',
+      rev_arch_head: '📅 คลัง {d} · {n} คน', rev_arch_note: 'คลังวันย้อนหลัง (อ่านอย่างเดียว) · กลับวันนี้กด [วันนี้]',
+      own_ok_btn: '✅ ยืนยัน', own_hold_btn: '⏸ พัก', own_edit_btn: '✏️ แก้ไข', own_del_btn: '🗑️ ลบ', p_side_src: 'รูป',
+      hold1_toast: '⏸ พักแล้ว · ย้อนกลับ', hold1_done: '⏸ พัก {n} แล้ว',
+      hold1_memo_ph: 'โน้ตหนึ่งบรรทัด (ไม่บังคับ) — เว้นว่างก็ผ่านได้', hold1_undo: 'ย้อนกลับ',
+      hold1_undone: '↩️ ย้อนการพักแล้ว', hold1_memo_saved: '📝 บันทึกโน้ตแล้ว', undo_hold_t: 'เพิ่งพัก',
+      cs_imp_wrong: 'ส่งผิด', cs_imp_pay: 'โอนผิด', cs_imp_legend: 'เฉพาะ CS สำคัญ · ส่งผิด · โอนผิด',
+      cs_imp_empty_t: 'ไม่มี CS สำคัญ (ส่งผิด · โอนผิด)', cs_imp_empty_s: 'CS ทั่วไป/ที่แก้แล้วจะเคลียร์พรุ่งนี้เช้า',
+      cs_imp_held: '⏸️ พักอยู่', cs_imp_done_btn: '✅ ยืนยันเสร็จ', cs_imp_hold_btn: '⏸ พัก',
+      cs_imp_back: '↩️ ปลดพัก', cs_imp_backed: '↩️ ปลดพักแล้ว', cs_imp_done_toast: '✅ {n} เสร็จแล้ว',
+      cs_imp_past: 'วันย้อนหลังไม่ได้เก็บ CS ของวันนั้น — เหลือเฉพาะ CS สำคัญ (ส่งผิด · โอนผิด)',
+      nextday_t: '🌙 พรุ่งนี้เช้าเคลียร์อัตโนมัติ', nextday_keep: 'เก็บไว้', nextday_clear: 'ล้างหน้าจอ',
+      nextday_rule: 'เก็บไว้: ส่งผิด · โอนผิด | ล้างหน้าจอ: ใบปะหน้าทั่วไป · ฝากเก็บ · CS ทั่วไป/เสร็จแล้ว (สำรองไว้ในคลังก่อน)',
+      nextday_keepnote: '🏷 ฝากเก็บไม่สร้างเป็น CS — แสดงเป็นป้ายเล็กในตารางเท่านั้น',
+      p30_undated: '🗂 แท็ก AI เก่าที่ไม่มีวันที่ {n} รายการ แยกไว้ในคลัง(ไม่ระบุวัน) — ไม่ปนกับวันนี้',
+      p30_day_empty: '{d} ยังไม่มีรายการแพ็คที่ลงวันนี้',
+      p30_prev_left: '📅 งานค้างวันก่อน {n} คน — เลือกวันนั้นใน 📅 ปฏิทินเพื่อดู',
+      ai_day_head: '📅 ณ {d}', ai_day_none: '📅 {d} ไม่มีข้อมูลทดสอบ AI · ข้อมูล AI ล่าสุด {a}',
+      ai_day_go: 'ไปวันนั้น', ai_day_src: 'ข้อมูลทดสอบ AI วันที่ {a}',
       /* ── v31: ล็อก / เจ้าของ 1 แตะ (เหมือน Dream Sales) ── */
       rb_owner: '🔓 <b>โหมดเจ้าของ</b> — ตรวจรับพัสดุขั้นสุดท้าย · อนุมัติใบปะหน้า',
       rb_staff: '🔒 <b>โหมดพนักงาน</b> — 📦 แพ็คเช้า · CS · ขอส่ง',
@@ -529,6 +584,34 @@
       bar_done: '✅ Today’s invoices done', bar_excel: '🤖 AI Excel maker',
       m_pack: 'Morning pack', m_pack_s: 'Ship · Keep board',
       m_work: '🏢 Real work', m_work_s: 'Owner check · invoice', m_ai: '🤖 AI test', m_ai_s: 'Compare with staff board',
+      /* ── v34: owner 3 axes · date on every tab · 1-tap hold + one-line memo · next-day cleanup ── */
+      ax_pack: 'Pack', ax_review: 'Owner check', ax_cs: 'CS check',
+      ax_pack_today: 'Today {n}', ax_people: '', ax_review_s: 'Check {n}', ax_archive_s: 'Archived {n}',
+      ax_wrong: 'Wrong {n}', ax_pay: 'Pay {n}', ax_cs_none: 'No critical CS',
+      seg_review: '👀 Owner check', seg_ship: '🚚 Ship requests', seg_keep: '📦 Hold', seg_pay: '💰 Payment',
+      day_warn: '⚠️ Need check {n}', day_note: '📅 By date · earlier via calendar·archive',
+      legend_warn: '⚠️ Red = unpaid · duplicate · jibun only · unclear address',
+      day_pack_only_t: 'this date only (no carry-over)', day_pack_list_t: 'pack list of that day', day_pack_arch_t: 'shipped archive of that day',
+      day_cs_head: '📅 {d} · critical CS only (wrong delivery · wrong payment)', day_cs_keep: 'Wrong delivery · wrong payment stay until resolved',
+      day_cs_gen: 'General CS {n} → cleared tomorrow', day_cs_gen0: 'General CS → cleared tomorrow',
+      rev_arch_head: '📅 {d} archive · {n} people', rev_arch_note: 'Past-day archive (read-only) · press [Today] to go back',
+      own_ok_btn: '✅ Confirm', own_hold_btn: '⏸ Hold', own_edit_btn: '✏️ Edit', own_del_btn: '🗑️ Delete', p_side_src: 'photo',
+      hold1_toast: '⏸ Held · Undo', hold1_done: '⏸ {n} held',
+      hold1_memo_ph: 'One-line memo (optional) — leave empty to continue', hold1_undo: 'Undo',
+      hold1_undone: '↩️ Hold undone', hold1_memo_saved: '📝 Memo saved', undo_hold_t: 'Just held',
+      cs_imp_wrong: 'Wrong delivery', cs_imp_pay: 'Wrong payment', cs_imp_legend: 'Critical CS only · wrong delivery · wrong payment',
+      cs_imp_empty_t: 'No critical CS (wrong delivery · wrong payment)', cs_imp_empty_s: 'General / done CS are cleared tomorrow morning',
+      cs_imp_held: '⏸️ On hold', cs_imp_done_btn: '✅ Mark done', cs_imp_hold_btn: '⏸ Hold',
+      cs_imp_back: '↩️ Release hold', cs_imp_backed: '↩️ Hold released', cs_imp_done_toast: '✅ {n} done',
+      cs_imp_past: 'Past days do not keep CS records — only critical CS (wrong delivery · wrong payment) remain',
+      nextday_t: '🌙 Tomorrow morning auto cleanup', nextday_keep: 'Keep', nextday_clear: 'Clear screen',
+      nextday_rule: 'Keep: wrong delivery · wrong payment | Clear: normal invoices · keep requests · general/done CS (backed up to archive)',
+      nextday_keepnote: '🏷 Keep requests never become CS — shown only as a tiny badge in the list',
+      p30_undated: '🗂 {n} old AI tags without a date are kept separately (undated) — not mixed into this date',
+      p30_day_empty: 'No packing items registered on {d}',
+      p30_prev_left: '📅 {n} unfinished from earlier dates — pick that date in 📅 calendar',
+      ai_day_head: '📅 {d}', ai_day_none: '📅 No AI test data for {d} · last AI data {a}',
+      ai_day_go: 'Go to that date', ai_day_src: 'AI test data date {a}',
       /* ── v31: lock / owner 1-tap (same as Dream Sales) ── */
       rb_owner: '🔓 <b>Owner mode</b> — final parcel check · invoice approval',
       rb_staff: '🔒 <b>Staff mode</b> — 📦 Morning pack · CS · Ship requests',
@@ -752,8 +835,9 @@
   var STAB = '';                 /* 직원: 열린 보드 '' (접힘) | cs | keep | ship — 2026-12-16 첫 화면은 늘 접힘 */
   var OTAB = '';                 /* 사장: 열린 보드 '' (접힘) | cs | keep | ship */
   var PICKL = {};                /* 🤖 피클 답변 시키기 안내를 펼친 카드 */
-  var OVIEW = 'work';            /* 사장: pack | work | ai (v31 — 사장님도 📦 아침 포장 보드) */
-  var OSUB = '';                 /* 사장: '' | cs | pay | arch */
+  var OVIEW = 'work';            /* 사장: pack(① 택배포장·아침 포장) | work(② 사장주소확인) | cs(③ CS 확인) | ai(🤖 AI 테스트) (v34) */
+  var OSUB = '';                 /* 사장: '' | 'pay' (② 사장주소확인 안의 입금 목록) */
+  var OCSF = '';                 /* v34 — ③ CS 확인 필터 '' 전체 | 'wrong' 오배송 | 'pay' 오입금 */
   var RBSW = '';                 /* v31 — 역할 전환 직후 보여 줄 화면: 'pack' 이면 사장님이 📦 아침 포장 보드로 바로 */
   var OPEN = {};                 /* 펼친 카드 id */
   var EDIT = {};                 /* 수정 중인 카드 {name,address,zip,phone,msg} */
@@ -767,7 +851,7 @@
   var SEL = {};                 /* 🚚 발송 요청 — 체크한 고객 id (v21) */
   var DEL = {};                 /* 🗑️ 삭제 — 한 번 더 누르기를 기다리는 고객 id (v22) */
   var RTAB = 'wait';            /* 💬 CS 확인 탭: wait 답장 대기 | hold 보류 | ret 반송·교환 | done 확인완료 (v27) */
-  var CSX = { cur: { wait: 0, hold: 0, done: 0 }, notice: null, hs: null, zoom: null, page: {}, regFb: '', regMemo: '' };  /* v27 큰화면 CS 보드 상태 */
+  var CSX = { cur: { wait: 0, hold: 0, done: 0 }, notice: null, hs: null, zoom: null, page: {}, regFb: '', regMemo: '', ho: null };  /* v27 큰화면 CS 보드 · v34 ho = 방금 1탭 보류한 손님 {id,name,memo} */
   var ARPOP = false;            /* 📁 주소 보관함 열림 (v21) */
   var ASEL = {};                /* 📂 주소 보관함 — 체크한 행 key (v24 · 사장 전용) */
   var AOPEN = {};               /* 📄 원본 · 🤖 AI 분석 펼친 행 key (v24 — 보관함 key · 사장 보드 card:종류:id) */
@@ -813,15 +897,68 @@
   }
   function drHasThai(s) { return /[\u0E00-\u0E7F]/.test(String(s || '')); }
 
+  /* ── v34 — 모든 탭 날짜 표기 · 날짜별 정리 (지원님: "모든탭 날짜 표기 날짜별 정리" · "자꾸 이월해서 충첩되니") ──
+     · 사장(3535): 지금 보고 있는 날짜(VD || 오늘)에 등록된 것만 화면에 보인다 — 이월 중첩 없음.
+       이전 날짜는 상단 📅 달력 / 📁 주소 보관함 / 보관본(daylog)에서만.
+     · 직원(1515): 기존 그대로(drOwnerDayOn 은 항상 true). */
+  function drDayKey(iso) {
+    if (!iso) return '';
+    var d;
+    if (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso)) d = parseDate(iso);
+    else d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try { return dateStr(d); } catch (e) { return ''; }
+  }
+  function drOfDay(c, fields) {
+    var f = fields || ['addedAt', 'csAt', 'holdAt', 'addrAt', 'ownerAt'];
+    for (var i = 0; i < f.length; i++) {
+      var k = drDayKey(c && c[f[i]]);
+      if (k) return k;
+    }
+    return '';
+  }
+  function drOwnerDay() { return VD || todayStr(); }
+  function drOwnerDayOn(c) { return ROLE !== 'owner' ? true : drOfDay(c) === drOwnerDay(); }
+  function drOwnerAllToday() {
+    var t = todayStr();
+    return all().filter(function (c) { return drOfDay(c) === t; });
+  }
+  function drDayLabel(d) {
+    d = d || drOwnerDay();
+    return (d === todayStr() ? R('today') + ' ' : '') + drVdLabel(d);
+  }
+  /* ── v34 — 중요 CS = 오배송 · 오입금 (지원님: "중요건은 오배송 오입금") ──
+     · 오배송: rkind 'wrong' 이거나 내용에 오배송·다른 집·분실
+     · 오입금: 미입금/false 이거나 내용에 슬립·입금 확인·송금(โอน/สลิป)
+     · 해결(done) 된 건은 중요 CS가 아니다 → 익일 정리 대상. */
+  function drCsImpKind(c) {
+    if (!c || c.cs === 'done' || c.doneAt) return '';
+    var txt = [c.issue, c.raw, c.note].join(' ');
+    if (c.rkind === 'wrong' || /오배송|ส่งผิด|ผิดบ้าน|ผิดคน|ผิดที่|분실|ไม่ได้รับ/.test(txt)) return 'wrong';
+    var pd = String(c.paid === null || c.paid === undefined ? '' : c.paid);
+    if (c.paid === false || /미입금|unpaid|ยังไม่โอน|입금\s*전|입금\s*미확인/.test(pd) ||
+        /오입금|미입금|슬립|สลิป|입금\s*(확인|오류|전|미확인)|송금|โอนเงิน|โอนแล้ว/i.test(txt)) return 'pay';
+    return '';
+  }
+  function drCsImpList() {
+    return csRecords().filter(function (c) { return !!drCsImpKind(c); });
+  }
+  function drCsGenToday() {
+    var t = todayStr();
+    return csRecords().filter(function (c) {
+      return !drCsImpKind(c) && c.cs !== 'done' && !c.doneAt && drDayKey(c.csAt || c.addedAt) === t;
+    });
+  }
+
   /* ── 데이터 갈래 ──────────────────────────────────────── */
   /* 사장 확인을 마친 건인가 — ownerAt 이 있으면 그 시각, 예전 데이터는 approved 로 본다 */
   function drOwnerOk(c) { return !!c.ownerAt || (c.approved === true && c.ownerAt === undefined); }
   /* 🔎 검수를 마친 건인가 — 사장(ownerAt/approved) 또는 피클(pickleChecked)이 검수한 건만
      직원 화면에서 송장으로 뽑을 수 있다 (v22 · 지원님 규칙: "검수는 나나 피클을 통해서만"). */
   function drChecked(c) { return drOwnerOk(c) || c.pickleChecked === true; }
-  function drShip() { return all().filter(function (c) { return !!c.approved && !c.hold && drOwnerOk(c); }); }
-  function drReview() { return all().filter(function (c) { return !c.hold && !drOwnerOk(c); }); }
-  function drKeep() { return all().filter(function (c) { return !!c.hold; }); }
+  function drShip() { return all().filter(function (c) { return !!c.approved && !c.hold && drOwnerOk(c) && drOwnerDayOn(c); }); }
+  function drReview() { return all().filter(function (c) { return !c.hold && !drOwnerOk(c) && drOwnerDayOn(c); }); }
+  function drKeep() { return all().filter(function (c) { return !!c.hold && drOwnerDayOn(c); }); }
   /* 🚚 발송 요청 = 오늘 보드에 남아 있는 건
      · 아직 직원이 '송장 대상'으로 안 넘긴 건(사장 확인 전) + ✓ 검수를 마친 건(사장/피클).
      · 직원이 '✅ 송장 대상'을 누른 건은 예전처럼 사장 확인으로 넘어간다(여기서 내려감).
@@ -829,7 +966,7 @@
      송장 엑셀로 나간 건은 ownerAt 이 찍혀 drLive 가 걸러 준다. */
   function drStaffShip() {
     return all().filter(function (c) {
-      return !c.hold && drLive(c) && (!c.approved || drChecked(c));
+      return !c.hold && drLive(c) && drOwnerDayOn(c) && (!c.approved || drChecked(c));
     });
   }
 
@@ -879,7 +1016,7 @@
   /* 아직 송장으로 나가지 않은 건 (보관함으로 넘어간 건은 빼고) */
   function drLive(c) { return !(drOwnerOk(c) && !c.approved); }
   function drPayList() {
-    return all().filter(function (c) { return drLive(c) && c.paid !== true; });
+    return all().filter(function (c) { return drLive(c) && c.paid !== true && drOwnerDayOn(c); });
   }
   function drFind(id) {
     var list = all(), i;
@@ -1474,14 +1611,14 @@
     d = String(d || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
     var today = todayStr();
-    if (d !== today && !getDaylog(d)) { toast(R('dd_no_rec').replace('{d}', drVdLabel(d))); return; }
+    /* v34 — 사장(3535)은 그 날짜의 포장 분류표(드림 정산)만 있어도 열 수 있다 (daylog 가 없어도) */
+    if (d !== today && !getDaylog(d) && ROLE !== 'owner') { toast(R('dd_no_rec').replace('{d}', drVdLabel(d))); return; }
     VD = (d === today) ? '' : d;
     CALOPEN = false;
     A4P = false;
     ARGOPEN = {}; ARGALLD = {}; ARGALL = false;
     P30.f = 'all';
-    if (ROLE === 'owner' && VD && OVIEW !== 'pack') OVIEW = 'pack';
-    if (VD && STAB === 'cs') STAB = 'pack';
+    if (VD && ROLE !== 'owner' && STAB === 'cs') STAB = 'pack';   /* 직원: 지난 날짜 = 보관본만 */
     drRefresh();
     drViewSave();
     if (!silent) toast(R('dd_switched').replace('{d}', drVdLabel(d)));
@@ -1697,6 +1834,7 @@
     if (act === 'cstab' || act === 'csx-tab') {
       var tb = el.getAttribute('data-tab') || 'wait';
       if (tb === 'reply' || tb === 'all') tb = 'wait';
+      csxHoFlush();
       RTAB = (['wait', 'hold', 'ret', 'done'].indexOf(tb) >= 0) ? tb : 'wait';
       CSX.notice = null; CSX.hs = null; CSX.zoom = null; RHELP = false;
       drSheetPaint();
@@ -1709,6 +1847,7 @@
       var ci = Number(CSX.cur[RTAB] || 0) || 0;
       ci = (act === 'csx-next') ? (ci + 1) % cl.length : (ci - 1 + cl.length) % cl.length;
       CSX.cur[RTAB] = ci; CSX.notice = null; CSX.hs = null; CSX.zoom = null;
+      if (CSX.ho) csxHoFlush();
       drSheetPaint();
       return;
     }
@@ -1744,42 +1883,30 @@
       drSheetPaint();
       return;
     }
-    if (act === 'csx-hold-open') {
+    if (act === 'csx-hold-open') {        /* v34 — [보류] 1탭 즉시 보류 (팝업·사유 칩 4개 없음) + 선택 한 줄 메모 */
       if (!c) return;
-      CSX.hs = { id: c.id, pick: 0, memo: '' };
+      var hname0 = csxName(c);
+      CSX.hs = null; CSX.zoom = null;
+      drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      CSX.ho = { id: c.id, name: hname0, memo: '' };
+      CSX.notice = null;
+      toast(R('hold1_toast'));
+      drSave(c.id, { csHold: true, csHoldReason: '', csHoldNote: '', csHoldAt: nowISO() });
+      /* 보류된 손님은 답장 대기에서 빠지고 다음 손님이 같은 자리로 온다 (바로 넘어감) */
+      var wl1 = csxWaitList();
+      var ci1 = Number(CSX.cur.wait || 0) || 0; if (ci1 >= wl1.length) ci1 = 0;
+      CSX.cur.wait = ci1;
       drSheetPaint();
       return;
     }
     if (act === 'csx-hold-cancel') { CSX.hs = null; drSheetPaint(); return; }
-    if (act === 'csx-hold-pick') {
-      if (!CSX.hs) return;
-      var mi0 = $('dRHsMemo'); if (mi0) CSX.hs.memo = mi0.value || '';
-      CSX.hs.pick = Number(el.getAttribute('data-i')) || 0;
-      drSheetPaint();
-      return;
-    }
-    if (act === 'csx-hold-ok') {
-      var hso = CSX.hs;
-      if (!hso) return;
-      var hc = drFind(hso.id);
-      if (!hc) { CSX.hs = null; drSheetPaint(); return; }
-      var reasons = [R('csx_hs_c1'), R('csx_hs_c2'), R('csx_hs_c3'), R('csx_hs_c4')];
-      var hreason = reasons[hso.pick] || reasons[0];
-      var mi1 = $('dRHsMemo');
-      var hmemo = mi1 ? String(mi1.value || '').trim() : String(hso.memo || '').trim();
-      var hname = csxName(hc);
-      CSX.hs = null; CSX.zoom = null;
-      CSX.notice = { cls: 'hold', text: R('csx_notice_hold').replace('{n}', hname) };
-      toast(R('csx_toast_hold').replace('{n}', hname));
-      drSnap(hc, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
-      drSave(hc.id, { csHold: true, csHoldReason: hreason, csHoldNote: hmemo, csHoldAt: nowISO() });
-      drSheetPaint();
-      return;
-    }
+    if (act === 'csx-hold-pick') { return; }   /* v34 — 사유 칩 4개 없음 */
+    if (act === 'csx-hold-ok') { return; }
     if (act === 'csx-done') {
       if (!c) return;
       var dn = csxName(c);
-      CSX.hs = null; CSX.zoom = null;
+      csxHoFlush();
+      CSX.hs = null; CSX.zoom = null; CSX.ho = null;
       CSX.notice = { cls: '', text: R('csx_notice_done').replace('{n}', dn) };
       toast(R('csx_toast_done').replace('{n}', dn));
       drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
@@ -1791,7 +1918,8 @@
     if (act === 'csx-back') {
       if (!c) return;
       var bn = csxName(c), fromTab = RTAB;
-      CSX.hs = null; CSX.zoom = null;
+      csxHoFlush();
+      CSX.hs = null; CSX.zoom = null; CSX.ho = null;
       CSX.notice = { cls: '', text: R('csx_notice_back').replace('{n}', bn) };
       toast(R('csx_toast_back').replace('{n}', bn));
       drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
@@ -1930,11 +2058,14 @@
       if (c) { if (OPEN[c.id]) delete OPEN[c.id]; else OPEN[c.id] = true; drRefresh(); }
       return;
     }
-    if (act === 'revopen' || act === 'owopen') {   /* 📄 원본 · 🤖 AI 분석 펼치기/접기 (v24 사장 확인 → v25 모든 사장 보드) */
+    if (act === 'revopen' || act === 'owopen') {   /* 📄 원본 · 🤖 AI 분석 펼치기/접기 (v24 사장 확인 → v25 모든 사장 보드 · v34 사장 확인은 기본 펼침) */
       if (c) {
         var okd = el.getAttribute('data-kind') || 'rev';
         var rk = 'card:' + okd + ':' + c.id;
-        if (AOPEN[rk]) delete AOPEN[rk]; else AOPEN[rk] = 1;
+        if (okd === 'rev') {
+          var curOp = (AOPEN[rk] === undefined) ? true : !!AOPEN[rk];   /* undefined = 기본 펼침 */
+          AOPEN[rk] = curOp ? false : 1;
+        } else if (AOPEN[rk]) delete AOPEN[rk]; else AOPEN[rk] = 1;
         drRefresh();
       }
       return;
@@ -1961,7 +2092,8 @@
       calopen: 1, calclose: 1, calprev: 1, calnext: 1, calpick: 1, calgo: 1,
       'date-today': 1, 'date-yday': 1, ag: 1, agmore: 1, agall: 1,
       'csx-tab': 1, 'csx-prev': 1, 'csx-next': 1, 'csx-zoom-close': 1, 'csx-zoom-prev': 1, 'csx-zoom-next': 1,
-      'csx-hold-cancel': 1, 'csx-hold-ok': 1
+      'csx-hold-cancel': 1, 'csx-hold-ok': 1,
+      'oseg': 1, 'ocs-f': 1, 'cs-hold-undo': 1, 'ai-go-date': 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -2173,11 +2305,83 @@
     if (act === 'oview') {
       var v = el.getAttribute('data-view');
       A4P = false;
-      OVIEW = (v === 'ai') ? 'ai' : (v === 'pack' ? 'pack' : 'work');
+      OVIEW = (v === 'ai') ? 'ai' : (v === 'pack' ? 'pack' : (v === 'cs' ? 'cs' : 'work'));
       if (OVIEW !== 'work') OSUB = '';
-      if (VD && OVIEW !== 'pack') { VD = ''; toast(R('dd_work_today')); }   /* v33 — 실제 작업·AI 테스트는 오늘 기준 */
+      if (OVIEW !== 'work' && OVIEW !== 'cs') OTAB = '';
+      if (OVIEW !== 'cs') OCSF = '';
       drRefresh();
-      if (OVIEW === 'pack' && !VD) p30Load(false);   /* v31 — 사장님도 📦 아침 포장 보드 (드림 정산 읽기 전용) */
+      if (OVIEW === 'pack') p30Load(false);   /* v34 — 사장님 택배포장(아침 포장): 선택한 날짜 기준 */
+      return;
+    }
+    /* ── v34 사장 ② 사장주소확인 안의 목록 전환 (사장 확인 | 발송 요청 | 보류 | 입금) ── */
+    if (act === 'oseg') {
+      var sg = el.getAttribute('data-seg') || 'rev';
+      if (sg === 'pay') { OTAB = ''; OSUB = 'pay'; }
+      else if (sg === 'ship') { OTAB = 'ship'; OSUB = ''; }
+      else if (sg === 'keep') { OTAB = 'keep'; OSUB = ''; }
+      else { OTAB = ''; OSUB = ''; }
+      OPEN = {};
+      drRefresh();
+      return;
+    }
+    /* ── v34 사장 확인 카드 ⏸ 보류 — 1탭 즉시 보류 + 되돌리기 (팝업 없음) ── */
+    if (act === 'own-hold') {
+      if (!c) return;
+      drSnap(c, 'hold', ['hold', 'approved', 'holdAt']);
+      drSave(c.id, { hold: true, approved: false, holdAt: nowISO() });
+      toast(R('hold1_toast'));
+      return;
+    }
+    /* ── v34 ③ CS 확인 — 필터 · 1탭 보류 · 보류 해제 · 확인 완료 ── */
+    if (act === 'ocs-f') {
+      var of0 = el.getAttribute('data-f') || '';
+      OCSF = (OCSF === of0) ? '' : of0;
+      drRefresh();
+      return;
+    }
+    if (act === 'cs-imp-hold') {
+      if (!c) return;
+      var hnm0 = csxName(c);
+      drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      CSX.ho = { id: c.id, name: hnm0, memo: '' };
+      toast(R('hold1_toast'));
+      drSave(c.id, { csHold: true, csHoldReason: '', csHoldNote: '', csHoldAt: nowISO() });
+      return;
+    }
+    if (act === 'cs-imp-back') {
+      if (!c) return;
+      drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      if (CSX.ho && CSX.ho.id === c.id) CSX.ho = null;
+      toast(R('cs_imp_backed'));
+      drSave(c.id, { csHold: false, csHoldAt: null, csHoldReason: '', csHoldNote: '' });
+      return;
+    }
+    if (act === 'cs-imp-done') {
+      if (!c) return;
+      drSnap(c, 'csx', ['cs', 'csDoneAt', 'csHold', 'csHoldReason', 'csHoldNote', 'csHoldAt']);
+      if (CSX.ho && CSX.ho.id === c.id) CSX.ho = null;
+      toast(R('cs_imp_done_toast').replace('{n}', csxName(c)));
+      drSave(c.id, { cs: 'done', csDoneAt: nowISO(), csHold: false, csHoldAt: null, csHoldReason: '', csHoldNote: '' });
+      return;
+    }
+    if (act === 'cs-hold-undo') {        /* 토스트·보류 바의 되돌리기 (CS 큰 보드 · ③ CS 확인 공통) */
+      var huid = el.getAttribute('data-id') || (CSX.ho && CSX.ho.id) || '';
+      if (!huid || !UNDO[huid]) { toast(R('undo_none')); return; }
+      CSX.ho = null;
+      toast(R('hold1_undone'));
+      drUndo(huid);
+      if (RPOP) {
+        if (RTAB === 'hold') RTAB = 'wait';
+        var wlh = csxWaitList();
+        for (var wh = 0; wh < wlh.length; wh++) if (wlh[wh].id === huid) { CSX.cur.wait = wh; break; }
+        CSX.notice = { cls: '', text: R('hold1_undone') };
+        drSheetPaint();
+      } else { drRefresh(); }
+      return;
+    }
+    if (act === 'ai-go-date') {          /* AI 테스트: 마지막 AI 자료 날짜로 이동 */
+      var adt = el.getAttribute('data-day') || '';
+      if (adt) drSetDate(adt);
       return;
     }
     if (act === 'cj') {
@@ -2387,8 +2591,9 @@
 
   /* ── 그리기 ─────────────────────────────────────────────── */
   function rCloseSheet() {
+    try { csxHoFlush(); } catch (e) {}
     RPOP = false; RHELP = false; RDONE = false;
-    CSX.hs = null; CSX.zoom = null; CSX.notice = null;
+    CSX.hs = null; CSX.zoom = null; CSX.notice = null; CSX.ho = null;
     drSheetPaint();
     drRefresh();
   }
@@ -2634,20 +2839,26 @@
   }
   function paintCsxHoldSheet() {
     var box = $('dRHs'); if (!box) return;
-    if (!CSX.hs) { box.hidden = true; box.innerHTML = ''; return; }
-    var c = drFind(CSX.hs.id);
-    if (!c) { CSX.hs = null; box.hidden = true; box.innerHTML = ''; return; }
-    var chips = [R('csx_hs_c1'), R('csx_hs_c2'), R('csx_hs_c3'), R('csx_hs_c4')];
-    box.hidden = false;
-    box.innerHTML = '<div class="csx-hs" role="dialog" aria-modal="true" aria-labelledby="csxHsTitle">' +
-      '<h3 id="csxHsTitle">' + R('csx_hs_t') + '</h3>' +
-      '<p class="csx-hs-s">' + drEsc(R('csx_hs_s').replace('{n}', csxName(c))) + '</p>' +
-      '<div class="csx-hs-chips">' + chips.map(function (x, k) {
-        return '<button type="button" class="csx-hs-chip' + (CSX.hs.pick === k ? ' on' : '') + '" data-act="csx-hold-pick" data-i="' + k + '">' + drEsc(x) + '</button>';
-      }).join('') + '</div>' +
-      '<input class="csx-hs-in" id="dRHsMemo" type="text" autocomplete="off" placeholder="' + drEsc(R('csx_hs_memo')) + '" value="' + drEsc(CSX.hs.memo || '') + '" />' +
-      '<div class="csx-hs-btns"><button type="button" class="csx-sbtn csx-hs-cancel" data-act="csx-hold-cancel">' + R('csx_hs_cancel') + '</button>' +
-      '<button type="button" class="csx-sbtn csx-hs-ok" data-act="csx-hold-ok">' + R('csx_hs_ok') + '</button></div></div>';
+    box.hidden = true; box.innerHTML = '';      /* v34 — 보류 팝업·사유 칩 4개 없음 ([보류] 1탭 즉시 보류) */
+  }
+  /* v34 — 방금 1탭 보류한 손님의 보류 바: ⏸ {n}님 보류 처리됨 + 한 줄 메모(선택) + 되돌리기.
+     메모는 비워도 그대로 넘어간다 — 입력칸 change/Enter 때만 저장한다. */
+  function csxHoFlush() {
+    if (!CSX.ho) return;
+    var id = CSX.ho.id, memo = String(CSX.ho.memo || '').trim();
+    var c = drFind(id);
+    CSX.ho = null;
+    if (c && String(c.csHoldNote || '').trim() !== memo) {
+      try { drSave(id, { csHoldNote: memo }); } catch (e) {}
+      if (memo) { try { toast(R('hold1_memo_saved')); } catch (e2) {} }
+    }
+  }
+  function csxHoBarHtml() {
+    if (!CSX.ho) return '';
+    return '<div class="csx-hnow" role="status">' +
+      '<div class="csx-hnow-t">' + drEsc(R('hold1_done').replace('{n}', CSX.ho.name)) + '</div>' +
+      '<div class="csx-hnow-r"><input id="dRHoldMemo" class="csx-hnow-in" type="text" autocomplete="off" placeholder="' + drEsc(R('hold1_memo_ph')) + '" value="' + drEsc(CSX.ho.memo || '') + '" />' +
+      '<button type="button" class="csx-hnow-u" data-act="cs-hold-undo" data-id="' + drEsc(CSX.ho.id) + '">' + drEsc(R('hold1_undo')) + '</button></div></div>';
   }
   function paintCsxZoom() {
     var root = $('ddRole');
@@ -2687,7 +2898,6 @@
     if (RTAB === 'ret') {
       if (prog) prog.hidden = true;
       if (bar) bar.innerHTML = '';
-      if (notice) notice.hidden = true;
       if (stage) { stage.className = 'csx-stage retmode'; stage.innerHTML = csxRetStageHtml(); }
     } else {
       if (stage) stage.className = 'csx-stage';
@@ -2696,7 +2906,6 @@
         CSX.notice = null;
         if (prog) prog.hidden = true;
         if (bar) bar.innerHTML = '';
-        if (notice) notice.hidden = true;
         if (stage) stage.innerHTML = csxEmptyHtml(RTAB);
       } else {
         var i = Number(CSX.cur[RTAB] || 0) || 0;
@@ -2705,16 +2914,22 @@
         CSX.cur[RTAB] = i;
         var c = list[i];
         if (prog) { prog.hidden = false; prog.innerHTML = csxProgHtml(RTAB, i, list.length, list.length <= 1); }
-        if (notice) {
-          if (CSX.notice) {
-            notice.hidden = false;
-            notice.className = 'csx-notice' + (CSX.notice.cls ? ' ' + CSX.notice.cls : '');
-            notice.textContent = CSX.notice.text;
-          } else { notice.hidden = true; notice.textContent = ''; }
-        }
         if (stage) stage.innerHTML = csxCardHtml(c, RTAB);
         if (bar) bar.innerHTML = csxBarHtml(RTAB, c);
       }
+    }
+    /* v34 — 알림 줄: 1탭 보류 바(한 줄 메모 + 되돌리기) → 일반 안내 → 숨김 */
+    if (notice) {
+      if (RTAB === 'ret') { notice.hidden = true; notice.textContent = ''; }
+      else if (CSX.ho) {
+        notice.hidden = false;
+        notice.className = 'csx-notice hold hnow';
+        notice.innerHTML = csxHoBarHtml();
+      } else if (CSX.notice) {
+        notice.hidden = false;
+        notice.className = 'csx-notice' + (CSX.notice.cls ? ' ' + CSX.notice.cls : '');
+        notice.textContent = CSX.notice.text;
+      } else { notice.hidden = true; notice.textContent = ''; }
     }
     var hp = $('dRHelp'); if (hp) hp.className = 'r-help' + (RHELP ? ' open' : '');
     paintCsxHoldSheet();
@@ -3605,89 +3820,245 @@
     return h;
   }
 
-  /* ── 사장 화면 ─────────────────────────────────────────── */
+  /* ── 사장 화면 (v34 · 2026-12-24 지원님 확정) ───────────────────────────
+     3축 + AI: ① 택배포장(아침 포장 보드) · ② 사장주소확인 · ③ CS 확인(중요 CS만) · 🤖 AI 테스트
+     · 모든 탭에 선택한 날짜를 표기하고 그 날짜 자료만 보여 준다 (이월 중첩 없음).
+     · 기본(오늘)은 오늘 등록된 건만 · 지난 날짜는 보관본(daylog)을 읽기 전용으로. */
+  function drAxPackN() {
+    var cur = drOwnerDay();
+    if (P30.ok && P30.own && P30.day === cur) return { n: P30.groups.length, own: true };
+    if (VD) return { n: drPastRows(VD).length, own: false };
+    return { n: -1, own: false };
+  }
+  function drOwnerAxes() {
+    var cur = drOwnerDay(), today = todayStr();
+    var isToday = (cur === today);
+    var pk = drAxPackN();
+    var n1 = pk.n < 0 ? '…' : String(pk.n);
+    var sub1 = isToday ? R('ax_pack_today').replace('{n}', n1)
+      : (mmdd(cur) + ' · ' + (pk.own ? (n1 + R('ax_people')) : R('ax_archive_s').replace('{n}', n1)));
+    var sub2 = VD ? R('ax_archive_s').replace('{n}', String(drPastRows(VD).length))
+      : R('ax_review_s').replace('{n}', String(drReview().length));
+    var ic = { w: 0, p: 0 };
+    try { csRecords().forEach(function (c) { var k = drCsImpKind(c); if (k === 'wrong') ic.w++; else if (k === 'pay') ic.p++; }); } catch (e) {}
+    var csSub = (ic.w + ic.p)
+      ? '<i class="ax-dot" aria-hidden="true"></i>' + (ic.w ? R('ax_wrong').replace('{n}', ic.w) : '') +
+        ((ic.w && ic.p) ? ' · ' : '') + (ic.p ? R('ax_pay').replace('{n}', ic.p) : '')
+      : R('ax_cs_none');
+    function btn(view, num, lab, sub, html) {
+      return '<button type="button" class="d-axis ax' + num + (OVIEW === view ? ' on' : '') + '" data-act="oview" data-view="' + view +
+        '" aria-pressed="' + (OVIEW === view ? 'true' : 'false') + '">' +
+        '<span class="ax-t"><i class="ax-n">' + num + '</i>' + drEsc(lab) + '</span>' +
+        '<span class="ax-s">' + (html || drEsc(sub)) + '</span></button>';
+    }
+    var h = btn('pack', '1', R('ax_pack'), sub1) +
+      btn('work', '2', R('ax_review'), sub2) +
+      btn('cs', '3', R('ax_cs'), csSub, csSub) +
+      '<button type="button" class="d-aitab' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai"><b>🤖 ' +
+      drEsc(String(R('m_ai')).replace('🤖 ', '')) + '</b></button>';
+    return h;
+  }
+  /* v34 — 모든 탭 상단 날짜 줄 (선택한 날짜를 명확히) */
+  function drOwnerDayRow() {
+    var curDay = drOwnerDay(), today = todayStr();
+    var isToday = (curDay === today);
+    var lbl = drVdLabel(curDay);
+    if (OVIEW === 'pack') {
+      var hasG = !!(P30.ok && P30.own && P30.day === curDay && P30.groups.length);
+      return '<div class="d-dayline">📅 <b>' + drEsc(drDayLabel(curDay)) + '</b> · ' +
+        drEsc(R(isToday ? 'day_pack_only_t' : (hasG ? 'day_pack_list_t' : 'day_pack_arch_t'))) + '</div>';
+    }
+    if (OVIEW === 'cs') {
+      return '<div class="d-dayline">' + drEsc(R('day_cs_head').replace('{d}', lbl)) + '</div>';
+    }
+    if (OVIEW === 'work') {
+      if (VD) {
+        return '<div class="d-dayline">📅 <b>' + drEsc(R('rev_arch_head').replace('{d}', drVdFull(VD)).replace('{n}', String(drPastRows(VD).length))) + '</b></div>' +
+          '<div class="d-legend">' + drEsc(R('rev_arch_note')) + '</div>';
+      }
+      var list = drOwnerAllToday(), w = 0;
+      list.forEach(function (c) { if (drWarnN(c) > 0 || c.paid === false || !String(c.address || '').trim()) w++; });
+      return '<div class="d-dayline">📅 <b>' + drEsc(R('today') + ' ' + lbl) + '</b> · <b>' + list.length + R('arch_n') + '</b>' +
+        '<span class="d-daywarn">' + drEsc(R('day_warn').replace('{n}', String(w))) + '</span>' +
+        '<span class="d-dayold">' + drEsc(R('day_note')) + '</span></div>' +
+        '<div class="d-legend">' + drEsc(R('legend_warn')) + '</div>';
+    }
+    return '';
+  }
+  function drOwnerSegs() {
+    var seg = OSUB === 'pay' ? 'pay' : (OTAB === 'ship' ? 'ship' : (OTAB === 'keep' ? 'keep' : 'rev'));
+    function b(k, lab, n) {
+      return '<button type="button" class="d-segbtn' + (seg === k ? ' on' : '') + '" data-act="oseg" data-seg="' + k +
+        '" aria-pressed="' + (seg === k ? 'true' : 'false') + '">' + drEsc(lab) + ' <b>' + n + '</b></button>';
+    }
+    return b('rev', R('seg_review'), drReview().length) +
+      b('ship', R('seg_ship'), drStaffShip().length) +
+      b('keep', R('seg_keep'), drKeep().length) +
+      b('pay', R('seg_pay'), drPayList().length);
+  }
+  /* v34 — ③ CS 확인: 중요 CS(오배송 · 오입금)만 · [보류] 1탭 즉시 + 선택 한 줄 메모 + 되돌리기 */
+  function drOwnCsCard(c) {
+    var k = drCsImpKind(c);
+    var name = csxName(c);
+    var sp = csxSplit(c);
+    var held = !!c.csHold;
+    var amt = Number(c.amount);
+    var tag = k === 'wrong' ? ('🚚 ' + R('cs_imp_wrong'))
+      : ('💰 ' + R('cs_imp_pay') + ((isFinite(amt) && amt > 0) ? ' ' + won(amt) : ''));
+    var ph = csxPhotos(c);
+    var h = '<article class="csimp-card' + (held ? ' held' : '') + '" data-id="' + drEsc(c.id) + '" data-kind="' + k + '">' +
+      '<div class="csimp-top"><span class="csimp-fb">페북</span><b>' + drEsc(name) + '</b>' +
+        '<span class="csimp-bg ' + (k === 'wrong' ? 'w' : 'p') + '">' + drEsc(tag) + '</span></div>' +
+      '<div class="csimp-sub">' + drEsc(csxAt(c.csAt || c.addedAt)) + ' · D+' + csxAge(c) + ' · ' + drEsc(held ? R('cs_imp_held') : R('cs_t_wait')) + '</div>' +
+      (ph.length ? '<img class="csimp-ph" src="' + drEsc(ph[0].src) + '" alt="" loading="lazy" data-act="zoom" data-src="' + drEsc(ph[0].src) + '" />' : '') +
+      '<div class="csimp-msg">' + drEsc(sp.ko) + (sp.th ? '<i>' + drEsc(sp.th) + '</i>' : '') + '</div>' +
+      (held ? '<div class="csimp-memo">' + (String(c.csHoldNote || '').trim() ? '📝 ' + drEsc(c.csHoldNote) : '<span class="none">' + drEsc(R('hold1_memo_ph')) + '</span>') + '</div>' : '') +
+      '<div class="csimp-btns">' + (held
+        ? '<button type="button" class="csimp-b back" data-act="cs-imp-back" data-id="' + drEsc(c.id) + '">' + drEsc(R('cs_imp_back')) + '</button>'
+        : '<button type="button" class="csimp-b hold" data-act="cs-imp-hold" data-id="' + drEsc(c.id) + '">' + drEsc(R('cs_imp_hold_btn')) + '</button>') +
+        '<button type="button" class="csimp-b done" data-act="cs-imp-done" data-id="' + drEsc(c.id) + '">' + drEsc(R('cs_imp_done_btn')) + '</button></div>' +
+      '</article>';
+    return h;
+  }
+  function drOwnerCsPane() {
+    var curDay = drOwnerDay();
+    var imp = drCsImpList();
+    var w = 0, p = 0;
+    imp.forEach(function (c) { if (drCsImpKind(c) === 'wrong') w++; else p++; });
+    var show = imp.filter(function (c) { return !OCSF || drCsImpKind(c) === OCSF; });
+    show.sort(function (a, b) { return csxTs(a.csAt || a.addedAt) - csxTs(b.csAt || b.addedAt); });
+    var gen = drCsGenToday();
+    var h = '<section class="d-csimp" id="dCsImp" aria-label="' + drEsc(R('ax_cs')) + '">' +
+      '<div class="csimp-hd"><span class="csimp-ttl">💬 ' + drEsc(R('ax_cs')) + '</span>' +
+        '<span class="csimp-pill">' + drEsc(R('cs_imp_legend')) + '</span></div>' +
+      '<div class="csimp-tabs">' +
+        '<button type="button" class="csimp-tab' + (OCSF === 'pay' ? ' on red' : '') + '" data-act="ocs-f" data-f="pay" aria-pressed="' + (OCSF === 'pay' ? 'true' : 'false') + '">💰 ' + drEsc(R('cs_imp_pay')) + ' <b>' + p + '</b></button>' +
+        '<button type="button" class="csimp-tab' + (OCSF === 'wrong' ? ' on' : '') + '" data-act="ocs-f" data-f="wrong" aria-pressed="' + (OCSF === 'wrong' ? 'true' : 'false') + '">🚚 ' + drEsc(R('cs_imp_wrong')) + ' <b>' + w + '</b></button>' +
+        '<span class="csimp-rest">' + drEsc(R(gen.length ? 'day_cs_gen' : 'day_cs_gen0').replace('{n}', String(gen.length))) + '</span></div>' +
+      (CSX.ho ? '<div class="csx-notice hold hnow d-holdbar" role="status">' + csxHoBarHtml() + '</div>' : '') +
+      (VD ? '<div class="csimp-note">' + drEsc(R('cs_imp_past')) + '</div>' : '') +
+      '<div class="csimp-list">';
+    if (!show.length) {
+      h += '<div class="csimp-empty"><div class="big">✅</div><b>' + drEsc(R('cs_imp_empty_t')) + '</b><span>' + drEsc(R('cs_imp_empty_s')) + '</span></div>';
+    } else show.forEach(function (c) { h += drOwnCsCard(c); });
+    h += '</div>' +
+      '<div class="nextday"><div class="nd-t">' + drEsc(R('nextday_t')) + '</div>' +
+        '<div class="nd-r"><b class="k">' + drEsc(R('nextday_keep')) + '</b> 오배송 · 오입금 <i>|</i> <b class="c">' + drEsc(R('nextday_clear')) + '</b> 일반 송장 · 킵 요청 · 일반/처리완료 CS</div>' +
+        '<div class="nd-s">📖 ' + drEsc(R('day_cs_keep')) + ' · ' + drEsc(R('nextday_keepnote')) + '</div></div>' +
+      '</section>';
+    return h;
+  }
+  /* 🤖 AI 테스트 탭 날짜 줄 — 선택한 날짜와 AI 자료 날짜를 맞춘다 */
+  function drAiDayHtml() {
+    var curDay = drOwnerDay(), today = todayStr();
+    var ad = String(window.__ddAiDate || '');
+    var h = '<div class="d-aiday-row"><b>📅 ' + drEsc(drDayLabel(curDay)) + '</b>';
+    if (!ad) {
+      h += '<span class="d-aiday-note">' + drEsc(R('p30_loading')) + '</span>';
+    } else if (ad === curDay) {
+      h += '<span class="d-aiday-note ok">' + drEsc(R('ai_day_src').replace('{a}', drVdLabel(ad))) + '</span>';
+    } else {
+      h += '<span class="d-aiday-note warn">' + drEsc(R('ai_day_none').replace('{d}', drVdLabel(curDay)).replace('{a}', drVdLabel(ad))) + '</span>' +
+        '<button type="button" class="d-aiday-go" data-act="ai-go-date" data-day="' + drEsc(ad) + '">📅 ' + drEsc(R('ai_day_go')) + '</button>';
+    }
+    return h + '</div>';
+  }
+
   function drOwnerBody() {
-    /* v31 — 사장님도 `📦 아침 포장` 통합 보드를 첫 탭으로 바로 볼 수 있다 (직원과 같은 보드 · 핵심 차이는 택배 최종 확인(검수) 권한) */
-    var h = '<nav class="d-modes" id="dModes">' +
-      '<button type="button" class="d-mode' + (OVIEW === 'pack' ? ' on' : '') + '" data-act="oview" data-view="pack">' +
-      '<b>📦 ' + R('m_pack') + '</b><span>' + R('m_pack_s') + '</span></button>' +
-      '<button type="button" class="d-mode' + (OVIEW === 'work' ? ' on' : '') + '" data-act="oview" data-view="work">' +
-      '<b>' + R('m_work') + '</b><span>' + R('m_work_s') + '</span></button>' +
-      '<button type="button" class="d-mode' + (OVIEW === 'ai' ? ' on' : '') + '" data-act="oview" data-view="ai">' +
-      '<b>' + R('m_ai') + '</b><span>' + R('m_ai_s') + '</span></button></nav>' +
+    /* v34 — 사장님 3축(① 택배포장 · ② 사장주소확인 · ③ CS 확인) + 🤖 AI 테스트 */
+    return '<nav class="d-modes d-axes" id="dModes" aria-label="' + drEsc(L3('사장 메뉴', 'เมนูเจ้าของ', 'Owner menu')) + '">' + drOwnerAxes() + '</nav>' +
       '<div id="dPastBar">' + drPastBar() + '</div>' +            /* v33 — 지난 날짜 보관본 배너 */
       '<div id="dOwnerPack" hidden></div>' +
       '<div class="d-chips" id="dChips"></div>' +
       '<div id="dUndoWrap">' + drUndoBar() + '</div>' +
-      '<nav class="d-tiles" id="dOTiles"></nav>' +
-      '<p class="d-hint" id="dOHint">' + R('hint_owner') + '</p>' +
+      '<div class="d-dayrow" id="dDayRow"></div>' +
+      '<nav class="d-segs" id="dOTiles"></nav>' +
       '<div id="dOArch"></div>' +
       '<div id="dOLists"></div>' +
       '<div id="dOwnerPane"></div>' +
-      '<nav class="d-subs" id="dSubs"></nav>' +
+      '<div id="dOwnerCs" hidden></div>' +
+      '<nav class="d-subs" id="dSubs" hidden></nav>' +
+      '<div id="dAiDay" class="d-aiday" hidden></div>' +
       '<div class="d-aihost" id="dAiHost" hidden></div>';
-    return h;
   }
 
-  /* 사장 화면 내용 채우기 (요약 칩 · 검수 보드/서브 탭 · AI 테스트 · 📦 아침 포장) */
+  /* 사장 화면 내용 채우기 (v34 — 3축 · 오늘 건만 · 모든 탭 날짜 표기) */
   function drPaintOwner() {
     var root = $('ddRole');
     if (!root) return;
     var chips = $('dChips'), pane = $('dOwnerPane'), subs = $('dSubs'), host = $('dAiHost');
-    var tiles = $('dOTiles'), hint = $('dOHint'), lists = $('dOLists');
-    var rev = drReview().length, shp = drShip().length, pay = drPayList().length;
+    var tiles = $('dOTiles'), lists = $('dOLists'), csBox = $('dOwnerCs');
     var aiMode = (OVIEW === 'ai');
     var packMode = (OVIEW === 'pack');
-    var showBoards = !aiMode && !packMode && !OSUB;
+    var csMode = (OVIEW === 'cs');
+    var dayMode = !aiMode && !packMode && !csMode;
+    var curDay = drOwnerDay(), isPast = !!VD;
+    var rev = drReview().length, shp = drShip().length, pay = drPayList().length;
+    var ax = $('dModes'); if (ax) ax.innerHTML = drOwnerAxes();
+    var dayRow = $('dDayRow');
+    if (dayRow) { dayRow.hidden = aiMode; dayRow.innerHTML = aiMode ? '' : drOwnerDayRow(); }
     if (chips) {
-      chips.hidden = aiMode || packMode;
-      chips.innerHTML = '<span class="d-chip hot"><b>' + rev + '</b> ' + R('c_review') + '</span>' +
-        '<span class="d-chip"><b>' + shp + '</b> ' + R('c_ship') + '</span>' +
-        '<span class="d-chip warn"><b>' + pay + '</b> ' + R('c_pay') + '</span>';
+      chips.hidden = true;                 /* v34 — 복잡한 KPI 칩 없음 (날짜 줄 + 목록 전환으로 단순화) */
+      chips.innerHTML = '';
     }
     var opack = $('dOwnerPack');
     if (opack) {
       opack.hidden = !packMode;
-      if (packMode) opack.innerHTML = drPackBoard();   /* v31 — 직원과 같은 📦 아침 포장 통합 보드 (읽기 전용 자료 + 내 기기 저장) */
+      if (packMode) opack.innerHTML = drPackBoard();
       else opack.innerHTML = '';
     }
     if (tiles) {
-      tiles.hidden = !showBoards;      if (showBoards) tiles.innerHTML = drTileBtns('otab', OTAB);
-      else tiles.innerHTML = '';
+      tiles.hidden = !dayMode || isPast;
+      tiles.innerHTML = (dayMode && !isPast) ? drOwnerSegs() : '';
     }
-    if (hint) {
-      hint.hidden = !showBoards || !!OTAB || RPOP;
-      hint.textContent = R('hint_owner');
+    var oarch = $('dOArch');
+    if (oarch) {
+      oarch.hidden = !dayMode || isPast;
+      oarch.innerHTML = (dayMode && !isPast) ? drArchRow() : '';
     }
-    var oarch = $('dOArch');    if (oarch) {
-      oarch.hidden = !showBoards;
-      if (showBoards) oarch.innerHTML = drArchRow();
+    if (csBox) {
+      csBox.hidden = !csMode;
+      csBox.innerHTML = csMode ? drOwnerCsPane() : '';
     }
     if (lists) {
-      lists.innerHTML = showBoards ? drBoardLists([
-        ['cs', 'l_cs', 'empty_cs', drCs()],
+      lists.innerHTML = (dayMode && !isPast && OTAB && OSUB !== 'pay') ? drBoardLists([
         ['keep', 'l_keep', 'empty_keep', drKeep()],
         ['ship', 'l_ship', 'empty_ship', drStaffShip()]
       ], OTAB, 'owner') : '';
     }
     if (pane) {
-      pane.hidden = aiMode || packMode;
-      if (!aiMode && !packMode) pane.innerHTML = OSUB ? drSubPane(OSUB) : drReviewBoard();
+      pane.hidden = !dayMode;
+      if (!dayMode) pane.innerHTML = '';
+      else if (isPast) pane.innerHTML = drPastList(VD);
+      else if (OSUB === 'pay') pane.innerHTML = drSubPane('pay');
+      else if (OTAB) pane.innerHTML = '';
+      else pane.innerHTML = drReviewBoard();
     }
-    if (subs) {
-      subs.hidden = aiMode || packMode || !!OSUB;
-      subs.innerHTML = '<button type="button" data-act="sub" data-sub="cs">' + R('s_cs') + ' <b>' + drCs().length + '</b></button>' +
-        '<button type="button" class="' + (pay ? 'warn' : '') + '" data-act="sub" data-sub="pay">' + R('s_pay') + ' <b>' + pay + '</b></button>' +
-        '<button type="button" data-act="sub" data-sub="arch">' + R('s_arch') + '</button>';
-    }
+    if (subs) { subs.hidden = true; subs.innerHTML = ''; }
     if (host) {
       host.hidden = !aiMode;
       if (aiMode) drMountAi();
       else drUnmountAi();
     }
+    var aid = $('dAiDay');
+    if (aid) {
+      aid.hidden = !aiMode;
+      aid.innerHTML = aiMode ? drAiDayHtml() : '';
+    }
     var uw = $('dUndoWrap');
-    if (uw) uw.innerHTML = drUndoBar();   /* 방금 처리한/지운 건 — 보드 위 한 줄 복구 (v25 · 목록을 그린 뒤에) */
+    if (uw) uw.innerHTML = drUndoBar();
   }
+
+  /* 🤖 AI 테스트 날짜 줄만 다시 (extra.js 가 자료 날짜를 알려 줄 때) */
+  window.__ddAiDayRefresh = function () {
+    try {
+      if (ROLE !== 'owner' || OVIEW !== 'ai') return;
+      var aid = $('dAiDay');
+      if (aid) aid.innerHTML = drAiDayHtml();
+      drMountAi();
+      var ax = $('dModes'); if (ax) ax.innerHTML = drOwnerAxes();
+    } catch (e) {}
+  };
 
   function drReviewBoard() {
     var list = drReview();
@@ -3793,7 +4164,7 @@
       try { vis = document.querySelector('#ddRole [data-id="' + r.id + '"]'); } catch (e) { vis = null; }
       if (vis) return '';            /* 카드가 화면에 보이면 카드 안 ↩️ 복구로 되돌린다 */
     }
-    var label = R(r.del ? 'undo_del_t' : (r.act === 'pay' ? 'undo_pay_t' : (r.act === 'keep' ? 'undo_keep_t' : 'undo_ok_t')));
+    var label = R(r.del ? 'undo_del_t' : (r.act === 'pay' ? 'undo_pay_t' : (r.act === 'keep' ? 'undo_keep_t' : (r.act === 'hold' ? 'undo_hold_t' : 'undo_ok_t'))));
     return '<div class="d-undo" id="dUndo"><span class="t">' + label + ' <b>' + drEsc(r.name) + '</b></span>' +
       '<button type="button" class="u" data-act="undo-one" data-id="' + drEsc(r.id) + '">' + R('undo_del_btn') + '</button></div>';
   }
@@ -3868,8 +4239,73 @@
     return h;
   }
 
+  /* ── v34 — 사장주소확인 카드 (지원님 확정 시안 01 그대로) ───────────────
+     머리(이름 · 태국어 별명 · 시각 / 전화 · 우편번호 / 주소) → 경고 배지 →
+     📄 원본 사진 | 🤖 AI 분석 나란히 → 큼직한 4버튼(✅ 확인 처리 · ⏸ 보류 · ✏️ 수정 · 🗑️ 삭제)
+     · 원본·AI 분석은 기본 펼침, a-tog 로 접기/펼치기. */
+  function drRevPair(c) {
+    var photos = drPhotos(c).filter(function (p) { return p.kind === 'addr' || p.kind === 'cs'; });
+    if (!photos.length) photos = drPhotos(c);
+    var raw = String(c.sheetRaw || c.raw || '').trim();
+    var h = '<div class="a-exp d-pair v34-pair">' +
+      '<div class="a-col a-orig"><div class="a-ch">' + R('arch_orig') + '<i class="side">' + drEsc(R('p_side_src')) + '</i></div>';
+    if (photos.length) {
+      h += '<img class="a-photo" src="' + drEsc(thumbOf(c, photos[0].src)) + '" alt="' + drEsc(R('p_src')) +
+        '" loading="lazy" data-act="zoom" data-src="' + drEsc(photos[0].src) + '" />';
+    } else {
+      h += '<div class="a-nophoto">' + L3('주소 사진 없음', 'ไม่มีรูปที่อยู่', 'No address photo') + '</div>';
+    }
+    h += '<div class="v34-src-name">' + drEsc(String(c.name || c.fb || R('no_name')).trim()) +
+      '<small>' + drEsc(String(c.phone || DEF_PHONE).replace(/[^0-9]/g, '')) + '</small></div>';
+    if (raw) h += '<p class="a-raw d-quote">' + drEsc(raw) + '</p>';
+    h += '</div><div class="a-col a-ai"><div class="a-ch">' + R('arch_ai') +
+      (c.aiRead ? '<i class="ok">' + R('arch_ai_done') + '</i>' : '') + '</div><dl class="d-kv">' +
+      '<dt>' + L3('이름', 'ชื่อ', 'Name') + '</dt><dd>' + drEsc(String(c.name || c.fb || '-')) + '</dd>' +
+      '<dt>' + L3('전화', 'เบอร์', 'Phone') + '</dt><dd>' + drEsc(String(c.phone || DEF_PHONE)) + '</dd>' +
+      '<dt>' + R('k_addr') + '</dt><dd>' + drAddrCell(c) + '</dd>' +
+      '<dt>' + R('k_pay') + '</dt><dd>' + drPayCell(c) + '</dd>' +
+      (c.msg ? '<dt>' + R('f_msg') + '</dt><dd>' + drEsc(String(c.msg)) + '</dd>' : '') +
+      '</dl></div></div>';
+    return h;
+  }
+  function drRevCardV34(c) {
+    var key = 'card:rev:' + c.id;
+    var op = (AOPEN[key] === undefined) ? true : !!AOPEN[key];   /* v34 — 기본 펼침(원본 | AI 분석 나란히) */
+    var nm = String(c.name || c.fb || '').trim() || R('no_name');
+    var fb = String(c.fb || '').trim();
+    var addr = String(c.address || '').trim();
+    var bd = drBadgeHtml(c, 'rev') || '';
+    var ex = '';
+    if (c.paid === false) ex += '<span class="d-badge warn">⚠️ ' + drEsc(R('v_unpaid') + (c.amount ? ' ' + won(c.amount) : '')) + '</span>';
+    if (addr && !ddHasRoad(addr)) ex += '<span class="d-badge warn">' + drEsc(L3('도로명없음', 'ไม่มีถนน', 'jibun only')) + '</span>';
+    var badges = (bd || ex) ? '<div class="rev-bd">' + bd + ex + '</div>' : '';
+    var h = '<article class="d-ord d-revcard d-owncard v34-rev' + (op ? ' open' : '') + '" data-id="' + drEsc(c.id) + '" data-kind="rev">' +
+      '<div class="a-top d-ord-top">' +
+        '<div class="r1"><b>' + drEsc(nm) + '</b>' +
+          (fb && fb !== nm ? '<em>' + drEsc(fb) + '</em>' : '') +
+          '<span class="t">' + drEsc(drWhen(c)) + '</span></div>' +
+        '<div class="r2">' + drEsc(String(c.phone || DEF_PHONE)) + (c.zip ? ' · ' + drEsc(String(c.zip)) : '') + '</div>' +
+        '<div class="r3">' + drEsc(addr || R('no_addr')) + '</div>' +
+      '</div>' +
+      badges +
+      '<button type="button" class="a-tog" data-act="owopen" data-kind="rev" data-id="' + drEsc(c.id) + '" aria-expanded="' + (op ? 'true' : 'false') + '">' +
+        '<span>' + R('arch_orig_ai') + '</span><i>' + (op ? R('arch_hide') : R('arch_view')) + '</i></button>' +
+      (op ? drRevPair(c) : '') +
+      '<div class="v34-btns">' +
+        '<button type="button" class="v34b confirm" data-act="owner-ok" data-id="' + drEsc(c.id) + '">' + drEsc(R('own_ok_btn')) + '</button>' +
+        '<button type="button" class="v34b hold" data-act="own-hold" data-id="' + drEsc(c.id) + '">' + drEsc(R('own_hold_btn')) + '</button>' +
+        '<button type="button" class="v34b edit" data-act="edit" data-id="' + drEsc(c.id) + '">' + drEsc(R('own_edit_btn')) + '</button>' +
+        '<button type="button" class="v34b del' + (DEL[c.id] ? ' arm' : '') + '" data-act="del-item" data-id="' + drEsc(c.id) + '">' +
+          (DEL[c.id] ? drEsc(R('del_arm')) : drEsc(R('own_del_btn'))) + '</button>' +
+      '</div>' +
+      (EDIT[c.id] ? drEditor(c) : '') +
+      '</article>';
+    return h;
+  }
+
   /* 사장님 보드 카드 하나 — 모든 보드가 이 함수를 쓴다 (v25) */
   function drOwnCard(c, kind) {
+    if (kind === 'rev') return drRevCardV34(c);    /* v34 — 사장주소확인 카드(확정 시안 01) */
     var key = 'card:' + kind + ':' + c.id;
     var op = !!AOPEN[key];
     var nm = String(c.name || c.fb || '').trim() || R('no_name');
@@ -4010,14 +4446,23 @@
         '<button type="button" class="primary" data-act="close-day">' + R('bar_done') + '</button>' +
         '<button type="button" class="second" data-act="cj">' + R('bar_excel') + '</button></div>';
     }
-    if (OVIEW === 'pack') return a4only();                  /* 사장님도 📦 아침 포장 탭에선 A4 출력 · 공유 */
-    var n = drShip().length;
-    return '<div class="d-bar">' +
-      '<button type="button" class="primary" data-act="cj">' + R('bar_cj') + (n ? ' ' + n + R('arch_n') : '') + '</button>' +
-      '<button type="button" class="second" data-act="close-day">' + R('bar_close') + '</button></div>';
+    if (ROLE === 'owner') {
+      var todayBar = function () {
+        return '<div class="d-bar">' +
+          '<button type="button" class="primary" data-act="date-today">' + R('dd_to_today') + '</button>' +
+          '<button type="button" class="second a4btn' + (A4P ? ' open' : '') + '" data-act="a4open">' + R('bar_a4') + '</button></div>';
+      };
+      if (OVIEW === 'cs') return '';                 /* v34 — ③ CS 확인은 아래 바 없음 */
+      if (OVIEW === 'pack') return VD ? todayBar() : a4only();
+      if (VD) return todayBar();                    /* v34 — 지난 날짜 보관본: 오늘로 ↩️ · A4 */
+      var n = drShip().length;
+      return '<div class="d-bar">' +
+        '<button type="button" class="primary" data-act="cj">' + R('bar_cj') + (n ? ' ' + n + R('arch_n') : '') + '</button>' +
+        '<button type="button" class="second" data-act="close-day">' + R('bar_close') + '</button></div>';
+    }
   }
 
-  /* ═══════════════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════════════════════════
      v27 — 화면 유지 (2026-12-21 지원님: "모든 앱에서 화면 유지좀 하게해줘 ㅠ 사진올리다 다시하고")
      모바일 크롬에서 카메라·갤러리를 열거나 다른 앱에 갔다 와 탭이 새로고침돼도
        · PIN(cloud.js 가 dd_pin_ok 로 유지) · 역할
@@ -4116,7 +4561,7 @@
       if (!RPOP && !ARPOP) SAVED.scrollY = sy;
       var v = {
         v: 1, role: ROLE, at: Date.now(),
-        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f, a4: A4P,
+        stab: STAB, otab: OTAB, oview: OVIEW, osub: OSUB, p30f: P30.f, a4: A4P, ocf: OCSF,
         vd: VD, arg: ARGOPEN, argall: ARGALL, argd: ARGALLD,     /* v33 — 보고 있던 날짜·보관함 묶음 */
         rpop: RPOP, rtab: RTAB, rhelp: RHELP, rreg: RREG, rfilt: RFILT, rtype: RTYPE, rdone: RDONE,
         cur: CSX.cur, page: CSX.page, curId: csxCurId(),
@@ -4141,7 +4586,8 @@
       ? ((['pack', 'ship', 'cs', 'input'].indexOf(v.stab) >= 0) ? v.stab : 'pack')
       : (v.stab || '');
     P30.f = (['all', 'done', 'warn', 'ship', 'cs'].indexOf(v.p30f) >= 0) ? v.p30f : 'all';
-    OTAB = v.otab || ''; OVIEW = (v.oview === 'ai' || v.oview === 'pack') ? v.oview : 'work'; OSUB = v.osub || '';
+    OTAB = v.otab || ''; OVIEW = (v.oview === 'ai' || v.oview === 'pack' || v.oview === 'cs') ? v.oview : 'work'; OSUB = v.osub || '';
+    OCSF = (v.ocf === 'wrong' || v.ocf === 'pay') ? v.ocf : '';
     /* v32 — A4 미리보기를 열어 둔 채 새로고침되면 그대로 (아침 포장 탭일 때만) */
     A4P = !!v.a4 && ((ROLE === 'staff' && STAB === 'pack') || (ROLE === 'owner' && OVIEW === 'pack'));
     /* v33 — 보고 있던 날짜 (지난 날짜는 그날 daylog 가 있을 때만 복원) */
@@ -4172,9 +4618,8 @@
       for (var j = 0; j < wl.length; j++) if (String(wl[j].id) === String(CSX.hs.id)) okh = true;
       if (!okh || RTAB !== 'wait' || !RPOP) CSX.hs = null;
     }
-    if (VD) {                       /* v33 — 지난 날짜 보관본이면 CS 팝업은 닫어 두고 사장님은 아침 포장으로 */
+    if (VD) {                       /* v33 — 지난 날짜 보관본이면 CS 팝업은 닫아 두고 직원은 아침 포장으로 */
       RPOP = false;
-      if (ROLE === 'owner' && OVIEW !== 'pack') OVIEW = 'pack';
       if (ROLE === 'staff' && STAB === 'cs') STAB = 'pack';
     }
     return v;
@@ -4267,13 +4712,17 @@
       Array.prototype.forEach.call(root.querySelectorAll('.d-mode'), function (b) {
         b.classList.toggle('on', b.getAttribute('data-view') === OVIEW);
       });
-      /* 수정 중인 칸에 커서가 있으면 그 값을 잠시 기억했다가 되돌려 놓는다 */
-      var act = document.activeElement;
+      /* 수정 중인 칸에 커서가 있으면 그 값을 잠시 기억했다가 되돌려 놓는다 */      var act = document.activeElement;
       var kf = act && act.getAttribute ? act.getAttribute('data-f') : null;
       var kfid = act && act.getAttribute ? act.getAttribute('data-id') : null;
       var kpos = null;
       try { if (kf && act && act.selectionStart !== null) kpos = act.selectionStart; } catch (e) {}
       drPaintOwner();
+      /* v34 — 사장님 택배포장: 선택 날짜의 분류표를 아직 안 불러왔으면 불러온다 */
+      if (OVIEW === 'pack' && !P30.err) {
+        var tgp = p30Target();
+        if (!P30.loading && (!P30.ok || P30.day !== tgp.day || !!P30.own !== tgp.own)) p30Load(true);
+      }
       if (kf && kf !== 'juso') {
         var back = root.querySelector('[data-f="' + kf + '"][data-id="' + kfid + '"]');
         if (back) {
@@ -4298,15 +4747,33 @@
     drViewSave();          /* v27 — 지금 화면(탭·모달·입력값)을 기기에 기억 */
   }
 
-  /* ── AI 테스트: 기존 화면(#mode-ai)을 그대로 담아 쓴다 ────────── */
+  /* ── AI 테스트: 기존 화면(#mode-ai)을 그대로 담아 쓴다 (v34 — 선택 날짜와 AI 자료 날짜가 다르면 그 날짜 것만 안 보여 준다) ── */
   function drMountAi() {
     var host = $('dAiHost');
     if (!host || !aiNode) return;
     if (aiNode.parentNode !== host) host.appendChild(aiNode);
+    var ad = String(window.__ddAiDate || '');
+    var curDay = drOwnerDay();
+    var diff = !!(ad && ad !== curDay);
+    try { aiNode.style.display = diff ? 'none' : ''; } catch (e) {}
+    var miss = $('dAiMiss');
+    if (diff) {
+      if (!miss) {
+        miss = document.createElement('div');
+        miss.id = 'dAiMiss';
+        miss.className = 'd-aimiss';
+        host.parentNode.insertBefore(miss, host);
+      }
+      miss.hidden = false;
+      miss.innerHTML = '<div class="big">📅</div><b>' + drEsc(R('ai_day_none').replace('{d}', drVdLabel(curDay)).replace('{a}', drVdLabel(ad))) + '</b>' +
+        '<button type="button" class="d-aiday-go" data-act="ai-go-date" data-day="' + drEsc(ad) + '">📅 ' + drEsc(R('ai_day_go')) + ' · ' + drEsc(drVdLabel(ad)) + '</button>';
+    } else if (miss) { miss.hidden = true; miss.innerHTML = ''; }
     try { setMode('ai', true); } catch (e) {}
   }
   function drUnmountAi() {
+    var miss = $('dAiMiss'); if (miss) { miss.hidden = true; miss.innerHTML = ''; }
     if (!aiNode) return;
+    try { aiNode.style.display = ''; } catch (e) {}
     try { setMode('work', true); } catch (e) {}
     if (aiParent && aiNode.parentNode !== aiParent) aiParent.appendChild(aiNode);
   }
@@ -4357,6 +4824,7 @@
       if (f && id && EDIT[id] && f !== 'juso') { EDIT[id][f] = t.value; drViewSaveSoon(); }
       if (t.id === 'dFb') { SAVED.fb = t.value || ''; drViewSaveSoon(); return; }
       if (t.id === 'dRaw') { SAVED.raw = t.value || ''; drViewSaveSoon(); return; }
+      if (t.id === 'dRHoldMemo' && CSX.ho) { CSX.ho.memo = t.value || ''; drViewSaveSoon(); return; }
       if (t.id === 'dRHsMemo' && CSX.hs) { CSX.hs.memo = t.value || ''; drViewSaveSoon(); return; }
       if (t.id === 'dRFb') { CSX.regFb = t.value || ''; drViewSaveSoon(); return; }
       if (t.id === 'dRMemo') { CSX.regMemo = t.value || ''; drViewSaveSoon(); return; }
@@ -4370,6 +4838,18 @@
     });
     root.addEventListener('change', function (ev) {
       var t = ev.target;
+      if (t && t.id === 'dRHoldMemo' && CSX.ho) {          /* v34 — 한 줄 메모: Enter/칸 벗어나면 저장 (비워도 그대로 넘어감) */
+        if (!String(CSX.ho.memo || '').trim()) CSX.ho.memo = t.value || '';
+        var hmem = String(CSX.ho.memo || t.value || '').trim();
+        var hid0 = CSX.ho.id;
+        if (hmem) CSX.ho.memo = hmem; else CSX.ho.memo = '';
+        var hc0 = drFind(hid0);
+        if (hc0 && String(hc0.csHoldNote || '').trim() !== CSX.ho.memo) {
+          try { drSave(hid0, { csHoldNote: CSX.ho.memo }); } catch (e) {}
+          if (CSX.ho.memo) toast(R('hold1_memo_saved'));
+        }
+        return;
+      }
       if (t && t.id === 'dRFile') { rAddPhotos(t.files); try { t.value = ''; } catch (e) {} return; }
       if (t && t.getAttribute && t.getAttribute('data-pay')) {
         var v = String(t.value || '').trim();
@@ -4517,15 +4997,15 @@
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
     RFILT = ''; RTYPE = 'return';
     RTAB = 'wait'; SEL = {}; Q = { cs: '', keep: '', ship: '', rev: '', arch: '' }; ARPOP = false;
-    CSX.cur = { wait: 0, hold: 0, done: 0 }; CSX.notice = null; CSX.hs = null; CSX.zoom = null; CSX.page = {}; CSX.regFb = ''; CSX.regMemo = '';
-    ASEL = {}; AOPEN = {}; A4P = false;
+    CSX.cur = { wait: 0, hold: 0, done: 0 }; CSX.notice = null; CSX.hs = null; CSX.zoom = null; CSX.page = {}; CSX.regFb = ''; CSX.regMemo = ''; CSX.ho = null;
+    ASEL = {}; AOPEN = {}; A4P = false; OCSF = '';
     VD = ''; CALOPEN = false; CALM = ''; ARGOPEN = {}; ARGALLD = {}; ARGALL = false;   /* v33 — 날짜·달력 */
     built = '';
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
     if (ROLE === 'owner' && fromPack) OVIEW = 'pack';   /* v31 — 사장님도 직원과 같은 📦 아침 포장 보드로 바로 */
     drBuild();
     drPendRestore();               /* v27 — 올리던 사진(IndexedDB) 복원 */
-    if (ROLE === 'staff' || OVIEW === 'pack') p30Load(false);   /* v30 · v31 — 드림 정산 당일 고객 분류표 읽기 (읽기 전용) */
+    if (ROLE === 'staff' || OVIEW === 'pack' || ROLE === 'owner') p30Load(false);   /* v30 · v31 · v34 — 드림 정산 고객 분류표 읽기 (읽기 전용) */
     if (rv && rv.scrollY && !RPOP) setTimeout(function () { try { window.scrollTo(0, rv.scrollY || 0); } catch (e) {} }, 80);
     if (ROLE === 'owner' && fromPack) { try { toast(R('rb_to_owner')); } catch (e) {} }
   }
@@ -4635,8 +5115,32 @@
      · 카드 큰 워터마크: 발송요청 ON → 청록 `발송` · OFF(킵) → 앰버 `킵요청` (실시간 교체)
      · 하단 버튼: ✅ 포장완료(토글) | 📦 킵(발송요청 체크 해제)
      ═══════════════════════════════════════════════════════════════════════ */
-  var P30 = { ok: false, loading: false, err: false, day: '', groups: [], at: 0, f: 'all', seq: 0 };
+  var P30 = { ok: false, loading: false, err: false, day: '', groups: [], at: 0, f: 'all', seq: 0, own: false, aiUndated: 0, aiOtherDay: 0, left: [] };
   var P30_PRE = 'fbcs_p30|';
+  /* v34 — sb_ai_tags 항목의 날짜 메타(date · updatedAt · ts · at · day · t) → 'YYYY-MM-DD' (없으면 '') */
+  function p30TagDate(e) {
+    if (!e || typeof e !== 'object') return '';
+    var cands = [e.date, e.day, e.updatedAt, e.ts, e.at, e.t];
+    for (var i = 0; i < cands.length; i++) {
+      var v = cands[i];
+      if (v === null || v === undefined || v === '') continue;
+      if (typeof v === 'number' || /^\d{10,}$/.test(String(v))) {
+        var n = Number(v); if (n < 1e12) n *= 1000;
+        var d = new Date(n);
+        if (!isNaN(d.getTime())) return dateStr(d);
+      }
+      var s = String(v);
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      var d2 = new Date(s);
+      if (!isNaN(d2.getTime())) return dateStr(d2);
+    }
+    return '';
+  }
+  /* v34 — 사장(3535)은 선택한 날짜만(onlyDay) · 직원(1515)은 기존 그대로(오늘 + 이월) */
+  function p30Target() {
+    if (ROLE === 'owner') return { day: VD || todayStr(), own: true };
+    return { day: todayStr(), own: false };
+  }
 
   function p30N(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function p30Won(n) { try { return Number(n || 0).toLocaleString('ko-KR'); } catch (e) { return String(Math.round(Number(n) || 0)); } }
@@ -4682,9 +5186,14 @@
     if (tag === 'delivery') { delivery = true; tag = ''; }
     return { tag: tag, delivery: delivery, note: note, cs: cs, keep: keep };
   }
-  /* Firestore 판매·킵·kv 문서 → dream-sales 고객 분류표와 같은 묶음 */
-  function p30Build(salesDocs, keepDocs, kvDocs) {
-    var day = todayStr();
+  /* Firestore 판매·킵·kv 문서 → dream-sales 고객 분류표와 같은 묶음
+     v34 opts.onlyDay=true (사장 3535 날짜별): 그 날짜(date === day) 판매·킵만 · 이월 없음.
+          sb_ai_tags 도 항목 날짜가 그 날인 것만 기본값에 적용, 날짜 메타 없는 항목은 '보관/미분류'(aiUndated)로 분리(삭제 없음 · 화면에 안 섞음). */
+  function p30Build(salesDocs, keepDocs, kvDocs, opts) {
+    opts = opts || {};
+    var day = opts.day || todayStr();
+    var onlyDay = !!opts.onlyDay;
+    var aiUndated = 0, aiOtherDay = 0, left = [];
     var kv = {};
     (kvDocs || []).forEach(function (d) {
       if (!d) return;
@@ -4736,12 +5245,28 @@
     sales.forEach(function (x) { if (p30Active(x) && (x.date || day) === day) add(x); });
     var seen = {};
     sales.forEach(function (x) { if (x.id) seen[x.id] = 1; });
-    sales.forEach(function (x) {
-      if (!p30Active(x) || x.packed) return;
-      if ((x.date || day) === day) return;
-      if (closedCarry(x, x.id)) return;
-      add(x);
-    });
+    if (!onlyDay) {
+      sales.forEach(function (x) {
+        if (!p30Active(x) || x.packed) return;
+        if ((x.date || day) === day) return;
+        if (closedCarry(x, x.id)) return;
+        add(x);
+      });
+    } else {
+      /* 이전 날짜의 미처리 건 — 이 날짜 화면에 섞지 않고 '어느 날짜에 몇 명'인지만 알려 준다 */
+      var lm = {};
+      sales.forEach(function (x) {
+        if (!p30Active(x) || x.packed) return;
+        var xd = String(x.date || '');
+        if (!xd || xd === day) return;
+        if (closedCarry(x, x.id)) return;
+        var lk = p30KeyOf(x);
+        if (!lm[lk] || xd > lm[lk]) lm[lk] = xd;
+      });
+      var lc = {};
+      Object.keys(lm).forEach(function (lk) { lc[lm[lk]] = (lc[lm[lk]] || 0) + 1; });
+      left = Object.keys(lc).sort().reverse().map(function (d) { return { d: d, n: lc[d] }; });
+    }
     (keepDocs || []).forEach(function (d) {
       if (!d) return;
       var rec = null;
@@ -4750,11 +5275,22 @@
       if (!rec) return;
       (rec.items || []).forEach(function (it) {
         if (!p30Active(it) || !it.saleId || seen[it.saleId]) return;
+        if (onlyDay && String(it.date || '') !== day) return;     /* v34 — 그 날짜 것만 */
         if (closedCarry(it, it.saleId)) return;
         add(it);
       });
     });
-    var aiMap = (kv['sb_ai_tags'] && typeof kv['sb_ai_tags'] === 'object' && !Array.isArray(kv['sb_ai_tags'])) ? kv['sb_ai_tags'] : {};
+    var aiRaw = (kv['sb_ai_tags'] && typeof kv['sb_ai_tags'] === 'object' && !Array.isArray(kv['sb_ai_tags'])) ? kv['sb_ai_tags'] : {};
+    var aiMap = aiRaw;
+    if (onlyDay) {
+      aiMap = {};
+      Object.keys(aiRaw).forEach(function (key) {
+        var td = p30TagDate(aiRaw[key]);
+        if (!td) { aiUndated++; return; }               /* 날짜 메타 없음 → 보관/미분류 */
+        if (td !== day) { aiOtherDay++; return; }
+        aiMap[key] = aiRaw[key];
+      });
+    }
     var holdMap = (kv['sb_hold_by_fb'] && typeof kv['sb_hold_by_fb'] === 'object' && !Array.isArray(kv['sb_hold_by_fb'])) ? kv['sb_hold_by_fb'] : {};
     var list = order.map(function (k) {
       var g = groups[k];
@@ -4762,13 +5298,14 @@
       return { key: k, fb: g.fb, tt: g.tt, items: g.items, sum: g.sum, shipFee: shipFee, total: g.sum + shipFee,
                ai: p30AiOf(g, aiMap), hold: !!holdMap[k] };
     });
-    return { day: day, groups: list };
+    return { day: day, groups: list, own: onlyDay, aiUndated: aiUndated, aiOtherDay: aiOtherDay, left: left };
   }
 
   /* 드림 정산 저장소 읽기 전용으로 불러오기 (60초 안에 불러온 적이 있으면 그대로) */
   function p30Load(force) {
     if (P30.loading) return;
-    if (!force && P30.ok && Date.now() - P30.at < 60000) return;
+    var tg = p30Target();
+    if (!force && P30.ok && P30.day === tg.day && !!P30.own === tg.own && Date.now() - P30.at < 60000) return;
     var DDC = window.DDCloud;
     if (!DDC || typeof DDC.readShopColl !== 'function') { P30.err = true; try { drRefresh(); } catch (e) {} return; }
     P30.loading = true; P30.err = false;
@@ -4786,8 +5323,10 @@
       if (!res || !res[0] || !res[1] || !res[2]) { P30.err = true; }
       else {
         P30.err = false;
-        var built = p30Build(res[0], res[1], res[2]);
-        P30.day = built.day; P30.groups = built.groups; P30.at = Date.now(); P30.ok = true;
+        var built = p30Build(res[0], res[1], res[2], { day: tg.day, onlyDay: tg.own });
+        P30.day = built.day; P30.groups = built.groups; P30.own = built.own;
+        P30.aiUndated = built.aiUndated; P30.aiOtherDay = built.aiOtherDay; P30.left = built.left || [];
+        P30.at = Date.now(); P30.ok = true;
       }
       try { drRefresh(); } catch (e) {}
     }).catch(function () {
@@ -4909,13 +5448,32 @@
       '</div>' +
     '</article>';
   }
+  function p30LoadingHtml() {
+    return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_loading')) + '</div></div>';
+  }
+  function p30ErrHtml() {
+    return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_err')) + '</div>' +
+      '<button type="button" class="p30-retry" data-act="p30reload">' + drEsc(R('p30_reload')) + '</button></div>';
+  }
   function drPackBoard() {
-    if (VD) return drPastBoard(VD);      /* v33 — 지난 날짜 보관본 = 그날 daylog.items (읽기 전용) */
-    if (!P30.ok && P30.err) {
-      return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_err')) + '</div>' +
-        '<button type="button" class="p30-retry" data-act="p30reload">' + drEsc(R('p30_reload')) + '</button></div>';
+    var cur = VD || todayStr();
+    if (ROLE === 'owner') {
+      /* v34 — 사장님 ① 택배포장: 선택한 날짜만(이월 없음) · 지난 날짜는 그날 분류표 → 없으면 daylog 보관본 */
+      var forCur = !!(P30.ok && P30.own && P30.day === cur);
+      if (!VD) {
+        if (forCur) return p30BoardHtml();
+        return P30.err ? p30ErrHtml() : p30LoadingHtml();
+      }
+      if (forCur && P30.groups.length) return p30BoardHtml();
+      if (!forCur && !P30.err && !P30.loading) return p30LoadingHtml();
+      return drPastBoard(VD);
     }
-    if (!P30.ok) return '<div class="p30-board"><div class="p30-msg">' + drEsc(R('p30_loading')) + '</div></div>';
+    if (VD) return drPastBoard(VD);      /* v33 — 직원: 지난 날짜 보관본 = 그날 daylog.items (읽기 전용) */
+    if (P30.err) return p30ErrHtml();
+    if (!P30.ok) return p30LoadingHtml();
+    return p30BoardHtml();
+  }
+  function p30BoardHtml() {
     var idx = p30Idx();
     var rows = P30.groups.map(function (g) {
       var st = p30StateOf(g, idx);
@@ -4942,7 +5500,16 @@
     function chip(key, lab) {
       return '<button type="button" class="p30-chip' + (f === key ? ' on' : '') + '" data-act="p30f" data-f="' + key + '" role="tab" aria-selected="' + (f === key ? 'true' : 'false') + '">' + lab + ' <b>' + counts[key] + '</b></button>';
     }
-    var h = '<div class="p30-board">' +
+    /* v34 — 사장님 택배포장: 날짜 표기 + 날짜별 분리 안내 (레이아웃·워터마크는 기존 그대로) */
+    var ownNote = '';
+    if (ROLE === 'owner' && P30.own) {
+      var isT = (P30.day === todayStr());
+      ownNote += '<div class="p30-ownnote">📅 <b>' + drEsc(drDayLabel(P30.day)) + '</b> · ' + drEsc(R(isT ? 'day_pack_only_t' : 'day_pack_list_t')) + '</div>';
+      if (P30.aiUndated > 0) ownNote += '<div class="p30-undated">' + drEsc(R('p30_undated').replace('{n}', String(P30.aiUndated))) + '</div>';
+      var ln = 0; (P30.left || []).forEach(function (x) { ln += x.n; });
+      if (isT && ln > 0) ownNote += '<div class="p30-leftnote">' + drEsc(R('p30_prev_left').replace('{n}', String(ln))) + '</div>';
+    }
+    var h = '<div class="p30-board' + (ROLE === 'owner' && P30.own ? ' p30-own' : '') + '">' + ownNote +
       '<header class="p30-top" id="p30Top">' +
         '<div class="p30-sum">' + R('p30_sum').replace('{n}', counts.all).replace('{m}', totItems).replace('{w}', p30Won(totAmt)) + '</div>' +
         '<div class="p30-chips">' +
@@ -4952,7 +5519,7 @@
       '</header>' +
       '<div class="p30-guide"><span class="g-ico" aria-hidden="true">📝</span><span>' + R('p30_guide') + '</span></div>' +
       '<div class="p30-cards">';
-    if (!rows.length) h += '<div class="p30-empty">' + drEsc(R('p30_none')) + '</div>';
+    if (!rows.length) h += '<div class="p30-empty">' + drEsc(P30.own ? R('p30_day_empty').replace('{d}', drVdLabel(P30.day)) : R('p30_none')) + '</div>';
     else if (!show.length) h += '<div class="p30-empty">' + drEsc(R('p30_empty')) + '</div>';
     else show.forEach(function (r) { h += p30Card(r); });
     h += '</div>' +
