@@ -5467,10 +5467,11 @@
   }
 
   /* ── 역할 들어가기 ────────────────────────────────────── */
-  function drEnter(role) {
+  function drEnter(role, opts) {
     var fromPack = (RBSW === 'pack');   /* v31 — 직원 📦 아침 포장을 보다가 🔑 사장님으로 들어오면 그 보드 그대로 */
     RBSW = '';
     ROLE = (role === 'owner') ? 'owner' : 'staff';
+    var startHub = !!(opts && opts.startHub && ROLE === 'staff');   /* v38 — 열 때마다 직원 3버튼 허브부터 */
     document.body.classList.add('dd-role-on');
     document.documentElement.setAttribute('data-dd-role', ROLE);
     STAB = 'hub';                  /* v35 — 직원 첫 화면은 직원 허브(큰 버튼 3개) */
@@ -5487,6 +5488,16 @@
     VD = ''; CALOPEN = false; CALM = ''; ARGOPEN = {}; ARGALLD = {}; ARGALL = false;   /* v33 — 날짜·달력 */
     built = '';
     var rv = drViewRestore();      /* v27 — 새로고침 전 화면(탭·CS 보드·입력값) 복원 */
+    if (startHub) {
+      /* v38 (2026-12-25 지원님): 페이지를 열 때(새로고침·홈 화면 실행)마다
+         이전에 보던 탭·CS 팝업·지난 날짜를 되살리지 않고 항상 3버튼 허브
+         (1 아침포장 · 2 CS · 3 택배입력)로 시작한다. 사장 모드(3535)는 상단 🔒 자물쇠로. */
+      STAB = 'hub';
+      RPOP = false; RHELP = false; RDONE = false; RREG = false; ARPOP = false; CALOPEN = false; A4P = false;
+      VD = ''; AUX = ''; KSQ = ''; SHQ = '';
+      CSX.zoom = null; CSX.hs = null; CSX.ho = null; CSX.notice = null;
+      rv = null;
+    }
     if (ROLE === 'owner' && fromPack) OVIEW = 'pack';
     drBuild();
     drPendRestore();               /* v27 — 올리던 사진(IndexedDB) 복원 */
@@ -6494,7 +6505,8 @@
       try { localStorage.removeItem('dd_pin_ok'); } catch (e2) {}
       ok = '';
     }
-    if (ok) drEnter(role === 'owner' ? 'owner' : 'staff');
+    /* v38 — PIN 이 이미 통과된 기기도 열 때는 항상 직원 3버튼 허브로 시작 */
+    if (ok) drEnter('staff', { startHub: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drInit);
   else drInit();

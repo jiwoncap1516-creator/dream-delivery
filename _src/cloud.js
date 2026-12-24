@@ -473,7 +473,10 @@
         var own = CL.ownerHash || lsGet('dd_pin_owner_local') || '';
         if (ok && ok !== CL.pinHash && !(own && ok === own)) { lsDel('dd_pin_ok'); ok = ''; }
         bootDone();
-        if (ok && (ok === CL.pinHash || (own && ok === own))) { enterRole(ok === CL.pinHash ? 'staff' : 'owner'); startSync(); }
+        /* v38 (2026-12-25 지원님): 페이지를 열 때(새로고침·홈 화면 실행)는 PIN 이 이미 통과된 기기라도
+           이전 역할(dd_role: owner/staff)을 되살리지 않고 항상 직원 3버튼 허브로 시작한다.
+           사장 모드(3535)는 열린 화면 우측 상단 🔒 자물쇠로 들어간다. */
+        if (ok && (ok === CL.pinHash || (own && ok === own))) { enterRole('staff', { startHub: true }); startSync(); }
         else { gateReady(); showGate(false); setCloud('locked'); }
         watchConfig(fsMod);
       });
@@ -484,7 +487,7 @@
       var ok = lsGet('dd_pin_ok') || '';
       bootDone();
       gateReady();
-      if (ok) { hideGate(); enterRole(lsGet('dd_role') || 'staff'); }
+      if (ok) { hideGate(); enterRole('staff', { startHub: true }); }   /* v38 — 열 때마다 직원 3버튼 허브 */
       else showGate(true);
     });
   }
@@ -587,7 +590,8 @@
           hideGate();
           if (CL.db) { if (!CL.on) startSync(); else setCloud('live'); }
           else setCloud('local');
-          enterRole(role);
+          /* v38 — 직원(1515)으로 들어오면 항상 3버튼 허브부터 · 사장(3535)은 기존 그대로 */
+          enterRole(role, role === 'staff' ? { startHub: true } : null);
           refresh();
         });
       }).catch(function () {
@@ -600,12 +604,13 @@
     if (CL.bootP && !CL.booted) CL.bootP.then(go); else go();
   }
 
-  /* 역할 화면 켜기 — role.js 가 window.DD_ROLE_ENTER 로 받는다 */
-  function enterRole(role) {
+  /* 역할 화면 켜기 — role.js 가 window.DD_ROLE_ENTER 로 받는다
+     v38 — opts.startHub: 직원 화면을 3버튼 허브(STAB='hub')부터 새로 시작 */
+  function enterRole(role, opts) {
     var r = (role === 'owner') ? 'owner' : 'staff';
     lsPut('dd_role', r);
     if (typeof window.DD_ROLE_ENTER === 'function') {
-      try { window.DD_ROLE_ENTER(r); } catch (e) { console.warn('[dd] role enter', e); }
+      try { window.DD_ROLE_ENTER(r, opts || null); } catch (e) { console.warn('[dd] role enter', e); }
     }
   }
 
@@ -619,7 +624,7 @@
     p.then(function (h) {
       lsPut('dd_pin_ok', h);
       lsPut('dd_role', 'staff');
-      enterRole('staff');
+      enterRole('staff', { startHub: true });
       try { refresh(); } catch (e) {}
     }).catch(function () {});
   }
