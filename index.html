@@ -3,7 +3,7 @@
 <!-- 2026-12-13 22:4x: 📄 CJ 송장 탭 개편 — 상단 🌙 오늘 송장 마감 저장 → 날짜별 보관함(fbcs_daylog_*),
      🧹 새 작업 시작(2단계 확인) 옆 ↩️ 복구, 오늘 (진행중)·오늘 마감 ✓·지난 날짜 칩으로 그날 송장 보기,
      📂 날짜·기간 검색 + 상세 ▾ + 이 날 복구. 예전 💾 저장 내역(fbcs_cj_archives)과 고객 22건은 그대로. -->
-<html lang="ko" data-wide data-app-version="v38">
+<html lang="ko" data-wide data-app-version="v39">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -729,7 +729,7 @@
   .shot-tag.k-cs{background:rgba(154,98,8,.9);}
   .btn.danger{background:var(--red);border-color:var(--red);color:#fff;}
 </style>
-<meta name="app-version" content="v38" />
+<meta name="app-version" content="v39" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#0d6b60" />
 <meta name="description" content="드림스튜디오빈티지 페북 주문·CS·택배 보드 — 사장 확인 · 직원 등록 · CJ 송장 엑셀 · 날짜별 보관함 · 여러 기기 실시간 공유" />
@@ -13029,11 +13029,17 @@ body.dd-sheet-on{overflow:hidden;}
       fixed.prov = prevFix.prov;
       warns.push({ k: 'prov', p: prevFix.prov });
     }
-    /* (1) 시·군·구 오타 — 알려진 이름과 한 글자만 다른 경우 보정 */
+    /* (1) 시·군·구 오타 — 알려진 이름과 한 글자만 다른 경우 보정
+       · 시·도 이름(서울시·부산시 등)은 오타 후보로 보지 않는다 (v39 — '서울시'→'서산시' 오보정)
+       · 앞에 이미 시·군·구 이름이 나온 뒤의 토큰은 하위 행정구(수원시 영통구·청주시 흥덕구 등)라
+         DR_CITIES 에 없는 이름도 많으므로 건드리지 않는다 (v39 — '영통구'→'영도구' 오보정) */
     var out = [];
+    var seenCity = false;
     addr.split(/\s+/).filter(Boolean).forEach(function (tk) {
       var bare = tk.replace(/[(),]/g, '');
-      if (/[시군구]$/.test(bare) && bare.length >= 2 && DR_CITIES.indexOf(bare) < 0) {
+      var known = DR_CITIES.indexOf(bare) >= 0;
+      if (known) seenCity = true;
+      if (/[시군구]$/.test(bare) && bare.length >= 2 && !known && !seenCity && DR_PROV_WORDS.indexOf(bare) < 0) {
         var cand = [], seen = {};
         DR_CITIES.forEach(function (nm) {
           if (seen[nm]) return;

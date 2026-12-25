@@ -1324,11 +1324,17 @@
       fixed.prov = prevFix.prov;
       warns.push({ k: 'prov', p: prevFix.prov });
     }
-    /* (1) 시·군·구 오타 — 알려진 이름과 한 글자만 다른 경우 보정 */
+    /* (1) 시·군·구 오타 — 알려진 이름과 한 글자만 다른 경우 보정
+       · 시·도 이름(서울시·부산시 등)은 오타 후보로 보지 않는다 (v39 — '서울시'→'서산시' 오보정)
+       · 앞에 이미 시·군·구 이름이 나온 뒤의 토큰은 하위 행정구(수원시 영통구·청주시 흥덕구 등)라
+         DR_CITIES 에 없는 이름도 많으므로 건드리지 않는다 (v39 — '영통구'→'영도구' 오보정) */
     var out = [];
+    var seenCity = false;
     addr.split(/\s+/).filter(Boolean).forEach(function (tk) {
       var bare = tk.replace(/[(),]/g, '');
-      if (/[시군구]$/.test(bare) && bare.length >= 2 && DR_CITIES.indexOf(bare) < 0) {
+      var known = DR_CITIES.indexOf(bare) >= 0;
+      if (known) seenCity = true;
+      if (/[시군구]$/.test(bare) && bare.length >= 2 && !known && !seenCity && DR_PROV_WORDS.indexOf(bare) < 0) {
         var cand = [], seen = {};
         DR_CITIES.forEach(function (nm) {
           if (seen[nm]) return;

@@ -38,7 +38,7 @@ def main():
     role = read('role.js')
 
     # ── 1. <head>: PWA 메타 · 아이콘 · 덧붙임 스타일 ──────────────────
-    head_add = f"""<meta name="app-version" content="v38" />
+    head_add = f"""<meta name="app-version" content="v39" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#0d6b60" />
 <meta name="description" content="드림스튜디오빈티지 페북 주문·CS·택배 보드 — 사장 확인 · 직원 등록 · CJ 송장 엑셀 · 날짜별 보관함 · 여러 기기 실시간 공유" />
@@ -57,7 +57,7 @@ def main():
 {role_css}
 </style>
 </head>"""
-    html = once(html, '<html lang="ko" data-wide>', '<html lang="ko" data-wide data-app-version="v38">', 'html-ver')
+    html = once(html, '<html lang="ko" data-wide>', '<html lang="ko" data-wide data-app-version="v39">', 'html-ver')
     html = once(html, '</head>', head_add, 'head')
 
     # ── 2. <body> 맨 앞: 잠금 화면 · 설정 ────────────────────────────
