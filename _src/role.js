@@ -324,7 +324,22 @@
       v35_nophoto: '주소 사진 없음',
       v35_pack_chk_aria: '포장완료 표시',
       /* ── v37 (2026-12-24): 체크 동그라미 위 `포장 완료` 라벨 ── */
-      v37_pack_done: '포장 완료'
+      v37_pack_done: '포장 완료',
+      /* ── v40 (2026-12-30): 🔍 고객 검색 · 날짜별 구매기록 ── */
+      v40_search_ph: '고객 검색',
+      v40_search_aria: '고객 검색 — 틱톡 · 페이스북 · 이름 · 전화',
+      v40_clear_aria: '검색어 지우기',
+      v40_res: '검색 결과 {n}명',
+      v40_nohit: '"{q}" — 검색 결과가 없어요',
+      v40_nohit2: '틱톡 · 페이스북 이름 · 이름 · 전화번호로 다시 찾아보세요',
+      v40_res_close: '✕ 닫기',
+      v40_hist: '🧾 구매기록',
+      v40_hist_n: '총 {n}건 · {w}원',
+      v40_total: '총 {n}개 · {w}원',
+      v40_day_sum: '총 {n}개 {w}원',
+      v40_item: '{no}번({w})',
+      v40_find_aria: '이 손님으로 검색',
+      v40_cam_aria: '사진 {n}장 보기'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -627,7 +642,22 @@
       v35_src_photo: 'รูป', v35_ai_done: 'สำเร็จ', v35_ai_wait: '—',
       v35_nophoto: 'ไม่มีรูปที่อยู่',
       v35_pack_chk_aria: 'ทำเครื่องหมายแพ็คแล้ว',
-      v37_pack_done: 'แพ็คเสร็จ'
+      v37_pack_done: 'แพ็คเสร็จ',
+      /* ── v40 (2026-12-30): 🔍 ค้นหาลูกค้า · ประวัติการซื้อรายวัน ── */
+      v40_search_ph: 'ค้นหาลูกค้า',
+      v40_search_aria: 'ค้นหาลูกค้า — TikTok · Facebook · ชื่อ · เบอร์โทร',
+      v40_clear_aria: 'ล้างคำค้นหา',
+      v40_res: 'ผลการค้นหา {n} คน',
+      v40_nohit: '"{q}" — ไม่พบผลการค้นหา',
+      v40_nohit2: 'ลองค้นด้วยชื่อ TikTok · Facebook · ชื่อ · เบอร์โทร',
+      v40_res_close: '✕ ปิด',
+      v40_hist: '🧾 ประวัติการซื้อ',
+      v40_hist_n: 'รวม {n} รายการ · {w} วอน',
+      v40_total: 'รวม {n} ชิ้น · {w} วอน',
+      v40_day_sum: 'รวม {n} ชิ้น {w} วอน',
+      v40_item: '#{no} ({w})',
+      v40_find_aria: 'ค้นหาลูกค้านี้',
+      v40_cam_aria: 'ดูรูป {n} รูป'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -930,7 +960,22 @@
       v35_src_photo: 'Photo', v35_ai_done: 'Done', v35_ai_wait: '—',
       v35_nophoto: 'No address photo',
       v35_pack_chk_aria: 'Mark packed',
-      v37_pack_done: 'Packed'
+      v37_pack_done: 'Packed',
+      /* ── v40 (2026-12-30): 🔍 customer search · purchase history by date ── */
+      v40_search_ph: 'Find customer',
+      v40_search_aria: 'Search customer — TikTok · Facebook · name · phone',
+      v40_clear_aria: 'Clear search',
+      v40_res: 'Search results {n}',
+      v40_nohit: '"{q}" — no results',
+      v40_nohit2: 'Try TikTok · Facebook name · name · phone',
+      v40_res_close: '✕ Close',
+      v40_hist: '🧾 Purchase history',
+      v40_hist_n: 'Total {n} · {w} KRW',
+      v40_total: 'Total {n} items · {w} KRW',
+      v40_day_sum: 'Total {n} · {w} KRW',
+      v40_item: '#{no} ({w})',
+      v40_find_aria: 'Search this customer',
+      v40_cam_aria: 'View {n} photos'
     }
   };
   function R(k) {
@@ -990,6 +1035,8 @@
   var KSQ = '';
   var SHQ = '';
   var KS = { ok: false, loading: false, err: false, at: 0, cust: [], byKey: {}, from: '' };
+  /* v40 (2026-12-30) — 🔍 고객 검색(전 날짜 구매기록 · 날짜별 묶음 · 보낸 사진) 상태. 원천은 전부 읽기 전용. */
+  var V40 = { q: '', open: {}, ok: false, loading: false, err: false, at: 0, list: [], byKey: {} };
 
   function drShift(ds, n) {
     var p = String(ds || '').split('-').map(Number);
@@ -2231,7 +2278,8 @@
       'csx-tab': 1, 'csx-prev': 1, 'csx-next': 1, 'csx-zoom-close': 1, 'csx-zoom-prev': 1, 'csx-zoom-next': 1,
       'csx-hold-cancel': 1, 'csx-hold-ok': 1,
       'oseg': 1, 'ocs-f': 1, 'cs-hold-undo': 1, 'ai-go-date': 1,
-      'v35aux': 1, 'v35ai': 1, 'v35ksclear': 1, 'v35shclear': 1, 'staffgo': 1
+      'v35aux': 1, 'v35ai': 1, 'v35ksclear': 1, 'v35shclear': 1, 'staffgo': 1,
+      'v40clear': 1, 'v40find': 1, 'v40day': 1, 'v40zoom': 1, 'v40reload': 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -2486,9 +2534,44 @@
       setTimeout(function () { var e0 = $('dSHQ'); if (e0) { try { e0.focus(); } catch (e1) {} } }, 40);
       return;
     }
+    /* ── v40 — 🔍 고객 검색 · 날짜별 구매기록 ── */
+    if (act === 'v40clear') {
+      V40.q = ''; V40.open = {};
+      var iq0 = $('v40Q'); if (iq0) { try { iq0.value = ''; } catch (e0) {} }
+      v40PaintBody();
+      return;
+    }
+    if (act === 'v40find') {             /* 카드 이름 옆 🔍 — 그 손님으로 바로 검색 */
+      V40.q = el.getAttribute('data-q') || ''; V40.open = {};
+      drRefresh();
+      setTimeout(function () { var i1 = $('v40Q'); if (i1) { try { i1.focus({ preventScroll: true }); } catch (e1) {} } }, 40);
+      return;
+    }
+    if (act === 'v40day') {              /* 날짜 줄 탭 — 그날 보낸 사진을 사진 갯수만큼 펼치기/접기 */
+      var dk0 = el.getAttribute('data-k') || '', dd0 = el.getAttribute('data-d') || '';
+      var kk0 = dk0 + '|' + dd0, on0 = !V40.open[kk0];
+      if (on0) V40.open[kk0] = 1; else delete V40.open[kk0];
+      el.setAttribute('aria-expanded', on0 ? 'true' : 'false');
+      el.classList.toggle('open', on0);
+      var box0 = el.parentNode ? el.parentNode.querySelector('.v40-ph') : null;
+      if (box0) {
+        if (on0) {
+          if (box0.getAttribute('data-filled') !== '1') { box0.innerHTML = v40PhotosHtml(dk0, dd0); box0.setAttribute('data-filled', '1'); }
+          box0.hidden = false;
+        } else box0.hidden = true;
+      }
+      return;
+    }
+    if (act === 'v40zoom') {             /* 사진 누르면 크게 (기존 확대 모달) */
+      var im0 = el.querySelector('img');
+      var ss0 = (im0 && im0.getAttribute('src')) || el.getAttribute('data-src') || '';
+      if (ss0) openZoom(ss0, R('v35_src_photo'));
+      return;
+    }
+    if (act === 'v40reload') { V40.ok = false; V40.err = false; v40Load(); v40PaintBody(); return; }
     if (act === 'staffgo') {             /* 직원 허브 ↔ 아침포장 · CS · 택배입력 (hub 로 돌아오기) */
       var g0 = el.getAttribute('data-go') || 'hub';
-      A4P = false; OPEN = {};
+      A4P = false; OPEN = {}; V40.q = ''; V40.open = {};
       STAB = (['hub', 'pack', 'cs', 'input', 'keep', 'ship'].indexOf(g0) >= 0) ? g0 : 'hub';
       drRefresh();
       if (STAB === 'keep' || STAB === 'ship') ksLoad(false);
@@ -4051,10 +4134,379 @@
     return h;
   }
 
+  /* ── v40 (2026-12-30) — 🔍 고객 검색 · 날짜별 구매기록 ─────────────────────
+     · 지원님: "드림택배에도 이걸 넣을건데" — 검색칸은 📦 아침포장 제목과 ☰ 메뉴 사이.
+     · 검색 카드 = seori-sales 검색 카드와 같은 모양:
+         맨 위 틱톡 → 페이스북 (둘 다 같은 큰 굵은 제목) · 연락처/주소
+         🧾 구매기록 — 날짜별 한 줄 `12월 29일 12번(20,000) 18번(20,000) 총 2개 40,000원 📷2`
+         · 외 N건 잘림 없음(전 날짜) · 택배비 별도/무료 문구 없음
+         · 날짜 줄을 누르면 그날 보낸 사진을 사진 갯수만큼 펼침 · 하단 누적 합계
+     · 원천: dream-sales sales·keep (실판매) + dream-delivery items·cs (연락처·주소·사진)
+       전부 읽기 전용(getDocs) — 이 경로로 Firestore 에 쓰지 않는다. */
+  function v40Norm(s) {
+    var t = (s === null || s === undefined) ? '' : String(s);
+    try { if (t.normalize) t = t.normalize('NFKC'); } catch (e) {}
+    return t.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function v40Dig(s) { return String(s === null || s === undefined ? '' : s).replace(/[^0-9]/g, ''); }
+  function v40DayLabel(ds) {
+    var p = String(ds || '').split('-');
+    if (LANG === 'ko') return Number(p[1]) + '월 ' + Number(p[2]) + '일';
+    return mmdd(ds);
+  }
+  function v40PhotoSrc(p) {
+    var s = (typeof p === 'string') ? p : (p && p.src ? String(p.src) : '');
+    if (!s) return '';
+    if (s.indexOf('addr:') === 0 || s.indexOf('slip:') === 0) s = s.slice(5);
+    else if (s.indexOf('cs:') === 0) s = s.slice(3);
+    if (!s || s.indexOf('ddphoto:') >= 0 || s.charCodeAt(0) === 1) return '';
+    return s;
+  }
+  function v40Photos(c) {
+    var out = [], seen = {};
+    function push(p) {
+      var src = v40PhotoSrc(p);
+      if (!src || seen[src]) return;
+      seen[src] = 1; out.push(src);
+    }
+    ((c && c.photos) || []).forEach(push);
+    (Array.isArray(c && c.addrImgs) ? c.addrImgs : []).forEach(push);
+    (Array.isArray(c && c.csPhotos) ? c.csPhotos : []).forEach(push);
+    return out;
+  }
+  function v40TopKey(m) {
+    var bk = '', bv = 0;
+    Object.keys(m || {}).forEach(function (k) { if (m[k] > bv) { bv = m[k]; bk = k; } });
+    return bk;
+  }
+  function v40PickDay(day, byDate, isCs) {
+    if (!day) return '';
+    var pref = isCs ? [0, -1, 1, -2, 2] : [-1, 0, -2, -3, 1, -4, 2, 3];
+    for (var i = 0; i < pref.length; i++) {
+      var d = drShift(day, pref[i]);
+      if (byDate[d]) return d;
+    }
+    return '';
+  }
+  function v40Build(salesDocs, keepDocs, itemDocs, csDocs) {
+    var sales = [], seen = {};
+    function addSale(x) {
+      if (!x) return;
+      var id = String(x.id || x.saleId || '');
+      if (id) { if (seen[id]) return; seen[id] = 1; }
+      if (x.canceled) return;
+      var amt = Number(x.amount) || 0, ref = Math.max(0, Number(x.refundAmount) || 0);
+      var val = Math.max(0, amt - ref);
+      if (amt && val <= 0) return;                       /* 전액 환불 줄은 뺀다 */
+      var date = String(x.date || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      var fb = String(x.fb || '').trim(), tt = String(x.tt || '').trim();
+      if (fb === '-') fb = '';
+      if (tt === '-') tt = '';
+      if (!fb && !tt) return;
+      sales.push({ id: id, fb: fb, tt: tt, no: (x.no === null || x.no === undefined) ? '' : String(x.no), val: val, date: date });
+    }
+    (salesDocs || []).forEach(function (d) {
+      if (!d) return;
+      var rec = null;
+      if (typeof d.d === 'string') { try { rec = JSON.parse(d.d); } catch (e) { rec = null; } }
+      if (!rec || typeof rec !== 'object') return;
+      if (!rec.id) rec.id = d._id || d.id || '';
+      if (!rec.date && d.date) rec.date = d.date;
+      addSale(rec);
+    });
+    (keepDocs || []).forEach(function (d) {
+      if (!d) return;
+      var rec = null;
+      if (typeof d.v === 'string') { try { rec = JSON.parse(d.v); } catch (e) { rec = null; } }
+      else if (d.v && typeof d.v === 'object') rec = d.v;
+      if (!rec) return;
+      (rec.items || []).forEach(function (it) { addSale(Object.assign({}, it, { id: it.id || it.saleId || '' })); });
+    });
+    /* dream-delivery 고객 등록(items) — 이 기기(all()) + 클라우드 읽기본 (같은 id 는 기기 우선) */
+    var items = [], itemSeen = {};
+    try { all().forEach(function (c) { if (c && c.id) { itemSeen[c.id] = 1; items.push(c); } }); } catch (e) {}
+    (itemDocs || []).forEach(function (d) {
+      if (!d) return;
+      var r = null;
+      if (typeof d.d === 'string') { try { r = JSON.parse(d.d); } catch (e) { r = null; } }
+      else if (d.d && typeof d.d === 'object') r = d.d;
+      if (!r || typeof r !== 'object') return;
+      if (!r.id) r.id = d._id || d.id || '';
+      if (r.id && itemSeen[r.id]) return;
+      if (r.id) itemSeen[r.id] = 1;
+      items.push(r);
+    });
+    /* CS 문서 — 클라우드 + 이 기기 */
+    var css = [], csSeen = {};
+    (csDocs || []).forEach(function (d) {
+      if (!d) return;
+      var r = null;
+      if (typeof d.d === 'string') { try { r = JSON.parse(d.d); } catch (e) { r = null; } }
+      else if (d.d && typeof d.d === 'object') r = d.d;
+      if (!r || typeof r !== 'object') return;
+      if (!r.id) r.id = d._id || d.id || '';
+      if (r.id && csSeen[r.id]) return;
+      if (r.id) csSeen[r.id] = 1;
+      css.push(r);
+    });
+    try {
+      csRecords().forEach(function (c) {
+        if (!c || c._src !== 'cs' || !c.id || csSeen[c.id]) return;
+        csSeen[c.id] = 1; css.push(c);
+      });
+    } catch (e) {}
+    /* 같은 손님 묶기 — 페이스북 이름 · 틱톡 이름(정규화)으로 이어진다 */
+    var parent = {};
+    function find(k) {
+      var r = k;
+      while (parent[r] !== r) r = parent[r];
+      while (parent[k] !== r) { var nx = parent[k]; parent[k] = r; k = nx; }
+      return r;
+    }
+    function Kfb(s) { var n = v40Norm(s); return n && n !== '-' ? ('fb:' + n) : ''; }
+    function Ktt(s) { var n = v40Norm(s); return n && n !== '-' ? ('tt:' + n) : ''; }
+    function linked(o) {
+      var ks = [], a = Kfb(o && o.fb), b = Ktt(o && o.tt);
+      if (a) ks.push(a);
+      if (b) ks.push(b);
+      if (!ks.length) return [];
+      ks.forEach(function (k) { if (!(k in parent)) parent[k] = k; });
+      for (var i = 1; i < ks.length; i++) {
+        var r0 = find(ks[0]), r1 = find(ks[i]);
+        if (r0 !== r1) parent[r1] = r0;
+      }
+      return ks;
+    }
+    var saleKeys = sales.map(linked), itemKeys = items.map(linked), csKeys = css.map(linked);
+    var map = {}, order = [];
+    function clusterOf(keys) {
+      if (!keys || !keys.length) return null;
+      var r = find(keys[0]);
+      var c = map[r];
+      if (!c) {
+        c = map[r] = { key: r, fb: '', tt: '', fbC: {}, ttC: {}, phC: {}, aliasFb: [], aliasTt: [], names: [], phone: '', addr: '', addrAt: '',
+          n: 0, total: 0, byDate: {}, dates: [], phPending: [], photos: {}, last: '', blob: '', flat: '', dig: '' };
+        order.push(r);
+      }
+      return c;
+    }
+    sales.forEach(function (s, i) {
+      var c = clusterOf(saleKeys[i]);
+      if (!c) return;
+      if (s.fb) { c.fbC[s.fb] = (c.fbC[s.fb] || 0) + 1; if (c.aliasFb.indexOf(s.fb) < 0) c.aliasFb.push(s.fb); }
+      if (s.tt) { c.ttC[s.tt] = (c.ttC[s.tt] || 0) + 1; if (c.aliasTt.indexOf(s.tt) < 0) c.aliasTt.push(s.tt); }
+      var g = c.byDate[s.date];
+      if (!g) { g = c.byDate[s.date] = { date: s.date, rows: [], n: 0, sum: 0 }; c.dates.push(s.date); }
+      g.rows.push({ no: s.no, val: s.val });
+      g.n++; g.sum += s.val;
+      c.n++; c.total += s.val;
+      if (s.date > c.last) c.last = s.date;
+    });
+    items.forEach(function (it, i) {
+      var c = clusterOf(itemKeys[i]);
+      if (!c) return;
+      var fb = String(it.fb || '').trim(), tt = String(it.tt || '').trim();
+      if (fb && fb !== '-' && c.aliasFb.indexOf(fb) < 0) c.aliasFb.push(fb);
+      if (tt && tt !== '-' && c.aliasTt.indexOf(tt) < 0) c.aliasTt.push(tt);
+      var nm = String(it.name || '').trim();
+      if (nm && c.names.indexOf(nm) < 0) c.names.push(nm);
+      var ph = String(it.phone || '').trim();
+      if (ph) c.phC[ph] = (c.phC[ph] || 0) + 1;
+      var ad = String(it.address || '').trim();
+      var at = String(it.addedAt || it.addrAt || it.ownerAt || it.csAt || '');
+      if (ad && (!c.addr || at > c.addrAt)) { c.addr = ad; c.addrAt = at; }
+      var srcs = v40Photos(it);
+      if (srcs.length) {
+        var day = drDayKey(it.addedAt || it.addrAt || it.ownerAt || it.csAt);
+        if (day) c.phPending.push({ day: day, srcs: srcs, cs: false });
+      }
+    });
+    css.forEach(function (it, i) {
+      var c = clusterOf(csKeys[i]);
+      if (!c) return;
+      var fb = String(it.fb || '').trim(), tt = String(it.tt || '').trim();
+      if (fb && fb !== '-' && c.aliasFb.indexOf(fb) < 0) c.aliasFb.push(fb);
+      if (tt && tt !== '-' && c.aliasTt.indexOf(tt) < 0) c.aliasTt.push(tt);
+      var ph = String(it.phone || '').trim();
+      if (ph) c.phC[ph] = (c.phC[ph] || 0) + 1;
+      var ad = String(it.address || '').trim();
+      var at = String(it.csAt || it.addedAt || '');
+      if (ad && (!c.addr || at > c.addrAt)) { c.addr = ad; c.addrAt = at; }
+      var srcs = v40Photos(it);
+      if (srcs.length) {
+        var day = drDayKey(it.csAt || it.addedAt || it.holdAt);
+        if (day) c.phPending.push({ day: day, srcs: srcs, cs: true });
+      }
+    });
+    order.forEach(function (r) {
+      var c = map[r];
+      c.fb = v40TopKey(c.fbC) || c.aliasFb[0] || '';
+      c.tt = v40TopKey(c.ttC) || c.aliasTt[0] || '';
+      c.phone = v40TopKey(c.phC);
+      c.dates.sort(function (a, b) { return a < b ? 1 : (a > b ? -1 : 0); });
+      c.dates.forEach(function (d) {
+        c.byDate[d].rows.sort(function (a, b) { return (Number(a.no) || 0) - (Number(b.no) || 0); });
+      });
+      /* 사진 → 그 손님의 구매 날짜 줄에 붙인다 (등록은 보통 주문 다음날 아침이라 −1일 먼저 본다) */
+      c.phPending.forEach(function (p) {
+        var tgt = v40PickDay(p.day, c.byDate, p.cs);
+        if (!tgt) return;
+        var arr = c.photos[tgt] || (c.photos[tgt] = []);
+        p.srcs.forEach(function (s) { if (arr.indexOf(s) < 0) arr.push(s); });
+      });
+      c.blob = v40Norm([c.fb, c.tt].concat(c.aliasFb, c.aliasTt, c.names, Object.keys(c.phC)).join(' ')) + ' ' + v40Norm(c.addr);
+      c.flat = c.blob.replace(/ /g, '');
+      c.dig = v40Dig(Object.keys(c.phC).join(' '));
+      delete c.phC; delete c.fbC; delete c.ttC; delete c.phPending;
+    });
+    var list = order.map(function (r) { return map[r]; });
+    list.sort(function (a, b) { return a.last < b.last ? 1 : (a.last > b.last ? -1 : (b.total - a.total)); });
+    var byKey = {};
+    list.forEach(function (c) { byKey[c.key] = c; });
+    return { list: list, byKey: byKey };
+  }
+  function v40Load() {
+    var DDC = window.DDCloud;
+    if (!DDC || typeof DDC.readShopColl !== 'function') { V40.err = true; V40.ok = false; return; }
+    V40.loading = true; V40.err = false;
+    Promise.all([
+      DDC.readShopColl('dream-sales', 'sales'),
+      DDC.readShopColl('dream-sales', 'keep'),
+      DDC.readShopColl('dream-delivery', 'items'),
+      DDC.readShopColl('dream-delivery', 'cs')
+    ]).then(function (res) {
+      V40.loading = false;
+      if (!res || !res[0] || !res[1]) { V40.err = true; V40.ok = false; }
+      else {
+        var b = v40Build(res[0], res[1], res[2] || [], res[3] || []);
+        V40.list = b.list; V40.byKey = b.byKey; V40.ok = true; V40.err = false; V40.at = Date.now();
+      }
+      v40PaintBody();
+    }).catch(function () {
+      V40.loading = false; V40.err = true; V40.ok = false;
+      v40PaintBody();
+    });
+  }
+  function v40Ensure() {
+    if (V40.loading) return;
+    if (V40.ok && Date.now() - V40.at < 60000) return;
+    v40Load();
+  }
+  function v40PaintBody() {
+    var b = (ROLE === 'staff') ? $('dStaffPackBody') : $('dOwnerPackBody');
+    if (!b) return;
+    b.innerHTML = drPack35Html();
+  }
+  function v40Search(q) {
+    var qn = v40Norm(q);
+    if (!qn) return [];
+    var qf = qn.replace(/ /g, ''), qd = v40Dig(qn);
+    var out = [];
+    V40.list.forEach(function (c) {
+      var hit = (c.blob && c.blob.indexOf(qn) >= 0) || (qf && c.flat && c.flat.indexOf(qf) >= 0);
+      if (!hit && qd.length >= 4 && c.dig && c.dig.indexOf(qd) >= 0) hit = true;
+      if (hit) out.push(c);
+    });
+    out.sort(function (a, b) { return (b.total - a.total) || (b.n - a.n); });
+    return out;
+  }
+  function v40SearchBoxInner() {
+    return '<span class="ico" aria-hidden="true">🔍</span>' +
+      '<input id="v40Q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + drEsc(V40.q || '') + '" placeholder="' + drEsc(R('v40_search_ph')) + '" aria-label="' + drEsc(R('v40_search_aria')) + '" />' +
+      '<button type="button" class="v40-sx" data-act="v40clear" aria-label="' + drEsc(R('v40_clear_aria')) + '">✕</button>';
+  }
+  function v35PackHead() {
+    return '<div class="v35-subrow v40-head">' +
+      '<span class="big">📦 ' + drEsc(R('v35_hub_pack').replace('📦 ', '')) + '</span>' +
+      '<label class="v40-sbox" role="search">' + v40SearchBoxInner() + '</label>' +
+      '<button type="button" class="v35-xbtn" data-act="staffgo" data-go="hub">' + drEsc(R('v35_close')) + '</button></div>';
+  }
+  function v40OwnerPackHtml() {
+    return '<div class="v40-orow"><label class="v40-sbox wide" role="search">' + v40SearchBoxInner() + '</label></div>' +
+      '<div id="dOwnerPackBody">' + drPack35Html() + '</div>';
+  }
+  function v40PhotosHtml(key, date) {
+    var c = V40.byKey[key];
+    var list = (c && c.photos && c.photos[date]) || [];
+    if (!list.length) return '';
+    return list.map(function (src) {
+      return '<button type="button" class="v40-phb" data-act="v40zoom" aria-label="' + drEsc(R('v35_src_photo')) + '"><img src="' + drEsc(src) + '" loading="lazy" alt="" /></button>';
+    }).join('');
+  }
+  function v40DayHtml(c, g) {
+    var its = g.rows.map(function (r) {
+      return drEsc(R('v40_item').replace('{no}', r.no || '-').replace('{w}', p30Won(r.val)));
+    }).join(' ');
+    var sum = drEsc(R('v40_day_sum').replace('{n}', String(g.n)).replace('{w}', p30Won(g.sum)));
+    var ph = (c.photos && c.photos[g.date]) || [];
+    var kk = c.key + '|' + g.date, open = !!V40.open[kk];
+    var h = '<div class="v40-day' + (ph.length ? ' hasph' : '') + '">';
+    if (ph.length) {
+      h += '<button type="button" class="v40-dbtn' + (open ? ' open' : '') + '" data-act="v40day" data-k="' + drEsc(c.key) + '" data-d="' + drEsc(g.date) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<b class="v40-dd">' + drEsc(v40DayLabel(g.date)) + '</b>' +
+        '<span class="v40-its">' + its + '</span>' +
+        '<span class="v40-rt"><b class="v40-sum">' + sum + '</b>' +
+        '<span class="v40-cam" aria-label="' + drEsc(R('v40_cam_aria').replace('{n}', String(ph.length))) + '">📷' + ph.length + '</span>' +
+        '<span class="v40-chev" aria-hidden="true">▾</span></span></button>' +
+        '<div class="v40-ph"' + (open ? ' data-filled="1">' + v40PhotosHtml(c.key, g.date) : ' hidden></div>');
+    } else {
+      h += '<div class="v40-dbtn static">' +
+        '<b class="v40-dd">' + drEsc(v40DayLabel(g.date)) + '</b>' +
+        '<span class="v40-its">' + its + '</span>' +
+        '<span class="v40-rt"><b class="v40-sum">' + sum + '</b></span></div>';
+    }
+    return h + '</div>';
+  }
+  function v40CardHtml(c) {
+    var nm = '';
+    if (c.tt) nm += '<div class="v40-nrow"><em class="v40-ntag t">' + drEsc(R('p30_src_tt')) + '</em><b class="v40-nm' + (drHasThai(c.tt) ? ' thai' : '') + '">' + drEsc(c.tt) + '</b></div>';
+    if (c.fb) nm += '<div class="v40-nrow"><em class="v40-ntag f">' + drEsc(R('p30_src_fb')) + '</em><b class="v40-nm' + (drHasThai(c.fb) ? ' thai' : '') + '">' + drEsc(c.fb) + '</b></div>';
+    if (!nm) nm = '<div class="v40-nrow"><b class="v40-nm">' + drEsc(c.names[0] || '-') + '</b></div>';
+    var info = '';
+    if (c.phone) info += '<div class="v40-irow"><span class="v40-ic" aria-hidden="true">📞</span><span class="v40-iv">' + drEsc(c.phone) + '</span></div>';
+    if (c.addr) info += '<div class="v40-irow"><span class="v40-ic" aria-hidden="true">🏠</span><span class="v40-iv">' + drEsc(c.addr) + '</span></div>';
+    var rows = '';
+    c.dates.forEach(function (d) { rows += v40DayHtml(c, c.byDate[d]); });
+    return '<article class="v40-card" data-k="' + drEsc(c.key) + '">' +
+      '<div class="v40-names">' + nm + '</div>' +
+      (info ? '<div class="v40-info">' + info + '</div>' : '') +
+      '<div class="v40-hist">' +
+        '<div class="v40-hh"><span class="v40-hl">' + drEsc(R('v40_hist')) + '</span>' +
+          '<span class="v40-hn">' + drEsc(R('v40_hist_n').replace('{n}', String(c.n)).replace('{w}', p30Won(c.total))) + '</span></div>' +
+        rows +
+        '<div class="v40-total"><b>' + drEsc(R('v40_total').replace('{n}', String(c.n)).replace('{w}', p30Won(c.total))) + '</b></div>' +
+      '</div></article>';
+  }
+  function v40ResultsHtml() {
+    var q = String(V40.q || '').trim();
+    if (!q) return '';
+    if (!V40.ok) {
+      if (V40.err) {
+        return '<div class="v40-res"><div class="v40-rhead"><span class="v40-rtitle">' + drEsc(R('v40_res').replace('{n}', '0')) + '</span>' +
+          '<button type="button" class="v40-rclose" data-act="v40clear">' + drEsc(R('v40_res_close')) + '</button></div>' +
+          '<div class="v35-msg">' + drEsc(R('v35_ld_err')) + ' <button type="button" class="v35-retry" data-act="v40reload">↻</button></div></div>';
+      }
+      v40Ensure();
+      return '<div class="v40-res"><div class="v40-load">' + drEsc(R('v35_loading')) + '</div></div>';
+    }
+    var list = v40Search(q);
+    var h = '<div class="v40-res"><div class="v40-rhead"><span class="v40-rtitle">' + drEsc(R('v40_res').replace('{n}', String(list.length))) + '</span>' +
+      '<span class="v40-rq">"<b>' + drEsc(q) + '</b>"</span>' +
+      '<button type="button" class="v40-rclose" data-act="v40clear">' + drEsc(R('v40_res_close')) + '</button></div>';
+    if (!list.length) {
+      h += '<div class="v40-empty">' + drEsc(R('v40_nohit').replace('{q}', q)) + '<br>' + drEsc(R('v40_nohit2')) + '</div>';
+    } else {
+      list.forEach(function (c) { h += v40CardHtml(c); });
+    }
+    return h + '</div>';
+  }
+
   /* ── ① 택배포장 (v35) — 선택한 날짜에 실제 판매·정산서가 작성된 고객 분류표만 ──
      · 이월·킵·보류·미분류 안내문 0 · 필터 칩 0 · AI 큰 체크 0 · 워터마크 0
      · 방송 안 한 날(매출 0건): "MM/DD (요일) · 판매 없음 · 포장 0명" 한 줄만 */
   function drPack35Html() {
+    if (String(V40.q || '').trim()) return v40ResultsHtml();
     var cur = drOwnerDay();
     if (P30.err) return '<div class="v35-msg">' + drEsc(R('v35_ld_err')) + ' <button type="button" class="v35-retry" data-act="p30reload">↻</button></div>';
     if (!P30.ok || P30.day !== cur) return '<div class="v35-msg">' + drEsc(R('v35_loading')) + '</div>';
@@ -4091,11 +4543,14 @@
     } else {
       nameH = '<h3 class="pc-name"><span class="pc-id' + (drHasThai(nm) ? ' thai' : '') + '">' + drEsc(nm) + '</span></h3>';
     }
+    /* v40 — 이름 옆 작은 🔍: 누르면 이 손님으로 검색이 바로 열린다 */
+    var findBy = hasFb ? g.fb : (hasTt ? g.tt : '');
+    var findBtn = findBy ? ('<button type="button" class="pc-find" data-act="v40find" data-q="' + drEsc(findBy) + '" aria-label="' + drEsc(R('v40_find_aria')) + '">🔍</button>') : '';
     var h = '<article class="v35-pcard" data-key="' + drEsc(g.key) + '">' +
       '<div class="pc-head">' + chk + nameH +
         '<div class="pc-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
       '<div class="pc-badges"><span class="pc-cnt">' + drEsc(String(R('p30_cnt')).replace(/\{n\}/, String(g.items.length)).replace(/<[^>]+>/g, '')) + '</span>' +
-        fbPill + pay + '</div>' +
+        fbPill + findBtn + pay + '</div>' +
       '<div class="pc-items">';
     g.items.forEach(function (x, i) {
       var fee = (i === 0)
@@ -4526,7 +4981,7 @@
       else if (AUX === 'ship') main.innerHTML = drShipReqHtml();
       else if (OVIEW === 'cs') main.innerHTML = drCsV35Html();
       else if (OVIEW === 'work') main.innerHTML = drRev35Html();
-      else main.innerHTML = drPack35Html();
+      else main.innerHTML = v40OwnerPackHtml();
     }
     if (host) {
       host.hidden = !aiMode;
@@ -5177,7 +5632,7 @@
       var onKeep = (STAB === 'keep'), onShip = (STAB === 'ship');
       var hubS = $('dStaffHub'), packS = $('dStaffPack'), csS = $('dStaffCs'), auxS = $('dStaffAux'), inS = $('dStaffInput');
       if (hubS) { hubS.hidden = !onHub; hubS.innerHTML = onHub ? drStaffHubHtml() : ''; }
-      if (packS) { packS.hidden = !onPack; packS.innerHTML = onPack ? (v35StaffSub('📦 ' + R('v35_hub_pack').replace('📦 ', '')) + drPack35Html()) : ''; }
+      if (packS) { packS.hidden = !onPack; packS.innerHTML = onPack ? (v35PackHead() + '<div id="dStaffPackBody">' + drPack35Html() + '</div>') : ''; }
       if (csS) { csS.hidden = !onCs; csS.innerHTML = onCs ? (v35StaffSub('💬 ' + R('p30_tab_cs')) + drCsV35Html()) : ''; }
       if (auxS) { auxS.hidden = !(onKeep || onShip); auxS.innerHTML = onKeep ? drKeepSearchHtml() : (onShip ? drShipReqHtml() : ''); }
       if (inS) {
@@ -5309,6 +5764,12 @@
       }
       if (t.id === 'dKSQ') { KSQ = t.value || ''; drPaintKsRes(); drViewSaveSoon(); return; }   /* v35 — 킵 검색 */
       if (t.id === 'dSHQ') { SHQ = t.value || ''; drPaintShipRes(); drViewSaveSoon(); return; }  /* v35 — 발송요청 검색 */
+      if (t.id === 'v40Q') {               /* v40 — 고객 검색: 검색칸은 그대로 두고 결과 본문만 다시 그린다 */
+        V40.q = t.value || '';
+        if (String(V40.q).trim()) v40Ensure();
+        v40PaintBody();
+        return;
+      }
       var f = t.getAttribute('data-f');
       var id = t.getAttribute('data-id');
       if (f && id && EDIT[id] && f !== 'juso') { EDIT[id][f] = t.value; drViewSaveSoon(); }
@@ -5484,6 +5945,7 @@
     OTAB = ''; OSUB = '';
     OVIEW = 'pack';                /* v35 — 사장님 기본 화면은 ① 택배포장 (시안 01) */
     AUX = ''; KSQ = ''; SHQ = '';   /* v35 — 보조 화면·검색어 */
+    V40.q = ''; V40.open = {};     /* v40 — 역할 바꿀 때 검색은 닫는다 */
     PICKL = {};
     OPEN = {};
     RPOP = false; RREG = false; RHELP = false; RDONE = false;
