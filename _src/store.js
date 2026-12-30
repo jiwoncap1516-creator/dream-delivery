@@ -177,12 +177,22 @@
     idbDel(k);
   }
 
-  /* ── 옛 사진 1회 자동 이관 (localStorage → IndexedDB) ───── */
+  /* ── 옛 사진 1회 자동 이관 (localStorage → IndexedDB) ─────
+     v43 (2026-12-30) — 🚨 같은 오리진의 **다른 앱 키**는 절대 건드리지 않는다.
+     jiwoncap1516-creator.github.io 는 dream-karrot(dkpw_* · dkonly_*) · dream-sales 등과 localStorage 를 공유한다.
+     남의 키(예: dream-karrot `dkpw_items_v1` 상품 배열의 thumb/thumb2 dataURL)까지 토큰으로 바꾸면
+     그 앱이 토큰을 Firestore 로 올려 모든 기기의 사진이 깨진다(2026-12-30 13:19 실제 사고).
+     → Dream Delivery 자기 키(fbcs_ · dd_ · del_ · ddt_)만 이관한다. */
+  var OWN_PREFIXES = ['fbcs_', 'dd_', 'del_', 'ddt_'];
+  function isOwnKey(k) {
+    for (var i = 0; i < OWN_PREFIXES.length; i++) if (k.indexOf(OWN_PREFIXES[i]) === 0) return true;
+    return false;
+  }
   function migrate() {
     var keys = [];
     try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return; }
     keys.forEach(function (k) {
-      if (!k) return;
+      if (!k || !isOwnKey(k)) return;                 /* v43 — 다른 앱 키(dkpw_* 등)는 그대로 둔다 */
       var v = null;
       try { v = localStorage.getItem(k); } catch (e) { return; }
       if (!v || v.indexOf('data:image') < 0) return;
