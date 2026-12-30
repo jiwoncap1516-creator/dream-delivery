@@ -26,6 +26,8 @@
 - 로컬 `_tests/v41.py` **54/54** (390/320px · sticky 실측(top 0/46 · z 32/31) · 불투명 배경 · 한 덩어리 · 넘침 0 · 키보드 420px · 달력 팝업 위 덮임 · `da` 정렬 7명 순서 · 최근 구매일 칩 · 취소·전액환불 제외 · lsSet 0회 · 사장 3535 고정+정렬 · 다른 화면 고정 해제 · 콘솔/페이지 오류 0)
 - 회귀: `_tests/v40.py` 53/53(버전 3건만 v41로 갱신) · `_tests/v39.py` 20/24(버전 3건 + meta 1건만 v41로 갱신 — 기능 검증 전부 통과)
 - 스크린샷: `work/_dd_v41_1230/local/` — `v41_staff_top_390.png` · `v41_staff_scrolled_390.png` · `v41_staff_search_da_390.png` · `v41_staff_search_da_320.png` · `v41_staff_scrolled_320.png` · `v41_staff_keyboard_390x420.png` · `v41_owner_top_390.png` · `v41_owner_scrolled_390.png` · `v41_owner_search_da_390.png` · `v41_staff_search_da_reveal_390.png`
+- 라이브 `work/_dd_v41_1230/live_v41.py` **21/21** (390×844 · `?v=41` · 배포본 md5 = 로컬 · 스크롤·검색 결과 31명 화면에서 날짜줄(0)·검색줄(46) stuck · 비침 0 · `da` 실데이터 31명 최근 구매일 최신순(12/29 → 12/27 → … → 구매 없음 맨 아래) · `หยด จันทรา` 87개 803,600원 · `Moo Koy` 사진 펼침 · 운영 Firestore 4컬렉션 전/후 스냅샷 동일 · lsSet 0회 · 오류 0)
+  · 스크린샷: `work/_dd_v41_1230/` — `live_home_390.png` · `live_scrolled_390.png` · `live_search_da_390.png` · `live_search_da_scrolled_390.png` · `live_search_390.png` · `live_search_photos_390.png`
 
 ## 🔧 v40 — 🔍 고객 검색 · 날짜별 구매기록 (2026-12-30)
 
