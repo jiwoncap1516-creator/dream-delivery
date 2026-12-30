@@ -2465,3 +2465,51 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .v35-cscard .cs-done{font-size:12px;}
   #ddRole .v35-kcard .kname{font-size:17px;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v41 (2026-12-30 · 지원님 승인 #58714) — 📅 날짜줄 + 🔍 검색줄 상단 슬림 고정
+   · 직원 ① 아침포장 · 사장 ① 택배포장 화면에서만 #ddRole.v41-stick 이 붙는다(drRefresh).
+   · 날짜줄 #dDateBar              : sticky top 0     · z-index 32
+   · 검색줄 .v40-head / .v40-orow  : sticky top 46px  · z-index 31
+     → 모달(.a4-scrim 35) · 아래 고정바(.d-bar 45) · 달력 팝업(.calbox 70) · 확대(9500)보다 아래,
+       일반 카드보다 위
+   · 불투명 배경 + 하단 얇은 경계선 → 스크롤 중 뒤 카드 글자가 비치거나 겹치지 않는다
+   ═══════════════════════════════════════════════════════════════════════════ */
+#ddRole.v41-stick{--v41-db:46px;--v41-bg:#F8F2E6;--v41-line:#D6C8AE;}
+#ddRole.v41-stick #dDateBar{
+  position:-webkit-sticky;position:sticky;top:0;z-index:32;
+  height:var(--v41-db);margin:0 -12px -6px;padding:5px 12px;
+  border-radius:0;border:0;border-bottom:1px solid var(--v41-line);
+  background:var(--v41-bg);box-shadow:0 10px 14px -16px rgba(52,40,20,.85);
+}
+#ddRole.v41-stick #dDateBar .v35-datecur{min-height:36px;height:36px;}
+#ddRole.v41-stick #dDateBar .dd-dateq{min-height:36px;height:36px;}
+#ddRole.v41-stick #dUndoWrap:empty{display:none;}
+#ddRole.v41-stick #dUndoWrap:not(:empty){margin-top:6px;}
+#ddRole.v41-stick #dModes{margin-top:6px;}
+
+/* 검색줄 — 날짜줄 바로 아래(46px)에 붙어 한 덩어리로 고정 */
+#ddRole.v41-stick #dStaffPack > .v40-head,
+#ddRole.v41-stick #dOwnerMain > .v40-orow{
+  position:-webkit-sticky;position:sticky;top:var(--v41-db);z-index:31;
+  margin:0 -12px 6px;padding:0 12px;height:44px;min-height:44px;
+  background:var(--v41-bg);border-bottom:1px solid var(--v41-line);
+  box-shadow:0 10px 14px -16px rgba(52,40,20,.85);
+}
+#ddRole.v41-stick #dStaffPack > .v40-head{gap:6px;}
+#ddRole.v41-stick #dStaffPack > .v40-head .v40-sbox{height:34px;}
+#ddRole.v41-stick #dStaffPack > .v40-head .v40-sbox input{height:30px;}
+#ddRole.v41-stick #dStaffPack > .v40-head .v35-xbtn{height:36px;min-height:36px;padding:0 12px;font-size:13.5px;}
+#ddRole.v41-stick #dOwnerMain > .v40-orow{padding:4px 12px 5px;height:44px;min-height:44px;}
+#ddRole.v41-stick #dOwnerMain > .v40-orow .v40-sbox.wide{height:34px;}
+#ddRole.v41-stick #dOwnerMain > .v40-orow .v40-sbox input{height:30px;}
+
+@media (max-width:360px){
+  #ddRole.v41-stick #dStaffPack > .v40-head .v35-xbtn{padding:0 10px;font-size:12.5px;}
+}
+
+/* v41 — 검색 결과 카드 머리줄의 최근 구매일 칩 */
+#ddRole .v40-hlast{flex:0 1 auto;min-width:0;font-size:11px;font-weight:900;letter-spacing:-.1px;
+  color:var(--teal-d);background:var(--teal-soft);border:1px solid var(--teal-line);border-radius:999px;
+  padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ddRole .v40-hlast.none{color:var(--sub);background:var(--sunken);border-color:var(--line);}

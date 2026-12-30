@@ -339,7 +339,10 @@
       v40_day_sum: '총 {n}개 {w}원',
       v40_item: '{no}번({w})',
       v40_find_aria: '이 손님으로 검색',
-      v40_cam_aria: '사진 {n}장 보기'
+      v40_cam_aria: '사진 {n}장 보기',
+      /* ── v41 (2026-12-30): 검색 카드 최근 구매일 표시 ── */
+      v40_last: '최근 {d}',
+      v40_nolast: '구매기록 없음'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -657,7 +660,10 @@
       v40_day_sum: 'รวม {n} ชิ้น {w} วอน',
       v40_item: '#{no} ({w})',
       v40_find_aria: 'ค้นหาลูกค้านี้',
-      v40_cam_aria: 'ดูรูป {n} รูป'
+      v40_cam_aria: 'ดูรูป {n} รูป',
+      /* ── v41 (2026-12-30): วันที่ซื้อล่าสุดบนการ์ดผลการค้นหา ── */
+      v40_last: 'ล่าสุด {d}',
+      v40_nolast: 'ไม่มีประวัติซื้อ'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -975,7 +981,10 @@
       v40_day_sum: 'Total {n} · {w} KRW',
       v40_item: '#{no} ({w})',
       v40_find_aria: 'Search this customer',
-      v40_cam_aria: 'View {n} photos'
+      v40_cam_aria: 'View {n} photos',
+      /* ── v41 (2026-12-30): latest purchase date on search result card ── */
+      v40_last: 'Latest {d}',
+      v40_nolast: 'No purchases'
     }
   };
   function R(k) {
@@ -2544,6 +2553,7 @@
     if (act === 'v40find') {             /* 카드 이름 옆 🔍 — 그 손님으로 바로 검색 */
       V40.q = el.getAttribute('data-q') || ''; V40.open = {};
       drRefresh();
+      v41RevealHead();
       setTimeout(function () { var i1 = $('v40Q'); if (i1) { try { i1.focus({ preventScroll: true }); } catch (e1) {} } }, 40);
       return;
     }
@@ -4397,6 +4407,41 @@
     var b = (ROLE === 'staff') ? $('dStaffPackBody') : $('dOwnerPackBody');
     if (!b) return;
     b.innerHTML = drPack35Html();
+    v41RevealHead();
+  }
+  /* v41 — 상단 고정줄(날짜줄 + 검색줄)에 검색 결과 머리·첫 카드가 가리지 않게 그 아래로 보여 준다 */
+  function v41RevealHead() {
+    var root = $('ddRole');
+    if (!root || !root.classList.contains('v41-stick')) return;
+    var body = (ROLE === 'staff') ? $('dStaffPackBody') : $('dOwnerPackBody');
+    if (!body) return;
+    var q = String(V40.q || '').trim();
+    var head = q ? (body.querySelector('.v40-rhead') || body.querySelector('.v40-load'))
+                 : (body.querySelector('.v35-packsum') || body.querySelector('.v35-packempty'));
+    if (!head) return;
+    var db = $('dDateBar');
+    var row = root.querySelector('#dStaffPack > .v40-head, #dOwnerMain > .v40-orow');
+    var sb = (db ? db.offsetHeight : 0) + (row ? row.offsetHeight : 0);
+    var top = head.getBoundingClientRect().top;
+    if (top < sb + 2) {
+      try { window.scrollBy(0, top - (sb + 8)); } catch (e) {}
+    }
+  }
+  /* v41 — 검색 결과 정렬(지원님 승인 #58733):
+     ① 최근 구매일 최신순(last 내림차순 · 구매기록이 아예 없는 손님은 맨 아래)
+     ② 같은 최근 구매일이면 검색어가 틱톡·페북 이름 앞부분과 일치(startsWith) 우선
+     ③ 그다음 이름순(가나다/알파벳) → 합계·건수 내림차순 */
+  function v40PrefixHit(c, qn) {
+    if (!qn) return 0;
+    var tt = v40Norm(c.tt), fb = v40Norm(c.fb);
+    return ((tt && tt.indexOf(qn) === 0) || (fb && fb.indexOf(qn) === 0)) ? 1 : 0;
+  }
+  function v40SortName(c) {
+    return v40Norm(c.tt || c.fb || (c.names && c.names[0]) || '');
+  }
+  function v40CmpName(a, b) {
+    var na = v40SortName(a), nb = v40SortName(b);
+    try { return na.localeCompare(nb, 'ko'); } catch (e) { return na < nb ? -1 : (na > nb ? 1 : 0); }
   }
   function v40Search(q) {
     var qn = v40Norm(q);
@@ -4408,7 +4453,15 @@
       if (!hit && qd.length >= 4 && c.dig && c.dig.indexOf(qd) >= 0) hit = true;
       if (hit) out.push(c);
     });
-    out.sort(function (a, b) { return (b.total - a.total) || (b.n - a.n); });
+    out.sort(function (a, b) {
+      var la = a.last || '', lb = b.last || '';
+      if (la !== lb) { if (!la) return 1; if (!lb) return -1; return la < lb ? 1 : -1; }   /* ① 최근 구매일 최신순 · 구매기록 없는 손님은 맨 아래 */
+      var pa = v40PrefixHit(a, qn), pb = v40PrefixHit(b, qn);
+      if (pa !== pb) return pb - pa;                                                          /* ② 이름 앞부분(startsWith) 일치 우선 */
+      var nc = v40CmpName(a, b);
+      if (nc) return nc;                                                                      /* ③ 이름순 */
+      return (b.total - a.total) || (b.n - a.n);
+    });
     return out;
   }
   function v40SearchBoxInner() {
@@ -4441,7 +4494,7 @@
     var sum = drEsc(R('v40_day_sum').replace('{n}', String(g.n)).replace('{w}', p30Won(g.sum)));
     var ph = (c.photos && c.photos[g.date]) || [];
     var kk = c.key + '|' + g.date, open = !!V40.open[kk];
-    var h = '<div class="v40-day' + (ph.length ? ' hasph' : '') + '">';
+    var h = '<div class="v40-day' + (ph.length ? ' hasph' : '') + '" data-d="' + drEsc(g.date) + '">';
     if (ph.length) {
       h += '<button type="button" class="v40-dbtn' + (open ? ' open' : '') + '" data-act="v40day" data-k="' + drEsc(c.key) + '" data-d="' + drEsc(g.date) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<b class="v40-dd">' + drEsc(v40DayLabel(g.date)) + '</b>' +
@@ -4468,11 +4521,13 @@
     if (c.addr) info += '<div class="v40-irow"><span class="v40-ic" aria-hidden="true">🏠</span><span class="v40-iv">' + drEsc(c.addr) + '</span></div>';
     var rows = '';
     c.dates.forEach(function (d) { rows += v40DayHtml(c, c.byDate[d]); });
-    return '<article class="v40-card" data-k="' + drEsc(c.key) + '">' +
+    var lastChip = '<span class="v40-hlast' + (c.last ? '' : ' none') + '">' +
+      drEsc(c.last ? R('v40_last').replace('{d}', v40DayLabel(c.last)) : R('v40_nolast')) + '</span>';
+    return '<article class="v40-card" data-k="' + drEsc(c.key) + '" data-last="' + drEsc(c.last || '') + '">' +
       '<div class="v40-names">' + nm + '</div>' +
       (info ? '<div class="v40-info">' + info + '</div>' : '') +
       '<div class="v40-hist">' +
-        '<div class="v40-hh"><span class="v40-hl">' + drEsc(R('v40_hist')) + '</span>' +
+        '<div class="v40-hh"><span class="v40-hl">' + drEsc(R('v40_hist')) + '</span>' + lastChip +
           '<span class="v40-hn">' + drEsc(R('v40_hist_n').replace('{n}', String(c.n)).replace('{w}', p30Won(c.total))) + '</span></div>' +
         rows +
         '<div class="v40-total"><b>' + drEsc(R('v40_total').replace('{n}', String(c.n)).replace('{w}', p30Won(c.total))) + '</b></div>' +
@@ -5630,6 +5685,7 @@
       if (['hub', 'pack', 'cs', 'input', 'keep', 'ship'].indexOf(STAB) < 0) STAB = 'hub';
       var onHub = (STAB === 'hub'), onPack = (STAB === 'pack'), onCs = (STAB === 'cs'), onIn = (STAB === 'input');
       var onKeep = (STAB === 'keep'), onShip = (STAB === 'ship');
+      root.classList.toggle('v41-stick', onPack);     /* v41 — 아침포장 화면만 날짜줄+검색줄 상단 고정 */
       var hubS = $('dStaffHub'), packS = $('dStaffPack'), csS = $('dStaffCs'), auxS = $('dStaffAux'), inS = $('dStaffInput');
       if (hubS) { hubS.hidden = !onHub; hubS.innerHTML = onHub ? drStaffHubHtml() : ''; }
       if (packS) { packS.hidden = !onPack; packS.innerHTML = onPack ? (v35PackHead() + '<div id="dStaffPackBody">' + drPack35Html() + '</div>') : ''; }
@@ -5659,6 +5715,7 @@
       var kfid = act && act.getAttribute ? act.getAttribute('data-id') : null;
       var kpos = null;
       try { if (kf && act && act.selectionStart !== null) kpos = act.selectionStart; } catch (e) {}
+      root.classList.toggle('v41-stick', (OVIEW === 'pack' && !AUX));     /* v41 — 사장 ① 택배포장만 날짜줄+검색줄 상단 고정 */
       drPaintOwner();
       /* v35 — ① 택배포장 · 🚚 발송요청: 선택한 날짜의 분류표(P30) · 최근 30일 이력(KS) */
       if (((OVIEW === 'pack' && !AUX) || AUX === 'ship') && !P30.err) {
