@@ -342,7 +342,12 @@
       v40_cam_aria: '사진 {n}장 보기',
       /* ── v41 (2026-12-30): 검색 카드 최근 구매일 표시 ── */
       v40_last: '최근 {d}',
-      v40_nolast: '구매기록 없음'
+      v40_nolast: '구매기록 없음',
+      /* ── v42 (2026-12-30): 도장 워터마크 · 하단 1줄(상태 알약 + 개별 스샷 썸네일) ── */
+      v42_paid: '입금완료', v42_ship: '발송', v42_keep: '킵',
+      v42_baht: '바트 확인', v42_claim: '입금주장 확인',
+      v42_payshot: '입금 스샷', v42_csshot: 'CS 스샷',
+      v42_bank: '카뱅 확인', v42_zoom_aria: '{t} 크게 보기'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -663,7 +668,12 @@
       v40_cam_aria: 'ดูรูป {n} รูป',
       /* ── v41 (2026-12-30): วันที่ซื้อล่าสุดบนการ์ดผลการค้นหา ── */
       v40_last: 'ล่าสุด {d}',
-      v40_nolast: 'ไม่มีประวัติซื้อ'
+      v40_nolast: 'ไม่มีประวัติซื้อ',
+      /* ── v42 (2026-12-30): ตราปั๊ม · แถบล่าง 1 บรรทัด (ป้ายสถานะ + รูปสลิปแยกใบ) ── */
+      v42_paid: 'โอนแล้ว', v42_ship: 'ส่งเลย', v42_keep: 'ฝากเก็บ',
+      v42_baht: 'เช็กบาท', v42_claim: 'รอยืนยันโอน',
+      v42_payshot: 'สลิปโอนเงิน', v42_csshot: 'แชท CS',
+      v42_bank: 'เช็ก KakaoBank', v42_zoom_aria: 'ดู{t}ขนาดใหญ่'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -984,7 +994,12 @@
       v40_cam_aria: 'View {n} photos',
       /* ── v41 (2026-12-30): latest purchase date on search result card ── */
       v40_last: 'Latest {d}',
-      v40_nolast: 'No purchases'
+      v40_nolast: 'No purchases',
+      /* ── v42 (2026-12-30): stamp watermark · slim bottom row (status pill + individual shot thumbs) ── */
+      v42_paid: 'PAID', v42_ship: 'SHIP', v42_keep: 'KEEP',
+      v42_baht: 'CHECK THB', v42_claim: 'CHECK PAID',
+      v42_payshot: 'Payment shot', v42_csshot: 'CS shot',
+      v42_bank: 'KBank check', v42_zoom_aria: 'View {t} larger'
     }
   };
   function R(k) {
@@ -2288,7 +2303,7 @@
       'csx-hold-cancel': 1, 'csx-hold-ok': 1,
       'oseg': 1, 'ocs-f': 1, 'cs-hold-undo': 1, 'ai-go-date': 1,
       'v35aux': 1, 'v35ai': 1, 'v35ksclear': 1, 'v35shclear': 1, 'staffgo': 1,
-      'v40clear': 1, 'v40find': 1, 'v40day': 1, 'v40zoom': 1, 'v40reload': 1
+      'v40clear': 1, 'v40find': 1, 'v40day': 1, 'v40zoom': 1, 'v40reload': 1, 'v42zoom': 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -2576,6 +2591,12 @@
       var im0 = el.querySelector('img');
       var ss0 = (im0 && im0.getAttribute('src')) || el.getAttribute('data-src') || '';
       if (ss0) openZoom(ss0, R('v35_src_photo'));
+      return;
+    }
+    if (act === 'v42zoom') {             /* v42 — 썰네일 1장만 그 1장만 크게 (개별 확대) */
+      var vsrc = el.getAttribute('data-src') || '';
+      if (!vsrc) { var vim = el.querySelector('img'); vsrc = (vim && vim.getAttribute('src')) || ''; }
+      if (vsrc) openZoom(vsrc, el.getAttribute('data-cap') || R('v42_payshot'));
       return;
     }
     if (act === 'v40reload') { V40.ok = false; V40.err = false; v40Load(); v40PaintBody(); return; }
@@ -4566,18 +4587,25 @@
     if (P30.err) return '<div class="v35-msg">' + drEsc(R('v35_ld_err')) + ' <button type="button" class="v35-retry" data-act="p30reload">↻</button></div>';
     if (!P30.ok || P30.day !== cur) return '<div class="v35-msg">' + drEsc(R('v35_loading')) + '</div>';
     var idx = p30Idx();
-    var rows = P30.groups.map(function (g) { return { g: g, st: p30StateOf(g, idx) }; });
+    var rows = P30.groups.map(function (g, i) {
+      var st = p30StateOf(g, idx);
+      return { g: g, st: st, v42: v42StateOf(g, st), i: i };
+    });
+    /* v42 — 아침포장 정렬(#58941): ① 입금완료·발송 ② 입금완료·킵 ③ 입금완료 ④ 바트 확인/입금주장 확인 ⑤ 미확인
+       · 같은 등급 안에서는 기존 순서 그대로(안정 정렬) */
+    rows.sort(function (a, b) { return (a.v42.grade - b.v42.grade) || (a.i - b.i); });
     if (!rows.length) return '<div class="v35-packempty">' + drEsc(R('v35_pack_empty').replace('{d}', drVdLabel(cur))) + '</div>';
     var totItems = 0, totAmt = 0;
     rows.forEach(function (r) { totItems += r.g.items.length; totAmt += r.g.total; });
     var h = '<div class="v35-packsum"><span class="big">' + R('v35_sum').replace('{n}', String(rows.length)).replace('{m}', String(totItems)).replace('{w}', p30Won(totAmt)) + '</span>' +
       '<span class="v35-dpill">📅 ' + drEsc(drVdLabel(cur)) + '</span></div>' +
       '<div class="v35-packlist">';
-    rows.forEach(function (r) { h += v35PackCard(r.g, r.st); });
+    rows.forEach(function (r) { h += v35PackCard(r.g, r.st, r.v42); });
     h += '</div>';
     return h;
   }
-  function v35PackCard(g, st) {
+  function v35PackCard(g, st, v42) {
+    v42 = v42 || v42StateOf(g, st);
     var hasFb = !!(g.fb && g.fb !== '-');
     var hasTt = !!(g.tt && g.tt !== '-');
     var nm = hasFb ? g.fb : (hasTt ? g.tt : R('no_name'));
@@ -4601,7 +4629,37 @@
     /* v40 — 이름 옆 작은 🔍: 누르면 이 손님으로 검색이 바로 열린다 */
     var findBy = hasFb ? g.fb : (hasTt ? g.tt : '');
     var findBtn = findBy ? ('<button type="button" class="pc-find" data-act="v40find" data-q="' + drEsc(findBy) + '" aria-label="' + drEsc(R('v40_find_aria')) + '">🔍</button>') : '';
-    var h = '<article class="v35-pcard" data-key="' + drEsc(g.key) + '">' +
+    /* v42 — 카드 도장 워터마크(언어 자동 전환) · 맨 밑 슬림 1줄(상태 알약 + 스샷 1장=1썸네일)
+       · 미확인(none)은 도장·하단줄 없음(빈칸 그대로) */
+    var stampHtml = '';
+    var stlTh = (LANG === 'th') ? ' stl-th' : '';
+    if (v42.kind === 'ship' || v42.kind === 'keep') {
+      stampHtml = '<div class="stamp-wm ' + v42.kind + stlTh + '" aria-hidden="true"><small>' + drEsc(R('v42_paid')) + '</small>' + drEsc(R(v42.kind === 'ship' ? 'v42_ship' : 'v42_keep')) + '</div>';
+    } else if (v42.kind === 'baht' || v42.kind === 'claim') {
+      stampHtml = '<div class="stamp-wm baht' + (v42.kind === 'claim' ? ' claim' : '') + stlTh + '" aria-hidden="true">' + drEsc(R(v42.kind === 'baht' ? 'v42_baht' : 'v42_claim')) + '</div>';
+    }
+    var v42bar = '';
+    if (v42.kind !== 'none') {
+      var barCls = (v42.kind === 'keep') ? 'keep' : ((v42.kind === 'ship' || v42.kind === 'paid') ? 'ship' : 'tiny');
+      var left = '';
+      if (v42.kind === 'ship' || v42.kind === 'keep' || v42.kind === 'paid') {
+        var pill = '✅ ' + R('v42_paid') + (v42.kind === 'ship' ? ' · ' + R('v42_ship') : (v42.kind === 'keep' ? ' · ' + R('v42_keep') : ''));
+        left = '<span class="v42-wm">' + drEsc(pill) + '</span>';
+      } else {
+        left = '<span class="v42-tinywm">' + drEsc(R(v42.kind === 'baht' ? 'v42_baht' : 'v42_claim')) + '</span>';
+      }
+      var shots = '';
+      function v42Thumb(src, base, idx, n) {
+        var cap = base + (n > 1 ? ' ' + (idx + 1) + '/' + n : '');
+        return '<button type="button" class="v42-thumb' + (base === R('v42_csshot') ? ' cs' : '') + '" data-act="v42zoom" data-src="' + drEsc(src) + '" data-cap="' + drEsc(cap) + '" aria-label="' + drEsc(String(R('v42_zoom_aria')).replace('{t}', cap)) + '"><img src="' + drEsc(src) + '" loading="lazy" alt="" /></button>';
+      }
+      v42.payShots.forEach(function (src, i) { shots += v42Thumb(src, R('v42_payshot'), i, v42.payShots.length); });
+      v42.csShots.forEach(function (src, i) { shots += v42Thumb(src, R('v42_csshot'), i, v42.csShots.length); });
+      var bank = (!v42.payShots.length && v42.depositName)
+        ? ('<span class="v42-bank">🏦 ' + drEsc(R('v42_bank')) + ' · <b>' + drEsc(v42.depositName) + '</b></span>') : '';
+      v42bar = '<div class="pc-v42 ' + barCls + '">' + left + (shots ? '<span class="v42-shots">' + shots + '</span>' : '') + bank + '</div>';
+    }
+    var h = '<article class="v35-pcard" data-key="' + drEsc(g.key) + '" data-v42="' + v42.kind + '">' + stampHtml +
       '<div class="pc-head">' + chk + nameH +
         '<div class="pc-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
       '<div class="pc-badges"><span class="pc-cnt">' + drEsc(String(R('p30_cnt')).replace(/\{n\}/, String(g.items.length)).replace(/<[^>]+>/g, '')) + '</span>' +
@@ -4616,7 +4674,7 @@
         '<span class="pc-price">' + p30Won(x.amount) + drEsc(R('p30_won')) + '</span>' +
         '<span class="pc-fee">' + fee + '</span></div>';
     });
-    h += '</div></article>';
+    h += '</div>' + v42bar + '</article>';
     return h;
   }
 
@@ -6194,6 +6252,8 @@
     for (var i = 0; i < cands.length && !e; i++) { if (mi[cands[i]]) e = mi[cands[i]]; }
     if (!e) return null;
     var tag = '', delivery = false, note = '', cs = false, keep = false;
+    /* v42 — 선택 필드: 입금 스샷·CS 스샷(장별 배열, 단일 문자열도 호환) · 발송/킵 구분 · 입금자명 · 입금 상태 */
+    var payStatus = '', shipIntent = '', depositName = '', payShots = [], csShots = [];
     if (typeof e === 'string') tag = p30NormTag(e);
     else if (typeof e === 'object') {
       tag = p30NormTag(e.tag != null ? e.tag : (e.status != null ? e.status : (e.aiTag != null ? e.aiTag : e.aiStatus)));
@@ -6202,9 +6262,44 @@
       /* v32 — AI 가 `keep:true`(킵 · ฝากถุง · ฝากไว้) 로 읽은 손님은 발송이 아니라 킵요청 */
       keep = (e.keep === true || e.keep === 'true' || e.keep === 1 || e.keep === 'keep' || e.keep === 'yes');
       note = String(e.note != null ? e.note : (e.text != null ? e.text : (e.memo != null ? e.memo : '')) || '').trim();
+      payStatus = p30NormPay(e.payStatus != null ? e.payStatus : (e.status != null ? e.status : ''));
+      shipIntent = p30NormIntent(e.shipIntent != null ? e.shipIntent : e.intent);
+      depositName = String((e.depositName != null ? e.depositName : (e.depositor != null ? e.depositor : '')) || '').trim();
+      payShots = p30ShotArr(e.payShots != null ? e.payShots : e.payShot);
+      csShots = p30ShotArr(e.csShots != null ? e.csShots : e.csShot);
     }
     if (tag === 'delivery') { delivery = true; tag = ''; }
-    return { tag: tag, delivery: delivery, note: note, cs: cs, keep: keep };
+    return { tag: tag, delivery: delivery, note: note, cs: cs, keep: keep,
+             payStatus: payStatus, shipIntent: shipIntent, depositName: depositName, payShots: payShots, csShots: csShots };
+  }
+  /* v42 — 입금 상태 표기(선택 필드 payStatus · 없으면 기존 tag/status 로 판정) */
+  function p30NormPay(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim().toLowerCase().replace(/\s+/g, '');
+    if (!s) return '';
+    if (s === 'paid' || s === '입금완료' || s === 'deposit_ok' || s === 'deposit' || s === 'ok' || s === '🤖ai입금완료') return 'paid';
+    if (s === 'baht_check' || s === 'baht' || s === '바트확인' || s === '바트' || s === 'check_baht' || s === 'thb_check' || s === 'เช็กบาท') return 'baht_check';
+    if (s === 'claim_check' || s === 'claim' || s === '입금주장확인' || s === '입금주장' || s === 'check_claim' || s === 'check' || s === 'confirm' || s === 'need_check' || s === '입금확인필요' || s === '확인필요' || s === 'warn' || s === 'รอยืนยันโอน') return 'claim_check';
+    if (s === 'unpaid' || s === 'none' || s === '미입금' || s === '미확인' || s === 'no_deposit' || s === 'nodep') return 'unpaid';
+    return '';
+  }
+  /* v42 — 발송/킵 구분(선택 필드 shipIntent) */
+  function p30NormIntent(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim().toLowerCase();
+    if (!s) return '';
+    if (s === 'ship' || s === 'delivery' || s === 'send' || s === '발송') return 'ship';
+    if (s === 'keep' || s === 'hold' || s === '킵' || s === 'ฝากเก็บ') return 'keep';
+    return '';
+  }
+  /* v42 — 스샷 배열(문자열 1장 · 배열 모두 허용) — 빈 값·중복 제거 */
+  function p30ShotArr(v) {
+    var out = [];
+    function add(x) {
+      if (typeof x !== 'string') return;
+      var s = x.trim();
+      if (s && out.indexOf(s) < 0) out.push(s);
+    }
+    if (Array.isArray(v)) v.forEach(add); else add(v);
+    return out;
   }
   /* Firestore 판매·킵·kv 문서 → dream-sales 고객 분류표와 같은 묶음
      v34 opts.onlyDay=true (사장 3535 날짜별): 그 날짜(date === day) 판매·킵만 · 이월 없음.
@@ -6401,8 +6496,9 @@
     var fbl = String(g.fb || '').trim().toLowerCase(), ttl = String(g.tt || '').trim().toLowerCase();
     var mi = (fbl && idx.by[fbl]) || (ttl && idx.by[ttl]) || null;
     var ai = g.ai || null;
-    var pay = (ai && ai.tag) ? (ai.tag === 'paid')
-      : (g.items.length > 0 && g.items.every(function (x) { return !!x.paid; }));
+    var pay = (ai && ai.payStatus) ? (ai.payStatus === 'paid')
+      : ((ai && ai.tag) ? (ai.tag === 'paid')
+      : (g.items.length > 0 && g.items.every(function (x) { return !!x.paid; })));
     var held = !!g.hold || !!(mi && mi.hold);
     /* v32 — AI 킵요청(ai.keep === true)이면 주소가 있어도 발송이 아니라 킵요청(ship = false) */
     var ship = (ai && ai.keep === true) ? false
@@ -6420,6 +6516,35 @@
       packed: sv ? !!sv.packed : false,
       manual: !!sv
     };
+  }
+  /* ═══ v42 (2026-12-30 · 지원님 승인 #58925) — 아침포장 카드 도장 · 하단 1줄 ═══
+     ① 입금완료·발송 ② 입금완료·킵 ③ 입금완료(발송/킵 말 없음) ④ 바트 확인·입금주장 확인 ⑤ 미확인
+     · 상태는 sb_ai_tags(g.ai) 의 payStatus/shipIntent 우선, 없으면 기존 tag·delivery·keep·note 로 판정
+     · 미확인(⑤)은 도장도 하단 1줄도 넣지 않는다(빈칸 그대로) */
+  function v42StateOf(g, st) {
+    var ai = g.ai || {};
+    var ps = ai.payStatus || '';
+    if (!ps) {
+      if (ai.tag === 'paid') ps = 'paid';
+      else if (ai.tag === 'check') ps = /바트|บาท|thb/i.test(String(ai.note || '')) ? 'baht_check' : 'claim_check';
+      else if (ai.tag === 'none') ps = 'unpaid';
+    }
+    var paid = (st && st.manual) ? !!st.pay : ((st && st.pay) || ps === 'paid');
+    if (paid) ps = 'paid';
+    else if (ps === 'paid') ps = 'claim_check';
+    else if (!ps) ps = 'unpaid';
+    var intent = '';
+    if (ps === 'paid') {
+      if (ai.shipIntent === 'ship' || ai.shipIntent === 'keep') intent = ai.shipIntent;
+      else if (ai.keep === true) intent = 'keep';
+      else if (ai.delivery === true) intent = 'ship';
+    }
+    var grade = (ps === 'paid') ? (intent === 'ship' ? 1 : (intent === 'keep' ? 2 : 3))
+              : ((ps === 'baht_check' || ps === 'claim_check') ? 4 : 5);
+    var kind = (ps === 'paid') ? (intent === 'ship' ? 'ship' : (intent === 'keep' ? 'keep' : 'paid'))
+             : (ps === 'baht_check' ? 'baht' : (ps === 'claim_check' ? 'claim' : 'none'));
+    return { payStatus: ps, intent: intent, grade: grade, kind: kind,
+             payShots: ai.payShots || [], csShots: ai.csShots || [], depositName: ai.depositName || '' };
   }
 
   function p30Chk(g, k, on, title, sub) {

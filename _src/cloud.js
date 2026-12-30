@@ -702,7 +702,7 @@
   /* ── 서비스 워커 (인터넷 없어도 열리게) ───────────────── */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js?v=42').catch(function () {});
     });
   }
 
