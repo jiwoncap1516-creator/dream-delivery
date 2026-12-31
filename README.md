@@ -9,6 +9,21 @@
 - 저장소: Firebase Firestore `dream-karrot-shop` 프로젝트의 `shops/dream-delivery/**`
   (드림 정산·당근 앱과 같은 프로젝트, 경로만 분리 · 무료 Spark 요금제, 카드 등록 없음)
 
+## 🔧 v45 — 아침포장 카드 🔍 옆 📋 페북 아이디 원탭 복사 버튼 (2026-12-31)
+
+지원님 승인(`[바로 추가·배포]`)대로 **v44 화면·레이아웃·기능·`DDStore.migrate()` 가드 무변경** — 아침포장 카드의 `Facebook` 이름 옆 `🔍` 돋보기 **바로 오른쪽**에 같은 크기(30×30 원형) `📋` 복사 버튼 1개만 더했습니다 (읽기 전용 · Firestore 쓰기 0).
+`?v=45` · `<meta name="app-version" content="v45">` · `<html data-app-version="v45">` · `sw.js` = `dream-delivery-v45`.
+
+| 부분 | v45 |
+| --- | --- |
+| 📋 버튼 | `v35PackCard()` `.pc-badges` 줄 — `페북 배지` → `🔍` → **`📋`** → `입금 상태` 순서(DOM 바로 다음 형제). `.pc-copy` = `🔍` 와 같은 30×30 원형·민트 테두리·`background var(--teal-soft)`, 글자 `📋`, `aria-label` 한 `페이스북 아이디 복사` / 태 `คัดลอกชื่อ Facebook` / 영 `Copy Facebook ID` · `data-act="v45copy"` · `data-q` = 그 손님의 페이스북 아이디 원문(HTML 이스케이프 후 그대로) |
+| 동작 | 클릭 → `drCopyText()` 로 **그 페이스북 아이디 문자열만** 클립보드 복사(`navigator.clipboard.writeText` → 거부/없음이면 `textarea` + `execCommand('copy')` 폴백) → 기존 `toast` 로 **`📋 복사됨! / คัดลอกแล้ว!`** (영어 `📋 Copied!`, 실패 시 `복사가 막혔어요 — 길게 눌러 복사해 주세요`) · `data-act` 버튼이라 기존 위임 `stopPropagation()` 으로 카드 접힘·검색 이동 0 · NOID 등록(`v45copy`) |
+| 있는 카드 | 페이스북 아이디가 있는 카드에만 표시(틱톡만 있는 카드는 `🔍` 만 그대로) · 사장 3535 ① 택배포장 카드에도 같은 버튼 · 기존 v44 이하 코드·화면·`DDStore.migrate()` 안전 가드 그대로 |
+
+- 로컬 `_tests/v45.py` **35/35** (390/320px · 🔍 바로 다음 형제·30×30·같은 높이 · 클릭 → 클립보드 정확히 `Napa Jang` · 토스트 `📋 복사됨! / คัดลอกแล้ว!` · 카드 접힘/검색 이동 0 · `Nook "Ja" & Co` 이스케이프 원문 복사 · 틱톡만 카드는 버튼 없음 · clipboard 거부 → `execCommand('copy')` 폴백 · 둘 다 실패 → 실패 토스트 · 한↔태↔영 · 사장 3535 · 넘침 0 · lsSet 0 · 콘솔/페이지 오류 0)
+- 회귀: `_tests/v44.py` **68/68** (버전 4건만 v45 로 갱신 · 기능 검증 전부 그대로 통과)
+- 라이브 `work/_dd_v45_1231/live_v45.py` — 390×844 배포 URL · 12/30 보드 `Nut Nutthaya` 카드 📋 실제 클릭 → 클립보드 `Nut Nutthaya` · 토스트 · 카드 오작동 0 · 운영 Firestore 전/후 스냅샷 동일 · lsSet 0회
+
 ## 🔧 v44 — 🔍 검색 카드 도장·하단 스샷(정사각 썸네일→v42zoom) · 밝은 민트/스카이 헤더·컬러 SVG 아이콘·틱톡(블랙+핑크)/페이스북(블루) 배지 · 한·태 공지 팝업(하루 1회) · `sb_ai_tags` 187명 소급 백필 (2026-12-31)
 
 지원님이 승인한 시안(`work/dd_v44_mockup_1231/index.html` · `downloads/dream_delivery_v44_sian_390.png`) 그대로 **① 검색 결과 카드에 도장 워터마크·하단 슬림 바(입금/CS 스샷 정사각 썸네일 → 기존 `v42zoom` 1장씩 확대) ② 밝은 민트·스카이·화이트 톤 헤더와 컬러 SVG 아이콘·틱톡(블랙+핑크)/페이스북(블루) 배지 ③ 한·태 공지 팝업(하루 1회)** 을 넣고, 함께 `shops/dream-sales/kv/sb_ai_tags` 의 date 없는 **187명 소급 백필**을 마쳤습니다 (읽기 전용 · 운영 Firestore 쓰기 0 · 아침포장 v42 카드 CSS/구조 그대로).
