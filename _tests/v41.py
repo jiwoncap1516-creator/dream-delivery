@@ -156,6 +156,7 @@ LOCAL_ITEMS = [NAEUN_IT, RAMI_IT1]
 
 SEED = """(a) => {
   localStorage.clear();
+  var __d = new Date(); localStorage.setItem('dd_v44_notice_' + __d.getFullYear() + '-' + ('0' + (__d.getMonth() + 1)).slice(-2) + '-' + ('0' + __d.getDate()).slice(-2), '1');  /* v44 공지 팝업은 v44.py 에서 따로 검증 */
   a.items.forEach(it => localStorage.setItem('fbcs_item_' + it.id, JSON.stringify(it)));
   localStorage.setItem('fbcs_new_ids', JSON.stringify(a.items.map(x => x.id)));
   localStorage.setItem('fbcs_hidden', JSON.stringify([]));
@@ -327,9 +328,9 @@ def main():
     print('\n[0] 버전 · 사전 · 코드')
     idx = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
     sw = open(os.path.join(BASE, 'sw.js'), encoding='utf-8').read()
-    ok('index.html <meta app-version> = v41', '<meta name="app-version" content="v41" />' in idx)
-    ok('index.html <html data-app-version="v41">', 'data-app-version="v41"' in idx)
-    ok('sw.js 캐시 = dream-delivery-v41', "const CACHE = 'dream-delivery-v41';" in sw)
+    ok('index.html <meta app-version> = v44', '<meta name="app-version" content="v44" />' in idx)
+    ok('index.html <html data-app-version="v44">', 'data-app-version="v44"' in idx)
+    ok('sw.js 캐시 = dream-delivery-v44', "const CACHE = 'dream-delivery-v44';" in sw)
     ok('v41 코드 들어감 (v41-stick CSS · position:sticky · v40PrefixHit · v41RevealHead · v40_last)',
        all(x in idx for x in ('#ddRole.v41-stick', 'position:sticky', 'function v40PrefixHit', 'function v41RevealHead', "v40_last: '최근 {d}'")))
     ok('v40 기능 유지 (v40Build · v40ResultsHtml · v35PackHead)', all(x in idx for x in ('function v40Build', 'function v40ResultsHtml', 'function v35PackHead')))

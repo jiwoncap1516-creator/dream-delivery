@@ -136,6 +136,7 @@ FAKE = {'sales': SALES, 'keep': [],
 
 SEED = """(a) => {
   localStorage.clear();
+  var __d = new Date(); localStorage.setItem('dd_v44_notice_' + __d.getFullYear() + '-' + ('0' + (__d.getMonth() + 1)).slice(-2) + '-' + ('0' + __d.getDate()).slice(-2), '1');  /* v44 공지 팝업은 v44.py 에서 따로 검증 */
   a.items.forEach(it => localStorage.setItem('fbcs_item_' + it.id, JSON.stringify(it)));
   localStorage.setItem('fbcs_new_ids', JSON.stringify(a.items.map(x => x.id)));
   localStorage.setItem('fbcs_hidden', JSON.stringify([]));

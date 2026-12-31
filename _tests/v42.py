@@ -99,6 +99,7 @@ LOCAL_ITEMS = []
 
 SEED = """(a) => {
   localStorage.clear();
+  var __d = new Date(); localStorage.setItem('dd_v44_notice_' + __d.getFullYear() + '-' + ('0' + (__d.getMonth() + 1)).slice(-2) + '-' + ('0' + __d.getDate()).slice(-2), '1');  /* v44 공지 팝업은 v44.py 에서 따로 검증 */
   localStorage.setItem('fbcs_new_ids', JSON.stringify([]));
   localStorage.setItem('fbcs_hidden', JSON.stringify([]));
   localStorage.setItem('fbcs_cs_ids', JSON.stringify([]));
@@ -265,10 +266,10 @@ def main():
     print('\n[0] 버전 · 코드')
     idx = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
     sw = open(os.path.join(BASE, 'sw.js'), encoding='utf-8').read()
-    ok('index.html <meta app-version> = v42', '<meta name="app-version" content="v42" />' in idx)
-    ok('index.html <html data-app-version="v42">', 'data-app-version="v42"' in idx)
-    ok('manifest 링크 ?v=42 · sw 등록 ?v=42', 'manifest.webmanifest?v=42' in idx and "sw.js?v=42" in idx)
-    ok('sw.js 캐시 = dream-delivery-v42', "const CACHE = 'dream-delivery-v42';" in sw)
+    ok('index.html <meta app-version> = v44', '<meta name="app-version" content="v44" />' in idx)
+    ok('index.html <html data-app-version="v44">', 'data-app-version="v44"' in idx)
+    ok('manifest 링크 ?v=44 · sw 등록 ?v=44', 'manifest.webmanifest?v=44' in idx and "sw.js?v=44" in idx)
+    ok('sw.js 캐시 = dream-delivery-v44', "const CACHE = 'dream-delivery-v44';" in sw)
     ok('v42 코드 들어감 (stamp-wm · pc-v42 · v42StateOf · v42zoom · v42_paid)',
        all(x in idx for x in ('stamp-wm', 'pc-v42', 'function v42StateOf', "v42zoom", "v42_paid: '입금완료'")))
     ok('v41 기능 유지 (v41-stick · v40PrefixHit · v41RevealHead · v35PackCard)',
@@ -512,7 +513,7 @@ def main():
         sr = pg.evaluate("""() => { const body=document.getElementById('dStaffPackBody');
           return { cards: body.querySelectorAll('.v40-card').length, title: (body.querySelector('.v40-rtitle')||{}).innerText||'',
                    v42in: body.querySelectorAll('.v40-card .stamp-wm, .v40-card .pc-v42').length }; }""")
-        ok('검색: `Jangmi` 결과 1명 · 검색 카드에 v42 도장/바 없음(기존 유지)', sr['cards'] == 1 and '1명' in sr['title'] and sr['v42in'] == 0, sr)
+        ok('검색: `Jangmi` 결과 1명 · v44 검색 카드 도장/하단줄 있음 (v42 는 없었음 → v44 변경)', sr['cards'] == 1 and '1명' in sr['title'] and sr['v42in'] >= 1, sr)
         pg.click('#dStaffPackBody .v40-rclose')
         pg.wait_for_timeout(400)
         ok('검색 닫기 → 아침포장 카드 8장 복귀', pg.evaluate("document.querySelectorAll('#dStaffPackBody .v35-pcard').length") == 8)

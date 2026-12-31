@@ -2585,3 +2585,170 @@ body.dd-sheet-on{overflow:hidden;}
   #ddRole .stamp-wm.ship{font-size:24px;}
   #ddRole .stamp-wm.keep{font-size:25px;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v44 (2026-12-31 · 지원님 승인) — 🔍 검색 카드 도장·하단 스샷 · 밝은 민트/스카이 헤더·아이콘·배지 · 한·태 공지 팝업
+   · 시안: work/dd_v44_mockup_1231/index.html · downloads/dream_delivery_v44_sian_390.png
+   · 톤: 베이지 → 소프트 민트·스카이·화이트 (공통 색 변수 교체)
+   · 검색 카드(.v40-card)에만 stamp-wm · pc-v42 — 아침포장 v42 카드(.v35-pcard) CSS 는 그대로(회귀 0)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ① 톤 — 페이지 배경 · 공통 색 */
+#ddRole{
+  --paper:#EAF8F5; --card:#FFFFFF; --sunken:#F0F9F7; --line:#D3EBE4;
+  --ink:#142E2A; --sub:#5C7E78; --teal:#12A08C; --teal-d:#0B7A66;
+  --teal-soft:#DDF7F0; --teal-line:#A9E7DA;
+  --dshadow:0 1px 2px rgba(16,90,80,.05), 0 12px 26px -20px rgba(14,95,85,.45);
+  background:
+    radial-gradient(360px 200px at 8% -30px, rgba(70,214,188,.30), transparent 70%),
+    radial-gradient(320px 220px at 104% 4%, rgba(86,174,246,.24), transparent 72%),
+    radial-gradient(300px 240px at 50% 104%, rgba(255,190,168,.16), transparent 72%),
+    linear-gradient(180deg,#E9FAF5 0%,#ECF6FE 42%,#F3FBF9 100%);
+}
+body.dd-role-on{background:#EAF8F5;}
+#ddRole.v41-stick{--v41-bg:#F1FAF8;--v41-line:#BFE7DE;}
+#ddRole.v41-stick #dDateBar{background:var(--v41-bg);border-bottom:1px solid var(--v41-line);box-shadow:0 10px 14px -16px rgba(16,90,80,.55);}
+#ddRole.v41-stick #dStaffPack > .v40-head,
+#ddRole.v41-stick #dOwnerMain > .v40-orow{background:var(--v41-bg);border-bottom:1px solid var(--v41-line);box-shadow:0 10px 14px -16px rgba(16,90,80,.55);}
+
+/* ② 헤더 — 흰 로고 + 컬러 SVG 상자 · 민트 테두리 · 민트 날짜바 */
+#ddRole .v35-hd .d-logo{width:36px;height:36px;border-radius:12px;font-size:0;line-height:0;
+  background:linear-gradient(160deg,#FFFFFF,#F0FCF8);border:1px solid #CFF0E8;
+  box-shadow:0 6px 14px -8px rgba(18,120,105,.45), inset 0 1px 0 #fff;}
+#ddRole .v35-hd .d-logo svg{width:26px;height:26px;display:block;}
+#ddRole .d-hd-t h1{color:#10493F;}
+#ddRole .v35-hd .d-hd-s{color:#4E7A73;}
+#ddRole .v35-hd .d-role{color:#0B7A66;background:#DDF7F0;border:1px solid #A9E7DA;}
+#ddRole .v35-hd .d-role.own{color:#0B6E59;background:linear-gradient(140deg,#E3F6FF,#D2F1FF);border-color:#9FD9F7;}
+#ddRole .v35-hd .d-seg{background:#FFFFFF;border-color:#CFF0E8;box-shadow:0 4px 10px -8px rgba(16,100,88,.35);}
+#ddRole .v35-hd .d-seg b{color:#5C7E78;}
+#ddRole .v35-hd .d-seg b.on{background:linear-gradient(160deg,#34CDB1,#12A08C);color:#fff;box-shadow:0 4px 10px -6px rgba(10,130,112,.85);}
+#ddRole .v35-hd .d-gear,#ddRole .v35-hd .d-lock{background:#FFFFFF;border-color:#CFF0E8;color:#1E4A43;}
+
+#ddRole .dd-datebar,#ddRole .v35-datebar{background:#FFFFFF;border:1px solid #CFF0E8;box-shadow:0 8px 18px -16px rgba(14,95,85,.45);}
+#ddRole .dd-datecur,#ddRole .v35-datecur{border:1.5px solid #9FE3D3;background:#F4FDFA;color:#10493F;}
+#ddRole .v35-datecur .dl{background:#DDF7F0;color:#0B7A66;}
+#ddRole .v35-datecur .car{color:#0B7A66;}
+#ddRole .dd-dateq{background:#FFFFFF;border-color:#CFF0E8;color:#3E7C72;}
+#ddRole .dd-dateq.on{background:linear-gradient(160deg,#34CDB1,#12A08C);border-color:transparent;color:#fff;}
+
+/* ③ 검색줄 — 상자 SVG 제목 · 민트 테두리 검색칸 · 민트 메뉴 버튼 */
+#ddRole .v40-head .big{display:inline-flex;align-items:center;gap:5px;}
+#ddRole .v44-bico{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#FFFFFF,#F0FCF8);border:1px solid #CFF0E8;box-shadow:0 4px 10px -8px rgba(18,120,105,.4);}
+#ddRole .v44-bico svg{width:20px;height:20px;display:block;}
+#ddRole .v40-sbox{background:#FFFFFF;border:1.5px solid #9FE3D3;border-radius:13px;box-shadow:0 6px 14px -10px rgba(15,130,112,.45);}
+#ddRole .v40-sbox:focus-within{border-color:#12A08C;box-shadow:0 0 0 3px rgba(18,160,140,.16);}
+#ddRole .v40-sbox .ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;}
+#ddRole .v40-sbox input{color:#142E2A;}
+#ddRole .v40-sbox input::placeholder{color:#6E958E;}
+#ddRole .v40-sx{background:#E6F6F2;color:#4F8B82;}
+#ddRole .v35-xbtn{border:0;background-color:#12A08C;background-image:linear-gradient(160deg,#34CDB1,#12A08C);color:#fff;
+  box-shadow:0 8px 14px -9px rgba(10,130,112,.85), inset 0 1px 0 rgba(255,255,255,.35);}
+#ddRole .v35-packempty,#ddRole .v35-msg,#ddRole .v40-load,#ddRole .v40-empty{background:rgba(255,255,255,.78);border-color:#C9EFE6;color:#5C7E78;}
+#ddRole .v40-rclose{background:#FFFFFF;border-color:#C9EFE6;color:#2F7A6E;}
+#ddRole .v35-pcard{border-color:#D3EFE9;}
+#ddRole .v35-bigs .big{border-color:#D3EFE9;}
+
+/* ④ 🔍 고객 검색 카드 — 밝은 흰 카드 · 도장 워터마크(오른쪽 위) · 하단 슬림 바 */
+#ddRole .v40-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#FFFFFF,#FCFFFE);
+  border:1px solid #D3EFE9;border-radius:18px;
+  box-shadow:0 1px 2px rgba(16,90,80,.05), 0 12px 26px -20px rgba(14,95,85,.45);
+  padding:11px 12px 10px;gap:7px;
+}
+#ddRole .v40-card > *:not(.stamp-wm){position:relative;z-index:2;}
+#ddRole .v40-card.has-stamp .v40-names{padding-right:86px;}
+#ddRole .v40-card .v40-nrow{align-items:center;gap:6px;}
+#ddRole .v40-card .v40-ntag{gap:3px;height:22px;margin-top:0;padding:0 8px 0 6px;font-size:10.5px;letter-spacing:-.2px;box-shadow:none;}
+#ddRole .v40-card .v40-ntag svg{flex:0 0 auto;display:block;}
+#ddRole .v40-card .v40-ntag.t{background:#17181D;color:#FF6AA8;border:1px solid #2C2E37;box-shadow:0 4px 8px -5px rgba(0,0,0,.55);}
+#ddRole .v40-card .v40-ntag.f{background:#1877F2;color:#fff;border:1px solid #0F66D6;box-shadow:0 4px 8px -5px rgba(24,119,242,.75);}
+#ddRole .v40-card .v40-nm{color:#132A26;}
+#ddRole .v40-card .v40-info{background:#F4FBF9;border:1px solid #D5F0E9;}
+#ddRole .v40-card .v40-hist{background:linear-gradient(180deg,#F2FBF8,#F8FDFC);border:1px solid #D5F0E9;border-radius:14px;padding:8px 10px 6px;}
+#ddRole .v40-card .v40-hh{align-items:center;gap:5px;padding:0 0 4px;}
+#ddRole .v40-card .v40-hl{color:#1E4A43;}
+#ddRole .v40-card .v40-hlast{background:#CFF3EA;color:#0B7A66;border-color:#A9E7DA;}
+#ddRole .v40-card .v40-hn{color:#12332D;}
+#ddRole .v40-card .v40-day{border-top:1.5px dashed #BFE6DD;}
+#ddRole .v40-card .v40-dd{color:#0B7A66;}
+#ddRole .v40-card .v40-its{color:#29443F;}
+#ddRole .v40-card .v40-sum{color:#14342E;}
+#ddRole .v40-card .v40-total{border-top:1px solid #C9E9E1;}
+#ddRole .v40-card .v40-total b{color:#0B6E59;}
+#ddRole .v40-card .v40-phb{border-color:#C9EFE6;}
+
+/* 도장 워터마크 — 오른쪽 위 · 기울기 -11deg · 이중 테두리 · 투명도 .62 (시안) */
+#ddRole .v40-card .stamp-wm{
+  position:absolute;right:11px;top:9px;bottom:auto;z-index:1;
+  transform:rotate(-11deg);transform-origin:50% 50%;opacity:.62;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 11px 6px;border-radius:11px;
+  border:3px double rgba(10,127,92,.92);
+  color:#0A7A59;font-weight:900;line-height:1;letter-spacing:2px;
+  background:rgba(255,255,255,.28);white-space:nowrap;text-align:center;
+}
+#ddRole .v40-card .stamp-wm small{display:block;font-size:10px;letter-spacing:1.4px;line-height:1;margin-bottom:0;}
+#ddRole .v40-card .stamp-wm b{display:block;font-size:25px;letter-spacing:3px;line-height:1.05;}
+#ddRole .v40-card .stamp-wm.keep{color:#9A5F04;border-color:rgba(176,111,8,.92);}
+#ddRole .v40-card .stamp-wm.ship.stl-th b{font-size:19px;letter-spacing:1px;}
+#ddRole .v40-card .stamp-wm.keep.stl-th b{font-size:19px;letter-spacing:1px;}
+#ddRole .v40-card .stamp-wm.baht{top:9px;right:11px;font-size:11px;letter-spacing:.3px;padding:4px 9px;
+  border:2px dashed rgba(124,79,6,.7);color:#7C4F06;background:rgba(255,253,249,.4);transform:rotate(-6deg);}
+#ddRole .v40-card .stamp-wm.baht.claim{font-size:10.5px;}
+#ddRole .v40-card .stamp-wm.baht.stl-th{font-size:12px;}
+
+/* 하단 슬림 바 — 입금완료·발송 알약 · 정사각 썸네일(27×27) · 카뱅 확인·입금자명 */
+#ddRole .v40-card .pc-v42{margin-left:0;height:34px;padding:0 7px;border-radius:11px;}
+#ddRole .v40-card .pc-v42.ship{background:linear-gradient(90deg,#D8F8EF,#EFFCF9);border:1px solid #8BE2CE;}
+#ddRole .v40-card .pc-v42.keep{background:linear-gradient(90deg,#FFF4D9,#FFFBEF);border:1px solid #E8C98A;}
+#ddRole .v40-card .v42-wm{height:24px;padding:0 9px 0 8px;background:#FFFFFF;border:1px solid #6FDAC4;color:#0B7A5E;font-size:11px;
+  box-shadow:0 2px 4px -2px rgba(15,130,112,.25);}
+#ddRole .v40-card .pc-v42.keep .v42-wm{border-color:#E3BE72;color:#8A5A08;}
+#ddRole .v40-card .v42-shots{gap:5px;}
+#ddRole .v40-card .v42-thumb{width:27px;height:27px;border-radius:7px;border:1.5px solid #fff;
+  box-shadow:0 0 0 1px #9BE0D2, 0 2px 4px rgba(16,100,88,.22);}
+#ddRole .v40-card .v42-thumb.cs{box-shadow:0 0 0 1px #B9E3FA, 0 2px 4px rgba(46,155,240,.25);}
+#ddRole .v40-card .v42-bank{margin-left:auto;height:24px;padding:0 9px 0 6px;background:#F1FAFF;border:1px solid #B9E3FA;color:#155E8A;font-size:10.5px;}
+#ddRole .v40-card .zhint{flex:0 0 auto;font-size:8.5px;line-height:1.2;font-weight:900;color:#2F7A6E;letter-spacing:-.1px;white-space:nowrap;text-align:center;}
+#ddRole .v40-card .pc-v42.tiny{margin-top:0;height:26px;border:1px solid #EBD39B;border-radius:9px;
+  background:linear-gradient(90deg,#FFF6E2,#FFFCF4);}
+#ddRole .v40-card .v42-tinywm{color:#8A5A08;opacity:.88;}
+
+@media (max-width:360px){
+  #ddRole .v40-card.has-stamp .v40-names{padding-right:78px;}
+  #ddRole .v40-card .stamp-wm b{font-size:21px;letter-spacing:2px;}
+  #ddRole .v40-card .stamp-wm{padding:4px 9px 5px;}
+  #ddRole .v40-card .v42-thumb{width:25px;height:25px;}
+  #ddRole .v40-card .zhint{display:none;}
+}
+
+/* ⑤ 한·태 공지 팝업 (하루 1회) */
+#ddRole .v44-scrim{z-index:80;align-items:center;justify-content:center;padding:18px;background:rgba(18,60,55,.5);}
+#ddRole .v44-modal{
+  width:100%;max-width:360px;background:linear-gradient(180deg,#FFFFFF,#F6FDFB);
+  border:1px solid #CFF0E8;border-radius:22px;padding:16px 16px 14px;
+  box-shadow:0 30px 70px -24px rgba(14,60,55,.55), inset 0 1px 0 #fff;
+  display:flex;flex-direction:column;gap:10px;
+}
+#ddRole .v44-nh{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;letter-spacing:-.3px;color:#10493F;}
+#ddRole .v44-nico{flex:0 0 auto;width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#FFFFFF,#F0FCF8);border:1px solid #CFF0E8;}
+#ddRole .v44-nico svg{width:24px;height:24px;display:block;}
+#ddRole .v44-np{margin:0;border-radius:13px;padding:10px 11px;font-size:13px;line-height:1.5;font-weight:800;letter-spacing:-.2px;
+  word-break:keep-all;overflow-wrap:anywhere;}
+#ddRole .v44-np.ko{background:#F2FBF8;border:1px solid #D5F0E9;color:#163B36;}
+#ddRole .v44-np.th{background:#F1FAFF;border:1px solid #C9E6FA;color:#16405C;font-family:"Noto Sans Thai",var(--dsans);font-size:12.5px;font-weight:700;line-height:1.55;}
+#ddRole .v44-np.en{background:#F3FBF9;border:1px solid #D5F0E9;color:#163B36;}
+#ddRole .v44-ok{appearance:none;cursor:pointer;width:100%;height:48px;border:0;border-radius:14px;
+  background:linear-gradient(160deg,#34CDB1,#12A08C);color:#fff;font-family:var(--dsans);font-size:15px;font-weight:900;letter-spacing:-.2px;
+  box-shadow:0 12px 20px -14px rgba(10,130,112,.9), inset 0 1px 0 rgba(255,255,255,.3);}
+#ddRole .v44-ok:active{transform:translateY(1px);}
+
+/* ⑥ 아침포장 카드 배지 — 틱톡(블랙+핑크) · 페이스북(블루) */
+#ddRole .pc-srctag{background:#17181D;color:#FF6AA8;box-shadow:0 3px 6px -4px rgba(0,0,0,.5);}
+#ddRole .pc-srctag.thai{background:#17181D;color:#FF6AA8;}
+#ddRole .pc-fbpill{background:#EAF4FF;border:1px solid #B9DBFF;color:#123A6B;}
+#ddRole .pc-fbpill em{background:#1877F2;color:#fff;padding:1px 6px;border-radius:999px;opacity:1;}

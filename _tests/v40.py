@@ -149,6 +149,7 @@ LOCAL_ITEMS = [NAEUN_IT, RAMI_IT1]
 
 SEED = """(a) => {
   localStorage.clear();
+  var __d = new Date(); localStorage.setItem('dd_v44_notice_' + __d.getFullYear() + '-' + ('0' + (__d.getMonth() + 1)).slice(-2) + '-' + ('0' + __d.getDate()).slice(-2), '1');  /* v44 공지 팝업은 v44.py 에서 따로 검증 */
   a.items.forEach(it => localStorage.setItem('fbcs_item_' + it.id, JSON.stringify(it)));
   localStorage.setItem('fbcs_new_ids', JSON.stringify(a.items.map(x => x.id)));
   localStorage.setItem('fbcs_hidden', JSON.stringify([]));
@@ -277,9 +278,9 @@ def main():
     print('\n[0] 버전 · 사전')
     idx = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
     sw = open(os.path.join(BASE, 'sw.js'), encoding='utf-8').read()
-    ok('index.html <meta app-version> = v40', '<meta name="app-version" content="v40" />' in idx)
-    ok('index.html <html data-app-version="v40">', 'data-app-version="v40"' in idx)
-    ok('sw.js 캐시 = dream-delivery-v40', "const CACHE = 'dream-delivery-v40';" in sw)
+    ok('index.html <meta app-version> = v44', '<meta name="app-version" content="v44" />' in idx)
+    ok('index.html <html data-app-version="v44">', 'data-app-version="v44"' in idx)
+    ok('sw.js 캐시 = dream-delivery-v44', "const CACHE = 'dream-delivery-v44';" in sw)
     ok('v39 기능 유지 (drSecondPass seenCity)', 'var seenCity = false;' in idx)
     ok('v40 코드 들어감 (v40Build · v40ResultsHtml · v35PackHead)', all(x in idx for x in ('function v40Build', 'function v40ResultsHtml', 'function v35PackHead')))
     ok('v40 코드에 택배비 별도/무료 문구 없음', ('택배비 별도' not in idx.split('function v40Build')[1].split('function v40ResultsHtml')[1].split('/* ── ① 택배포장')[0]))
@@ -331,7 +332,7 @@ def main():
                    rowH: Math.round(row.getBoundingClientRect().height) };
         }""")
         print('   geo:', geo)
-        ok('제목 `📦 아침포장` 왼쪽 · 검색칸 가운데 · ☰ 메뉴 오른쪽', geo['title'].strip() == '📦 아침포장' and geo['menu'].strip() == '☰ 메뉴'
+        ok('제목 `아침포장`(v44 SVG 상자 아이콘) 왼쪽 · 검색칸 가운데 · ☰ 메뉴 오른쪽', geo['title'].strip() == '아침포장' and geo['menu'].strip() == '☰ 메뉴'
            and geo['t'][1] <= geo['s'][0] + 1 and geo['s'][1] <= geo['m'][0] + 1, geo)
         ok('검색칸 폭 충분 (>= 110px) · placeholder 고객 검색', geo['s'][2] >= 110 and geo['inpW'] >= 70 and geo['ph'] == '고객 검색', geo)
         ov = overflow(pg)
