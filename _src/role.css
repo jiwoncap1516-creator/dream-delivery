@@ -2442,6 +2442,10 @@ body.dd-sheet-on{overflow:hidden;}
 #ddRole .pc-find{flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--teal-line);background:var(--teal-soft);color:var(--teal-d);
   font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
 #ddRole .pc-find:active{transform:translateY(1px);}
+/* v45 — 🔍 바로 옆 📋 페북 아이디 복사 버튼 (같은 30×30 원형 · 같은 톤) */
+#ddRole .pc-copy{flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--teal-line);background:var(--teal-soft);color:var(--teal-d);
+  font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+#ddRole .pc-copy:active{transform:translateY(1px);}
 
 @media (max-width:360px){
   #ddRole .v40-sbox input{font-size:12.5px;}

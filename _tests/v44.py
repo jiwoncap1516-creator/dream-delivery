@@ -289,10 +289,10 @@ def main():
     print('\n[0] 버전 · 코드')
     idx = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
     sw = open(os.path.join(BASE, 'sw.js'), encoding='utf-8').read()
-    ok('index.html <meta app-version> = v44', '<meta name="app-version" content="v44" />' in idx)
-    ok('index.html <html data-app-version="v44"> · manifest ?v=44 · sw ?v=44',
-       'data-app-version="v44"' in idx and 'manifest.webmanifest?v=44' in idx and "sw.js?v=44" in idx)
-    ok('sw.js 캐시 = dream-delivery-v44', "const CACHE = 'dream-delivery-v44';" in sw)
+    ok('index.html <meta app-version> = v45', '<meta name="app-version" content="v45" />' in idx)
+    ok('index.html <html data-app-version="v45"> · manifest ?v=45 · sw ?v=45',
+       'data-app-version="v45"' in idx and 'manifest.webmanifest?v=45' in idx and "sw.js?v=45" in idx)
+    ok('sw.js 캐시 = dream-delivery-v45', "const CACHE = 'dream-delivery-v45';" in sw)
     ok('v44 코드 (v40AiMap · v40FindAi · v42StampOf · v42BarOf · v44notice · dd_v44_notice_ · v44-scrim)',
        all(x in idx for x in ('function v40AiMap', 'function v40FindAi', 'function v42StampOf', 'function v42BarOf', 'v44notice', 'dd_v44_notice_', 'v44-scrim')))
     ok('v43 안전 가드 유지 (DDStore.migrate 다른 앱 키 미수정 · OWN_PREFIXES)',

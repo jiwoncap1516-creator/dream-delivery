@@ -350,7 +350,9 @@
       v42_bank: '카뱅 확인', v42_zoom_aria: '{t} 크게 보기',
       /* ── v44 (2026-12-31): 한·태 공지 팝업 · 검색 카드 썸네일 안내 ── */
       v44_notice_ok: '확인 / รับทราบ', v44_notice_head: '📢 안내 · แจ้งเตือน',
-      v44_zhint: '탭 → 1장씩 확대'
+      v44_zhint: '탭 → 1장씩 확대',
+      /* ── v45 (2026-12-31): 🔍 옆 📋 페북 아이디 복사 버튼 ── */
+      v45_copy_aria: '페이스북 아이디 복사'
     },
     th: {
       role_staff: 'พนักงาน', role_owner: 'เจ้าของ', today: 'วันนี้',
@@ -678,7 +680,9 @@
       v42_payshot: 'สลิปโอนเงิน', v42_csshot: 'แชท CS',
       v42_bank: 'เช็ก KakaoBank', v42_zoom_aria: 'ดู{t}ขนาดใหญ่',
       v44_notice_ok: 'รับทราบ', v44_notice_head: '📢 แจ้งเตือน',
-      v44_zhint: 'แตะ → ขยายทีละรูป'
+      v44_zhint: 'แตะ → ขยายทีละรูป',
+      /* ── v45 (2026-12-31): ปุ่ม 📋 คัดลอกชื่อ Facebook ข้าง 🔍 ── */
+      v45_copy_aria: 'คัดลอกชื่อ Facebook'
     },
     en: {
       role_staff: 'Staff', role_owner: 'Owner', today: 'Today',
@@ -1006,7 +1010,9 @@
       v42_payshot: 'Payment shot', v42_csshot: 'CS shot',
       v42_bank: 'KBank check', v42_zoom_aria: 'View {t} larger',
       v44_notice_ok: 'OK', v44_notice_head: '📢 Notice',
-      v44_zhint: 'Tap → one at a time'
+      v44_zhint: 'Tap → one at a time',
+      /* ── v45 (2026-12-31): 📋 copy-Facebook-ID button beside 🔍 ── */
+      v45_copy_aria: 'Copy Facebook ID'
     }
   };
   function R(k) {
@@ -2346,7 +2352,7 @@
       'csx-hold-cancel': 1, 'csx-hold-ok': 1,
       'oseg': 1, 'ocs-f': 1, 'cs-hold-undo': 1, 'ai-go-date': 1,
       'v35aux': 1, 'v35ai': 1, 'v35ksclear': 1, 'v35shclear': 1, 'staffgo': 1,
-      'v40clear': 1, 'v40find': 1, 'v40day': 1, 'v40zoom': 1, 'v40reload': 1, 'v42zoom': 1, 'v44notice': 1
+      'v40clear': 1, 'v40find': 1, 'v40day': 1, 'v40zoom': 1, 'v40reload': 1, 'v42zoom': 1, 'v44notice': 1, 'v45copy': 1
     };
     if (!c && !NOID[act]) { return; }
 
@@ -2613,6 +2619,15 @@
       drRefresh();
       v41RevealHead();
       setTimeout(function () { var i1 = $('v40Q'); if (i1) { try { i1.focus({ preventScroll: true }); } catch (e1) {} } }, 40);
+      return;
+    }
+    if (act === 'v45copy') {             /* v45 — 🔍 옆 📋: 이 손님의 페이스북 아이디만 원탭 복사 */
+      var fbTxt = el.getAttribute('data-q') || '';
+      if (!fbTxt) return;
+      drCopyText(fbTxt).then(function (okc) {
+        if (okc) toast(LANG === 'en' ? '📋 Copied!' : '📋 복사됨! / คัดลอกแล้ว!');
+        else toast(L3('복사가 막혔어요 — 길게 눌러 복사해 주세요', 'คัดลอกไม่ได้ — แตะค้างเพื่อคัดลอก', 'Copy blocked — long-press to copy'));
+      });
       return;
     }
     if (act === 'v40day') {              /* 날짜 줄 탭 — 그날 보낸 사진을 사진 갯수만큼 펼치기/접기 */
@@ -4762,6 +4777,8 @@
     /* v40 — 이름 옆 작은 🔍: 누르면 이 손님으로 검색이 바로 열린다 */
     var findBy = hasFb ? g.fb : (hasTt ? g.tt : '');
     var findBtn = findBy ? ('<button type="button" class="pc-find" data-act="v40find" data-q="' + drEsc(findBy) + '" aria-label="' + drEsc(R('v40_find_aria')) + '">🔍</button>') : '';
+    /* v45 — 🔍 바로 옆 📋: 이 손님의 페이스북 아이디만 원탭 복사 (data-act → 카드 접힘·검색 이동 전파 차단) */
+    var copyBtn = hasFb ? ('<button type="button" class="pc-copy" data-act="v45copy" data-q="' + drEsc(g.fb) + '" aria-label="' + drEsc(R('v45_copy_aria')) + '">📋</button>') : '';
     /* v42 — 카드 도장 워터마크(언어 자동 전환) · 맨 밑 슬림 1줄(상태 알약 + 스샷 1장=1썸네일)
        · 미확인(none)은 도장·하단줄 없음(빈칸 그대로) */
     var stampHtml = '';
@@ -4796,7 +4813,7 @@
       '<div class="pc-head">' + chk + nameH +
         '<div class="pc-amt">' + p30Won(g.total) + '<small>' + drEsc(R('p30_won')) + '</small></div></div>' +
       '<div class="pc-badges"><span class="pc-cnt">' + drEsc(String(R('p30_cnt')).replace(/\{n\}/, String(g.items.length)).replace(/<[^>]+>/g, '')) + '</span>' +
-        fbPill + findBtn + pay + '</div>' +
+        fbPill + findBtn + copyBtn + pay + '</div>' +
       '<div class="pc-items">';
     g.items.forEach(function (x, i) {
       var fee = (i === 0)
