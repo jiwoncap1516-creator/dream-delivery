@@ -3,7 +3,7 @@
 <!-- 2026-12-13 22:4x: 📄 CJ 송장 탭 개편 — 상단 🌙 오늘 송장 마감 저장 → 날짜별 보관함(fbcs_daylog_*),
      🧹 새 작업 시작(2단계 확인) 옆 ↩️ 복구, 오늘 (진행중)·오늘 마감 ✓·지난 날짜 칩으로 그날 송장 보기,
      📂 날짜·기간 검색 + 상세 ▾ + 이 날 복구. 예전 💾 저장 내역(fbcs_cj_archives)과 고객 22건은 그대로. -->
-<html lang="ko" data-wide data-app-version="v47">
+<html lang="ko" data-wide data-app-version="v48">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -729,7 +729,7 @@
   .shot-tag.k-cs{background:rgba(154,98,8,.9);}
   .btn.danger{background:var(--red);border-color:var(--red);color:#fff;}
 </style>
-<meta name="app-version" content="v47" />
+<meta name="app-version" content="v48" />
 <link rel="manifest" href="./manifest.webmanifest?v=app1" />
 <meta name="theme-color" content="#0d6b60" />
 <meta name="description" content="드림스튜디오빈티지 페북 주문·CS·택배 보드 — 사장 확인 · 직원 등록 · CJ 송장 엑셀 · 날짜별 보관함 · 여러 기기 실시간 공유" />
@@ -869,6 +869,7 @@ button.btn:active { transform: translateY(1px); }
   padding: 14px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6);
   display: flex; flex-direction: column; gap: 9px;
 }
+.ddset-card > * { flex-shrink: 0; }   /* 안내 글자가 서로 겹치지 않게 */
 .ddset-h { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
 .ddset-h button {
   appearance: none; border: 1px solid var(--line); background: var(--sunken); color: var(--ink);
@@ -5100,7 +5101,7 @@ body.dd-role-on{background:#EAF8F5;}
         (document.body || document.documentElement).appendChild(el);
       }
       var l = lang();
-      var tag = ' (v47 · ' + String(why || '?').slice(0, 40) + ')';
+      var tag = ' (v48 · ' + String(why || '?').slice(0, 40) + ')';
       var msg = (l === 'th' ? 'พื้นที่ในเครื่องเต็ม บันทึกลงเครื่องไม่ได้ ถ้ามีอินเทอร์เน็ต สมุดงานจะบันทึกที่เซิร์ฟเวอร์'
         : (l === 'en' ? 'This device is full and could not save. With internet, the ledger is saved on the server.'
           : '이 폰에는 저장하지 못했어요. 인터넷이 되면 장부는 서버에 저장돼요.')) + tag;
@@ -8512,6 +8513,9 @@ body.dd-role-on{background:#EAF8F5;}
       if (phone && s.replace(/[^0-9]/g, "").indexOf(phone.replace(/[^0-9]/g, "")) >= 0) continue;
       if (addr && addr && s.indexOf(addr) >= 0) continue;
       if (/^\d{5}$/.test(s)) continue;
+      /* '받는분 : 홍길동' · '이름 홍길동' · 'ชื่อ สมชาย' 의 앞말은 이름이 아니다 (송장에 그대로 찍히던 것 · 2027-01-03) */
+      s = s.replace(/^(?:(?:받는\s*분|받는\s*사람|받으(?:실|시는)\s*분|수령인|수취인|이름|성함|성명|name|receiver|recipient)(?:\s*[:：=]\s*|\s+|$)|ชื่อ(?!เล่น)(?:\s*ผู้รับ)?\s*[:：=]?\s*)/i, "").trim();
+      if (!s) continue;
       if (/외국인사진|사진필수|부탁|감사|주소|송장|요청|배송|수령/.test(s)) continue;
       if (s.length > 24) continue;
       return s;

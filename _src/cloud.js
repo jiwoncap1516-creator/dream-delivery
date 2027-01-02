@@ -58,7 +58,7 @@
         (document.body || document.documentElement).appendChild(el);
       }
       var l = lang();
-      var tag = ' (v47 · ' + String(why || '?').slice(0, 40) + ')';
+      var tag = ' (v48 · ' + String(why || '?').slice(0, 40) + ')';
       var msg = (l === 'th' ? 'พื้นที่ในเครื่องเต็ม บันทึกลงเครื่องไม่ได้ ถ้ามีอินเทอร์เน็ต สมุดงานจะบันทึกที่เซิร์ฟเวอร์'
         : (l === 'en' ? 'This device is full and could not save. With internet, the ledger is saved on the server.'
           : '이 폰에는 저장하지 못했어요. 인터넷이 되면 장부는 서버에 저장돼요.')) + tag;

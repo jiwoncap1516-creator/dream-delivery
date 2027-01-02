@@ -3672,6 +3672,9 @@
       if (phone && s.replace(/[^0-9]/g, "").indexOf(phone.replace(/[^0-9]/g, "")) >= 0) continue;
       if (addr && addr && s.indexOf(addr) >= 0) continue;
       if (/^\d{5}$/.test(s)) continue;
+      /* '받는분 : 홍길동' · '이름 홍길동' · 'ชื่อ สมชาย' 의 앞말은 이름이 아니다 (송장에 그대로 찍히던 것 · 2027-01-03) */
+      s = s.replace(/^(?:(?:받는\s*분|받는\s*사람|받으(?:실|시는)\s*분|수령인|수취인|이름|성함|성명|name|receiver|recipient)(?:\s*[:：=]\s*|\s+|$)|ชื่อ(?!เล่น)(?:\s*ผู้รับ)?\s*[:：=]?\s*)/i, "").trim();
+      if (!s) continue;
       if (/외국인사진|사진필수|부탁|감사|주소|송장|요청|배송|수령/.test(s)) continue;
       if (s.length > 24) continue;
       return s;
