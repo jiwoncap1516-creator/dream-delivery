@@ -39,14 +39,26 @@
         rq.onupgradeneeded = function () {
           try { if (!rq.result.objectStoreNames.contains(STORE)) rq.result.createObjectStore(STORE); } catch (e) {}
         };
-        rq.onsuccess = function () { res(rq.result); };
-        rq.onerror = function () { res(null); };
-        rq.onblocked = function () { res(null); };
-      } catch (e) { res(null); }
+        rq.onsuccess = function () { rq.result.onclose = function () { dbp = null; }; res(rq.result); };
+        rq.onerror = function () { dbp = null; res(null); };       /* v47 — 한 번 실패해도 다음에 다시 연다 */
+        rq.onblocked = function () { dbp = null; res(null); };
+      } catch (e) { dbp = null; res(null); }
     });
     return dbp;
   }
-  function idbRun(mode, fn) {
+  /* v47 — 탭이 많은 폰은 저장소 연결이 끊길 수 있다 → 새로 연결해 두 번 더 해 보고, 그래도 안 될 때만 실패 */
+  function again(run, reset) {
+    var n = 0;
+    return (function go() {
+      return run().then(function (x) {
+        if (x.ok || n >= 2 || !window.indexedDB) return x;
+        n++; reset();
+        return new Promise(function (res) { setTimeout(res, n * 700); }).then(go);
+      });
+    })();
+  }
+  function idbRun(mode, fn) { return again(function () { return idbTry(mode, fn); }, function () { dbp = null; }); }
+  function idbTry(mode, fn) {
     return idbOpen().then(function (db) {
       if (!db) return { ok: false, why: 'no-idb' };
       return new Promise(function (res) {
@@ -172,12 +184,13 @@
       try {
         var rq = indexedDB.open('dd_spill_v1', 1);
         rq.onupgradeneeded = function () { rq.result.createObjectStore('kv'); };
-        rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { res(null); }; rq.onblocked = function () { res(null); };
-      } catch (e) { res(null); }
+        rq.onsuccess = function () { rq.result.onclose = function () { spDb = null; }; res(rq.result); }; rq.onerror = rq.onblocked = function () { spDb = null; res(null); };
+      } catch (e) { spDb = null; res(null); }
     });
     return spDb;
   }
-  function spRun(mode, fn) {
+  function spRun(mode, fn) { return again(function () { return spTry(mode, fn); }, function () { spDb = null; }); }
+  function spTry(mode, fn) {
     return spOpen().then(function (db) {
       if (!db) return { ok: false };
       return new Promise(function (res) {
@@ -197,7 +210,7 @@
     spRun('readwrite', function (st) { return st.put({ k: k, v: v, at: Date.now() }, k); }).then(function (r) {
       if (r.ok) { if (SP[k] === v) { try { nDel.call(localStorage, k); } catch (e) {} } return; }
       spFail++;                                      /* 큰 저장소도 안 될 때만 경고 */
-      if (typeof window.__ddStorageFail === 'function') window.__ddStorageFail(k, { name: 'IndexedDB', message: 'spill' });
+      if (typeof window.__ddStorageFail === 'function') window.__ddStorageFail(k, { name: 'IndexedDB', message: '큰 저장소' });
     });
   }
   function unspill(k) { if (has(SP, k)) { delete SP[k]; tell({ k: k, del: 1 }); } if (!spLoaded) SP_GONE[k] = 1; spRun('readwrite', function (st) { return st.delete(k); }); }

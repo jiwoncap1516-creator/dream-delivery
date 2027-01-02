@@ -44,9 +44,9 @@
      사진·대용량 원본은 store.js(DDStore)가 IndexedDB 로 빼고 가벼운 값만 여기에 쓴다. */
   function storageFail(k, e) {
     console.error('[dd] localStorage 저장 실패 — 공간이 가득 찼을 수 있어요', k, e && (e.name + ': ' + e.message));
-    showStoreWarn();
+    showStoreWarn(e && (e.message || e.name));
   }
-  function showStoreWarn() {
+  function showStoreWarn(why) {
     try {
       var el = document.getElementById('ddStoreWarn');
       if (!el) {
@@ -58,9 +58,10 @@
         (document.body || document.documentElement).appendChild(el);
       }
       var l = lang();
-      var msg = l === 'th' ? '⚠️ พื้นที่จัดเก็บในเครื่องเต็ม — บันทึกลงเครื่องไม่สำเร็จ (รูปภาพย้ายไป IndexedDB แล้ว)'
-        : (l === 'en' ? '⚠️ Device storage is full — could not save on this device (photos moved to IndexedDB)'
-          : '⚠️ 저장 공간이 가득 찼어요 — 이 기기에 저장하지 못했어요. 사진은 기기 저장소(IndexedDB)로 따로 보관 중이에요.');
+      var tag = ' (v47 · ' + String(why || '?').slice(0, 40) + ')';
+      var msg = (l === 'th' ? 'พื้นที่ในเครื่องเต็ม บันทึกลงเครื่องไม่ได้ ถ้ามีอินเทอร์เน็ต สมุดงานจะบันทึกที่เซิร์ฟเวอร์'
+        : (l === 'en' ? 'This device is full and could not save. With internet, the ledger is saved on the server.'
+          : '이 폰에는 저장하지 못했어요. 인터넷이 되면 장부는 서버에 저장돼요.')) + tag;
       el.querySelector('span').textContent = msg;
       el.classList.add('on');
       if (typeof window.DD_TOAST === 'function') window.DD_TOAST(msg);
@@ -702,8 +703,20 @@
   /* ── 서비스 워커 (인터넷 없어도 열리게) ───────────────── */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js?v=45').catch(function () {});
+      navigator.serviceWorker.register('./sw.js?v=45').then(function (reg) {
+        /* v47 — 켜 둔 화면도 새 버전으로: 다시 볼 때 · 20분마다 새 버전을 찾는다 */
+        var at = Date.now();
+        function look() { if (Date.now() - at < 60000) return; at = Date.now(); reg.update().catch(function () {}); }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) look(); });
+        setInterval(look, 20 * 60000);
+      }).catch(function () {});
     });
+    /* 새 버전이 깔리면 다시 연다. 글자를 쓰는 중이면 기다렸다가, 다른 화면에 다녀올 때 바꾼다 */
+    var had = !!navigator.serviceWorker.controller, want = false;
+    var busy = function () { return Array.prototype.some.call(document.querySelectorAll('input,textarea'), function (x) { return x.getClientRects().length && /^(text|search|tel|number|textarea)$/.test(x.type) && x.value !== x.defaultValue; }); };
+    var swap = function () { if (want && !busy()) { want = false; location.reload(); } };
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (!had) { had = true; return; } want = true; swap(); });
+    document.addEventListener('visibilitychange', swap);
   }
 
   /* ── 다른 앱 저장소 읽기 (읽기 전용 · v30) ───────────────────
