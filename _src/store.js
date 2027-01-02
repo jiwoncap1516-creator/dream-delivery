@@ -153,6 +153,96 @@
   /* Firestore 에서 온 원본 문자열과 localStorage 에 있는 가벼운 문자열이 같은지 비교용 */
   function lightOf(k, raw) { return splitRaw(raw).light; }
 
+  /* ── v46 (2027-01-03) 🧺 넘침 칸 — localStorage 가 꽉 차도 저장이 멈추지 않는다 ─────────
+     · 같은 github.io 주소의 앱들이 5MB 칸 하나를 나눠 쓴다(당근 사진 약 2.2MB · 정산 약 1.7MB · 택배 약 0.5MB).
+       꽉 차면 예전에는 경고만 띄우고 **옛 값이 화면에 남았다.**
+     · 이제 자기 키(fbcs_ · dd_ · del_ · ddt_)를 못 쓰면 메모리(SPILL) + IndexedDB(dd_spill_v1)에 둔다.
+       읽기 · 쓰기 · 지우기가 모두 이 자리를 거치므로(localStorage 함수 감싸기) 앱 나머지 코드는 그대로다.
+     · 진짜 칸에 값이 있으면 그것이 최신이다. 넘긴 키는 IndexedDB 에 적힌 것을 확인한 뒤에만 진짜 칸에서 지운다.
+     · 다른 앱 키는 읽지도 쓰지도 지우지도 않는다. 서버(Firestore) 자료도 건드리지 않는다. */
+  var SP = {}, SP_GONE = {}, spLoaded = false, spDb = null, spFail = 0;
+  var LSP = window.Storage && window.Storage.prototype;
+  var nGet = LSP && LSP.getItem, nSet = LSP && LSP.setItem, nDel = LSP && LSP.removeItem;
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  function isLs(s) { try { return s === window.localStorage; } catch (e) { return false; } }
+  function isQuota(e) { var n = String((e && e.name) || ''), c = e && e.code; return n === 'QuotaExceededError' || n === 'NS_ERROR_DOM_QUOTA_REACHED' || c === 22 || c === 1014 || /quota/i.test(String((e && e.message) || '')); }
+  function spOpen() {
+    if (spDb) return spDb;
+    spDb = new Promise(function (res) {
+      try {
+        var rq = indexedDB.open('dd_spill_v1', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('kv'); };
+        rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { res(null); }; rq.onblocked = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+    return spDb;
+  }
+  function spRun(mode, fn) {
+    return spOpen().then(function (db) {
+      if (!db) return { ok: false };
+      return new Promise(function (res) {
+        try { var tx = db.transaction('kv', mode), rq = fn(tx.objectStore('kv')); tx.oncomplete = function () { res({ ok: true, val: rq && rq.result }); }; tx.onerror = tx.onabort = function () { res({ ok: false }); }; }
+        catch (e) { res({ ok: false }); }
+      });
+    }).catch(function () { return { ok: false }; });
+  }
+  /* 같은 폰의 다른 창에 바로 알린다 (넘긴 키는 localStorage 가 안 바뀌어 storage 신호가 안 온다) */
+  var BC = null; try { BC = new BroadcastChannel('dd_spill_v1'); } catch (e) {}
+  function tell(m) { try { if (BC) BC.postMessage(m); } catch (e) {} }
+  if (BC) BC.onmessage = function (ev) { var m = ev.data || {}; if (!m.k || !isOwnKey(m.k) || (m.del ? !has(SP, m.k) : SP[m.k] === m.v)) return; if (m.del) delete SP[m.k]; else SP[m.k] = m.v; if (m.k.indexOf('fbcs_') === 0) paintSoon(); };
+  /* 장부 내용이 바뀐 때만, 모아서 한 번 다시 그린다 (창끼리 끝없이 주고받지 않게) */
+  var paintT = 0; function paintSoon() { if (!paintT) paintT = setTimeout(function () { paintT = 0; refreshAll(); }, 200); }
+  function spill(k, v) {
+    var same = SP[k] === v; SP[k] = v; delete SP_GONE[k]; if (same && spLoaded) return; tell({ k: k, v: v });
+    spRun('readwrite', function (st) { return st.put({ k: k, v: v, at: Date.now() }, k); }).then(function (r) {
+      if (r.ok) { if (SP[k] === v) { try { nDel.call(localStorage, k); } catch (e) {} } return; }
+      spFail++;                                      /* 큰 저장소도 안 될 때만 경고 */
+      if (typeof window.__ddStorageFail === 'function') window.__ddStorageFail(k, { name: 'IndexedDB', message: 'spill' });
+    });
+  }
+  function unspill(k) { if (has(SP, k)) { delete SP[k]; tell({ k: k, del: 1 }); } if (!spLoaded) SP_GONE[k] = 1; spRun('readwrite', function (st) { return st.delete(k); }); }
+  if (nGet && nSet && nDel) {
+    LSP.getItem = function (k) { k = String(k); if (has(SP, k) && isLs(this)) return SP[k]; return nGet.call(this, k); };
+    LSP.setItem = function (k, v) {
+      k = String(k); v = String(v);
+      if (!isLs(this) || !isOwnKey(k)) return nSet.call(this, k, v);
+      try { nSet.call(this, k, v); } catch (e) { if (!isQuota(e)) throw e; spill(k, v); tidySoon(); return; }
+      if (has(SP, k) || !spLoaded) unspill(k);
+    };
+    LSP.removeItem = function (k) { k = String(k); nDel.call(this, k); if (isLs(this) && isOwnKey(k) && (has(SP, k) || !spLoaded)) unspill(k); };
+    /* 다른 탭이 넘기거나 지운 키 맞추기 */
+    window.addEventListener('storage', function (ev) {
+      var k = ev.key; if (!k || !isOwnKey(k)) return;
+      if (ev.newValue !== null) { if (has(SP, k)) delete SP[k]; return; }
+      if (has(SP, k)) return;
+      spRun('readonly', function (st) { return st.get(k); }).then(function (r) { if (r.ok && r.val && nGet.call(localStorage, k) === null && !has(SP, k)) { SP[k] = r.val.v; if (k.indexOf('fbcs_') === 0) paintSoon(); } });
+    });
+  }
+  function spLoad() {
+    return spRun('readonly', function (st) { return st.getAll(); }).then(function (r) {
+      ((r.ok && r.val) || []).forEach(function (x) {
+        if (!x || !x.k || SP_GONE[x.k] || has(SP, x.k)) return;
+        if (nGet && nGet.call(localStorage, x.k) !== null) { spRun('readwrite', function (st) { return st.delete(x.k); }); return; }
+        SP[x.k] = x.v;
+      });
+      spLoaded = true; SP_GONE = {};
+    });
+  }
+  /* 칸이 80% 넘게 차면 지난 날짜 기록 · 지난 송장 묶음 · 백업부터 넘겨 다른 앱이 쓸 자리를 만든다 */
+  var TIDY_HIGH = 4200000, TIDY_LOW = 3800000, tidyT = 0;
+  function lsUsed() { var n = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); n += k.length + (nGet.call(localStorage, k) || '').length; } } catch (e) {} return n; }
+  function dayKo() { return new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); }
+  function tidy() {
+    tidyT = 0; if (!nGet || !spLoaded) return 0;
+    var used = lsUsed(); if (used < TIDY_HIGH) return 0;
+    var list = [], moved = 0;
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i), m = /^fbcs_daylog_(\d{4}-\d{2}-\d{2})$/.exec(k); if (k === 'fbcs_reset_backup' || k === 'fbcs_cj_archives') list.push(['0', k]); else if (m && m[1] < dayKo()) list.push([m[1], k]); }
+    list.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    list.forEach(function (x) { if (used < TIDY_LOW) return; var v = nGet.call(localStorage, x[1]); if (v === null) return; used -= x[1].length + v.length; moved++; spill(x[1], v); });
+    return moved;
+  }
+  function tidySoon() { if (!tidyT) tidyT = setTimeout(tidy, 1500); }
+
   /* ── 넣기 (localStorage 가벼운 값 + IndexedDB 사진) ─────── */
   function rawSet(k, light) {
     try { localStorage.setItem(k, light); return true; }
@@ -217,7 +307,7 @@
   }
 
   function init() {
-    idbAll().then(function (rows) {
+    spLoad().catch(function () { spLoaded = true; }).then(idbAll).then(function (rows) {
       rows.forEach(function (r) {
         if (!r || !r.k || !r.photos) return;
         if (MEM[r.k]) return;                      /* 부팅 중 새로 들어온 값 우선 */
@@ -226,6 +316,7 @@
       migrate();
       ready = true;
       try { readyResolve(true); } catch (e) {}
+      tidySoon();
       setTimeout(refreshAll, 0);                   /* 사진 없이 먼저 그려졌으면 다시 그린다 */
     }).catch(function () {
       migrate();
@@ -274,6 +365,8 @@
     splitRaw: splitRaw,
     forget: forget,
     stats: stats,
+    spilled: function () { var n = 0; Object.keys(SP).forEach(function (k) { n += SP[k].length; }); return { keys: Object.keys(SP).length, chars: n, fail: spFail, loaded: spLoaded }; },
+    _tidy: tidy,
     _mem: MEM,
     _migrate: migrate
   };
